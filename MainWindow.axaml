@@ -122,6 +122,63 @@
             </Grid>
         </Border>
         <ContentControl x:Name="ContentHost" Grid.Row="1" />
+        <Grid x:Name="SidePanelOverlay" Grid.Row="0" Grid.RowSpan="2" IsVisible="False">
+            <Border x:Name="SidePanelDim" Background="#99000000" Opacity="0" IsHitTestVisible="False">
+                <Border.Transitions>
+                    <Transitions>
+                        <DoubleTransition Property="Opacity" Duration="0:0:0.25" />
+                    </Transitions>
+                </Border.Transitions>
+            </Border>
+            <Grid x:Name="SideDrawer" HorizontalAlignment="Left" ColumnDefinitions="Auto,Auto"
+                  RenderTransform="translateX(-640px)">
+                <Grid.Transitions>
+                    <Transitions>
+                        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.28" Easing="CubicEaseOut" />
+                    </Transitions>
+                </Grid.Transitions>
+                <Border Width="640" Background="{DynamicResource WindowBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+                    <Grid RowDefinitions="Auto,*">
+                        <Grid ColumnDefinitions="*,Auto" Margin="20,16,16,8">
+                            <TextBlock x:Name="SidePanelTitle" Text="Герои" FontSize="22" FontWeight="Bold"
+                                       VerticalAlignment="Center" />
+                            <Button x:Name="SidePanelCloseButton" Grid.Column="1" Content="✕"
+                                    Classes="quiet" Width="44" Height="40" Padding="0"
+                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+                        </Grid>
+                        <ScrollViewer x:Name="SidePanelScroll" Grid.Row="1"
+                                      HorizontalScrollBarVisibility="Disabled" />
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="0,90,0,0" Spacing="10">
+                    <Button x:Name="SideHeroButton" Classes="quiet" Width="48" Height="56" Padding="0"
+                            CornerRadius="0,12,12,0" HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center" ToolTip.Tip="Герои: добавить в бой или создать">
+                        <Viewbox Width="28" Height="28">
+                            <Canvas Width="24" Height="24">
+                                <Path Fill="{DynamicResource TextBrush}"
+                                      Data="F0 M12 2.5 C7.5 2.5 4 6 4 10.5 L4 21 L9 21 L9 18 L15 18 L15 21 L20 21 L20 10.5 C20 6 16.5 2.5 12 2.5 Z M6.5 9 L17.5 9 L17.5 11.5 L6.5 11.5 Z M11 13.5 L13 13.5 L13 16 L11 16 Z" />
+                            </Canvas>
+                        </Viewbox>
+                    </Button>
+                    <Button x:Name="SideMonsterButton" Classes="quiet" Width="48" Height="56" Padding="0"
+                            CornerRadius="0,12,12,0" HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center" ToolTip.Tip="Монстры: добавить в бой">
+                        <Viewbox Width="28" Height="28">
+                            <Canvas Width="24" Height="24">
+                                <Path Fill="{DynamicResource TextBrush}"
+                                      Data="M5.2 10.5 C3 8.5 2.5 5.5 3 2.8 C5.5 4 7.5 5.8 8.5 8 Z" />
+                                <Path Fill="{DynamicResource TextBrush}"
+                                      Data="M18.8 10.5 C21 8.5 21.5 5.5 21 2.8 C18.5 4 16.5 5.8 15.5 8 Z" />
+                                <Path Fill="{DynamicResource TextBrush}"
+                                      Data="F0 M12 7 C7.5 7 4.5 10 4.5 14 C4.5 18 7.5 21 12 21 C16.5 21 19.5 18 19.5 14 C19.5 10 16.5 7 12 7 Z M7.5 11.5 L10.5 13 L10.5 14.5 L7.5 14.5 Z M16.5 11.5 L13.5 13 L13.5 14.5 L16.5 14.5 Z M8.5 17 L15.5 17 L15.5 18.2 L8.5 18.2 Z" />
+                            </Canvas>
+                        </Viewbox>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Grid>
         <StackPanel x:Name="ToastPanel" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                     Margin="0,0,28,24" Spacing="8" />
     </Grid>
