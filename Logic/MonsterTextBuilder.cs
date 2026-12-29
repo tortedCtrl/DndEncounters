@@ -3,21 +3,79 @@ namespace DndEncounters;
 /// <summary>Текстовое описание статблока монстра.</summary>
 public static class MonsterTextBuilder
 {
+    internal sealed record SpellRow(string Label, MonsterSpell[] Spells, string Ending);
+
+    internal sealed record SpellDescription(string Introduction, List<SpellRow> Rows)
+    {
+        public const string Title = "Использование заклинаний.";
+
+        // Текстовая разметка для PDF и текстового статблока. В окне у ссылок остаются идентификаторы.
+        public string FormattedText()
+        {
+            var lines = new List<string> { $"***{Title}*** {Introduction}" };
+            foreach (var row in Rows)
+            {
+                var names = string.Join(", ", row.Spells.Select(s => $"__*{s.Name}*__"));
+                lines.Add($"- **{row.Label}**" + (names.Length > 0 ? " " + names : "") + row.Ending);
+            }
+            return string.Join(Environment.NewLine, lines);
+        }
+    }
+
+    internal static SpellDescription? DescribeSpells(Monster monster) =>
+        monster.Spellcasting is { } caster
+            ? DescribeSpells(caster, monster.Name, monster.Abilities.GetValueOrDefault(caster.Ability, 10),
+                monster.ProficiencyBonus)
+            : null;
+
+    internal static string MonsterTraits(Monster monster)
+    {
+        if (DescribeSpells(monster) is not { } casting) return monster.Traits;
+        var text = casting.FormattedText();
+        return string.IsNullOrWhiteSpace(monster.Traits) ? text : monster.Traits + Environment.NewLine + text;
+    }
+
+    internal static SpellDescription DescribeSpells(MonsterSpellcasting caster, string name, int score, int proficiency)
+    {
+        var (dc, attack) = GameRules.SpellcastingBonuses(score, proficiency);
+        var subject = string.IsNullOrWhiteSpace(name) ? "Существо" : name;
+        var introduction = $"{subject} — заклинатель {caster.Level}-го уровня. " +
+            $"Базовая характеристика — {caster.Ability} (СЛ спасброска от заклинаний {dc}, " +
+            $"{FormatModifier(attack)} к броскам атаки заклинанием).";
+        if (caster.Spells.Count > 0) introduction += " Подготовлены следующие заклинания:";
+        var rows = new List<SpellRow>();
+        var spells = caster.Spells.OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).ToLookup(s => s.Level);
+        for (var level = 0; level <= 9; level++)
+        {
+            var count = caster.Slots.GetValueOrDefault(level);
+            if (count == 0 && !spells.Contains(level)) continue;
+            var slots = (count % 100) switch
+            {
+                >= 11 and <= 14 => "ячеек",
+                _ when count % 10 == 1 => "ячейка",
+                _ when count % 10 is >= 2 and <= 4 => "ячейки",
+                _ => "ячеек"
+            };
+            var label = level == 0 ? "Заговоры (неограниченно)" : $"{level}-й уровень";
+            if (count > 0) label += $" ({count} {slots})";
+            if (spells.Contains(level)) label += ":";
+            rows.Add(new SpellRow(label, spells[level].ToArray(), ";"));
+        }
+        if (rows.Count > 0) rows[^1] = rows[^1] with { Ending = "." };
+        return new SpellDescription(introduction, rows);
+    }
+
     public static string MonsterDetails(Monster monster)
     {
+        var (before, after) = MonsterDetailParts(monster);
+        if (DescribeSpells(monster) is { } casting)
+            before += Environment.NewLine + casting.FormattedText();
+        return after.Length == 0 ? before : before + Environment.NewLine + Environment.NewLine + after;
+    }
+
+    internal static (string Before, string After) MonsterDetailParts(Monster monster)
+    {
         var values = new List<string>();
-
-        void Add(string value)
-        {
-            if (!string.IsNullOrWhiteSpace(value))
-                values.Add(value);
-        }
-
-        void AddDetail(string title, string? value)
-        {
-            if (!string.IsNullOrWhiteSpace(value))
-                Add($"{title} {value}");
-        }
 
         void AddGroup(params string[] items)
         {
@@ -34,15 +92,15 @@ public static class MonsterTextBuilder
             }
         }
 
-        void AddSection(string title, string? content)
+        void AddSection(string title, string? content, bool showHeading = false)
         {
-            if (!string.IsNullOrWhiteSpace(content))
+            if (showHeading || !string.IsNullOrWhiteSpace(content))
             {
                 if (values.Count > 0)
                     values.Add("");
 
                 values.Add($"— {title.ToUpperInvariant()} —");
-                values.Add(content);
+                if (!string.IsNullOrWhiteSpace(content)) values.Add(content);
             }
         }
 
@@ -108,7 +166,7 @@ public static class MonsterTextBuilder
         AddGroup(
             $"Опасность {monster.ChallengeRating} ({FormatXp(MonsterRules.ExperienceFor(monster.ChallengeRating))} опыта)",
             $"Бонус мастерства {FormatModifier(monster.ProficiencyBonus)}",
-            $"Инициатива {FormatModifier(monster.InitiativeBonus ?? 0)}"
+            $"Инициатива {FormatModifier(monster.EffectiveInitiativeBonus)}"
         );
 
         // Среда обитания
@@ -117,7 +175,9 @@ public static class MonsterTextBuilder
         );
 
         // Боевые разделы и описание
-        AddSection("Особенности", monster.Traits);
+        AddSection("Особенности", monster.Traits, monster.Spellcasting != null);
+        var before = string.Join(Environment.NewLine, values);
+        values.Clear();
         AddSection("Действия", monster.Actions);
         AddSection("Бонусные действия", monster.BonusActions);
         AddSection("Реакции", monster.Reactions);
@@ -125,7 +185,7 @@ public static class MonsterTextBuilder
         AddSection("Логово", monster.Lair);
         AddSection("Описание", monster.Description);
 
-        return string.Join(Environment.NewLine, values);
+        return (before, string.Join(Environment.NewLine, values));
     }
 
     public static void AddDetail(List<string> values, string label, string? content)

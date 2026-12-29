@@ -17,7 +17,7 @@ namespace DndEncounters;
 
 public partial class MainWindow : Window
 {
-    private void SaveMonster(Monster? original)
+    private void SaveMonster(Monster? original, MonsterSpellcasting? spellcasting)
     {
         var name = GetText("Name");
         var size = GetSelection("Size");
@@ -44,6 +44,12 @@ public partial class MainWindow : Window
                 return;
             }
             abilities[ability] = score.Value;
+        }
+
+        if (spellcasting?.ValidationError() is { } error)
+        {
+            ShowStatus(error, isError: true);
+            return;
         }
 
         var recommendation = MonsterRules.RecommendationFor(rating);
@@ -73,14 +79,11 @@ public partial class MainWindow : Window
             ShowStatus("КД не может быть отрицательным, хиты и количество костей должны быть больше нуля.", isError: true);
             return;
         }
-        var resolvedHitPoints = ParseInt(GetText("AverageHitPoints")) ??
-            (recommendation.MinimumHitPoints + recommendation.MaximumHitPoints) / 2;
-        var constitutionModifier = MonsterRules.AbilityModifier(abilities.GetValueOrDefault("Телосложение", 10));
-        var resolvedHitDiceCount = ParseInt(GetText("HitDiceCount")) ??
-            Math.Max(1, (int)Math.Ceiling(resolvedHitPoints / Math.Max(1d, (int.Parse(hitDie[1..], CultureInfo.InvariantCulture) + 1) / 2d + constitutionModifier)));
+        var resolvedHitPoints = averageHp ?? recommendation.AverageHitPoints;
         var monster = new Monster
         {
             Id = original?.Id ?? Guid.NewGuid(),
+            AdditionalData = original?.AdditionalData is { } data ? new(data) : null,
             Name = name.Trim(),
             Size = size,
             Type = type,
@@ -89,25 +92,26 @@ public partial class MainWindow : Window
             ChallengeRating = rating,
             ArmorClass = ac ?? recommendation.ArmorClass,
             ArmorType = GetText("ArmorType"),
-            AverageHitPoints = averageHp ?? resolvedHitPoints,
-            HitDiceCount = hitDice ?? resolvedHitDiceCount,
+            AverageHitPoints = resolvedHitPoints,
+            HitDiceCount = hitDice ?? MonsterRules.DefaultHitDice(resolvedHitPoints, hitDie, abilities.GetValueOrDefault("Телосложение", 10)),
             HitDie = hitDie,
             HitPointModifier = ParseInt(GetText("HitPointModifier")),
             Abilities = abilities,
             Speed = GetText("Speed"),
             SavingThrows = savingThrows,
             Skills = skills,
-            InitiativeBonus = ParseInt(GetText("InitiativeBonus")) ?? MonsterRules.AbilityModifier(dexterityScore),
+            InitiativeBonus = MonsterRules.InitiativeBonus(dexterityScore, ParseInt(GetText("InitiativeBonus"))),
             PassivePerception = ParseInt(GetText("PassivePerception")) ??
                 MonsterRules.RecommendedPassivePerception(wisdomScore, skills.Contains("Восприятие"), recommendation.ProficiencyBonus),
-            Vulnerabilities = string.Join(", ", GetDamageTypes("Уязвимость")),
-            Resistances = string.Join(", ", GetDamageTypes("Сопротивление")),
-            DamageImmunities = string.Join(", ", GetDamageTypes("Иммунитет")),
+            Vulnerabilities = original?.Vulnerabilities ?? "",
+            Resistances = original?.Resistances ?? "",
+            DamageImmunities = original?.DamageImmunities ?? "",
             ConditionImmunities = string.Join(", ", GetSelectedOptions("ConditionImmunities")),
             Senses = GetText("Senses"),
             Languages = string.Join(", ", GetSelectedOptions("Languages")),
             Habitat = GetText("Habitat"),
             Traits = GetText("Traits"),
+            Spellcasting = spellcasting,
             Actions = GetText("Actions"),
             BonusActions = GetText("BonusActions"),
             Reactions = GetText("Reactions"),
@@ -118,14 +122,21 @@ public partial class MainWindow : Window
                 ? null
                 : Math.Clamp(_pendingSelectedImage, 0, _pendingImages.Count - 1)
         };
+        foreach (var (damageType, combo) in _damageModifiers)
+            if (combo.SelectedIndex >= 0)
+                monster.SetDamageModifier(damageType, DamageModes[combo.SelectedIndex].Value);
+
         try
         {
-            var existingIndex = _monsters.FindIndex(item => item.Id == monster.Id);
+            var updated = _monsters.ToList();
+            var existingIndex = updated.FindIndex(item => item.Id == monster.Id);
             if (existingIndex >= 0)
-                _monsters[existingIndex] = monster;
+                updated[existingIndex] = monster;
             else
-                _monsters.Add(monster);
-            _store.Save("monsters.json", _monsters);
+                updated.Add(monster);
+            _store.Save("monsters.json", updated, monster.Id);
+            _monsters.Clear();
+            _monsters.AddRange(updated);
             ShowMonsterCollection();
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)

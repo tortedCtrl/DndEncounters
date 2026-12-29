@@ -22,7 +22,7 @@ public partial class MainWindow : Window
     {
         var card = new StackPanel { Spacing = 10 };
 
-        var memberImagePath = member.MonsterId is null ? ResolveHeroImagePath(member) : member.ImagePath;
+        var memberImagePath = member.ImagePath;
         if (!string.IsNullOrWhiteSpace(memberImagePath))
         {
             var memberBitmap = TryLoadBitmap(memberImagePath);
@@ -56,91 +56,37 @@ public partial class MainWindow : Window
         });
 
         if (isCurrent)
-        {
-            header.Children.Add(ActionButton("Следующий ход", () =>
-            {
-                var count = Combatants(encounter).Count;
-
-                if (count == 0)
-                    return;
-
-                if (encounter.CurrentTurn + 1 >= count)
-                {
-                    encounter.CurrentTurn = 0;
-                    encounter.Round++;
-                }
-                else
-                {
-                    encounter.CurrentTurn++;
-                }
-
-                SaveCombat(encounter);
-                ShowCombat(encounter, scrollToActive: true);
-            }, primary: true));
-        }
+            header.Children.Add(NextTurnButton(encounter));
 
         card.Children.Add(header);
-        if (member.MonsterId is Guid detailMonsterId)
+        var monster = member.Snapshot?.Monster;
+        if (monster is not null)
         {
-            var sourceMonster = _monsters.FirstOrDefault(m => m.Id == detailMonsterId);
-            if (sourceMonster is not null)
-            {
-                var infoPanel = new StackPanel { Spacing = 8, IsVisible = false, Margin = new Thickness(8, 4, 8, 4) };
-                infoPanel.Children.Add(CreateFormattedTextBlock(MonsterDetails(sourceMonster)));
-                if (sourceMonster.ImagePaths.Count > 0)
-                    infoPanel.Children.Add(BuildImageGrid(sourceMonster.ImagePaths));
-                var infoButton = ActionButton("ⓘ Информация о монстре", () => infoPanel.IsVisible = !infoPanel.IsVisible);
-                card.Children.Add(infoButton);
-                card.Children.Add(infoPanel);
-            }
+            var infoPanel = new StackPanel { Spacing = 8, IsVisible = false, Margin = new Thickness(8, 4, 8, 4) };
+            infoPanel.Children.Add(MonsterDetailsView(monster));
+            if (monster.ImagePaths.Count > 0)
+                infoPanel.Children.Add(BuildImageGrid(monster.ImagePaths));
+            var infoButton = ActionButton("ⓘ Информация о монстре", () => infoPanel.IsVisible = !infoPanel.IsVisible);
+            card.Children.Add(infoButton);
+            card.Children.Add(infoPanel);
         }
         if (member.MonsterId is not null)
         {
-
             card.Children.Add(ActionButton("🎲 Бросить хиты", () =>
             {
-                var monster = _monsters.FirstOrDefault(m => m.Id == member.MonsterId);
-
-                if (monster == null)
-                    return;
-
-                var count = Math.Max(0, monster.HitDiceCount ?? 0);
-                var sides = ParseDieSides(monster.HitDie);
-                var modifier = monster.HitPointModifier ?? 0;
-
-                var rolled = Enumerable.Range(0, count)
-                    .Sum(_ => Random.Shared.Next(1, sides + 1)) + modifier;
-
-                var hp = Math.Max(1, rolled);
-
-                member.HitPoints = hp;
-                member.MaxHitPoints = hp;
-
+                if (monster is null) return;
+                CombatHealth.RollHitPoints(member, monster);
                 SaveCombat(encounter);
                 ShowCombat(encounter);
             }));
-
         }
 
-        var health = member.HitPoints ?? 0;
-
-        var maxHealth = member.MaxHitPoints
-            ?? (member.MonsterId is Guid monsterId
-                ? _monsters.FirstOrDefault(m => m.Id == monsterId)?.EffectiveHitPoints
-                : member.HeroId is Guid heroId
-                    ? _heroes.FirstOrDefault(h => h.Id == heroId)?.HitPoints
-                    : null)
-            ?? health;
-
-        maxHealth = Math.Max(0, maxHealth);
-        health = Math.Clamp(health, 0, maxHealth);
-        member.HitPoints = health;
-        member.MaxHitPoints = maxHealth;
+        CombatHealth.NormalizeHitPoints(member);
 
         var hpRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 14, Margin = new Thickness(0, 4, 0, 4) };
         hpRow.Children.Add(new TextBlock
         {
-            Text = $"♥  {health} / {maxHealth} хитов",
+            Text = $"♥  {member.HitPoints} / {member.MaxHitPoints} хитов",
             FontSize = 24,
             FontWeight = FontWeight.Bold
         });
@@ -151,29 +97,23 @@ public partial class MainWindow : Window
                 FontSize = 20,
                 FontWeight = FontWeight.Bold,
                 VerticalAlignment = VerticalAlignment.Center,
-                Foreground = Brush.Parse(_isLightTheme ? "#1F6FA8" : "#5BB5E8")
+                Foreground = ThemeBrush("TempHpBrush")
             });
         card.Children.Add(hpRow);
         var controls = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        if (member.MonsterId is Guid hpMonsterId)
+        if (monster is not null)
         {
-            var hpMonster = _monsters.FirstOrDefault(m => m.Id == hpMonsterId);
-            if (hpMonster is not null)
+            var (minHp, maxHp) = CombatHealth.HitPointRange(monster);
+            var setHpInput = Input($"Хиты: {minHp}–{maxHp}", "");
+            controls.Children.Add(setHpInput);
+            controls.Children.Add(ActionButton("Задать хиты", () =>
             {
-                var sides = ParseDieSides(hpMonster.HitDie);
-                var dice = Math.Max(0, hpMonster.HitDiceCount ?? 0);
-                var modifier = hpMonster.HitPointModifier ?? 0;
-                var minHp = Math.Max(1, dice + modifier);
-                var maxHp = Math.Max(1, dice * sides + modifier);
-                var setHpInput = Input($"Хиты: {minHp}–{maxHp}", "");
-                controls.Children.Add(setHpInput);
-                controls.Children.Add(ActionButton("Задать хиты", () =>
-                {
-                    if (ParseInt(setHpInput.Text) is not int hp || hp < minHp || hp > maxHp)
-                    { ShowStatus($"Введите число хитов от {minHp} до {maxHp}.", isError: true); return; }
-                    member.HitPoints = hp; member.MaxHitPoints = hp; SaveCombat(encounter); ShowCombat(encounter);
-                }));
-            }
+                if (ParseInt(setHpInput.Text) is not int hp || hp < minHp || hp > maxHp)
+                { ShowStatus($"Введите число хитов от {minHp} до {maxHp}.", isError: true); return; }
+                CombatHealth.SetHitPoints(member, hp);
+                SaveCombat(encounter);
+                ShowCombat(encounter);
+            }));
         }
         var initiativeInput = Input("Инициатива");
         controls.Children.Add(initiativeInput);
@@ -184,19 +124,17 @@ public partial class MainWindow : Window
                 ShowStatus("Введите целое число инициативы.", isError: true);
                 return;
             }
-            member.Initiative = initiative;
-            SortTurns(encounter);
+            SetInitiative(encounter.ActiveCombat, member, initiative);
             SaveCombat(encounter);
             ShowCombat(encounter);
         }));
         var amount = Input("Количество");
         controls.Children.Add(amount);
         // Тип урона выбирается только для монстров: у них есть иммунитеты, сопротивления и уязвимости.
-        var damageTypes = new[] { "Тип урона", "Дробящий", "Колющий", "Рубящий", "Кислота", "Холод", "Огонь", "Силовое поле", "Электричество", "Некротическая энергия", "Яд", "Психический", "Излучение", "Звук" };
         ComboBox? damageType = null;
         if (member.MonsterId is not null)
         {
-            damageType = Select(damageTypes, "Тип урона");
+            damageType = Select(DamageTypes.All.Select(entry => entry.Name).Prepend("Тип урона"), "Тип урона");
             damageType.SelectedIndex = 0;
             controls.Children.Add(damageType);
         }
@@ -207,7 +145,7 @@ public partial class MainWindow : Window
                 ShowStatus("Введите неотрицательное целое число хитов.", isError: true);
                 return;
             }
-            member.HitPoints = (int)Math.Min(maxHealth, (long)health + value);
+            CombatHealth.Heal(member, value);
             SaveCombat(encounter);
             ShowCombat(encounter);
         }));
@@ -218,26 +156,10 @@ public partial class MainWindow : Window
                 ShowStatus("Введите неотрицательное целое число хитов.", isError: true);
                 return;
             }
-            var appliedDamage = value;
-            var selectedType = damageType is { SelectedIndex: > 0 } ? damageTypes[damageType.SelectedIndex] : "";
-            var sourceMonster = member.MonsterId is Guid mid ? _monsters.FirstOrDefault(m => m.Id == mid) : null;
-            if (sourceMonster is not null && selectedType.Length > 0)
-            {
-                bool HasType(string list) => list.Split(',', ';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
-                    .Any(item => item.Contains(selectedType, StringComparison.OrdinalIgnoreCase));
-                if (HasType(sourceMonster.DamageImmunities)) appliedDamage = 0;
-                else if (HasType(sourceMonster.Resistances)) appliedDamage = value / 2;
-                else if (HasType(sourceMonster.Vulnerabilities)) appliedDamage = (int)Math.Min(int.MaxValue, (long)value * 2);
-            }
-            // Урон сначала снимает временные хиты, остаток идёт в обычные хиты.
-            var absorbedByTemp = Math.Min(Math.Max(0, member.TempHitPoints), appliedDamage);
-            member.TempHitPoints = Math.Max(0, member.TempHitPoints) - absorbedByTemp;
-            var damageToHealth = appliedDamage - absorbedByTemp;
-            var hitPointsLeft = (int)Math.Max(0L, (long)health - damageToHealth);
-            member.HitPoints = hitPointsLeft;
-            // Урон по участнику с концентрацией требует спасброска Телосложения.
-            if (member.Concentrating && appliedDamage > 0)
-                ShowConcentrationToast(member, appliedDamage, hitPointsLeft);
+            DamageType? selectedType = damageType is { SelectedIndex: > 0 }
+                ? DamageTypes.All[damageType.SelectedIndex - 1].Type : null;
+            if (CombatHealth.ApplyDamage(member, value, monster, selectedType) is { } check)
+                ShowConcentrationToast(member, check);
             SaveCombat(encounter);
             ShowCombat(encounter);
         }));
@@ -250,8 +172,7 @@ public partial class MainWindow : Window
             }, primary: member.Concentrating));
         controls.Children.Add(ActionButton("Удалить", () =>
         {
-            encounter.Heroes.Remove(member);
-            encounter.Monsters.Remove(member);
+            RemoveCombatant(encounter.ActiveCombat, member);
             SaveCombat(encounter);
             ShowCombat(encounter);
         }));

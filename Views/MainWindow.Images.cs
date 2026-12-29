@@ -17,24 +17,16 @@ namespace DndEncounters;
 
 public partial class MainWindow : Window
 {
-    private static Bitmap? TryLoadBitmap(string? path)
+    private Bitmap? TryLoadBitmap(string? path)
     {
-        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) return null;
-        try { return new Bitmap(path); }
+        var fullPath = _store.ResolveImagePath(path);
+        if (!File.Exists(fullPath)) return null;
+        try { return new Bitmap(fullPath); }
         catch (Exception) { return null; }
     }
 
-    // Изображение героя: своё у участника, а если его нет - из коллекции героев.
-    private string ResolveHeroImagePath(EncounterMember member)
-    {
-        if (!string.IsNullOrWhiteSpace(member.ImagePath) && File.Exists(member.ImagePath))
-            return member.ImagePath;
-        var hero = member.HeroId is Guid heroId ? _heroes.FirstOrDefault(item => item.Id == heroId) : null;
-        return !string.IsNullOrWhiteSpace(hero?.ImagePath) ? hero.ImagePath : member.ImagePath ?? "";
-    }
-
     // Изображения монстра сеткой: 4 в ряд.
-    private static Control BuildImageGrid(IEnumerable<string> paths, double height = 130)
+    private Control BuildImageGrid(IEnumerable<string> paths, double height = 130)
     {
         var grid = new Avalonia.Controls.Primitives.UniformGrid { Columns = 4 };
         foreach (var path in paths)
@@ -48,7 +40,7 @@ public partial class MainWindow : Window
         return grid;
     }
 
-    private async Task<string?> PickImageAsync(string title, TopLevel? owner = null)
+    private async Task<string?> PickImageFileAsync(string title, TopLevel? owner = null)
     {
         var files = await (owner ?? this).StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
@@ -56,8 +48,23 @@ public partial class MainWindow : Window
             AllowMultiple = false,
             FileTypeFilter = [new FilePickerFileType("Изображения") { Patterns = ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp"] }]
         });
-        var local = files.FirstOrDefault()?.TryGetLocalPath();
-        return local is null ? null : _store.ImportImage(local);
+        return files.FirstOrDefault()?.TryGetLocalPath();
+    }
+
+    private async Task<string?> PickImageAsync(string title, TopLevel? owner = null)
+    {
+        var local = await PickImageFileAsync(title, owner);
+        return local is null ? null : ImportPickedImage(local);
+    }
+
+    private string? ImportPickedImage(string local)
+    {
+        try { return _store.ImportImage(local); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            ShowStatus($"Не удалось скопировать изображение в библиотеку. {ex.Message}", isError: true);
+            return null;
+        }
     }
 
     // Выбор изображения монстра для боя с предпросмотром. Файл монстра не меняется.

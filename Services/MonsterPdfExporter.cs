@@ -12,9 +12,11 @@ public static class MonsterPdfExporter
     private const float BasePdfFontSize = 7.4f;
     private const float BaseUiFontSize = 14f;
 
-    public static void Export(IReadOnlyList<Monster> monsters, string path, bool includeImages, bool includeDescription = true)
+    public static void Export(IReadOnlyList<Monster> monsters, string path, bool includeImages, bool includeDescription = true,
+        Func<string, string>? resolveImage = null)
     {
         if (monsters.Count == 0) throw new ArgumentException("Выберите хотя бы одного монстра.", nameof(monsters));
+        string? ImageFor(Monster monster) => includeImages ? GetSelectedImagePath(monster, resolveImage) : null;
 
         // Each page holds at most two complete statblocks. ShowEntire keeps a block
         // together rather than letting a page break cut it in half; Shrink is a last
@@ -34,10 +36,10 @@ public static class MonsterPdfExporter
                     page.Content().Row(row =>
                     {
                         row.Spacing(13);
-                        row.RelativeItem().ScaleToFit().Element(c => ComposeMonster(c, left, includeImages, includeDescription));
+                        row.RelativeItem().ScaleToFit().Element(c => ComposeMonster(c, left, ImageFor(left), includeDescription));
                         row.RelativeItem().ScaleToFit().Element(c =>
                         {
-                            if (right is not null) ComposeMonster(c, right, includeImages, includeDescription);
+                            if (right is not null) ComposeMonster(c, right, ImageFor(right), includeDescription);
                         });
                     });
                     page.Footer().AlignCenter().Text(text =>
@@ -53,7 +55,7 @@ public static class MonsterPdfExporter
         }).GeneratePdf(path);
     }
 
-    private static void ComposeMonster(IContainer container, Monster m, bool includeImages, bool includeDescription)
+    private static void ComposeMonster(IContainer container, Monster m, string? imagePath, bool includeDescription)
     {
         container.Border(1).BorderColor("#C8B48B").Padding(7).Column(c =>
         {
@@ -61,12 +63,8 @@ public static class MonsterPdfExporter
             c.Item().Text(m.Name).FontSize(14).Bold().FontColor("#7D2925");
             c.Item().Text($"{Val(m.Size)} {Val(m.Type)}, {Val(m.Alignment)}").Italic().FontSize(7.5f);
 
-            if (includeImages)
-            {
-                var imagePath = GetSelectedImagePath(m);
-                if (imagePath is not null)
-                    c.Item().AlignCenter().MaxHeight(100).MaxWidth(240).Image(imagePath).FitArea();
-            }
+            if (imagePath is not null)
+                c.Item().AlignCenter().MaxHeight(100).MaxWidth(240).Image(imagePath).FitArea();
 
             c.Item().PaddingVertical(1).LineHorizontal(1.2f).LineColor("#A33A2B");
             c.Item().Text(t => { t.Span("Класс доспеха ").Bold(); t.Span(m.ArmorClass?.ToString() ?? "—"); if (!string.IsNullOrWhiteSpace(m.ArmorType)) t.Span($" ({m.ArmorType})"); });
@@ -76,12 +74,9 @@ public static class MonsterPdfExporter
                 t.Span("Скорость ").Bold();
                 AddFormattedText(t, Val(m.Speed));
 
-                if (m.InitiativeBonus is not null)
-                {
-                    t.Span("   ");
-                    t.Span("Инициатива ").Bold();
-                    t.Span(Signed(m.InitiativeBonus.Value));
-                }
+                t.Span("   ");
+                t.Span("Инициатива ").Bold();
+                t.Span(Signed(m.EffectiveInitiativeBonus));
             });
             c.Item().PaddingVertical(2).Background("#F2E8D5").Padding(3).Row(row =>
             {
@@ -105,7 +100,7 @@ public static class MonsterPdfExporter
             AddIf(c, "Чувства", string.Join(", ", new[] { m.Senses, m.PassivePerception is null ? "" : $"пассивное Восприятие {m.PassivePerception}" }.Where(x => !string.IsNullOrWhiteSpace(x))));
             AddIf(c, "Языки", m.Languages);
             c.Item().Text(t => { t.Span("Опасность ").Bold(); t.Span($"{m.ChallengeRating} ({MonsterRules.ExperienceFor(m.ChallengeRating):N0} опыта)"); });
-            AddSection(c, "Особенности", m.Traits);
+            AddSection(c, "Особенности", MonsterTraits(m));
             AddSection(c, "Действия", m.Actions);
             AddSection(c, "Бонусные действия", m.BonusActions);
             AddSection(c, "Реакции", m.Reactions);
@@ -116,14 +111,15 @@ public static class MonsterPdfExporter
         });
     }
 
-    private static string? GetSelectedImagePath(Monster m)
+    private static string? GetSelectedImagePath(Monster m, Func<string, string>? resolveImage)
     {
         if (m.ImagePaths is null || m.ImagePaths.Count == 0) return null;
         var index = m.SelectedImageIndex ?? 0;
         var selected = index >= 0 && index < m.ImagePaths.Count ? m.ImagePaths[index] : null;
         // Fall back to the first existing image if the selected image is unavailable.
-        if (!string.IsNullOrWhiteSpace(selected) && File.Exists(selected)) return selected;
-        return m.ImagePaths.FirstOrDefault(p => !string.IsNullOrWhiteSpace(p) && File.Exists(p));
+        resolveImage ??= path => path;
+        if (!string.IsNullOrWhiteSpace(selected) && File.Exists(resolveImage(selected))) return resolveImage(selected);
+        return m.ImagePaths.Select(resolveImage).FirstOrDefault(File.Exists);
     }
 
     private static void AddIf(
@@ -158,6 +154,33 @@ public static class MonsterPdfExporter
             .FontSize(8)
             .FontColor("#7D2925");
 
+        var start = 0;
+        foreach (var table in TextTable.Find(value))
+        {
+            AddLines(c, value[start..table.Start]);
+            c.Item().PaddingVertical(2).Table(grid =>
+            {
+                var columns = table.Rows[0].Length;
+                grid.ColumnsDefinition(layout =>
+                {
+                    for (var col = 0; col < columns; col++)
+                        layout.RelativeColumn(columns == 2 && col == 1 ? 3 : 1);
+                });
+                for (var row = 0; row < table.Rows.Count; row++)
+                    foreach (var cell in table.Rows[row])
+                    {
+                        var box = grid.Cell().Border(0.35f).BorderColor("#BBB5AA");
+                        if (row == 0) box = box.Background("#ECEAE3");
+                        box.Padding(1.5f).Text(t => AddFormattedText(t, cell));
+                    }
+            });
+            start = table.End;
+        }
+        AddLines(c, value[start..]);
+    }
+
+    private static void AddLines(ColumnDescriptor c, string value)
+    {
         foreach (var rawLine in value.Replace("\r\n", "\n").Split('\n'))
         {
             // Хвостовые пробелы убираем, а ведущие (отступы) сохраняем.

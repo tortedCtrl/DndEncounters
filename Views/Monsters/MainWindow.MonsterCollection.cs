@@ -17,8 +17,7 @@ namespace DndEncounters;
 
 public partial class MainWindow : Window
 {
-    private void ShowMonsterCollection(string? search = null, string? typeFilter = null, string? sizeFilter = null,
-        string? challengeFilter = null, string? alignmentFilter = null, string? sort = null)
+    private void ShowMonsterCollection()
     {
         var page = NewPage();
         page.Children.Add(Heading("Коллекция монстров", "Сохранённые существа, статблоки и изображения."));
@@ -29,24 +28,8 @@ public partial class MainWindow : Window
         topExportRow.Children.Add(ActionButton("Создать монстра", () => ShowMonsterEditor(null)));
         page.Children.Add(topExportRow);
 
-        var listPanel = new StackPanel { Spacing = 8 };
-        Func<List<Monster>> getMonsters = () => new List<Monster>();
-
-        void Refresh()
-        {
-            listPanel.Children.Clear();
-            var monsters = getMonsters();
-            foreach (var monster in monsters)
-                listPanel.Children.Add(BuildMonsterCollectionCard(monster, Refresh));
-            if (monsters.Count == 0)
-                listPanel.Children.Add(Card("Монстры не найдены", _monsters.Count == 0 ? "Создайте первого монстра." : "Измените фильтры."));
-        }
-
-        // Фильтры и сортировка применяются сразу после выбора условия.
-        page.Children.Add(BuildMonsterFilters(_monsterSort, Refresh, out getMonsters,
-            search, typeFilter, sizeFilter, challengeFilter, alignmentFilter, sort));
-        page.Children.Add(listPanel);
-        Refresh();
+        AddCollection(page, MonsterFields(_monsters), _monsterSort, BuildMonsterCollectionCard,
+            () => Card("Монстры не найдены", _monsters.Count == 0 ? "Создайте первого монстра." : "Измените фильтры."));
 
         var exportRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
         exportRow.Children.Add(ActionButton("Экспорт статблоков в PDF…", ShowMonsterPdfExport, primary: true));
@@ -74,12 +57,12 @@ public partial class MainWindow : Window
         summary.Children.Add(new TextBlock
         {
             Text = $"Опасность {monster.ChallengeRating} · {FormatXp(MonsterRules.ExperienceFor(monster.ChallengeRating))} опыта",
-            Foreground = Brush.Parse(_isLightTheme ? "#676B74" : "#C69A53"),
+            Foreground = ThemeBrush("SummaryBrush"),
             VerticalAlignment = VerticalAlignment.Center
         });
 
         var detailPanel = new StackPanel { Spacing = 10, Margin = new Thickness(0, 8, 0, 0) };
-        detailPanel.Children.Add(CreateFormattedTextBlock(MonsterDetails(monster)));
+        detailPanel.Children.Add(MonsterDetailsView(monster));
         if (monster.ImagePaths.Count > 0)
             detailPanel.Children.Add(BuildImageGrid(monster.ImagePaths));
 
@@ -138,7 +121,7 @@ public partial class MainWindow : Window
             _monsters.RemoveAt(index);
             try
             {
-                _store.Save("monsters.json", _monsters);
+                _store.Save("monsters.json", _monsters, monster.Id);
                 refresh();
             }
             catch (Exception exception) when (

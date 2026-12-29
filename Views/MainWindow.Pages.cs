@@ -71,6 +71,7 @@ public partial class MainWindow : Window
 
     private StackPanel NewPage()
     {
+        _refreshSheet = null;
         _status = null;
         _sideStatus = null;
         _sideStatus2 = null;

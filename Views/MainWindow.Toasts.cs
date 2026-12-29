@@ -19,7 +19,7 @@ public partial class MainWindow : Window
 {
     // Всплывающая подсказка в правом нижнем углу: линия сокращается около 5 секунд,
     // при наведении курсора отсчёт останавливается, после окончания подсказка плавно исчезает.
-    private void ShowToast(Control content)
+    private void ShowToast(Control content, Action? expired = null)
     {
         const double totalMilliseconds = 5000;
         var remaining = totalMilliseconds;
@@ -77,6 +77,7 @@ public partial class MainWindow : Window
             if (remaining > 0)
                 return;
             fading = true;
+            if (ToastPanel.Children.Contains(toast)) expired?.Invoke();
             toast.Opacity = 0;
             DispatcherTimer.RunOnce(() =>
             {
@@ -87,9 +88,8 @@ public partial class MainWindow : Window
         timer.Start();
     }
 
-    private void ShowConcentrationToast(EncounterMember member, int damage, int hitPointsLeft)
+    private void ShowConcentrationToast(EncounterMember member, ConcentrationCheck check)
     {
-        var dc = Math.Max(10, damage / 2);
         var content = new StackPanel { Spacing = 6 };
         content.Children.Add(new TextBlock
         {
@@ -100,41 +100,34 @@ public partial class MainWindow : Window
         });
         content.Children.Add(new TextBlock
         {
-            Text = $"Получено урона: {damage}. Спасбросок Телосложения, СЛ {dc}.",
+            Text = $"Получено урона: {check.Damage}. Спасбросок Телосложения, СЛ {check.Difficulty}.",
             TextWrapping = TextWrapping.Wrap
         });
         content.Children.Add(new TextBlock
         {
-            Text = "СЛ равна 10 или половине полученного урона (с округлением вниз), в зависимости от того, что больше.",
+            Text = GameRules.ConcentrationDescription,
             FontSize = 12,
             Foreground = MutedBrushValue,
             TextWrapping = TextWrapping.Wrap
         });
 
-        var monster = member.MonsterId is Guid monsterId ? _monsters.FirstOrDefault(item => item.Id == monsterId) : null;
-        if (monster is not null)
+        if (check.Roll is { } roll)
         {
-            var constitution = MonsterRules.AbilityModifier(monster.Abilities.GetValueOrDefault("Телосложение", 10));
-            var proficient = monster.SavingThrows.Contains("Телосложение");
-            var bonus = constitution + (proficient ? monster.ProficiencyBonus : 0);
-            var roll = Random.Shared.Next(1, 21);
-            var total = roll + bonus;
-            var success = total >= dc;
             content.Children.Add(new TextBlock
             {
-                Text = $"Бросок монстра: {total} (d20: {roll} {FormatModifier(bonus)})",
+                Text = $"Бросок монстра: {roll.Total} (d20: {roll.Die} {FormatModifier(roll.Bonus)})",
                 FontWeight = FontWeight.SemiBold
             });
             content.Children.Add(new TextBlock
             {
-                Text = success ? "Успех!" : "Провал!",
+                Text = roll.Success ? "Успех!" : "Провал!",
                 FontSize = 16,
                 FontWeight = FontWeight.Bold,
-                Foreground = Brush.Parse(success ? "#4FAE7B" : "#D24B4B")
+                Foreground = Brush.Parse(roll.Success ? "#4FAE7B" : "#D24B4B")
             });
         }
 
-        if (hitPointsLeft <= 0)
+        if (check.AtZeroHitPoints)
             content.Children.Add(new TextBlock
             {
                 Text = "Хиты на нуле: концентрация прерывается в любом случае.",

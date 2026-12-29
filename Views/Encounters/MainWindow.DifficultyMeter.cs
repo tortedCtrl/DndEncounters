@@ -17,14 +17,15 @@ namespace DndEncounters;
 
 public partial class MainWindow : Window
 {
-    // Шкала сложности: четыре сегмента, плавное заполнение и перекраска при изменении уровня.
+    // Подписи и число сегментов определяются действующими правилами.
     private Control CreateDifficultyMeter(out Action<List<EncounterMember>, List<EncounterMember>> update)
     {
-        string[] names = ["Легко", "Средне", "Сложно", "Смертельно"];
+        var bands = GameRules.DifficultyBands;
+        var columns = string.Join(",", Enumerable.Repeat("*", bands.Length));
         string[] colors = ["#4FAE7B", "#D9B94A", "#E58A3A", "#D24B4B"];
         const string neutralColor = "#7A808C";
         var muted = MutedBrushValue;
-        var strong = Brush.Parse(_isLightTheme ? "#20232A" : "#E9E7E2");
+        var strong = ThemeBrush("TextBrush");
 
         var summary = new TextBlock { FontSize = 16, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
         var experience = new TextBlock { FontSize = 13, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
@@ -55,16 +56,16 @@ public partial class MainWindow : Window
         {
             Height = 14,
             CornerRadius = new CornerRadius(7),
-            Background = Brush.Parse(_isLightTheme ? "#DEDCD5" : "#252B38")
+            Background = ThemeBrush("TrackBrush")
         };
-        var dividers = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*,*,*"), IsHitTestVisible = false };
-        for (var index = 0; index < 3; index++)
+        var dividers = new Grid { ColumnDefinitions = new ColumnDefinitions(columns), IsHitTestVisible = false };
+        for (var index = 0; index < bands.Length - 1; index++)
         {
             var divider = new Border
             {
                 Width = 2,
                 HorizontalAlignment = HorizontalAlignment.Right,
-                Background = Brush.Parse(_isLightTheme ? "#FFFFFF" : "#191E29")
+                Background = ThemeBrush("CardBrush")
             };
             Grid.SetColumn(divider, index);
             dividers.Children.Add(divider);
@@ -78,13 +79,13 @@ public partial class MainWindow : Window
         void ApplyFill() => fill.Width = Math.Max(0, track.Bounds.Width * fraction);
         track.SizeChanged += (_, _) => ApplyFill();
 
-        var labelRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*,*,*"), Margin = new Thickness(0, 4, 0, 0) };
-        var labelBlocks = new TextBlock[4];
-        for (var index = 0; index < 4; index++)
+        var labelRow = new Grid { ColumnDefinitions = new ColumnDefinitions(columns), Margin = new Thickness(0, 4, 0, 0) };
+        var labelBlocks = new TextBlock[bands.Length];
+        for (var index = 0; index < bands.Length; index++)
         {
             labelBlocks[index] = new TextBlock
             {
-                Text = names[index],
+                Text = bands[index].Name,
                 FontSize = 11,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 Foreground = muted
@@ -93,7 +94,7 @@ public partial class MainWindow : Window
             labelRow.Children.Add(labelBlocks[index]);
         }
 
-        var section = Section("Сложность и опыт", "Расчёт по правилам DMG 2014: пороги опыта героев и множитель числа монстров.");
+        var section = Section("Сложность и опыт", GameRules.DifficultyDescription);
         var body = (StackPanel)section.Child!;
         body.Children.Add(summary);
         body.Children.Add(track);
@@ -129,12 +130,14 @@ public partial class MainWindow : Window
             }
 
             summary.Text = $"Сложность: {result.Label}";
+            var thresholds = result.Thresholds.Select((xp, index) =>
+                $"{bands[index].Name.ToLowerInvariant()} {FormatXp(xp)}");
             details.Text = $"Скорректированный опыт {FormatXp(result.AdjustedXp)} = {FormatXp(result.BaseXp)} × {result.Multiplier:0.##}. " +
-                $"Пороги для {result.PartySize} героев: легко {FormatXp(result.Easy)}, средне {FormatXp(result.Medium)}, " +
-                $"сложно {FormatXp(result.Hard)}, смертельно {FormatXp(result.Deadly)}.";
+                $"Пороги для {result.PartySize} героев: {string.Join(", ", thresholds)}.";
             fraction = result.Fill;
-            fill.Background = new SolidColorBrush(Color.Parse(result.Level == 0 ? neutralColor : colors[result.Level - 1]));
-            for (var index = 0; index < 4; index++)
+            var color = result.Level == 0 ? neutralColor : colors[Math.Min(result.Level, colors.Length) - 1];
+            fill.Background = new SolidColorBrush(Color.Parse(color));
+            for (var index = 0; index < labelBlocks.Length; index++)
             {
                 var active = index == result.Level - 1;
                 labelBlocks[index].FontWeight = active ? FontWeight.Bold : FontWeight.Normal;
@@ -145,9 +148,13 @@ public partial class MainWindow : Window
         return section;
     }
 
+    private int? HeroLevel(EncounterMember member) => member.Snapshot is { } snapshot
+        ? snapshot.HeroLevel
+        : _heroes.FirstOrDefault(hero => hero.Id == member.HeroId)?.Level;
+
     private List<int> PartyLevels(IEnumerable<EncounterMember> heroes) =>
         heroes.SelectMany(member => Enumerable.Repeat(
-                member.HeroId is Guid heroId ? _heroes.FirstOrDefault(hero => hero.Id == heroId)?.Level ?? 1 : 1,
+                HeroLevel(member) ?? 1,
                 Math.Max(1, member.Count)))
             .ToList();
 }

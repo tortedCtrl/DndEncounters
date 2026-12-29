@@ -98,7 +98,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         </Style>
     </Window.Styles>
-    <Grid x:Name="RootGrid" RowDefinitions="Auto,*">
+    <Grid x:Name="RootGrid" RowDefinitions="Auto,*" Background="{DynamicResource WindowBrush}">
         <Border Grid.Row="0" Background="{DynamicResource HeaderBrush}" BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,0,0,1" Padding="24,12">
             <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
@@ -116,9 +116,10 @@
                 <StackPanel x:Name="NavigationPanel" Grid.Column="1" Orientation="Horizontal"
                             Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 <Button x:Name="ThemeButton" Grid.Column="2" Classes="quiet"
-                        Content="Светлая тема" VerticalAlignment="Center" />
-                <StackPanel x:Name="MenuPanel" Grid.Row="1" Grid.ColumnSpan="3"
-                            Orientation="Horizontal" Spacing="8" Margin="46,8,0,0" />
+                        Width="54" Height="44" Padding="0" HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center" VerticalAlignment="Center" />
+                <WrapPanel x:Name="MenuPanel" Grid.Row="1" Grid.ColumnSpan="3"
+                           ItemSpacing="8" LineSpacing="8" Margin="46,8,0,0" />
             </Grid>
         </Border>
         <ContentControl x:Name="ContentHost" Grid.Row="1" />
@@ -181,5 +182,6 @@
         </Grid>
         <StackPanel x:Name="ToastPanel" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom"
                     Margin="0,0,28,24" Spacing="8" />
+        <Border x:Name="ThemeSnapshot" Grid.RowSpan="2" IsVisible="False" IsHitTestVisible="False" />
     </Grid>
 </Window>

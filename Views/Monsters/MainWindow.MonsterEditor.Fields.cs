@@ -46,17 +46,21 @@ public partial class MainWindow : Window
         return combo;
     }
 
-    // Один блок вместо трёх списков: для каждого типа урона выбирается отношение к нему.
-    private void AddDamageModifierBlock(Grid grid, string[] damageTypes, int column, int row, int rowSpan, Monster? monster)
+    private static readonly (DamageModifier Value, string Label)[] DamageModes =
+    [
+        (DamageModifier.Normal, "-"),
+        (DamageModifier.Immunity, "Иммунитет"),
+        (DamageModifier.Resistance, "Сопротивление"),
+        (DamageModifier.Vulnerability, "Уязвимость")
+    ];
+
+    private void AddDamageModifierBlock(Grid grid, int column, int row, int rowSpan, Monster? monster)
     {
-        var vulnerable = SplitChoices(monster?.Vulnerabilities);
-        var resistant = SplitChoices(monster?.Resistances);
-        var immune = SplitChoices(monster?.DamageImmunities);
-        string[] modes = ["-", "Иммунитет", "Сопротивление", "Уязвимость"];
-        var combos = new Dictionary<string, ComboBox>();
+        _damageModifiers.Clear();
+        var modes = DamageModes.Select(mode => mode.Label).ToArray();
         var panel = new StackPanel { Spacing = 6 };
 
-        foreach (var type in damageTypes)
+        foreach (var (type, label) in DamageTypes.All)
         {
             var combo = new ComboBox
             {
@@ -66,14 +70,15 @@ public partial class MainWindow : Window
                 Padding = new Thickness(10, 4),
                 HorizontalAlignment = HorizontalAlignment.Right
             };
-            combo.SelectedIndex = immune.Contains(type) ? 1 : resistant.Contains(type) ? 2 : vulnerable.Contains(type) ? 3 : 0;
+            var modifier = monster?.ModifierFor(type) ?? DamageModifier.Normal;
+            combo.SelectedIndex = Array.FindIndex(DamageModes, mode => mode.Value == modifier);
             var line = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
-            var name = new TextBlock { Text = type, VerticalAlignment = VerticalAlignment.Center };
+            var name = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center };
             Grid.SetColumn(combo, 1);
             line.Children.Add(name);
             line.Children.Add(combo);
             panel.Children.Add(line);
-            combos[type] = combo;
+            _damageModifiers[type] = combo;
         }
 
         var field = Field("Урон: иммунитеты, сопротивления и уязвимости", panel);
@@ -81,15 +86,6 @@ public partial class MainWindow : Window
         Grid.SetRow(field, row);
         Grid.SetRowSpan(field, rowSpan);
         grid.Children.Add(field);
-        _monsterFields["DamageModifiers"] = new TextBox { Tag = combos, IsVisible = false };
-    }
-
-    private List<string> GetDamageTypes(string mode)
-    {
-        if (!_monsterFields.TryGetValue("DamageModifiers", out var control) ||
-            control is not TextBox { Tag: Dictionary<string, ComboBox> combos })
-            return [];
-        return combos.Where(entry => entry.Value.SelectedItem?.ToString() == mode).Select(entry => entry.Key).ToList();
     }
 
     private void AddMultiSelect(Grid grid, string label, IEnumerable<string> values, string key,
@@ -126,7 +122,7 @@ public partial class MainWindow : Window
             {
                 Content = option,
                 IsChecked = selected?.Contains(option) == true,
-                Foreground = Brush.Parse(_isLightTheme ? "#3D4149" : "#C7CAD1"),
+                Foreground = ThemeBrush("LabelBrush"),
                 Padding = new Thickness(2)
             };
 
@@ -207,46 +203,23 @@ public partial class MainWindow : Window
 
     private void UpdateDerivedHints()
     {
-        if (_monsterFields.TryGetValue("Ability:Мудрость", out var wisdomControl) &&
-            wisdomControl is TextBox wisdomInput)
+        var recommendation = MonsterRules.RecommendationFor(GetSelection("ChallengeRating") ?? "0");
+        if (_monsterFields.ContainsKey("Ability:Мудрость"))
         {
-            var wisdom = ParseInt(wisdomInput.Text) ?? 10;
-            var rating = GetSelection("ChallengeRating") ?? "0";
+            var wisdom = ParseInt(GetText("Ability:Мудрость")) ?? 10;
             var proficient = GetSelectedOptions("Skills").Contains("Восприятие");
-            var passive = MonsterRules.RecommendedPassivePerception(
-                wisdom, proficient, MonsterRules.RecommendationFor(rating).ProficiencyBonus);
+            var passive = MonsterRules.RecommendedPassivePerception(wisdom, proficient, recommendation.ProficiencyBonus);
             SetWatermark("PassivePerception", $"Рекомендуется {passive}");
         }
-        var hitDice = _monsterFields.TryGetValue("ChallengeRating", out var challengeControl) &&
-                      challengeControl is ComboBox challenge
-            ? MonsterRules.RecommendationFor(challenge.SelectedItem?.ToString() ?? "0")
-            : MonsterRules.RecommendationFor("0");
-        var enteredAverage = _monsterFields.TryGetValue("AverageHitPoints", out var averageControl) &&
-                            averageControl is TextBox averageInput
-            ? ParseInt(averageInput.Text) : null;
-        var recommendedHitPoints = enteredAverage ??
-            ((hitDice.MinimumHitPoints + hitDice.MaximumHitPoints) / 2);
-        var hpModifier = _monsterFields.TryGetValue("HitPointModifier", out var modifierControl) &&
-                         modifierControl is TextBox modifierInput
-            ? ParseInt(modifierInput.Text) ?? 0 : 0;
-        var constitution = _monsterFields.TryGetValue("Ability:Телосложение", out var constitutionControl) &&
-                           constitutionControl is TextBox constitutionInput
-            ? MonsterRules.AbilityModifier(ParseInt(constitutionInput.Text) ?? 10)
-            : 0;
-        var dieAverage = _monsterFields.TryGetValue("HitDie", out var hitDieControl) &&
-                         hitDieControl is ComboBox dieSelector &&
-                         dieSelector.SelectedItem?.ToString() is string die &&
-                         int.TryParse(die.TrimStart('d'), NumberStyles.Integer, CultureInfo.InvariantCulture, out var sides)
-            ? (sides + 1) / 2d
-            : 4.5;
-        // Число костей рассчитывается от введённого среднего значения, если оно задано.
-        // Учитываем модификатор хитов и модификатор Телосложения в среднем значении кости.
-        var perDieAverage = Math.Max(0.1d, dieAverage + constitution);
-        var recommendedDice = Math.Max(1, (int)Math.Ceiling(Math.Max(1, recommendedHitPoints - hpModifier) / perDieAverage));
+        var recommendedDice = MonsterRules.SuggestedHitDice(
+            ParseInt(GetText("AverageHitPoints")) ?? recommendation.AverageHitPoints,
+            GetSelection("HitDie") ?? "d8",
+            ParseInt(GetText("Ability:Телосложение")) ?? 10,
+            ParseInt(GetText("HitPointModifier")) ?? 0);
         SetWatermark("HitDiceCount", $"Рекомендуется {recommendedDice}");
         if (_monsterFields.TryGetValue("Ability:Ловкость", out var dexterityControl) &&
             dexterityControl is TextBox dexterityInput)
-            SetWatermark("InitiativeBonus", $"Рекомендуется {FormatModifier(MonsterRules.AbilityModifier(ParseInt(dexterityInput.Text) ?? 10))}");
+            SetWatermark("InitiativeBonus", $"Рекомендуется {FormatModifier(MonsterRules.InitiativeBonus(ParseInt(dexterityInput.Text) ?? 10))}");
     }
 
     private static void UpdateAbilityModifier(int index, TextBox input)

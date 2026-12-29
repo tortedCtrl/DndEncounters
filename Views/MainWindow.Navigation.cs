@@ -23,11 +23,11 @@ public partial class MainWindow : Window
 
     private static readonly string[][] MenuItems =
     [
-        ["Монстр", "Персонаж", "Энкаунтер", "Магический предмет", "Предыстория",
-            "Черта", "Раса", "Заклинание", "Класс", "Подкласс", "Кампания"],
-        ["Монстр", "Персонаж", "Энкаунтер", "Магический предмет", "Предыстория",
-            "Черта", "Раса", "Заклинание", "Класс", "Подкласс", "Кампания"],
-        ["Бестиарий", "Список заклинаний", "Магические предметы", "Черты", "Расы", "Классы"]
+        ["Монстр", "Персонаж", "Энкаунтер", "Заклинание", "Снаряжение", "Магический предмет", "Предыстория",
+            "Черта", "Раса", "Класс", "Подкласс", "Кампания"],
+        ["Монстр", "Персонаж", "Энкаунтер", "Заклинание", "Снаряжение", "Магический предмет", "Предыстория",
+            "Черта", "Раса", "Класс", "Подкласс", "Кампания"],
+        ["Бестиарий", "Снаряжение", "Список заклинаний", "Магические предметы", "Черты", "Расы", "Предыстории", "Классы"]
     ];
 
     private void BuildNavigation()
@@ -35,11 +35,12 @@ public partial class MainWindow : Window
         NavigationPanel.Children.Clear();
         var settingsButton = new Button { Content = "⚙", Classes = { "quiet" }, Width = 54, MinWidth = 40, Height = 44 };
         ToolTip.SetTip(settingsButton, "Настройки");
-        settingsButton.Click += async (_, _) => await ShowSettingsAsync();
+        settingsButton.Click += async (_, _) => { if (!BlockSheetExit()) await ShowSettingsAsync(); };
         NavigationPanel.Children.Add(settingsButton);
         var homeButton = new Button { Content = "Главная", Classes = { "nav", "home" } };
         homeButton.Click += (_, _) =>
         {
+            if (BlockSheetExit()) return;
             _openMenu = -1;
             BuildMenu();
             ShowHome();
@@ -55,6 +56,7 @@ public partial class MainWindow : Window
             };
             button.Click += (_, _) =>
             {
+                if (BlockSheetExit()) return;
                 var previousMenu = _openMenu;
                 _openMenu = _openMenu == menuIndex ? -1 : menuIndex;
                 if (_openMenu >= 0)
@@ -99,8 +101,9 @@ public partial class MainWindow : Window
         {
             var available = _openMenu switch
             {
-                0 => item is "Монстр" or "Персонаж" or "Энкаунтер",
-                1 => item is "Монстр" or "Персонаж" or "Энкаунтер",
+                0 or 1 => item is "Монстр" or "Персонаж" or "Энкаунтер" or "Заклинание" or "Снаряжение" or "Магический предмет"
+                    or "Предыстория" or "Черта" or "Раса" or "Класс" or "Подкласс",
+                2 => item is "Снаряжение" or "Классы" or "Черты" or "Расы" or "Предыстории",
                 _ => false
             };
             var button = new Button
@@ -114,16 +117,41 @@ public partial class MainWindow : Window
             {
                 button.Click += (_, _) =>
                 {
+                    if (BlockSheetExit()) return;
                     _openMenu = -1;
                     BuildMenu();
-                    if (_lastMenuIndex == 0)
+                    if (_lastMenuIndex == 2)
+                    {
+                        if (item == "Снаряжение") ShowEquipmentLibrary();
+                        else if (item == "Классы") ShowClassLibrary();
+                        else if (item == "Расы") ShowRaceLibrary();
+                        else if (item == "Черты") ShowOriginLibrary(item, FeatFields(OriginCatalog.Books.Feats));
+                        else ShowOriginLibrary(item, BackgroundFields(OriginCatalog.Books.Backgrounds));
+                    }
+                    else if (_lastMenuIndex == 0)
                     {
                         if (item == "Монстр") ShowMonsterCreationChoice();
                         else if (item == "Персонаж") ShowHeroEditor(null);
+                        else if (item == "Заклинание") ShowSpellEditor(null);
+                        else if (item == "Магический предмет") ShowMagicItemEditor(null);
+                        else if (item == "Снаряжение") ShowEquipmentEditor(null);
+                        else if (item == "Предыстория") ShowBackgroundEditor(null);
+                        else if (item == "Черта") ShowFeatEditor(null);
+                        else if (item == "Раса") ShowRaceEditor(null);
+                        else if (item == "Класс") ShowClassEditor(null);
+                        else if (item == "Подкласс") ShowSubclassCollection(true);
                         else ShowEncounterEditor(null);
                     }
                     else if (item == "Монстр") ShowMonsterCollection();
                     else if (item == "Персонаж") ShowHeroCollection();
+                    else if (item == "Заклинание") ShowSpellCollection();
+                    else if (item == "Магический предмет") ShowMagicItemCollection();
+                    else if (item == "Снаряжение") ShowEquipmentCollection();
+                    else if (item == "Предыстория") ShowBackgroundCollection();
+                    else if (item == "Черта") ShowFeatCollection();
+                    else if (item == "Раса") ShowRaceCollection();
+                    else if (item == "Класс") ShowClassCollection();
+                    else if (item == "Подкласс") ShowSubclassCollection(false);
                     else ShowEncounterCollection();
                 };
             }
@@ -133,12 +161,7 @@ public partial class MainWindow : Window
 
     private int _lastMenuIndex;
 
-    private void ToggleTheme()
-    {
-        _isLightTheme = !_isLightTheme;
-        ApplyTheme();
-        _store.Configure(theme: _isLightTheme ? "light" : "dark");
-    }
+    private SolidColorBrush ThemeBrush(string key) => (SolidColorBrush)Resources[key]!;
 
     private void ApplyTheme()
     {
@@ -148,19 +171,35 @@ public partial class MainWindow : Window
                 ["WindowBrush"] = "#F2F1ED", ["HeaderBrush"] = "#E6E4DD", ["CardBrush"] = "#FFFFFF",
                 ["InputBrush"] = "#F7F7F4", ["RaisedBrush"] = "#ECEAE3", ["TextBrush"] = "#20232A",
                 ["MutedBrush"] = "#676B74", ["InputTextBrush"] = "#20232A", ["BorderBrush"] = "#D2D0C9",
-                ["AccentBrush"] = "#D7A54E"
+                ["AccentBrush"] = "#D7A54E", ["LabelBrush"] = "#3D4149", ["SummaryBrush"] = "#676B74",
+                ["TempHpBrush"] = "#1F6FA8", ["TrackBrush"] = "#DEDCD5", ["RoundBrush"] = "#111111",
+                ["SubtitleBrush"] = "#676B74"
             }
             : new Dictionary<string, string>
             {
                 ["WindowBrush"] = "#10131B", ["HeaderBrush"] = "#151923", ["CardBrush"] = "#191E29",
                 ["InputBrush"] = "#171B25", ["RaisedBrush"] = "#202633", ["TextBrush"] = "#E9E7E2",
                 ["MutedBrush"] = "#9299A6", ["InputTextBrush"] = "#F2F0EA", ["BorderBrush"] = "#303746",
-                ["AccentBrush"] = "#C69A53"
+                ["AccentBrush"] = "#C69A53", ["LabelBrush"] = "#C7CAD1", ["SummaryBrush"] = "#C69A53",
+                ["TempHpBrush"] = "#5BB5E8", ["TrackBrush"] = "#252B38", ["RoundBrush"] = "#FFFFFF",
+                ["SubtitleBrush"] = "#8992A1"
             };
 
-        foreach (var entry in palette)
-            Resources[entry.Key] = Brush.Parse(entry.Value);
-        Background = Brush.Parse(palette["WindowBrush"]);
+        palette["SheetPaper"] = _isLightTheme ? "#FCFAF2" : "#1C2330";
+        palette["SheetBase"] = _isLightTheme ? "#F3ECDB" : "#141A25";
+        palette["SheetAccent"] = _isLightTheme ? "#842F2B" : "#F2C885";
+        palette["SheetLine"] = _isLightTheme ? "#AD9568" : "#65583F";
+        palette["SheetMark"] = _isLightTheme ? "#F2DEAE" : "#53422D";
+        // Открытые страницы сохраняют ссылки на кисти, в том числе в элементах, созданных из C#.
+        foreach (var (key, value) in palette)
+        {
+            var color = Color.Parse(value);
+            if (Resources.TryGetValue(key, out var resource) && resource is SolidColorBrush brush)
+                brush.Color = color;
+            else
+                Resources[key] = new SolidColorBrush(color);
+        }
+        Background = ThemeBrush("WindowBrush");
         if (Application.Current is { } application)
             application.RequestedThemeVariant = _isLightTheme ? ThemeVariant.Light : ThemeVariant.Dark;
         ThemeButton.Content = _isLightTheme ? "☾" : "☀";
@@ -169,29 +208,41 @@ public partial class MainWindow : Window
 
     private async Task ShowSettingsAsync()
     {
-        var page = NewPage();
-        page.Children.Add(Heading("Настройки", "Настройка папки хранения данных приложения."));
+        var dialog = new Window
+        {
+            Title = "Настройки", Width = 740, Height = Math.Min(800, Bounds.Height * .9),
+            WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = ThemeBrush("WindowBrush"),
+            Foreground = ThemeBrush("TextBrush"), FontFamily = FontFamily
+        };
+        var page = new StackPanel { Spacing = 16, Margin = new Thickness(24) };
+        dialog.Content = new ScrollViewer { Content = page };
+        var status = EditorNote();
+        page.Children.Add(AutomationPanel());
         var pathText = new TextBlock { Text = _store.DataDirectory, TextWrapping = TextWrapping.Wrap };
         page.Children.Add(new TextBlock { Text = "Папка сохранения всех данных", FontWeight = FontWeight.SemiBold });
         page.Children.Add(pathText);
         page.Children.Add(ActionButton("📁 Выбрать папку…", async () =>
         {
-            var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "Папка данных D&D Encounters", AllowMultiple = false });
-            var path = folders.FirstOrDefault()?.TryGetLocalPath();
-            if (path is null) return;
             try
             {
-                Directory.CreateDirectory(path);
-                _store.Configure(dataDirectory: path);
-                pathText.Text = _store.DataDirectory;
-                ShowStatus("Папка данных изменена. Новые данные будут сохраняться в выбранное место.");
+                var folders = await dialog.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "Папка данных D&D Encounters", AllowMultiple = false });
+                var path = folders.FirstOrDefault()?.TryGetLocalPath();
+                if (path is null || !dialog.IsVisible) return;
+                _library = _store.OpenFolder(path);
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            { ShowStatus($"Не удалось выбрать папку: {ex.Message}", isError: true); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+            {
+                status.Text = $"Не удалось открыть папку. Прежняя библиотека осталась активной. {ex.Message}";
+                return;
+            }
+            dialog.Close();
+            ShowHome();
         }));
-
-        page.Children.Add(Card("Важно", "При смене папки данные автоматически не перемещаются. Чтобы перенести библиотеку, скопируйте JSON-файлы из старой папки в новую."));
-        SetPage(page);
+        page.Children.Add(status);
+        page.Children.Add(Card("Важно", "Откроется библиотека из выбранной папки. Если папка пустая, коллекции будут пустыми. Данные прежней библиотеки останутся в её папке."));
+        page.Children.Add(Card("Перенос библиотеки", "Скопируйте всю папку данных вместе с подпапкой images. Если старые карточки или сцены ещё ссылаются на внешние изображения, сохраните их перед переносом."));
+        page.Children.Add(ActionButton("Закрыть", dialog.Close, true));
+        await dialog.ShowDialog(this);
     }
 
     private void ShowHome()
@@ -207,10 +258,19 @@ public partial class MainWindow : Window
         buttons.Children.Add(ActionButton("Энкаунтеры", () => ShowEncounterCollection()));
         page.Children.Add(buttons);
         page.Children.Add(Card(
-            $"В коллекции: {_monsters.Count} монстров · {_encounters.Count} энкаунтеров · {_heroes.Count} героев",
+            $"В коллекции: {_monsters.Count} монстров · {_encounters.Count} энкаунтеров · {_heroes.Count} героев · {_library.Spells.Count} заклинаний · {_library.MagicItems.Count} магических предметов\nСнаряжение · {_library.Equipment.Count} · {_library.Backgrounds.Count} предысторий · {_library.Feats.Count} черт · {_library.Races.Count} рас · {_library.Classes.Count} классов",
             "Все изменения сохраняются локально в папке данных приложения."));
-        if (_startupError is not null)
-            page.Children.Add(new TextBlock { Text = _startupError, Foreground = Brush.Parse("#E58C7A"), TextWrapping = TextWrapping.Wrap });
+        if (_store.LoadWarnings.Count > 0)
+            page.Children.Add(new TextBlock { Text = string.Join(Environment.NewLine, _store.LoadWarnings), Foreground = Brush.Parse("#E58C7A"), TextWrapping = TextWrapping.Wrap });
+        var missingImages = _store.MissingImages;
+        if (missingImages.Length > 0)
+            page.Children.Add(new TextBlock
+            {
+                Text = $"Не удалось сохранить в библиотеке часть изображений ({missingImages.Length}). Пути сохранены. Перед переносом проверьте файлы.\n" +
+                    string.Join(Environment.NewLine, missingImages),
+                Foreground = Brush.Parse("#E58C7A"),
+                TextWrapping = TextWrapping.Wrap
+            });
         SetPage(page);
     }
 

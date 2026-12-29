@@ -31,15 +31,26 @@ public partial class MainWindow : Window
         _sideMonsterPanel.Children.Add(BuildCombatMonsterSection(encounter));
     }
 
+    private void AddToCombat(Encounter encounter, EncounterMember member, Monster? monster = null, int? heroLevel = null)
+    {
+        if (!AddCombatant(encounter.ActiveCombat, member, monster, heroLevel))
+        {
+            ShowStatus("Этот герой уже добавлен в бой.");
+            return;
+        }
+        SaveCombat(encounter);
+        ShowCombat(encounter);
+    }
+
     /// <summary>Блок «Герои из коллекции»: добавление героя в бой без удаления из коллекции.</summary>
     private Border BuildCombatHeroCollectionSection(Encounter encounter)
     {
         var combatSavedHeroes = new StackPanel { Spacing = 4 };
-        Func<List<Hero>> getCombatHeroes = () => new List<Hero>();
+        var filters = new CollectionFilters<Hero>(this, HeroFields(_heroes), _combatHeroSort);
         void RefreshCombatHeroList()
         {
             combatSavedHeroes.Children.Clear();
-            foreach (var hero in getCombatHeroes())
+            foreach (var hero in filters.Results())
             {
                 var heroRow = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), ColumnSpacing = 8 };
                 var heroBitmap = TryLoadBitmap(hero.ImagePath);
@@ -51,7 +62,7 @@ public partial class MainWindow : Window
                 }
                 var heroText = new TextBlock
                 {
-                    Text = $"{hero.Name} · ур. {hero.Level?.ToString() ?? "—"} · хиты {hero.HitPoints?.ToString() ?? "—"} · инициатива {FormatModifier(hero.InitiativeBonus)}",
+                    Text = $"{hero.Name} · ур. {hero.Level?.ToString() ?? "—"} · макс. хиты {hero.MaxHitPoints?.ToString() ?? "—"} · инициатива {FormatModifier(hero.InitiativeBonus)}",
                     VerticalAlignment = VerticalAlignment.Center,
                     TextWrapping = TextWrapping.Wrap
                 };
@@ -59,9 +70,7 @@ public partial class MainWindow : Window
                 heroRow.Children.Add(heroText);
                 var heroAdd = ActionButton("Добавить", () =>
                 {
-                    if (encounter.Heroes.Any(h => h.HeroId == hero.Id)) { ShowStatus("Этот герой уже добавлен в бой."); return; }
-                    var hm = new EncounterMember { HeroId = hero.Id, Name = hero.Name, HitPoints = hero.HitPoints ?? 0, MaxHitPoints = hero.HitPoints ?? 0, InitiativeBonus = hero.InitiativeBonus, ImagePath = hero.ImagePath };
-                    hm.Initiative = Random.Shared.Next(1, 21) + hm.InitiativeBonus; encounter.Heroes.Add(hm); SortTurns(encounter); SaveCombat(encounter); ShowCombat(encounter);
+                    AddToCombat(encounter, EncounterMember.FromHero(hero), heroLevel: hero.Level);
                 }, primary: true);
                 Grid.SetColumn(heroAdd, 2);
                 heroRow.Children.Add(heroAdd);
@@ -70,7 +79,7 @@ public partial class MainWindow : Window
         }
         var addHeroSection = Section("Герои из коллекции", "Добавление героя в бой без удаления из коллекции.");
         var addHeroSectionBody = (StackPanel)addHeroSection.Child!;
-        addHeroSectionBody.Children.Add(BuildHeroFilters(_combatHeroSort, RefreshCombatHeroList, out getCombatHeroes, compact: true));
+        addHeroSectionBody.Children.Add(filters.BuildPicker(RefreshCombatHeroList, compact: true));
         addHeroSectionBody.Children.Add(combatSavedHeroes);
         RefreshCombatHeroList();
         return addHeroSection;
@@ -83,7 +92,7 @@ public partial class MainWindow : Window
         var combatHeroSelector = Select(new[] { "Создать нового" }.Concat(_heroes.Select(hero => hero.Name)), "Выберите героя");
         combatHeroSelector.SelectedIndex = 0;
         var newHeroName = Input("Имя героя");
-        var newHeroHp = Input("Хиты");
+        var newHeroHp = Input("Макс. хиты");
         var newHeroLevel = Input("Уровень");
         var newHeroInitiative = Input("Бонус инициативы");
         var newHeroImagePath = "";
@@ -98,21 +107,10 @@ public partial class MainWindow : Window
         combatHeroSelector.SelectionChanged += (_, _) =>
         {
             var selectedIndex = combatHeroSelector.SelectedIndex;
-            if (selectedIndex > 0 && selectedIndex - 1 < _heroes.Count)
-            {
-                var selectedHero = _heroes[selectedIndex - 1];
-                newHeroName.Text = selectedHero.Name;
-                newHeroInitiative.Text = selectedHero.InitiativeBonus.ToString();
-                SetNewHeroImage(selectedHero.ImagePath);
-            }
-            else
-            {
-                newHeroName.Text = "";
-                newHeroHp.Text = "";
-                newHeroLevel.Text = "";
-                newHeroInitiative.Text = "";
-                SetNewHeroImage("");
-            }
+            var selectedHero = selectedIndex > 0 && selectedIndex <= _heroes.Count
+                ? _heroes[selectedIndex - 1] : null;
+            FillParticipantFields(selectedHero, newHeroName, newHeroHp, newHeroLevel, newHeroInitiative, inCombat: true);
+            SetNewHeroImage(selectedHero?.ImagePath ?? "");
         };
         addHeroBody.Children.Add(combatHeroSelector);
         // Поля в два столбца: так подсказки (например, «Бонус инициативы») не обрезаются.
@@ -158,28 +156,17 @@ public partial class MainWindow : Window
                 ShowStatus("Введите имя героя.", isError: true);
                 return;
             }
-            var hp = savedHero?.HitPoints ?? ParseInt(newHeroHp.Text) ?? 0;
-            var bonus = savedHero?.InitiativeBonus ?? ParseInt(newHeroInitiative.Text) ?? 0;
-            if (savedHero is not null && newHeroImagePath != (savedHero.ImagePath ?? ""))
-            {
-                savedHero.ImagePath = newHeroImagePath;
-                try { _store.Save("heroes.json", _heroes); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
-            }
-            var member = new EncounterMember
-            {
-                Name = name,
-                HeroId = savedHero?.Id,
-                HitPoints = hp,
-                MaxHitPoints = hp,
-                InitiativeBonus = bonus,
-                ImagePath = newHeroImagePath,
-                Count = 1
-            };
-            encounter.Heroes.Add(member);
-            member.Initiative = Random.Shared.Next(1, 21) + member.InitiativeBonus;
-            SortTurns(encounter);
-            SaveCombat(encounter);
-            ShowCombat(encounter);
+            var member = savedHero is null
+                ? new EncounterMember
+                {
+                    Name = name,
+                    InitiativeBonus = ParseInt(newHeroInitiative.Text) ?? 0,
+                    ImagePath = newHeroImagePath
+                }
+                : EncounterMember.FromHero(savedHero, newHeroImagePath);
+            if (member.MaxHitPoints is null)
+                CombatHealth.SetHitPoints(member, Math.Max(0, ParseInt(newHeroHp.Text) ?? 0));
+            AddToCombat(encounter, member, heroLevel: savedHero is null ? ParseInt(newHeroLevel.Text) : savedHero.Level);
         }, primary: true));
         var manualHeroSection = Section("Добавить героя вручную", "Инструмент ручного создания участника сохранён.");
         ((StackPanel)manualHeroSection.Child!).Children.Add(addHeroBody);
@@ -191,21 +178,7 @@ public partial class MainWindow : Window
     {
         void AddCombatMonster(Monster monster, string imagePath)
         {
-            var member = new EncounterMember
-            {
-                MonsterId = monster.Id,
-                Name = monster.Name,
-                ChallengeRating = monster.ChallengeRating,
-                HitPoints = monster.EffectiveHitPoints,
-                MaxHitPoints = monster.EffectiveHitPoints,
-                InitiativeBonus = monster.InitiativeBonus ?? MonsterRules.AbilityModifier(monster.Abilities.GetValueOrDefault("Ловкость", 10)),
-                ImagePath = imagePath
-            };
-            encounter.Monsters.Add(member);
-            member.Initiative = Random.Shared.Next(1, 21) + member.InitiativeBonus;
-            SortTurns(encounter);
-            SaveCombat(encounter);
-            ShowCombat(encounter);
+            AddToCombat(encounter, EncounterMember.FromMonster(monster, imagePath), monster);
         }
         var combatMonsterSection = Section("Добавить монстра", "Выберите монстра из коллекции.");
         ((StackPanel)combatMonsterSection.Child!).Children.Add(BuildMonsterPicker(_combatMonsterSort, AddCombatMonster, compact: true));

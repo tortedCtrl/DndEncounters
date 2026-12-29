@@ -9,6 +9,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Tests/**/*.cs" />
+    <None Update="Library/Classes/2014/*.json" CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <EmbeddedResource Include="Library/Classes/2014/*.json" LogicalName="Classes2014.%(Filename).json" />
+    <EmbeddedResource Include="Library/Equipment2014.json" LogicalName="Equipment2014.json" />
+    <EmbeddedResource Include="Library/Markdown2014.json" LogicalName="Markdown2014.json" />
+    <EmbeddedResource Include="Library/Origins/Layout2014.json" LogicalName="OriginLayout2014.json" />
+    <EmbeddedResource Include="Library/Origins/2014.json" LogicalName="Origins2014.json" />
+    <EmbeddedResource Include="Library/Spells/2014.json" LogicalName="Spells2014.json" />
+    <InternalsVisibleTo Include="DndEncounters.Tests" />
     <AvaloniaResource Include="icon.ico" Condition="Exists('icon.ico')" />
   </ItemGroup>
 

@@ -1,17 +1,6 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Documents;
 using Avalonia.Layout;
-using Avalonia.Input;
-using Avalonia.Animation;
-using Avalonia.Animation.Easings;
 using Avalonia.Media;
-using Avalonia.Platform.Storage;
-using Avalonia.VisualTree;
-using Avalonia.Styling;
 
 namespace DndEncounters;
 
@@ -20,46 +9,52 @@ public partial class MainWindow : Window
     private void ShowHeroCollection()
     {
         var page = NewPage();
-        page.Children.Add(Heading("Коллекция героев", "Герои, их параметры и единственное изображение."));
+        page.Children.Add(Heading("Коллекция героев", "Листы персонажей и быстрые карточки для боя."));
         page.Children.Add(ActionButton("Добавить героя", () => ShowHeroEditor(null), primary: true));
 
-        var listPanel = new StackPanel { Spacing = 8 };
-        Func<List<Hero>> getHeroes = () => new List<Hero>();
-
-        void Refresh()
+        page.Children.Add(ActionButton("Быстрая карточка", () => ShowQuickHeroEditor(null)));
+        if (_library.Drafts.Count > 0)
         {
-            listPanel.Children.Clear();
-            var heroes = getHeroes();
-            foreach (var hero in heroes)
-            {
-                var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
-                var heroBitmap = TryLoadBitmap(hero.ImagePath);
-                if (heroBitmap is not null)
-                    row.Children.Add(new Image { Source = heroBitmap, Width = 90, Height = 90, Stretch = Stretch.UniformToFill });
-                row.Children.Add(new TextBlock
-                {
-                    Text = $"{hero.Name} · уровень {hero.Level?.ToString() ?? "—"} · хиты {hero.HitPoints?.ToString() ?? "—"} · инициатива {FormatModifier(hero.InitiativeBonus)}",
-                    VerticalAlignment = VerticalAlignment.Center,
-                    TextWrapping = TextWrapping.Wrap,
-                    Width = 420
-                });
-                row.Children.Add(ActionButton("Редактировать", () => ShowHeroEditor(hero)));
-                row.Children.Add(ActionButton("Удалить", () =>
-                {
-                    _heroes.Remove(hero);
-                    _store.Save("heroes.json", _heroes);
-                    Refresh();
-                }));
-                listPanel.Children.Add(CardWithContent(row));
-            }
-            if (heroes.Count == 0)
-                listPanel.Children.Add(Card("Герои не найдены", _heroes.Count == 0 ? "Создайте первого героя." : "Измените поиск."));
+            page.Children.Add(Heading("Черновики", "Можно продолжить с сохранённого шага."));
+            AddCollection(page, HeroFields(_library.Drafts), new(), (draft, _) =>
+                CardWithContent(HeroRow(ActionButton($"{(string.IsNullOrWhiteSpace(draft.Name) ? "Без имени" : draft.Name)} · продолжить с шага {DraftStep(draft.Sheet) + 1}",
+                    () => ShowHeroEditor(draft)), ConfirmHeroAction("Удалить черновик", () =>
+                    {
+                        if (WriteDraft(draft, true)) ShowHeroCollection();
+                    }))), () => Card("Черновики не найдены"));
+            page.Children.Add(Heading("Готовые герои", "Доступны для энкаунтеров."));
         }
-
-        page.Children.Add(BuildHeroFilters(_heroSort, Refresh, out getHeroes));
-        page.Children.Add(listPanel);
-        Refresh();
+        AddCollection(page, HeroFields(_heroes), _heroSort, BuildHeroCollectionCard,
+            () => Card("Герои не найдены", _heroes.Count == 0 ? "Создайте первого героя." : "Измените поиск или фильтры."));
         page.Children.Add(ActionButton("Создать героя", () => ShowHeroEditor(null), primary: true));
+        _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };
+        page.Children.Add(_status);
         SetPage(page);
+    }
+
+    private Control BuildHeroCollectionCard(Hero hero, Action refresh)
+    {
+        var row = new WrapPanel();
+        var heroBitmap = TryLoadBitmap(hero.ImagePath);
+        if (heroBitmap is not null)
+            row.Children.Add(new Image { Source = heroBitmap, Width = 90, Height = 90, Stretch = Stretch.UniformToFill });
+        row.Children.Add(new TextBlock
+        {
+            Text = $"{hero.Name} · уровень {hero.Level?.ToString() ?? "—"} · макс. хиты {hero.MaxHitPoints?.ToString() ?? "—"} · инициатива {FormatModifier(hero.InitiativeBonus)}",
+            VerticalAlignment = VerticalAlignment.Center,
+            TextWrapping = TextWrapping.Wrap,
+            Width = 320, Margin = new Avalonia.Thickness(8)
+        });
+        if (hero.Sheet != null)
+            row.Children.Add(ActionButton("Открыть лист", () => ShowSheet(hero), true));
+        else row.Children.Add(ActionButton("Дополнить до листа", () => ShowHeroEditor(hero)));
+        if (hero.Sheet == null) row.Children.Add(ActionButton("Редактировать", () => ShowQuickHeroEditor(hero)));
+        row.Children.Add(ConfirmHeroAction("Удалить героя", () =>
+        {
+            if (!TrySaveHeroes(_heroes.Where(item => item != hero).ToList(), hero.Id)) return;
+            _heroes.Remove(hero);
+            refresh();
+        }));
+        return CardWithContent(row);
     }
 }

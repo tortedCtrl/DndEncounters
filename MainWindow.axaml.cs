@@ -17,12 +17,12 @@ namespace DndEncounters;
 
 public partial class MainWindow : Window
 {
-    private readonly AppDataStore _store = new();
-    private List<Monster> _monsters = [];
-    private List<Hero> _heroes = [];
-    private List<Encounter> _encounters = [];
+    private Library _library = new AppDataStore().LoadLibrary();
+    private AppDataStore _store => _library.Store;
+    private List<Monster> _monsters => _library.Monsters;
+    private List<Hero> _heroes => _library.Heroes;
+    private List<Encounter> _encounters => _library.Encounters;
     private List<string> _pendingImages = [];
-    private string? _startupError;
 
     public MainWindow()
     {
@@ -30,18 +30,9 @@ public partial class MainWindow : Window
         WindowState = WindowState.Maximized;
         _isLightTheme = _store.Theme.Equals("light", StringComparison.OrdinalIgnoreCase);
         ApplyTheme();
-        ThemeButton.Click += (_, _) => { _isLightTheme = !_isLightTheme; ApplyTheme(); _store.Configure(theme: _isLightTheme ? "light" : "dark"); };
-        try
-        {
-            _monsters = _store.Load<Monster>("monsters.json");
-            _heroes = _store.Load<Hero>("heroes.json");
-            _encounters = _store.Load<Encounter>("encounters.json");
-            _encounterEditorHeroIds = _store.Load<Guid>("encounter_editor_heroes.json").ToHashSet();
-        }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
-        {
-            _startupError = $"Не удалось загрузить данные: {exception.Message}";
-        }
+        ThemeButton.Click += (_, _) => ToggleTheme();
+        Closing += (_,e) => { if (BlockSheetExit()) e.Cancel = true; };
+        Closed += (_, _) => EndThemeTransition();
 
         // Запоминаем момент последнего ввода с клавиатуры: только в этот момент
         // поле ввода может прокручивать страницу вслед за кареткой.

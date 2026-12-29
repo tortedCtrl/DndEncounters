@@ -81,7 +81,8 @@ public partial class MainWindow : Window
                 });
                 var path = file?.TryGetLocalPath();
                 if (path is null) return;
-                MonsterPdfExporter.Export(chosen, path, includeImages.IsChecked == true, includeDescription.IsChecked == true);
+                MonsterPdfExporter.Export(chosen, path, includeImages.IsChecked == true, includeDescription.IsChecked == true,
+                    _store.ResolveImagePath);
                 ShowStatus($"Экспортировано монстров: {chosen.Count}. PDF сохранён: {path}");
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException)

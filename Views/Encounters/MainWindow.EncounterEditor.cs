@@ -17,7 +17,22 @@ namespace DndEncounters;
 
 public partial class MainWindow : Window
 {
-    private HashSet<Guid> _encounterEditorHeroIds = [];
+    internal static CollectionFields<Encounter> EncounterFields(IEnumerable<Encounter> encounters) =>
+        new(encounters, e => e.Name, "Поиск по названию", "По названию");
+
+    private HashSet<Guid> _encounterEditorHeroIds => _library.EditorHeroIds;
+
+    private void SaveEditorHeroIds(Guid changedId)
+    {
+        try
+        {
+            _store.Save("encounter_editor_heroes.json", _encounterEditorHeroIds.ToList(), changedId);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            ShowStatus($"Коллекция героев сохранена. Не удалось сохранить список редактора. {ex.Message}", isError: true);
+        }
+    }
     private Encounter? _editingEncounter;
     private List<EncounterMember> _draftHeroes = [];
     private List<EncounterMember> _draftMonsters = [];
@@ -29,7 +44,9 @@ public partial class MainWindow : Window
         _draftMonsters = encounter?.Monsters.Select(CloneMember).ToList() ?? [];
         var page = NewPage();
         page.Children.Add(Heading(encounter is null ? "Создать энкаунтер" : $"Редактировать: {encounter.Name}",
-            "Добавьте героев и монстров, затем сохраните боевую сцену."));
+            encounter?.Combat is null
+                ? "Добавьте героев и монстров, затем сохраните боевую сцену."
+                : "Вы редактируете подготовленный состав. Участники начатого боя не изменятся."));
         var nameInput = Input("Название сцены", text: encounter?.Name);
         page.Children.Add(Field("Название энкаунтера", nameInput, required: true));
 
@@ -43,7 +60,7 @@ public partial class MainWindow : Window
 
         heroSelector.SelectedIndex = 0;
         var heroName = Input("Имя героя");
-        var heroHp = Input("Хиты (необязательно)");
+        var heroHp = Input("Макс. хиты (необязательно)");
         var heroLevel = Input("Уровень (необязательно)");
         var heroInitiative = Input("Бонус инициативы (необязательно)");
         var heroImagePath = "";
@@ -59,24 +76,9 @@ public partial class MainWindow : Window
         {
             var index = heroSelector.SelectedIndex;
 
-            if (index >= 1 && index - 1 < _heroes.Count)
-            {
-                var hero = _heroes[index - 1];
-
-                heroName.Text = hero.Name;
-                heroHp.Text = hero.HitPoints?.ToString() ?? "";
-                heroLevel.Text = hero.Level?.ToString() ?? "";
-                heroInitiative.Text = hero.InitiativeBonus.ToString();
-                SetHeroImage(hero.ImagePath);
-            }
-            else
-            {
-                heroName.Text = "";
-                heroHp.Text = "";
-                heroLevel.Text = "";
-                heroInitiative.Text = "";
-                SetHeroImage("");
-            }
+            var hero = index >= 1 && index <= _heroes.Count ? _heroes[index - 1] : null;
+            FillParticipantFields(hero, heroName, heroHp, heroLevel, heroInitiative, inCombat: false);
+            SetHeroImage(hero?.ImagePath ?? "");
         };
         var heroFields = new Grid { ColumnDefinitions = new ColumnDefinitions("2*,*,*,*"), ColumnSpacing = 10 };
         Grid.SetColumn(heroSelector, 0);
@@ -101,6 +103,62 @@ public partial class MainWindow : Window
 
         var heroList = new StackPanel { Spacing = 4 };
 
+        Grid BuildDraftRow(Control description, EncounterMember member, List<EncounterMember> group, Action refresh)
+        {
+            void RefreshAfterChange()
+            {
+                refresh();
+                UpdateDifficulty();
+            }
+
+            var quantity = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 6,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            quantity.Children.Add(new TextBlock { Text = "Количество", VerticalAlignment = VerticalAlignment.Center });
+            quantity.Children.Add(ActionButton("−", () =>
+            {
+                if (member.Count <= 1) return;
+                member.Count--;
+                RefreshAfterChange();
+            }));
+            quantity.Children.Add(new TextBlock
+            {
+                Text = member.Count.ToString(),
+                MinWidth = 24,
+                TextAlignment = TextAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                FontWeight = FontWeight.SemiBold
+            });
+            quantity.Children.Add(ActionButton("+", () =>
+            {
+                if (member.Count >= 100) return;
+                member.Count++;
+                RefreshAfterChange();
+            }));
+            var removeButton = ActionButton("Удалить", () =>
+            {
+                group.Remove(member);
+                RefreshAfterChange();
+            });
+
+            var row = new Grid
+            {
+                ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"),
+                ColumnSpacing = 12,
+                Margin = new Thickness(8, 4)
+            };
+            Grid.SetColumn(quantity, 1);
+            Grid.SetColumn(removeButton, 2);
+            row.Children.Add(description);
+            row.Children.Add(quantity);
+            row.Children.Add(removeButton);
+            return row;
+        }
+
         void RefreshHeroList()
         {
             heroList.Children.Clear();
@@ -117,7 +175,7 @@ public partial class MainWindow : Window
 
                 var info = new TextBlock
                 {
-                    Text = $"Уровень {(_heroes.FirstOrDefault(hero => hero.Id == member.HeroId)?.Level?.ToString() ?? "—")} · " +
+                    Text = $"Уровень {HeroLevel(member)?.ToString() ?? "—"} · " +
                         $"Хиты {member.HitPoints?.ToString() ?? "—"}",
                     VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
                     TextWrapping = TextWrapping.Wrap
@@ -132,7 +190,7 @@ public partial class MainWindow : Window
                 description.Children.Add(info);
 
                 Control leftCell = description;
-                var draftThumb = TryLoadBitmap(ResolveHeroImagePath(member));
+                var draftThumb = TryLoadBitmap(member.ImagePath);
                 if (draftThumb is not null)
                 {
                     var leftRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
@@ -141,74 +199,7 @@ public partial class MainWindow : Window
                     leftCell = leftRow;
                 }
 
-                var minusButton = ActionButton("−", () =>
-                {
-                    if (member.Count > 1)
-                    {
-                        member.Count--;
-                        RefreshHeroList();
-                        UpdateDifficulty();
-                    }
-                });
-
-                var amountText = new TextBlock
-                {
-                    Text = member.Count.ToString(),
-                    MinWidth = 24,
-                    TextAlignment = Avalonia.Media.TextAlignment.Center,
-                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-                    FontWeight = FontWeight.SemiBold
-                };
-
-                var plusButton = ActionButton("+", () =>
-                {
-                    if (member.Count < 100)
-                    {
-                        member.Count++;
-                        RefreshHeroList();
-                        UpdateDifficulty();
-                    }
-                });
-
-                var quantity = new StackPanel
-                {
-                    Orientation = Orientation.Horizontal,
-                    Spacing = 6,
-                    HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
-                };
-
-                quantity.Children.Add(new TextBlock
-                {
-                    Text = "Количество",
-                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
-                });
-
-                quantity.Children.Add(minusButton);
-                quantity.Children.Add(amountText);
-                quantity.Children.Add(plusButton);
-
-                var removeButton = ActionButton("Удалить", () =>
-                {
-                    _draftHeroes.Remove(member);
-                    RefreshHeroList();
-                    UpdateDifficulty();
-                });
-
-                var row = new Grid
-                {
-                    ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"),
-                    ColumnSpacing = 12,
-                    Margin = new Thickness(8, 4)
-                };
-
-                Grid.SetColumn(leftCell, 0);
-                Grid.SetColumn(quantity, 1);
-                Grid.SetColumn(removeButton, 2);
-
-                row.Children.Add(leftCell);
-                row.Children.Add(quantity);
-                row.Children.Add(removeButton);
+                var row = BuildDraftRow(leftCell, member, _draftHeroes, RefreshHeroList);
 
                 var card = new Border
                 {
@@ -230,6 +221,18 @@ public partial class MainWindow : Window
         // Список героев, которых можно удалить из общей коллекции.
         var savedHeroesList = new StackPanel { Spacing = 4 };
 
+        void AddDraftHero(Hero hero, string? imagePath = null)
+        {
+            if (ContainsHero(_draftHeroes, hero.Id))
+            {
+                ShowStatus("Этот герой уже добавлен.");
+                return;
+            }
+            _draftHeroes.Add(EncounterMember.FromHero(hero, imagePath));
+            RefreshHeroList();
+            UpdateDifficulty();
+        }
+
         void RefreshSavedHeroesList()
         {
             savedHeroesList.Children.Clear();
@@ -247,17 +250,13 @@ public partial class MainWindow : Window
                     var heroId = savedHero.Id;
 
                     // Удаляем героя из общего списка и списка созданных здесь.
+                    if (!TrySaveHeroes(_heroes.Where(hero => hero.Id != heroId).ToList(), heroId)) return;
                     _heroes.RemoveAll(hero => hero.Id == heroId);
                     _encounterEditorHeroIds.Remove(heroId);
 
-                    // Убираем этого героя из текущей встречи, если он уже добавлен.
-                    _draftHeroes.RemoveAll(member => member.HeroId == heroId);
-
-                    // Сохраняем изменения.
-                    _store.Save("heroes.json", _heroes);
-                    _store.Save(
-                        "encounter_editor_heroes.json",
-                        _encounterEditorHeroIds.ToList());
+                    // Участники начатого боя удаляются только из самого боя.
+                    if (encounter?.Combat is null)
+                        _draftHeroes.RemoveAll(member => member.HeroId == heroId);
 
                     // Обновляем выпадающий список.
                     heroSelector.ItemsSource = new[] { "Создать нового" }
@@ -271,6 +270,7 @@ public partial class MainWindow : Window
                     UpdateDifficulty();
 
                     ShowStatus($"Герой «{savedHero.Name}» удалён из коллекции.");
+                    SaveEditorHeroIds(heroId);
                 });
 
                 var row = new StackPanel
@@ -284,12 +284,7 @@ public partial class MainWindow : Window
                     row.Children.Add(new Image { Source = savedThumb, Width = 48, Height = 48, Stretch = Stretch.UniformToFill });
                 heroNameText.Width = 260;
                 row.Children.Add(heroNameText);
-                row.Children.Add(ActionButton("Добавить", () =>
-                {
-                    if (_draftHeroes.Any(m => m.HeroId == savedHero.Id)) { ShowStatus("Этот герой уже добавлен."); return; }
-                    _draftHeroes.Add(new EncounterMember { HeroId = savedHero.Id, Name = savedHero.Name, HitPoints = savedHero.HitPoints, MaxHitPoints = savedHero.HitPoints, InitiativeBonus = savedHero.InitiativeBonus, ImagePath = savedHero.ImagePath });
-                    RefreshHeroList(); UpdateDifficulty();
-                }, primary: true));
+                row.Children.Add(ActionButton("Добавить", () => AddDraftHero(savedHero), primary: true));
                 row.Children.Add(deleteButton);
                 savedHeroesList.Children.Add(row);
             }
@@ -316,6 +311,7 @@ public partial class MainWindow : Window
             }
 
             Hero hero;
+            var participantImage = heroImagePath;
 
             if (index >= 1)
             {
@@ -323,14 +319,6 @@ public partial class MainWindow : Window
                     return;
 
                 hero = _heroes[index - 1];
-
-                // Если выбрано другое изображение, сохраняем его для героя из коллекции.
-                if (heroImagePath != (hero.ImagePath ?? ""))
-                {
-                    hero.ImagePath = heroImagePath;
-                    _store.Save("heroes.json", _heroes);
-                    RefreshSavedHeroesList();
-                }
             }
             else
             {
@@ -345,19 +333,17 @@ public partial class MainWindow : Window
                 hero = new Hero
                 {
                     Name = resolvedName,
-                    HitPoints = ParseInt(heroHp.Text),
+                    MaxHitPoints = ParseInt(heroHp.Text),
                     Level = ParseInt(heroLevel.Text),
                     InitiativeBonus = ParseInt(heroInitiative.Text) ?? 0,
                     ImagePath = heroImagePath
                 };
 
+                if (!TrySaveHeroes([.. _heroes, hero], hero.Id)) return;
                 _heroes.Add(hero);
 
                 _encounterEditorHeroIds.Add(hero.Id);
-                _store.Save("heroes.json", _heroes);
-                _store.Save(
-                    "encounter_editor_heroes.json",
-                    _encounterEditorHeroIds.ToList());
+                SaveEditorHeroIds(hero.Id);
 
                 heroSelector.ItemsSource = new[] { "Создать нового" }
                     .Concat(_heroes.Select(item => item.Name))
@@ -369,19 +355,7 @@ public partial class MainWindow : Window
                 SetHeroImage("");
             }
 
-            _draftHeroes.Add(new EncounterMember
-            {
-                HeroId = hero.Id,
-                Name = hero.Name,
-                HitPoints = hero.HitPoints,
-                MaxHitPoints = hero.HitPoints,
-                InitiativeBonus = hero.InitiativeBonus,
-                ImagePath = hero.ImagePath,
-                Count = 1
-            });
-
-            RefreshHeroList();
-            UpdateDifficulty();
+            AddDraftHero(hero, participantImage);
         }));
         MakeSectionCollapsible(heroesSection);
         page.Children.Add(heroesSection);
@@ -399,8 +373,6 @@ public partial class MainWindow : Window
 
             foreach (var member in _draftMonsters.ToList())
             {
-                var monster = _monsters.FirstOrDefault(item => item.Id == member.MonsterId);
-
                 var name = new TextBlock
                 {
                     Text = member.Name,
@@ -424,72 +396,7 @@ public partial class MainWindow : Window
                 description.Children.Add(name);
                 description.Children.Add(info);
 
-                var minusButton = ActionButton("−", () =>
-                {
-                    if (member.Count > 1)
-                    {
-                        member.Count--;
-                        RefreshMonsterList();
-                        UpdateDifficulty();
-                    }
-                });
-
-                var amountText = new TextBlock
-                {
-                    Text = member.Count.ToString(),
-                    MinWidth = 24,
-                    TextAlignment = Avalonia.Media.TextAlignment.Center,
-                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-                    FontWeight = FontWeight.SemiBold
-                };
-
-                var plusButton = ActionButton("+", () =>
-                {
-                    if (member.Count < 100)
-                    {
-                        member.Count++;
-                        RefreshMonsterList();
-                        UpdateDifficulty();
-                    }
-                });
-
-                var quantity = new StackPanel
-                {
-                    Orientation = Orientation.Horizontal,
-                    Spacing = 6,
-                    HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
-                };
-                quantity.Children.Add(new TextBlock
-                {
-                    Text = "Количество",
-                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
-                });
-                quantity.Children.Add(minusButton);
-                quantity.Children.Add(amountText);
-                quantity.Children.Add(plusButton);
-
-                var removeButton = ActionButton("Удалить", () =>
-                {
-                    _draftMonsters.Remove(member);
-                    RefreshMonsterList();
-                    UpdateDifficulty();
-                });
-
-                var row = new Grid
-                {
-                    ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"),
-                    ColumnSpacing = 12,
-                    Margin = new Thickness(8, 4)
-                };
-
-                Grid.SetColumn(description, 0);
-                Grid.SetColumn(quantity, 1);
-                Grid.SetColumn(removeButton, 2);
-
-                row.Children.Add(description);
-                row.Children.Add(quantity);
-                row.Children.Add(removeButton);
+                var row = BuildDraftRow(description, member, _draftMonsters, RefreshMonsterList);
 
                 var cardContent = new StackPanel
                 {
@@ -497,28 +404,16 @@ public partial class MainWindow : Window
                 };
 
                 // Показываем изображение, выбранное для этого участника энкаунтера.
-                if (!string.IsNullOrWhiteSpace(member.ImagePath) &&
-                    File.Exists(member.ImagePath))
+                if (TryLoadBitmap(member.ImagePath) is { } portrait)
                 {
-                    try
+                    cardContent.Children.Add(new Image
                     {
-                        cardContent.Children.Add(new Avalonia.Controls.Image
-                        {
-                            Source = new Bitmap(member.ImagePath),
-                            Width = 140,
-                            Height = 110,
-                            Stretch = Avalonia.Media.Stretch.Uniform,
-                            HorizontalAlignment =
-                                Avalonia.Layout.HorizontalAlignment.Left
-                        });
-                    }
-                    catch (Exception ex) when (
-                        ex is IOException or
-                        UnauthorizedAccessException or
-                        ArgumentException)
-                    {
-                        // Если изображение недоступно, карточка всё равно отображается.
-                    }
+                        Source = portrait,
+                        Width = 140,
+                        Height = 110,
+                        Stretch = Stretch.Uniform,
+                        HorizontalAlignment = HorizontalAlignment.Left
+                    });
                 }
 
                 cardContent.Children.Add(row);
@@ -543,17 +438,7 @@ public partial class MainWindow : Window
         // Монстры выбираются из списка, как в бою: фильтры, сортировка и выбор изображения.
         monsterPickerHost.Children.Add(BuildMonsterPicker(_editorMonsterSort, (monster, imagePath) =>
         {
-            _draftMonsters.Add(new EncounterMember
-            {
-                MonsterId = monster.Id,
-                Name = monster.Name,
-                ChallengeRating = monster.ChallengeRating,
-                Count = 1,
-                HitPoints = monster.EffectiveHitPoints,
-                MaxHitPoints = monster.EffectiveHitPoints,
-                InitiativeBonus = monster.InitiativeBonus ?? MonsterRules.AbilityModifier(monster.Abilities.GetValueOrDefault("Ловкость", 10)),
-                ImagePath = imagePath
-            });
+            _draftMonsters.Add(EncounterMember.FromMonster(monster, imagePath));
             RefreshMonsterList();
             UpdateDifficulty();
         }));
@@ -578,21 +463,22 @@ public partial class MainWindow : Window
                 return;
             }
             var saved = encounter ?? new Encounter();
+            var before = (saved.Name, saved.Heroes, saved.Monsters);
             saved.Name = nameInput.Text.Trim();
             saved.Heroes = _draftHeroes.Select(CloneMember).ToList();
             saved.Monsters = _draftMonsters.Select(CloneMember).ToList();
-            if (encounter is null)
-                _encounters.Add(saved);
             try
             {
-                _store.Save("heroes.json", _heroes);
-                _store.Save("encounters.json", _encounters);
-                ShowEncounterCollection();
+                _store.Save<Encounter>("encounters.json", encounter is null ? [.. _encounters, saved] : _encounters, saved.Id);
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
             {
+                (saved.Name, saved.Heroes, saved.Monsters) = before;
                 ShowStatus($"Не удалось сохранить энкаунтер: {exception.Message}", isError: true);
+                return;
             }
+            if (encounter is null) _encounters.Add(saved);
+            ShowEncounterCollection();
         }, primary: true));
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };
         page.Children.Add(_status);

@@ -28,7 +28,10 @@ public partial class MainWindow : Window
         var wasCombatPage = _combatPageShown && ReferenceEquals(_combatPageEncounter, encounter);
 
         var startChanged = PrepareCombat(encounter);
-
+        var combat = encounter.ActiveCombat;
+        var captured = _library.CaptureParticipants(combat);
+        var needsSave = startChanged || captured || _store.HasPendingSnapshots;
+        var participants = Combatants(combat);
         StackPanel page;
         var reusedPage = wasCombatPage && _combatPagePanel is not null;
         if (reusedPage)
@@ -47,29 +50,26 @@ public partial class MainWindow : Window
         combatHeading.Children.RemoveAt(1);
         combatHeading.Children.Add(new TextBlock
         {
-            Text = $"Раунд {encounter.Round}  ·  ход {Math.Min(encounter.CurrentTurn + 1, Combatants(encounter).Count)}",
+            Text = $"Раунд {combat.Round}  ·  ход {Math.Min(combat.CurrentTurn + 1, participants.Count)}",
             FontSize = 24,
             FontWeight = FontWeight.Bold,
-            Foreground = Brush.Parse(_isLightTheme ? "#111111" : "#FFFFFF"),
+            Foreground = ThemeBrush("RoundBrush"),
             Margin = new Thickness(0, 2, 0, 0)
         });
         page.Children.Add(combatHeading);
-        var participants = Combatants(encounter);
         if (participants.Count == 0)
         {
             page.Children.Add(Card("В бою нет участников."));
+            page.Children.Add(ResetCombatButton(encounter));
             if (!reusedPage)
                 SetPage(page);
-            if (startChanged)
+            if (needsSave)
                 SaveCombat(encounter);
             return;
         }
-        if (encounter.CurrentTurn >= participants.Count)
-            encounter.CurrentTurn = 0;
-
         page.Children.Add(BuildCombatToolbar(encounter));
 
-        page.Children.Add(BuildCombatExperienceLabel(encounter));
+        page.Children.Add(BuildCombatExperienceLabel(combat));
         
         // Контейнер, в котором будут располагаться участники боя.
         var participantsPanel = new StackPanel
@@ -86,7 +86,7 @@ public partial class MainWindow : Window
         for (var index = 0; index < participants.Count; index++)
         {
             var member = participants[index];
-            var isCurrent = index == encounter.CurrentTurn;
+            var isCurrent = index == combat.CurrentTurn;
             var participantCard = BuildParticipantCard(encounter, member, isCurrent);
 
             // Запоминаем карточку участника, чей сейчас ход.
@@ -122,85 +122,36 @@ public partial class MainWindow : Window
             }, Avalonia.Threading.DispatcherPriority.Background);
         }
 
-        if (startChanged)
+        if (needsSave)
             SaveCombat(encounter);
 
     }
 
-    /// <summary>Подготавливает бой к запуску (разворачивает группы монстров, бросает инициативу). Возвращает true, если бой только что начат.</summary>
-    private bool PrepareCombat(Encounter encounter)
-    {
-        var startChanged = false;
-        if (!encounter.CombatStarted)
+    private Button NextTurnButton(Encounter encounter) =>
+        ActionButton("Следующий ход", () =>
         {
-            encounter.Heroes = encounter.Heroes.Select(CloneMember).ToList();
-            encounter.Monsters = encounter.Monsters
-                .SelectMany(member => Enumerable.Range(0, Math.Max(1, member.Count))
-                    .Select(_ =>
-                    {
-                        var instance = CloneMember(member);
-                        instance.Id = Guid.NewGuid();
-                        instance.Count = 1;
-                        return instance;
-                    }))
-                .ToList();
-
-            // Нумеруем все экземпляры одним общим списком.
-            var monsterCounters = new Dictionary<string, int>(
-                StringComparer.CurrentCultureIgnoreCase);
-
-            foreach (var monster in encounter.Monsters)
-            {
-                // Имя должно быть исходным, без номера экземпляра.
-                var baseName = monster.Name;
-
-                monsterCounters.TryGetValue(baseName, out var number);
-                number++;
-                monsterCounters[baseName] = number;
-
-                monster.Name = $"{baseName} {number}";
-            }
-            RollInitiative(encounter);
-            encounter.CombatStarted = true;
-            encounter.Round = 1;
-            encounter.CurrentTurn = 0;
-            startChanged = true;
-        }
-        else
-            SortTurns(encounter);
-        return startChanged;
-    }
+            AdvanceTurn(encounter.ActiveCombat);
+            SaveCombat(encounter);
+            ShowCombat(encounter, scrollToActive: true);
+        }, primary: true);
 
     /// <summary>Кнопки управления боем: бросок хитов, инициатива, следующий ход.</summary>
-    private StackPanel BuildCombatToolbar(Encounter encounter)
+    private WrapPanel BuildCombatToolbar(Encounter encounter)
     {
-        var combatButtons = new StackPanel
+        var combatButtons = new WrapPanel
         {
             Orientation = Orientation.Horizontal,
-            Spacing = 8
+            ItemSpacing = 8,
+            LineSpacing = 8
         };
 
         combatButtons.Children.Add(ActionButton("🎲 Бросить хиты всем", () =>
         {
-            foreach (var monsterMember in encounter.Monsters)
+            foreach (var monsterMember in encounter.ActiveCombat.Monsters)
             {
-                // Находим исходного монстра в коллекции
-                var monster = _monsters.FirstOrDefault(m => m.Id == monsterMember.MonsterId);
-
-                if (monster == null)
-                    continue;
-
-                var count = Math.Max(0, monster.HitDiceCount ?? 0);
-                var sides = ParseDieSides(monster.HitDie);
-                var modifier = monster.HitPointModifier ?? 0;
-
-                var rolled = Enumerable.Range(0, count)
-                    .Sum(_ => Random.Shared.Next(1, sides + 1)) + modifier;
-
-                var hp = Math.Max(1, rolled);
-
-                monsterMember.HitPoints = hp;
-                monsterMember.MaxHitPoints = hp;
+                var monster = monsterMember.Snapshot?.Monster;
+                if (monster is not null)
+                    CombatHealth.RollHitPoints(monsterMember, monster);
             }
 
             SaveCombat(encounter);
@@ -208,42 +159,68 @@ public partial class MainWindow : Window
         }));
 
         combatButtons.Children.Add(ActionButton("🎲 Перебросить инициативу", () => {
-            RollInitiative(encounter);
-            encounter.CurrentTurn = 0;
+            RollInitiative(encounter.ActiveCombat);
             SaveCombat(encounter);
             ShowCombat(encounter);
         }, primary: true));
 
-        combatButtons.Children.Add(ActionButton("Следующий ход", () =>
-        {
-            if (encounter.CurrentTurn + 1 >= Combatants(encounter).Count)
-            {
-                encounter.CurrentTurn = 0;
-                encounter.Round++;
-            }
-            else
-            {
-                encounter.CurrentTurn++;
-            }
-
-            SaveCombat(encounter);
-            ShowCombat(encounter, scrollToActive: true);
-        }, primary: true));
-
+        combatButtons.Children.Add(NextTurnButton(encounter));
+        combatButtons.Children.Add(ResetCombatButton(encounter));
         return combatButtons;
     }
 
-    /// <summary>Подпись с опытом за энкаунтер.</summary>
-    private TextBlock BuildCombatExperienceLabel(Encounter encounter)
+    private Button ResetCombatButton(Encounter encounter) => ActionButton("Сбросить бой", async () =>
     {
-        var combatXp = MonsterRules.MonsterExperience(encounter.Monsters);
-        var combatPartySize = MonsterRules.PartySize(encounter.Heroes);
+        var dialog = new Window
+        {
+            Title = "Сброс боя",
+            Width = 460,
+            SizeToContent = SizeToContent.Height,
+            CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
+        };
+        var body = new StackPanel { Margin = new Thickness(20), Spacing = 16 };
+        body.Children.Add(new TextBlock
+        {
+            Text = $"Сбросить бой «{encounter.Name}»?\n\nТекущий раунд, хиты, инициатива и изменения состава в бою будут потеряны. Останется последний сохранённый состав из редактора.",
+            TextWrapping = TextWrapping.Wrap
+        });
+        var error = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap };
+        body.Children.Add(error);
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Spacing = 10 };
+        var cancel = new Button { Content = "Отмена", IsCancel = true };
+        var reset = new Button { Content = "Сбросить бой", Foreground = Brushes.White, Background = Brushes.Firebrick };
+        cancel.Click += (_, _) => dialog.Close(false);
+        reset.Click += (_, _) =>
+        {
+            try { _library.ResetCombat(encounter); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+            {
+                error.Text = $"Не удалось сохранить сброс. Состояние боя восстановлено в памяти. {ex.Message}";
+                error.IsVisible = true;
+                return;
+            }
+            dialog.Close(true);
+        };
+        buttons.Children.Add(cancel);
+        buttons.Children.Add(reset);
+        body.Children.Add(buttons);
+        dialog.Content = body;
+        if (await dialog.ShowDialog<bool>(this))
+            ShowEncounterCollection();
+    });
+
+    /// <summary>Подпись с опытом за энкаунтер.</summary>
+    private TextBlock BuildCombatExperienceLabel(CombatState combat)
+    {
+        var combatXp = MonsterRules.MonsterExperience(combat.Monsters);
+        var combatPartySize = MonsterRules.PartySize(combat.Heroes);
         return new TextBlock
         {
             Text = $"Опыт за энкаунтер: {FormatXp(combatXp)} · по {FormatXp(MonsterRules.ExperiencePerHero(combatXp, combatPartySize))} на героя",
             FontSize = 14,
             FontWeight = FontWeight.SemiBold,
-            Foreground = Brush.Parse(_isLightTheme ? "#676B74" : "#C69A53")
+            Foreground = ThemeBrush("SummaryBrush")
         };
     }
 
@@ -251,7 +228,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            _store.Save("encounters.json", _encounters);
+            _store.Save("encounters.json", _encounters, encounter.Id);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {

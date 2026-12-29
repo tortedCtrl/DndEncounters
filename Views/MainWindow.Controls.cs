@@ -30,7 +30,7 @@ public partial class MainWindow : Window
         {
             Text = subtitle,
             FontSize = 14,
-            Foreground = Brush.Parse(_isLightTheme ? "#676B74" : "#9299A6"),
+            Foreground = MutedBrushValue,
             TextWrapping = TextWrapping.Wrap
         });
         return block;
@@ -45,7 +45,7 @@ public partial class MainWindow : Window
             {
                 Text = subtitle,
                 FontSize = 13,
-                Foreground = Brush.Parse(_isLightTheme ? "#676B74" : "#9299A6"),
+                Foreground = MutedBrushValue,
                 TextWrapping = TextWrapping.Wrap
             });
         var border = new Border
@@ -83,7 +83,7 @@ public partial class MainWindow : Window
             Text = text,
             FontSize = 12,
             FontWeight = FontWeight.SemiBold,
-            Foreground = Brush.Parse(_isLightTheme ? "#3D4149" : "#C7CAD1")
+            Foreground = ThemeBrush("LabelBrush")
         });
         if (required)
             label.Children.Add(new TextBlock
@@ -94,6 +94,17 @@ public partial class MainWindow : Window
                 Foreground = Brush.Parse("#E58C7A")
             });
         return label;
+    }
+
+    private static Grid FieldRow(string widths, params Control[] fields)
+    {
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions(widths), ColumnSpacing = 14 };
+        for (var i = 0; i < fields.Length; i++)
+        {
+            Grid.SetColumn(fields[i], i);
+            row.Children.Add(fields[i]);
+        }
+        return row;
     }
 
     private StackPanel Field(string title, Control input, bool required = false)
@@ -142,7 +153,9 @@ public partial class MainWindow : Window
         return combo;
     }
 
-    private IBrush MutedBrushValue => Brush.Parse(_isLightTheme ? "#676B74" : "#9299A6");
+    private IBrush MutedBrushValue => ThemeBrush("MutedBrush");
+
+    private TextBlock EditorNote() => new() { Foreground = MutedBrushValue, TextWrapping = TextWrapping.Wrap, LineHeight = 20 };
 
     private Border Section(string title, string subtitle)
     {
@@ -152,7 +165,7 @@ public partial class MainWindow : Window
         {
             Text = subtitle,
             FontSize = 12,
-            Foreground = Brush.Parse(_isLightTheme ? "#676B74" : "#8992A1"),
+            Foreground = ThemeBrush("SubtitleBrush"),
             TextWrapping = TextWrapping.Wrap
         });
         var border = new Border

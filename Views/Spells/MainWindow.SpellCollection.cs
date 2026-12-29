@@ -1,0 +1,129 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+
+namespace DndEncounters;
+
+public partial class MainWindow
+{
+    private void ShowSpellCollection(Guid? selected = null)
+    {
+        var page = NewPage();
+        page.Children.Add(Heading("Коллекция заклинаний", "Homebrew · Раскройте карточку, чтобы прочитать описание или внести изменения."));
+        AddCollection(page, SpellFields(_library.Spells), _spellSort,
+            (spell, refresh) => SpellCard(spell, spell.Id == selected, refresh),
+            () => _library.Spells.Count == 0
+                ? Card("Коллекция пока пуста", "Создайте своё первое заклинание.")
+                : Card("Заклинания не найдены", "Измените запрос или сбросьте фильтры."),
+            ActionButton("Создать заклинание", () => ShowSpellEditor(null), primary: true), spacing: 10);
+        SetPage(page);
+    }
+
+    private Control SpellCard(HomebrewSpell spell, bool expanded, Action refresh)
+    {
+        var (summary, details) = SpellContent(spell);
+        return HomebrewCard(summary, details, expanded, "заклинание",
+            () => ShowSpellEditor(spell), () => _library.DeleteSpell(spell), refresh);
+    }
+
+    private void ShowSpellDetails(LibrarySpell spell) => ShowSpellWindow(spell.Name,
+        new TextBlock { Text = spell.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
+
+    private void ShowSpellDetails(MonsterSpell selection)
+    {
+        var spell = _library.Spells.FirstOrDefault(s => s.Id == selection.Id);
+        var body = new StackPanel { Spacing = 16 };
+        if (spell != null)
+        {
+            var (summary, details) = SpellContent(spell);
+            body.Children.Add(summary);
+            if (spell.Name != selection.Name || spell.Level != selection.Level)
+                body.Children.Add(new TextBlock
+                {
+                    Text = $"При выборе сохранено «{selection.Name}» ({SpellLevel(selection.Level)}). " +
+                        "Показана текущая версия из библиотеки.", TextWrapping = TextWrapping.Wrap
+                });
+            body.Children.Add(details);
+        }
+        else
+        {
+            body.Children.Add(new TextBlock { Text = selection.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
+            body.Children.Add(new TextBlock
+            {
+                Text = $"{SpellLevel(selection.Level)}. В текущей библиотеке нет этой карточки. " +
+                    "При выборе сохранены только название и уровень заклинания.", TextWrapping = TextWrapping.Wrap
+            });
+        }
+        ShowSpellWindow(spell?.Name ?? selection.Name, body);
+    }
+
+    private async void ShowSpellWindow(string name, Control body, Window? owner = null, Action? closed = null)
+    {
+        var dialog = new Window
+        {
+            Title = name, Width = 600, SizeToContent = SizeToContent.Height,
+            MaxHeight = Bounds.Height * 0.85,
+            MinWidth = 320, MinHeight = 220, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Background = ThemeBrush("CardBrush"), Foreground = ThemeBrush("TextBrush"), FontFamily = FontFamily
+        };
+        body.Margin = new Thickness(22);
+        var close = ActionButton("Закрыть", () => dialog.Close());
+        close.IsCancel = true;
+        close.HorizontalAlignment = HorizontalAlignment.Right;
+        close.Margin = new Thickness(16);
+        Grid.SetRow(close, 1);
+        dialog.Content = new Grid
+        {
+            RowDefinitions = new RowDefinitions("*,Auto"),
+            Children = { new ScrollViewer { Content = body }, close }
+        };
+        dialog.Opened += (_, _) => close.Focus();
+        await dialog.ShowDialog(owner ?? this);
+        closed?.Invoke();
+    }
+
+    private (StackPanel Summary, StackPanel Details) SpellContent(HomebrewSpell spell)
+    {
+        var summary = new StackPanel { Spacing = 4 };
+        summary.Children.Add(new TextBlock
+        {
+            Text = spell.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap
+        });
+        var tags = new List<string> { SpellLevel(spell.Level), spell.School };
+        if (spell.Edition is int edition) tags.Add($"D&D {edition}");
+        if (spell.Ritual) tags.Add("Ритуал");
+        if (spell.Concentration) tags.Add("Концентрация");
+        summary.Children.Add(new TextBlock
+        {
+            Text = string.Join(" · ", tags), Foreground = ThemeBrush("SummaryBrush"), TextWrapping = TextWrapping.Wrap
+        });
+        var details = new StackPanel { Spacing = 10 };
+        void Add(string label, string? value)
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+                details.Children.Add(new TextBlock { Text = $"{label} · {value}", TextWrapping = TextWrapping.Wrap });
+        }
+        Add("Классы и подклассы", spell.Classes);
+        Add("Время накладывания", spell.CastingTime);
+        Add("Дистанция", spell.Range);
+        Add("Длительность", spell.Duration);
+        var components = new List<string>();
+        if (spell.Verbal) components.Add("В");
+        if (spell.Somatic) components.Add("С");
+        if (spell.Materials is { } materials)
+            components.Add($"М ({materials}{(spell.ConsumesMaterials ? ", расходуются" : "")})");
+        Add("Компоненты", components.Count == 0 ? "Нет" : string.Join(", ", components));
+        Add("Цель", spell.Target);
+        Add("Область действия", spell.Area);
+        Add("Атака или спасбросок", spell.AttackOrSave);
+        if (spell.Roll is { } roll) details.Children.Add(SpellRollButton(roll));
+        Add(spell.Roll == null ? "Урон или лечение" : "Пояснение", spell.DamageOrHealing);
+        details.Children.Add(CreateFormattedTextBlock(spell.DisplayDescription()));
+        foreach (var g in spell.Growth) Add("Усиление", g.Describe());
+        if (!string.IsNullOrWhiteSpace(spell.AtHigherLevels))
+            details.Children.Add(LabeledDescription("На более высоких уровнях", spell.AtHigherLevels));
+
+        return (summary, details);
+    }
+}

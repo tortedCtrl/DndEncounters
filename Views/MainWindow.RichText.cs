@@ -20,10 +20,9 @@ public partial class MainWindow : Window
     private Control CreateFormattingEditor(TextBox input)
     {
         var editor = new StackPanel { Spacing = 6 };
-        var toolbar = new StackPanel
+        var toolbar = new WrapPanel
         {
-            Orientation = Orientation.Horizontal,
-            Spacing = 5
+            ItemSpacing = 5, LineSpacing = 5
         };
 
         Button Tool(string caption, Action action)
@@ -55,6 +54,9 @@ public partial class MainWindow : Window
                 WrapTextSelection(input, $"{{size:{selectedSize}}}", "{/size}");
         }));
         toolbar.Children.Add(Tool("☷", () => PrefixSelectedLines(input, "- ")));
+        var table = Tool("Таблица", () => EditTable(input));
+        ToolTip.SetTip(table, "Вставить таблицу или изменить таблицу под курсором");
+        toolbar.Children.Add(table);
 
         input.KeyDown += (_, e) =>
         {
@@ -130,9 +132,34 @@ public partial class MainWindow : Window
         input.Focus();
     }
 
-    private static TextBlock CreateFormattedTextBlock(string text)
+    private Control LabeledDescription(string label, string value) =>
+        CreateFormattedTextBlock($"**{label}.**" + (value.StartsWith('|') ? "\n" : " ") + value);
+
+    private Control CreateFormattedTextBlock(string? text)
     {
-        var block = new TextBlock
+        text ??= "";
+        var tables = TextTable.Find(text).ToList();
+        if (tables.Count == 0) return FormattedLines(text);
+        var panel = new StackPanel { Spacing = 8 };
+        var start = 0;
+        foreach (var table in tables)
+        {
+            AddText(text[start..table.Start]);
+            panel.Children.Add(DisplayTable(table.Rows));
+            start = table.End;
+        }
+        AddText(text[start..]);
+        return panel;
+
+        void AddText(string part)
+        {
+            if (!string.IsNullOrWhiteSpace(part)) panel.Children.Add(FormattedLines(part.Trim('\r', '\n')));
+        }
+    }
+
+    private static TextBlock FormattedLines(string text, TextBlock? destination = null)
+    {
+        var block = destination ?? new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
             LineHeight = 21
@@ -306,30 +333,31 @@ public partial class MainWindow : Window
 
         foreach (var line in lines)
         {
-            if (block.Inlines.Count > 0)
+            if (block.Inlines.Count > 0 && destination == null)
                 block.Inlines.Add(new LineBreak());
 
+            bool lineStart = destination == null || block.Inlines.Count == 0;
             // Ведущие пробелы (отступы) сохраняем, а маркеры списка ищем после них.
             var indentLength = line.TakeWhile(ch => ch == ' ' || ch == '\t').Count();
             var leadingWhitespace = line[..indentLength].Replace("\t", "    ");
             var lineBody = line[indentLength..];
 
             // Автоматическое выделение характеристик статблока монстра.
-            var formattedLine = Regex.Replace(
+            var formattedLine = destination != null ? lineBody : Regex.Replace(
                 lineBody,
                 @"^(Класс доспеха|Хиты|Скорость|Спасброски|Навыки|Уязвимость к урону|Сопротивление урону|Иммунитет к урону|Иммунитет к состоянию|Чувства|Языки|Бонус мастерства|Инициатива|Среда обитания|Опасность|Характеристики|Сил|Лов|Тел|Инт|Мдр|Хар)(?=\s|:)",
                 "**$1**");
 
             // Автоматическое выделение числовых модификаторов.
-            formattedLine = Regex.Replace(
+            formattedLine = destination != null ? formattedLine : Regex.Replace(
                 formattedLine,
                 @"(?<![\w*])([+-]\d+)(?![\w*])",
                 "**$1**");
 
             // Преобразование маркеров списка в символ •.
             bool isListItem =
-                formattedLine.StartsWith("- ", StringComparison.Ordinal) ||
-                formattedLine.StartsWith("* ", StringComparison.Ordinal);
+                lineStart && (formattedLine.StartsWith("- ", StringComparison.Ordinal) ||
+                formattedLine.StartsWith("* ", StringComparison.Ordinal));
 
             if (leadingWhitespace.Length > 0)
                 block.Inlines.Add(new Run { Text = leadingWhitespace });

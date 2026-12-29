@@ -3,10 +3,19 @@ namespace DndEncounters;
 /// <summary>Копирование моделей (глубокие копии для редакторов и боя).</summary>
 public static class ModelCloner
 {
-    public static Monster CloneMonster(Monster monster) => new()
+    public static Monster CloneMonster(Monster monster)
     {
-        Id = Guid.NewGuid(),
-        Name = $"{monster.Name} (копия)",
+        var copy = CopyMonster(monster);
+        copy.Id = Guid.NewGuid();
+        copy.Name += " (копия)";
+        return copy;
+    }
+
+    public static Monster CopyMonster(Monster monster) => new()
+    {
+        AdditionalData = monster.AdditionalData is null ? null : new(monster.AdditionalData),
+        Id = monster.Id,
+        Name = monster.Name,
         Size = monster.Size,
         Type = monster.Type,
         Alignment = monster.Alignment,
@@ -32,6 +41,9 @@ public static class ModelCloner
         Languages = monster.Languages,
         Habitat = monster.Habitat,
         Traits = monster.Traits,
+        Spellcasting = monster.Spellcasting is { } caster
+            ? caster with { Slots = new(caster.Slots), Spells = [.. caster.Spells] }
+            : null,
         Actions = monster.Actions,
         BonusActions = monster.BonusActions,
         Reactions = monster.Reactions,
@@ -43,9 +55,15 @@ public static class ModelCloner
 
     public static EncounterMember CloneMember(EncounterMember member) => new()
     {
+        AdditionalData = member.AdditionalData is null ? null : new(member.AdditionalData),
         Id = member.Id,
         MonsterId = member.MonsterId,
         HeroId = member.HeroId,
+        Snapshot = member.Snapshot is { } snapshot ? snapshot with
+        {
+            Monster = snapshot.Monster is { } source ? CopyMonster(source) : null,
+            AdditionalData = snapshot.AdditionalData is null ? null : new(snapshot.AdditionalData)
+        } : null,
         Name = member.Name,
         ChallengeRating = member.ChallengeRating,
         Count = member.Count,
