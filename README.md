@@ -8,6 +8,13 @@
 
 Распакуйте архив целиком и запустите `DndEncounters.exe` в папке `win-x64`. Устанавливать .NET отдельно не нужно.
 
+## Скачать для macOS
+
+После успешной сборки на GitHub распакуйте ZIP и откройте `DndEncounters.app`. Сборки выпускаются без подписи разработчика Apple.
+
+- [Mac с чипом Apple M1 и новее](https://github.com/tortedCtrl/DndEncounters/releases/latest/download/DndEncounters-osx-arm64.zip)
+- [Mac с процессором Intel](https://github.com/tortedCtrl/DndEncounters/releases/latest/download/DndEncounters-osx-x64.zip)
+
 ## Возможности
 
 - Создавайте и редактируйте персонажей, выбирайте класс, подкласс, расу, предысторию и стартовое снаряжение. Повышайте уровень и ведите инвентарь.

@@ -1,0 +1,49 @@
+name: macOS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    strategy:
+      matrix:
+        rid: [osx-arm64, osx-x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - run: bash build.sh ${{ matrix.rid }}
+      - name: Package application
+        run: |
+          rid=${{ matrix.rid }}
+          app=DndEncounters.app
+          mkdir -p "$app/Contents"
+          mv "publish/$rid" "$app/Contents/MacOS"
+          cp macOS/Info.plist "$app/Contents/"
+          plutil -lint "$app/Contents/Info.plist"
+          test -x "$app/Contents/MacOS/DndEncounters"
+          test -f "$app/Contents/MacOS/Library/Classes/2014/barbarian.json"
+          ditto -c -k --keepParent "$app" "DndEncounters-$rid.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.rid }}
+          path: DndEncounters-*.zip
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "macos-${{ github.run_number }}" DndEncounters-*.zip \
+            --target "$GITHUB_SHA" --title "DndEncounters macOS ${{ github.run_number }}" --latest
