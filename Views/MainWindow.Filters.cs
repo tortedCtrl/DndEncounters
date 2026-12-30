@@ -5,7 +5,7 @@ using Avalonia.Media;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     private sealed class SortState { public int Index; public bool Reverse; }
 

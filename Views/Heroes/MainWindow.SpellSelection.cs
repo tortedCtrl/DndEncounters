@@ -82,7 +82,7 @@ public partial class MainWindow
                         (sp.Level == 0 ? c.Name == "Изобретатель" : !Prepares(c));
                     if (!rest && (!wasKnown || canReplace))
                         buttonsRow.Children.Add(ActionButton("×", () => { Forget(s,sp); Changed(); }));
-                    selected.Children.Add(FieldRow("70,*,Auto", new TextBlock { Text = sp.Level == 0 ? "Заговор" : $"{sp.Level} круг" }, SpellLink(sp), buttonsRow));
+                    selected.Children.Add(FieldRow("70,*,Auto", new TextBlock { VerticalAlignment = VerticalAlignment.Center, Text = sp.Level == 0 ? "Заговор" : $"{sp.Level} круг" }, SpellLink(sp), buttonsRow));
                 }
                 foreach (var (spell,add) in buttons)
                 {
@@ -106,8 +106,8 @@ public partial class MainWindow
                     add.IsEnabled = CanLearn(s,c,sp) && (!FreeList(c) || sp.Level == 0 || canPrepare && CanPrepare(s,c,stats));
                     buttons.RemoveAll(pair => pair.Spell.Id == sp.Id);
                     buttons.Add((sp,add));
-                    return FieldRow("65,2*,2*,Auto", new TextBlock { Text = sp.Level == 0 ? "Заговор" : $"{sp.Level} круг" },
-                        SpellLink(sp), new TextBlock { Text = sp.Classes, TextWrapping = TextWrapping.Wrap }, add);
+                    return FieldRow("65,2*,2*,Auto", new TextBlock { VerticalAlignment = VerticalAlignment.Center, Text = sp.Level == 0 ? "Заговор" : $"{sp.Level} круг" },
+                        SpellLink(sp), new TextBlock { VerticalAlignment = VerticalAlignment.Center, Text = sp.Classes, TextWrapping = TextWrapping.Wrap }, add);
                 }, () => Card("Нет подходящих заклинаний", "Для карточки укажите класс или подкласс и доступный круг."), maxListHeight: 610);
             }
             refresh.Add(Update);

@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     private Bitmap? TryLoadBitmap(string? path)
     {
@@ -42,13 +42,40 @@ public partial class MainWindow : Window
 
     private async Task<string?> PickImageFileAsync(string title, TopLevel? owner = null)
     {
-        var files = await (owner ?? this).StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        var files = await (owner?.StorageProvider ?? StorageProvider).OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = title,
             AllowMultiple = false,
             FileTypeFilter = [new FilePickerFileType("Изображения") { Patterns = ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp"] }]
         });
-        return files.FirstOrDefault()?.TryGetLocalPath();
+        if (files.FirstOrDefault() is not { } file) return null;
+        try { return await GetImagePathAsync(file); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            ShowStatus($"Не удалось открыть изображение. {ex.Message}", isError: true);
+            return null;
+        }
+    }
+
+    private async Task<string?> GetImagePathAsync(IStorageFile file)
+    {
+        if (file.TryGetLocalPath() is { } path && File.Exists(path)) return path;
+        // На телефоне поставщик может вернуть URI, доступный только через поток.
+        var extension = Path.GetExtension(file.Name).ToLowerInvariant();
+        if (extension is not (".png" or ".jpg" or ".jpeg" or ".webp" or ".bmp"))
+            throw new NotSupportedException("Формат изображения не поддерживается.");
+        var temp = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + extension);
+        try
+        {
+            await using var input = await file.OpenReadAsync();
+            await using (var output = File.Open(temp, FileMode.CreateNew, FileAccess.Write))
+                await input.CopyToAsync(output);
+            return _store.ImportImage(temp);
+        }
+        finally
+        {
+            File.Delete(temp);
+        }
     }
 
     private async Task<string?> PickImageAsync(string title, TopLevel? owner = null)
@@ -71,12 +98,12 @@ public partial class MainWindow : Window
     // Результат: null - отмена, "" - вернуть основное, иначе путь к изображению.
     private async Task<string?> ChooseMonsterImageAsync(Monster monster, string currentPath)
     {
-        var dialog = new Window
+        var dialog = new AppDialog()
         {
             Title = $"Изображение: {monster.Name}",
             Width = 760,
             Height = 700,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+
             Background = Background
         };
         var selected = currentPath;
@@ -115,7 +142,7 @@ public partial class MainWindow : Window
         var pickFile = new Button { Content = "Выбрать файл…", Classes = { "quiet" } };
         pickFile.Click += async (_, _) =>
         {
-            var picked = await PickImageAsync("Выберите изображение", dialog);
+            var picked = await PickImageAsync("Выберите изображение", TopLevel.GetTopLevel(dialog));
             if (picked is null) return;
             selected = picked;
             UpdateSelection();

@@ -13,10 +13,15 @@ namespace DndEncounters
 
         public override void OnFrameworkInitializationCompleted()
         {
+#if MOBILE
+            if (ApplicationLifetime is ISingleViewApplicationLifetime mobile)
+                mobile.MainView = new MainWindow();
+#else
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {
-                desktop.MainWindow = new MainWindow();
+                desktop.MainWindow = new MainWindow().CreateDesktopWindow();
             }
+#endif
 
             base.OnFrameworkInitializationCompleted();
         }

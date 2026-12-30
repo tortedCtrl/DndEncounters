@@ -31,7 +31,7 @@ public partial class MainWindow
     private Control SpellcastingView(SpellDescription casting)
     {
         var panel = new StackPanel { Spacing = 6 };
-        var intro = new TextBlock { TextWrapping = TextWrapping.Wrap, LineHeight = 21 };
+        var intro = new SelectableTextBlock { TextWrapping = TextWrapping.Wrap, LineHeight = 21 };
         intro.Inlines!.Add(new Run
         {
             Text = SpellDescription.Title, FontWeight = FontWeight.Bold, FontStyle = FontStyle.Italic

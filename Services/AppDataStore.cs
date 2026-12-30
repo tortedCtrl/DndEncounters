@@ -129,6 +129,9 @@ public sealed partial class AppDataStore
     internal AppDataStore(string settingsDirectory, string? dataDirectory = null)
     {
         _settingsDirectory = settingsDirectory;
+#if MOBILE
+        DataDirectory = settingsDirectory;
+#endif
         if (dataDirectory is not null)
         {
             DataDirectory = Path.GetFullPath(dataDirectory);

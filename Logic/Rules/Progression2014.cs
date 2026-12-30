@@ -37,7 +37,7 @@ internal static class Progression2014
             if (blocks[i].Heading > 0 && blocks[i].Heading < heading) break;
             if (blocks[i].Heading != heading) continue;
             var description = string.Join("\n",blocks.Skip(i+1).TakeWhile(b => b.Heading == 0).Select(b => b.Text));
-            var required = Regex.Match(description,@"^Требовани[ея].*?(\d+)-й уровень",RegexOptions.IgnoreCase);
+            var required = Regex.Match(description,@"^Требовани[ея].*?(\d+)(?:-й)?\s+уровень",RegexOptions.IgnoreCase);
             if (required.Success && int.Parse(required.Groups[1].Value) > level) continue;
             yield return new(blocks[i].Text,description,count++ >= standard);
         }
@@ -140,6 +140,9 @@ internal static class Progression2014
         foreach (var group in Groups(c,s))
         {
             int before = prior == null ? 0 : Groups(prior,s).FirstOrDefault(g => g.Title == group.Title)?.Count ?? 0;
+            if (group.Title == "Инфузии изобретателя" && Enumerable.Range(0,group.Count)
+                .Select(i => s.Get(group.Key(c,i))).Any(name => name.Length > 0 && !group.Options.Any(o => o.Name == name)))
+                return "Замените инфузию, недоступную на текущем уровне изобретателя.";
             if (group.Count > before && group.Chosen(s,c).Count() < group.Count)
                 return $"{group.Title} · выберите {group.Count}.";
         }

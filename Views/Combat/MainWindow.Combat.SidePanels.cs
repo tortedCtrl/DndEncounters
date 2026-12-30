@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     /// <summary>Пересобирает содержимое боковых панелей боя («Герои» и «Монстры»).</summary>
     private void RebuildCombatSidePanels(Encounter encounter)

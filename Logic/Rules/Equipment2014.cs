@@ -146,6 +146,7 @@ internal static class Equipment2014
         if (need == "") return 0;
         bool Match(string token) => token == need || token == name ||
             token == "все доспехи" && need.EndsWith("доспех") ||
+            token == "особое оружие" && item.Category.StartsWith("Особое ") && item.Category.Contains("оружие") ||
             token == "все оружие" && need.EndsWith("оружие");
         bool tool = Tool(item);
         string choice = sheet.Get(TrainingKey(item));

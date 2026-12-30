@@ -15,8 +15,11 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow : UserControl
 {
+    private IStorageProvider StorageProvider => TopLevel.GetTopLevel(this)!.StorageProvider;
+    private double ScreenScale => TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+    internal Grid DialogHost => RootGrid;
     private Library _library = new AppDataStore().LoadLibrary();
     private AppDataStore _store => _library.Store;
     private List<Monster> _monsters => _library.Monsters;
@@ -27,12 +30,29 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        WindowState = WindowState.Maximized;
         _isLightTheme = _store.Theme.Equals("light", StringComparison.OrdinalIgnoreCase);
         ApplyTheme();
         ThemeButton.Click += (_, _) => ToggleTheme();
-        Closing += (_,e) => { if (BlockSheetExit()) e.Cancel = true; };
-        Closed += (_, _) => EndThemeTransition();
+        DetachedFromVisualTree += (_, _) => EndThemeTransition();
+#if MOBILE
+        Brand.IsVisible = false;
+        Header.Padding = new Thickness(6, 4);
+        MenuPanel.Margin = new Thickness(0, 4, 0, 0);
+        MenuPanel.ItemSpacing = 4;
+        MenuPanel.LineSpacing = 4;
+        NavigationPanel.Spacing = 2;
+        NavigationPanel.HorizontalAlignment = HorizontalAlignment.Left;
+        var navigation = (Grid)NavigationPanel.Parent!;
+        navigation.Children.Remove(NavigationPanel);
+        var scroll = new ScrollViewer
+        {
+            Content = NavigationPanel,
+            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
+        };
+        Grid.SetColumn(scroll, 1);
+        navigation.Children.Add(scroll);
+#endif
 
         // Запоминаем момент последнего ввода с клавиатуры: только в этот момент
         // поле ввода может прокручивать страницу вслед за кареткой.
@@ -60,12 +80,24 @@ public partial class MainWindow : Window
         BuildNavigation();
         ShowHome();
 
-        // Сохраняем положение прокрутки при сворачивании и разворачивании окна.
-        PropertyChanged += (_, e) =>
+    }
+
+#if !MOBILE
+    internal Window CreateDesktopWindow()
+    {
+        var window = new Window
         {
-            if (e.Property != WindowStateProperty)
+            Title = "D&D Encounters", Content = this,
+            Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://DndEncounters/icon.ico"))),
+            Width = 1280, Height = 900, MinWidth = 900, MinHeight = 650,
+            WindowState = WindowState.Maximized
+        };
+        window.Closing += (_, e) => { if (BlockSheetExit()) e.Cancel = true; };
+        window.PropertyChanged += (_, e) =>
+        {
+            if (e.Property != Window.WindowStateProperty)
                 return;
-            if (WindowState == WindowState.Minimized)
+            if (window.WindowState == WindowState.Minimized)
                 _wasMinimized = true;
             else if (_wasMinimized)
             {
@@ -73,5 +105,7 @@ public partial class MainWindow : Window
                 RestoreScrollPositions();
             }
         };
+        return window;
     }
+#endif
 }

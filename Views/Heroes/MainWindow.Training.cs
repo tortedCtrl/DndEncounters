@@ -123,7 +123,9 @@ public partial class MainWindow
                 var panel = new WrapPanel { ItemSpacing = 16, LineSpacing = 5 };
                 var names = items.Where(e => Equipment2014.Tool(e) ? key == "Инструменты" :
                     e.Category.Contains("оружие") ? key == "Оружие" : key == "Доспехи")
-                    .SelectMany(e => new[] { Equipment2014.Requirement(e), e.Name }).Concat(values).Distinct().Order();
+                    .Select(e => e.Category.StartsWith("Особое ") && key == "Оружие"
+                        ? "Особое оружие" : Equipment2014.Requirement(e))
+                    .Concat(values).Distinct().Order();
                 foreach (var name in names)
                 {
                     var check = new CheckBox { Content = name, IsChecked = values.Contains(name) };

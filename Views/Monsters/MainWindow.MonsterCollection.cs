@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     private void ShowMonsterCollection()
     {
@@ -24,7 +24,9 @@ public partial class MainWindow : Window
 
         // Кнопки сверху (дубликаты кнопок внизу страницы).
         var topExportRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+#if !MOBILE
         topExportRow.Children.Add(ActionButton("Экспорт статблоков в PDF…", ShowMonsterPdfExport, primary: true));
+#endif
         topExportRow.Children.Add(ActionButton("Создать монстра", () => ShowMonsterEditor(null)));
         page.Children.Add(topExportRow);
 
@@ -32,7 +34,9 @@ public partial class MainWindow : Window
             () => Card("Монстры не найдены", _monsters.Count == 0 ? "Создайте первого монстра." : "Измените фильтры."));
 
         var exportRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+#if !MOBILE
         exportRow.Children.Add(ActionButton("Экспорт статблоков в PDF…", ShowMonsterPdfExport, primary: true));
+#endif
         exportRow.Children.Add(ActionButton("Создать монстра", () => ShowMonsterEditor(null)));
         page.Children.Add(exportRow);
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };
@@ -71,17 +75,17 @@ public partial class MainWindow : Window
         actionRow.Children.Add(ActionButton("Редактировать", () => ShowMonsterEditor(monster)));
         actionRow.Children.Add(ActionButton("🗑 Удалить монстра", async () =>
         {
-            var dialog = new Window
+            var dialog = new AppDialog()
             {
                 Title = "Удаление монстра",
                 Width = 420,
                 Height = 180,
-                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+
                 CanResize = false
             };
 
             var content = new StackPanel { Margin = new Thickness(20), Spacing = 16 };
-            content.Children.Add(new TextBlock
+            content.Children.Add(new SelectableTextBlock
             {
                 Text = $"Удалить монстра «{monster.Name}»?",
                 TextWrapping = TextWrapping.Wrap,

@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     private Control CreateFormattingEditor(TextBox input)
     {
@@ -159,7 +159,7 @@ public partial class MainWindow : Window
 
     private static TextBlock FormattedLines(string text, TextBlock? destination = null)
     {
-        var block = destination ?? new TextBlock
+        var block = destination ?? new SelectableTextBlock
         {
             TextWrapping = TextWrapping.Wrap,
             LineHeight = 21

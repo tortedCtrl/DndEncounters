@@ -61,7 +61,7 @@ public partial class MainWindow
         void Add(string label, string? value)
         {
             if (!string.IsNullOrWhiteSpace(value))
-                details.Children.Add(new TextBlock { Text = $"{label} · {value}", TextWrapping = TextWrapping.Wrap });
+                details.Children.Add(new SelectableTextBlock { Text = $"{label} · {value}", TextWrapping = TextWrapping.Wrap });
         }
         Add("Базовый предмет", item.BaseItem);
         Add("Вес", item.Weight);
@@ -81,7 +81,7 @@ public partial class MainWindow
         if (item.Roll is { } roll) details.Children.Add(SpellRollButton(roll));
         if (item.Spells.Count > 0)
         {
-            details.Children.Add(new TextBlock { Text = "Заклинания за заряды", FontWeight = FontWeight.SemiBold });
+            details.Children.Add(new SelectableTextBlock { Text = "Заклинания за заряды", FontWeight = FontWeight.SemiBold });
             foreach (var entry in item.Spells)
                 details.Children.Add(SpellLink(entry.Spell, $" · {SpellLevel(entry.Spell.Level)} · расход {entry.Cost}"));
         }

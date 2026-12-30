@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     /// <summary>Карточка участника боя: изображение, хиты, инициатива, урон, лечение, концентрация.</summary>
     private Border BuildParticipantCard(Encounter encounter, EncounterMember member, bool isCurrent)

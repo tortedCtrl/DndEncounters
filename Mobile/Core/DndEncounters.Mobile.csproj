@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <DefineConstants>$(DefineConstants);MOBILE</DefineConstants>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../GlobalUsings.cs;../../App.axaml.cs;../../MainWindow.axaml.cs;../../Logic/**/*.cs;../../Models/**/*.cs;../../Services/**/*.cs;../../Views/**/*.cs"
+             Exclude="../../Services/MonsterPdfExporter.cs;../../Views/Monsters/MainWindow.MonsterPdfExport.cs" />
+    <AvaloniaXaml Include="../../App.axaml;../../MainWindow.axaml" Link="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../Library/Classes/2014/*.json" LogicalName="Classes2014.%(Filename).json" />
+    <EmbeddedResource Include="../../Library/Equipment2014.json" LogicalName="Equipment2014.json" />
+    <EmbeddedResource Include="../../Library/Markdown2014.json" LogicalName="Markdown2014.json" />
+    <EmbeddedResource Include="../../Library/Origins/Layout2014.json" LogicalName="OriginLayout2014.json" />
+    <EmbeddedResource Include="../../Library/Origins/2014.json" LogicalName="Origins2014.json" />
+    <EmbeddedResource Include="../../Library/Spells/2014.json" LogicalName="Spells2014.json" />
+    <PackageReference Include="Avalonia" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.9" />
+  </ItemGroup>
+</Project>

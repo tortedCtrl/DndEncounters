@@ -109,7 +109,8 @@ internal static class SpellScaling
         }
         return result with
         {
-            Roll = roll,
+            Roll = roll?.Kind == SpellRollKind.Damage && s.Active.Any(p=>p.Name==WildMagic2014.MaxDamage)
+                ? roll with { Maximum=true } : roll,
             Effects = result.Effects.Select(e => e.Parameter == SelfParameter.Healing && e.Amount is {} a ? e with { Amount = Heal(a,true) } : e).ToList()
         };
     }
@@ -138,6 +139,8 @@ internal static class SpellScaling
         if (options.Effects)
         {
             var stats = new HeroStats(s);
+            if (result.Roll is { Kind:SpellRollKind.Damage, Maximum:true })
+                s.Active.RemoveAll(p=>p.Name==WildMagic2014.MaxDamage);
             ClassAbilities2014.Abjure(s,stats,spell.School,rank);
             var applied = stats.Activate(spell.Id, spell.Name, spell.Concentration, result.Effects);
             // Если бросок карточки дублирует эффект, показываем уже выпавшее значение.

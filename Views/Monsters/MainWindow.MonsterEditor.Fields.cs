@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     private TextBox AddTextField(Grid grid, string label, string watermark, string key, bool required,
         int column, int row, string? value = null, bool multiline = false, int columnSpan = 1)

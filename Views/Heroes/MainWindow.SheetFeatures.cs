@@ -35,7 +35,7 @@ public partial class MainWindow
                 view.Rest(full,panel);
             }
             Select(false);
-            w.ShowSpellWindow("Отдых",panel);
+            w.ShowSpellWindow("Отдых",panel, modal: true);
         }
 
         private void Rest(bool full,StackPanel panel)
@@ -115,7 +115,7 @@ public partial class MainWindow
                 }
                 stats.Sync(hero);
                 if (!w.SaveSheet(hero)) { w.ShowSheet(w._heroes.Single(h => h.Id == hero.Id)); Notice("Отдых не сохранён."); return; }
-                (TopLevel.GetTopLevel(panel) as Window)?.Close();
+                CloseDialog(panel);
                 w.ShowSheet(hero,tab);
                 var report = HeroRules2014.RestChanges(before.Sheet!, S).Concat(rolls).ToList();
                 Info("Отдых завершён", report.Count == 0 ? "Изменений нет. Запасы уже полны." : string.Join("\n",report));
@@ -146,13 +146,48 @@ public partial class MainWindow
             if (ClassAbilities2014.Level(S,"Плут") >= 14) lines.Add("Слепое чутьё · 10 фт. при наличии слуха");
             foreach (var key in stats.Effects.Where(e => e.Parameter == Custom).Select(e => e.Choice).Distinct())
                 lines.Add($"{key} · {stats.Value(Custom, 0, key)}");
-            body.Children.Add(Box("Чувства и владения", Text(string.Join("\n", lines))));
-            if (stats.Effects.Count > 0) body.Children.Add(Box("Эффекты", Text(SelfEffects.Describe(stats.Effects, "Действуют сейчас"))));
+            body.Children.Add(Box("Чувства и владения", SheetDescription(string.Join("\n", lines))));
+            if (stats.Effects.Count > 0) body.Children.Add(Box("Эффекты", SheetDescription(SelfEffects.Describe(stats.Effects, "Действуют сейчас"))));
         }
 
         private Control SheetDescription(string text) => TextTable.Find(text).Any()
             ? new Border { Background = w.ThemeBrush("CardBrush"), Child = w.CreateFormattedTextBlock(text) }
-            : Text(text);
+            : new SelectableTextBlock
+            {
+                Text = text, Foreground = Ink, FontFamily = new Avalonia.Media.FontFamily("Georgia"),
+                FontSize = 14, TextWrapping = Avalonia.Media.TextWrapping.Wrap, LineHeight = 19.04
+            };
+
+        private void OpenClass(HeroClass c)
+        {
+            const string backLabel = "← К умениям";
+            var refresh = w._refreshSheet;
+            var status = w._status;
+            var scroll = (ScrollViewer)page.Tag!;
+            var offset = scroll.Offset;
+            w.ContentHost.Content = null;
+            var tabs = w.ArticleTabs(page,"IV   Умения",out var open);
+            w.ContentHost.Content = tabs;
+            open(c,c.Name,back =>
+            {
+                if (c.Article is {} article) return w.ClassArticlePage(article,back,backLabel);
+                var detail = w.NewPage();
+                detail.Children.Add(w.ActionButton(backLabel,back));
+                detail.Children.Add(w.Heading(c.Name,"Homebrew · D&D 2014"));
+                w.ClassDetails(detail,c.Custom!,true);
+                return detail;
+            });
+            tabs.SelectionChanged += (_,e) =>
+            {
+                if (e.Source != tabs || tabs.SelectedIndex != 0) return;
+                ((TabItem)tabs.Items[0]!).Content = null;
+                w._refreshSheet = refresh;
+                w._status = status;
+                w.SetPage(page);
+                scroll.UpdateLayout();
+                scroll.Offset = offset;
+            };
+        }
 
         private void Features()
         {
@@ -198,6 +233,7 @@ public partial class MainWindow
             }
             foreach (var c in S.Classes)
             {
+                body.Children.Add(Button($"Класс · {c.Name} ↗", () => OpenClass(c)));
                 var panel = Stack();
                 foreach (var group in Progression2014.Groups(c,S))
                     foreach (var option in group.Chosen(S,c))
@@ -217,9 +253,9 @@ public partial class MainWindow
 
         private void History()
         {
-            body.Children.Add(Box("Портрет", Text(string.Join("   ·   ", new[] { "Вера", "Образ жизни", "Возраст",
+            body.Children.Add(Box("Портрет", SheetDescription(string.Join("   ·   ", new[] { "Вера", "Образ жизни", "Возраст",
                 "Рост", "Вес", "Глаза", "Кожа", "Волосы", "Пол", "Фракция", "Титул" }.Select(k => $"{k}  {S.Get(k)}")))));
-            foreach (var key in Biography) body.Children.Add(Box(key, Text(S.Get(key))));
+            foreach (var key in Biography) body.Children.Add(Box(key, SheetDescription(S.Get(key))));
             body.Children.Add(Button("Изменить личность", () => EditHere(9)));
         }
     }

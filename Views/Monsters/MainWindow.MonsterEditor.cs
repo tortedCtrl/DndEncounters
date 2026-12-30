@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     internal static CollectionFields<Monster> MonsterFields(IEnumerable<Monster> monsters)
     {
@@ -317,7 +317,7 @@ public partial class MainWindow : Window
                 });
                 foreach (var file in files)
                 {
-                    var localPath = file.TryGetLocalPath();
+                    var localPath = await GetImagePathAsync(file);
                     if (localPath is not null)
                         _pendingImages.Add(_store.ImportImage(localPath));
                 }

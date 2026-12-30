@@ -25,13 +25,14 @@ public partial class MainWindow
 
     private void StartThemeTransition()
     {
+        if (TopLevel.GetTopLevel(this) is not { } topLevel) return;
         var size = RootGrid.Bounds.Size;
         if (size.Width <= 0 || size.Height <= 0 ||
             ThemeButton.TranslatePoint(new Rect(ThemeButton.Bounds.Size).Center, RootGrid) is not { } center)
             return;
 
         // Снимок прежней темы закрывает страницу. Растущий круг открывает обновлённые элементы.
-        var scale = RenderScaling;
+        var scale = ScreenScale;
         RenderTargetBitmap? snapshot = null;
         try
         {
@@ -53,14 +54,14 @@ public partial class MainWindow
         var dy = Math.Max(center.Y, size.Height - center.Y);
         var maxRadius = Math.Sqrt(dx * dx + dy * dy);
         TimeSpan? start = null;
-        RequestAnimationFrame(Advance);
+        topLevel.RequestAnimationFrame(Advance);
 
         void Advance(TimeSpan now)
         {
             if (ThemeSnapshot.Background != brush) return;
             start ??= now;
             var progress = (now - start.Value).TotalMilliseconds / 500;
-            if (progress >= 1 || RootGrid.Bounds.Size != size || RenderScaling != scale)
+            if (progress >= 1 || RootGrid.Bounds.Size != size || ScreenScale != scale)
             {
                 EndThemeTransition();
                 return;
@@ -69,7 +70,7 @@ public partial class MainWindow
             var radius = maxRadius * progress * (2 - progress);
             var circle = new EllipseGeometry(new Rect(center.X - radius, center.Y - radius, 2 * radius, 2 * radius));
             ThemeSnapshot.Clip = new CombinedGeometry(GeometryCombineMode.Exclude, bounds, circle);
-            RequestAnimationFrame(Advance);
+            topLevel.RequestAnimationFrame(Advance);
         }
     }
 

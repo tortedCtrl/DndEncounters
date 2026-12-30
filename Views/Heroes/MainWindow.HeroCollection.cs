@@ -4,7 +4,7 @@ using Avalonia.Media;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     private void ShowHeroCollection()
     {
@@ -18,7 +18,7 @@ public partial class MainWindow : Window
             page.Children.Add(Heading("Черновики", "Можно продолжить с сохранённого шага."));
             AddCollection(page, HeroFields(_library.Drafts), new(), (draft, _) =>
                 CardWithContent(HeroRow(ActionButton($"{(string.IsNullOrWhiteSpace(draft.Name) ? "Без имени" : draft.Name)} · продолжить с шага {DraftStep(draft.Sheet) + 1}",
-                    () => ShowHeroEditor(draft)), ConfirmHeroAction("Удалить черновик", () =>
+                    () => ShowHeroEditor(draft)), Trash("Удалить черновик", () =>
                     {
                         if (WriteDraft(draft, true)) ShowHeroCollection();
                     }))), () => Card("Черновики не найдены"));
@@ -49,7 +49,7 @@ public partial class MainWindow : Window
             row.Children.Add(ActionButton("Открыть лист", () => ShowSheet(hero), true));
         else row.Children.Add(ActionButton("Дополнить до листа", () => ShowHeroEditor(hero)));
         if (hero.Sheet == null) row.Children.Add(ActionButton("Редактировать", () => ShowQuickHeroEditor(hero)));
-        row.Children.Add(ConfirmHeroAction("Удалить героя", () =>
+        row.Children.Add(Trash("Удалить героя", () =>
         {
             if (!TrySaveHeroes(_heroes.Where(item => item != hero).ToList(), hero.Id)) return;
             _heroes.Remove(hero);

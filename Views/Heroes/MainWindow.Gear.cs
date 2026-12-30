@@ -4,9 +4,11 @@ namespace DndEncounters;
 
 public partial class MainWindow
 {
-    private Button Trash(Action remove)
+    private Button Trash(Action remove) => Trash("Удалить предмет", remove);
+
+    private Button Trash(string label, Action remove)
     {
-        var b = ActionButton("Удалить предмет",() => {});
+        var b = ActionButton(label, () => {});
         b.Click += (_,_) =>
         {
             if (Equals(b.Content,"Удалить?")) remove();
@@ -28,7 +30,7 @@ public partial class MainWindow
             row.Children.Add(button);
             if (!compact && reason != null && !off && !equipped) row.Children.Add(EditorNoteText(reason));
         }
-        TextBlock EditorNoteText(string value) => new() { Text = value,TextWrapping = Avalonia.Media.TextWrapping.Wrap };
+        TextBlock EditorNoteText(string value) => new SelectableTextBlock() { Text = value,TextWrapping = Avalonia.Media.TextWrapping.Wrap };
         if (equipped)
         {
             string hand = Loadout2014.Both(s,g) ? "обе руки" : Loadout2014.Left(g) ? "левая рука" : g.Held ? "правая рука" : "надето";

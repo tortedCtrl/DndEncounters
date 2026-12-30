@@ -132,22 +132,20 @@ public partial class MainWindow
                 HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
                 HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
             };
-            var undo = ActionButton("Вернуть подкласс", () => panel.IsVisible = true);
-            undo.IsVisible = false;
-            undo.Click += (_, _) => undo.IsVisible = false;
-            body.Children.Add(ActionButton("Убрать подкласс", () =>
+            Func<HomebrewSubclass?> reader = null!;
+            body.Children.Add(Trash("Удалить подкласс", () =>
             {
-                panel.IsVisible = false;
-                undo.Content = $"Вернуть подкласс «{header.Text}»";
-                undo.IsVisible = true;
+                subclasses.Children.Remove(panel);
+                refresh.Remove(update);
+                readers.Remove(reader);
             }));
             subclasses.Children.Add(panel);
-            subclasses.Children.Add(undo);
-            readers.Add(() => panel.IsVisible ? new HomebrewSubclass
+            reader = () => new HomebrewSubclass
             {
                 Id = s.Id, Name = OriginText(subName), Source = OriginText(subSource), Description = OriginText(subDescription),
                 Magic = ReadMagic(subMagic), Levels = read(), AdditionalData = s.AdditionalData
-            } : null);
+            };
+            readers.Add(reader);
             if (open)
             {
                 Dispatcher.UIThread.Post(() =>

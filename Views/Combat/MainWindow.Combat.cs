@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     private bool _combatPageShown;
     private Encounter? _combatPageEncounter;
@@ -171,13 +171,13 @@ public partial class MainWindow : Window
 
     private Button ResetCombatButton(Encounter encounter) => ActionButton("Сбросить бой", async () =>
     {
-        var dialog = new Window
+        var dialog = new AppDialog()
         {
             Title = "Сброс боя",
             Width = 460,
-            SizeToContent = SizeToContent.Height,
+            Height = double.NaN,
             CanResize = false,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner
+
         };
         var body = new StackPanel { Margin = new Thickness(20), Spacing = 16 };
         body.Children.Add(new TextBlock

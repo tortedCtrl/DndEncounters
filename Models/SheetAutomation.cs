@@ -7,4 +7,9 @@ public sealed record SheetAutomation(
     bool SpellSlots = true,
     bool FeatUses = true,
     bool ItemCharges = true,
-    bool RiseAfterSaves = true);
+    bool RiseAfterSaves = true,
+    bool WildMagic = true,
+    bool RisingWildMagic = false,
+    bool ResetWildMagic = true,
+    Guid WildMagicEpoch = default,
+    bool RollConcentration = false);

@@ -15,13 +15,13 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     private ScrollViewer? _pageScroll;
     private Vector _pageScrollOffset;
     private ScrollViewer? _combatScroll;
     private Vector _combatScrollOffset;
-    private bool _wasMinimized;
+    private bool _wasMinimized = false;
     private long _lastTypingTick;
     private TextBlock? _status;
 
@@ -67,7 +67,7 @@ public partial class MainWindow : Window
     }
 
     private bool IsPureScroll(ScrollChangedEventArgs e) =>
-        WindowState != WindowState.Minimized && e.ViewportDelta.X == 0 && e.ViewportDelta.Y == 0;
+        !_wasMinimized && e.ViewportDelta.X == 0 && e.ViewportDelta.Y == 0;
 
     private StackPanel NewPage()
     {
@@ -85,13 +85,25 @@ public partial class MainWindow : Window
             MaxWidth = 1080,
             HorizontalAlignment = HorizontalAlignment.Center,
             Spacing = 20,
+#if MOBILE
+            Margin = new Thickness(10, 8, 10, 16)
+#else
             Margin = new Thickness(32, 28, 32, 40)
+#endif
         };
         var scroll = new ScrollViewer
         {
+#if MOBILE
+            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+#else
             HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
+#endif
             Content = page
         };
+#if MOBILE
+        void FitPage() => page.Width = Math.Max(0, scroll.Bounds.Width - page.Margin.Left - page.Margin.Right);
+        scroll.SizeChanged += (_, _) => FitPage();
+#endif
         DisableAutoScrollToFocus(scroll, page);
         _pageScroll = scroll;
         _pageScrollOffset = default;

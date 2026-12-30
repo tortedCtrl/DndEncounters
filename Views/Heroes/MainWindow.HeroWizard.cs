@@ -182,10 +182,10 @@ public partial class MainWindow
             stats = new(S);
             page.Children.Add(w.Heading($"{S.Step + 1} / {HeroSteps.Length}   ·   {HeroSteps[S.Step]}",
                 $"D&D 2014   /   {hero.Name}   ·   Уровень {S.Level}   ·   КД {stats.Armor}   ·   Хиты {stats.Maximum}   ·   Инициатива {FormatModifier(stats.InitiativeBonus)}"));
+            AddConstructors();
             Row(HeroSteps.Select((label, i) => Btn(label, () => Go(i), i == S.Step)).ToArray());
             w._status = w.EditorNote();
             page.Children.Add(w._status);
-            AddConstructors();
             Section(S.Step);
             var back = Btn("Назад", () => Go(S.Step - 1));
             back.IsEnabled = S.Step > 0;

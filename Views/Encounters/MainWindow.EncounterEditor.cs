@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     internal static CollectionFields<Encounter> EncounterFields(IEnumerable<Encounter> encounters) =>
         new(encounters, e => e.Name, "Поиск по названию", "По названию");

@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     private int _openMenu = -1;
     private bool _isLightTheme = true;
@@ -208,16 +208,17 @@ public partial class MainWindow : Window
 
     private async Task ShowSettingsAsync()
     {
-        var dialog = new Window
+        var dialog = new AppDialog()
         {
             Title = "Настройки", Width = 740, Height = Math.Min(800, Bounds.Height * .9),
-            WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = ThemeBrush("WindowBrush"),
+            Background = ThemeBrush("WindowBrush"),
             Foreground = ThemeBrush("TextBrush"), FontFamily = FontFamily
         };
         var page = new StackPanel { Spacing = 16, Margin = new Thickness(24) };
         dialog.Content = new ScrollViewer { Content = page };
-        var status = EditorNote();
         page.Children.Add(AutomationPanel());
+#if !MOBILE
+        var status = EditorNote();
         var pathText = new TextBlock { Text = _store.DataDirectory, TextWrapping = TextWrapping.Wrap };
         page.Children.Add(new TextBlock { Text = "Папка сохранения всех данных", FontWeight = FontWeight.SemiBold });
         page.Children.Add(pathText);
@@ -225,7 +226,7 @@ public partial class MainWindow : Window
         {
             try
             {
-                var folders = await dialog.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "Папка данных D&D Encounters", AllowMultiple = false });
+                var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "Папка данных D&D Encounters", AllowMultiple = false });
                 var path = folders.FirstOrDefault()?.TryGetLocalPath();
                 if (path is null || !dialog.IsVisible) return;
                 _library = _store.OpenFolder(path);
@@ -241,6 +242,7 @@ public partial class MainWindow : Window
         page.Children.Add(status);
         page.Children.Add(Card("Важно", "Откроется библиотека из выбранной папки. Если папка пустая, коллекции будут пустыми. Данные прежней библиотеки останутся в её папке."));
         page.Children.Add(Card("Перенос библиотеки", "Скопируйте всю папку данных вместе с подпапкой images. Если старые карточки или сцены ещё ссылаются на внешние изображения, сохраните их перед переносом."));
+#endif
         page.Children.Add(ActionButton("Закрыть", dialog.Close, true));
         await dialog.ShowDialog(this);
     }
@@ -249,7 +251,11 @@ public partial class MainWindow : Window
     {
         var page = NewPage();
         page.Children.Add(Heading("Ваши приключения", "Создавайте монстров и собирайте боевые сцены."));
+#if MOBILE
+        var buttons = new WrapPanel { ItemSpacing = 6, LineSpacing = 6 };
+#else
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
+#endif
         buttons.Children.Add(ActionButton("Создать монстра", ShowMonsterCreationChoice, primary: true));
         buttons.Children.Add(ActionButton("Создать энкаунтер", () => ShowEncounterEditor(null)));
         buttons.Children.Add(ActionButton("Коллекция монстров", () => ShowMonsterCollection()));

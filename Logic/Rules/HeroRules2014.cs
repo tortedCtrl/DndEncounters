@@ -6,10 +6,29 @@ internal static class HeroRules2014
     internal static readonly int[] Standard = [15, 14, 13, 12, 10, 8];
     private static readonly int[] Costs = [0, 1, 2, 3, 4, 5, 7, 9];
     internal static int Cost(int[] scores) => scores.Sum(n => n is >= 8 and <= 15 ? Costs[n - 8] : 100);
-    internal static int RollScore()
+    internal static int RollScore() => RollScore(out _);
+    private static int RollScore(out int[] dice)
     {
-        var dice = Enumerable.Range(0, 4).Select(_ => Random.Shared.Next(1, 7)).ToArray();
+        dice = Enumerable.Range(0, 4).Select(_ => Random.Shared.Next(1, 7)).ToArray();
         return dice.Sum() - dice.Min();
+    }
+
+    internal static void RollAbilities(CharacterSheet s)
+    {
+        s.ScoreDice = new int[6][];
+        for (int i=0;i<6;i++) s.Scores[i] = RollScore(out s.ScoreDice[i]);
+    }
+
+    internal static void SetBase(CharacterSheet s,int index,int value)
+    {
+        if (s.Method is ScoreMethod.Standard or ScoreMethod.Roll)
+        {
+            int other = Array.IndexOf(s.Scores,value);
+            if (other < 0) throw new ArgumentException("Выберите одно из доступных значений.");
+            s.Scores[other] = s.Scores[index];
+            if (s.ScoreDice is { Length:6 } dice) (dice[other],dice[index]) = (dice[index],dice[other]);
+        }
+        s.Scores[index] = value;
     }
 
     internal static bool Meets(HeroClass c, IReadOnlyDictionary<string, int> scores)

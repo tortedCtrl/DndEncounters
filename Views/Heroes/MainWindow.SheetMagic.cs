@@ -46,6 +46,8 @@ public partial class MainWindow
                     HeroRow(Metamagic2014.Phases.Where(p => p != phase).Select(p => Button(p+" · −1 ед.",
                         () => Commit(() => Metamagic2014.ChangePhase(S,p,Auto.FeatUses)))).ToArray())));
             }
+            if (Auto.WildMagic && ClassAbilities2014.Level(S,"Дикая магия") > 0)
+                body.Children.Add(Text($"Дикая магия · волна при к20 ≤ {WildMagic2014.Threshold(S,Auto)}",16,true));
             var sorcerer = SpellRules2014.Sorcerer(S);
             if (sorcerer >= 2)
             {
@@ -78,7 +80,7 @@ public partial class MainWindow
                 }
                 body.Children.Add(Box(pact ? "Магия договора" : "Ячейки заклинаний", panel));
             }
-            if (S.Get("Прочие заклинания и ритуалы").Length > 0) body.Children.Add(Box("Прочие заклинания", Text(S.Get("Прочие заклинания и ритуалы"))));
+            if (S.Get("Прочие заклинания и ритуалы").Length > 0) body.Children.Add(Box("Прочие заклинания", SheetDescription(S.Get("Прочие заклинания и ритуалы"))));
             var spells = SpellFields(S.Spells);
             spells.Flag("Подготовка", "Подготовлено", "Не подготовлено", x => SpellRules2014.Ready(S,x));
             w.AddCollection(body, spells, filters.Sort, (spell, _) => SpellBox(spell), () => Text("Нет выбранных заклинаний."), selection: filters);
@@ -222,7 +224,7 @@ public partial class MainWindow
             if (S.Background is {} origin)
                 foreach (var line in Equipment2014.BackgroundItems(origin))
                     if (!S.Gear.Any(g => g.OriginChoice == $"Снаряжение/{origin.Id}/{line}")) list.Children.Add(Text("• " + line));
-            if (S.Get("Прочее снаряжение").Length > 0) list.Children.Add(Text(S.Get("Прочее снаряжение")));
+            if (S.Get("Прочее снаряжение").Length > 0) list.Children.Add(SheetDescription(S.Get("Прочее снаряжение")));
             body.Children.Add(Box("Рюкзак",list));
         }
 
@@ -245,17 +247,12 @@ public partial class MainWindow
         {
             var item = g.Item;
             bool available = !item.RequiresAttunement || g.Attuned;
-            var panel = Stack(Text($"{item.Category} · {item.Weight} · {item.Price}  {item.Activation}  {item.AttunementCondition}"),
+            StackPanel Description() => Stack(SheetDescription($"{item.Category} · {item.Weight} · {item.Price}  {item.Activation}  {item.AttunementCondition}"),
                 SheetDescription(Equipment2014.Description(item)));
             var primary = Loadout2014.Large(g);
             bool compact = primary && g.Equipment != null;
-            var details = panel;
-            if (compact)
-            {
-                details.Children.Insert(0,Text(item.Name,20,true));
-                if (Loadout2014.Block(S,g) is {} reason) details.Children.Add(Text(reason));
-                panel = Stack();
-            }
+            var panel = compact ? Stack() : Description();
+            var properties = new List<string>();
             Control? arrows = null;
             if (primary)
             {
@@ -273,12 +270,15 @@ public partial class MainWindow
             }
             if (g.Equipment is { } e)
             {
-                details.Children.Add(Text($"{e.Properties}   {e.Range}   {e.Capacity}   {e.ArmorClass}"));
+                var propertyText = $"{e.Properties}   {e.Range}   {e.Capacity}   {e.ArmorClass}";
+                if (compact) properties.Add(propertyText);
+                else panel.Children.Add(SheetDescription(propertyText));
                 if (Equipment2014.Requirement(e) is { Length: > 0 } need)
                 {
                     int rank = Equipment2014.Rank(S, e);
                     string level = rank switch { 2 => "Компетентность", 1 => "Владение", _ => "Нет владения" };
-                    details.Children.Insert(0, Text($"{level} · {need}", 16, true));
+                    if (compact) properties.Add($"{level} · {need}");
+                    else panel.Children.Insert(0, Text($"{level} · {need}", 16, true));
                     if (rank == 0 && !compact)
                     {
                         panel.Children.Insert(1, Text($"Только хранение · × {g.Quantity}. Укажите владение в редакторе листа в разделе «Владения»."));
@@ -411,10 +411,11 @@ public partial class MainWindow
                 {
                     if (args.Source is Control source && source.GetSelfAndVisualAncestors().TakeWhile(x => x!=card)
                         .Any(x => x is Avalonia.Controls.Button or CheckBox or TextBox or ComboBox)) return;
-                    w.ShowSpellWindow(item.Name,details,closed: () =>
-                    {
-                        if (details.Parent is ScrollViewer host) host.Content = null;
-                    });
+                    var details = Description();
+                    details.Children.Insert(0,Text(item.Name,20,true));
+                    if (Loadout2014.Block(S,g) is {} reason) details.Children.Add(Text(reason));
+                    foreach (var line in properties) details.Children.Add(SheetDescription(line));
+                    w.ShowSpellWindow(item.Name,details);
                 };
             }
             return card;

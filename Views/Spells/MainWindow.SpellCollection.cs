@@ -28,7 +28,7 @@ public partial class MainWindow
     }
 
     private void ShowSpellDetails(LibrarySpell spell) => ShowSpellWindow(spell.Name,
-        new TextBlock { Text = spell.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
+        new SelectableTextBlock { Text = spell.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
 
     private void ShowSpellDetails(MonsterSpell selection)
     {
@@ -39,7 +39,7 @@ public partial class MainWindow
             var (summary, details) = SpellContent(spell);
             body.Children.Add(summary);
             if (spell.Name != selection.Name || spell.Level != selection.Level)
-                body.Children.Add(new TextBlock
+                body.Children.Add(new SelectableTextBlock
                 {
                     Text = $"При выборе сохранено «{selection.Name}» ({SpellLevel(selection.Level)}). " +
                         "Показана текущая версия из библиотеки.", TextWrapping = TextWrapping.Wrap
@@ -48,8 +48,8 @@ public partial class MainWindow
         }
         else
         {
-            body.Children.Add(new TextBlock { Text = selection.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
-            body.Children.Add(new TextBlock
+            body.Children.Add(new SelectableTextBlock { Text = selection.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
+            body.Children.Add(new SelectableTextBlock
             {
                 Text = $"{SpellLevel(selection.Level)}. В текущей библиотеке нет этой карточки. " +
                     "При выборе сохранены только название и уровень заклинания.", TextWrapping = TextWrapping.Wrap
@@ -58,13 +58,13 @@ public partial class MainWindow
         ShowSpellWindow(spell?.Name ?? selection.Name, body);
     }
 
-    private async void ShowSpellWindow(string name, Control body, Window? owner = null, Action? closed = null)
+    private async void ShowSpellWindow(string name, Control body, Window? owner = null, Action? closed = null, bool modal = false)
     {
-        var dialog = new Window
+        var dialog = new AppDialog()
         {
-            Title = name, Width = 600, SizeToContent = SizeToContent.Height,
+            Title = name, Width = 600, Height = double.NaN,
             MaxHeight = Bounds.Height * 0.85,
-            MinWidth = 320, MinHeight = 220, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            MinWidth = 320, MinHeight = 220,
             Background = ThemeBrush("CardBrush"), Foreground = ThemeBrush("TextBrush"), FontFamily = FontFamily
         };
         body.Margin = new Thickness(22);
@@ -79,14 +79,35 @@ public partial class MainWindow
             Children = { new ScrollViewer { Content = body }, close }
         };
         dialog.Opened += (_, _) => close.Focus();
-        await dialog.ShowDialog(owner ?? this);
+#if !MOBILE
+        if (!modal && owner == null && closed == null)
+        {
+            var main = (Window)TopLevel.GetTopLevel(this)!;
+            dialog.SizeToContent = SizeToContent.Height;
+            var previous = main.OwnedWindows.OfType<AppDialog>()
+                .LastOrDefault(card => card.WindowState != WindowState.Minimized);
+            dialog.Show(main);
+            if (previous != null && main.Screens.ScreenFromWindow(main) is { } screen)
+            {
+                var area = screen.WorkingArea;
+                var step = (int)Math.Round(36 * screen.Scaling);
+                var x = previous.Position.X + step;
+                var y = previous.Position.Y + step;
+                if (x < area.X || x + dialog.Bounds.Width * screen.Scaling > area.Right) x = area.X;
+                if (y < area.Y || y + dialog.Bounds.Height * screen.Scaling > area.Bottom) y = area.Y;
+                dialog.Position = new PixelPoint(x, y);
+            }
+            return;
+        }
+#endif
+        await dialog.ShowDialog(this, owner);
         closed?.Invoke();
     }
 
     private (StackPanel Summary, StackPanel Details) SpellContent(HomebrewSpell spell)
     {
         var summary = new StackPanel { Spacing = 4 };
-        summary.Children.Add(new TextBlock
+        summary.Children.Add(new SelectableTextBlock
         {
             Text = spell.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap
         });
@@ -94,7 +115,7 @@ public partial class MainWindow
         if (spell.Edition is int edition) tags.Add($"D&D {edition}");
         if (spell.Ritual) tags.Add("Ритуал");
         if (spell.Concentration) tags.Add("Концентрация");
-        summary.Children.Add(new TextBlock
+        summary.Children.Add(new SelectableTextBlock
         {
             Text = string.Join(" · ", tags), Foreground = ThemeBrush("SummaryBrush"), TextWrapping = TextWrapping.Wrap
         });
@@ -102,7 +123,7 @@ public partial class MainWindow
         void Add(string label, string? value)
         {
             if (!string.IsNullOrWhiteSpace(value))
-                details.Children.Add(new TextBlock { Text = $"{label} · {value}", TextWrapping = TextWrapping.Wrap });
+                details.Children.Add(new SelectableTextBlock { Text = $"{label} · {value}", TextWrapping = TextWrapping.Wrap });
         }
         Add("Классы и подклассы", spell.Classes);
         Add("Время накладывания", spell.CastingTime);

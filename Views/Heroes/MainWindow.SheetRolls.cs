@@ -9,8 +9,9 @@ public partial class MainWindow
     private sealed partial class SheetView
     {
         private void D20(string label,int bonus,int? target = null,bool advantage = false,bool concentration = false,
-            bool initiative = false,Loadout2014.Strike? attack = null,bool death = false)
+            bool initiative = false,Loadout2014.Strike? attack = null,bool death = false,int? automaticCheck = null)
         {
+            bool compare = automaticCheck.HasValue || Auto.CheckResults;
             bool saving = death || concentration || label.StartsWith("Спасбросок");
             var panel = Stack();
             var used = new HashSet<string>();
@@ -65,7 +66,7 @@ public partial class MainWindow
                 if (die < minimum) result.Inlines.Add(new Run($" (к20 → {minimum})"));
                 result.Inlines.Add(new Run($" = {Math.Max(minimum,die) + bonus}") { FontWeight = FontWeight.Bold });
                 bool passed = death && die == 20 || !(death && die == 1) && Math.Max(minimum,die) + bonus >= target;
-                if (target.HasValue && Auto.CheckResults) result.Inlines.Add(new Run($" · СЛ {target} · " + (passed ? "Успех" : "Провал")));
+                if (target.HasValue && compare) result.Inlines.Add(new Run($" · СЛ {target} · " + (passed ? "Успех" : "Провал")));
                 panel.Children.Add(result);
                 if (attack != null && damage is {} dmg)
                 {
@@ -123,7 +124,7 @@ public partial class MainWindow
                         }
                     }));
                 }
-                if (!death && !(concentration && Auto.CheckResults)) return;
+                if (!death && !(concentration && compare)) return;
                 void Resolve()
                 {
                     if (!Current()) return;
@@ -134,7 +135,7 @@ public partial class MainWindow
                     Commit(() =>
                     {
                         if (death) note = Life2014.Save(S,die,Auto.RiseAfterSaves,bonus);
-                        else if (passed) S.Checks.RemoveAt(0);
+                        else if (passed) S.Checks.RemoveAt(automaticCheck ?? 0);
                         else stats.EndConcentration();
                     });
                     if (death) panel.Children.Add(Text(note,16,true));

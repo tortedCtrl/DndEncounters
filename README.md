@@ -15,6 +15,18 @@
 - [Mac с чипом Apple M1 и новее](https://github.com/tortedCtrl/DndEncounters/releases/latest/download/DndEncounters-osx-arm64.zip)
 - [Mac с процессором Intel](https://github.com/tortedCtrl/DndEncounters/releases/latest/download/DndEncounters-osx-x64.zip)
 
+## Скачать для Android
+
+[Скачать DndEncounters 1.0.1 (APK, 72 МБ)](https://github.com/tortedCtrl/DndEncounters/raw/main/DndEncounters.apk)
+
+Перенесите APK на телефон и откройте его в приложении «Файлы». Это тестовая сборка для 64-битных устройств. Исправление вылета на Android 14 ещё требует проверки на телефоне.
+
+## Скачать для iOS
+
+Для iPhone и iPad пока нет подписанной сборки. На Mac с Apple Silicon можно скачать версию для симулятора Xcode после успешной сборки.
+
+[Сборки iOS в GitHub Actions](https://github.com/tortedCtrl/DndEncounters/actions/workflows/ios.yml) — откройте успешный запуск и скачайте архив `DndEncounters-iOS-Simulator` в разделе Artifacts. Для скачивания войдите в GitHub.
+
 ## Возможности
 
 - Создавайте и редактируйте персонажей, выбирайте класс, подкласс, расу, предысторию и стартовое снаряжение. Повышайте уровень и ведите инвентарь.

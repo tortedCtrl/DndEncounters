@@ -13,9 +13,15 @@ public partial class MainWindow
                 ? group : ClassActions2014.PoolName(name);
             var pool = HeroRules2014.Pools(S,stats).Find(p => p.Name == key);
             var panel = Stack(Text(name,21,true),Text($"{c.Name} · {c.Subclass}"),w.CreateFormattedTextBlock(feature.Text));
+            var revision = S.Revision;
             void Apply(Func<string> action)
             {
-                (TopLevel.GetTopLevel(panel) as Window)?.Close();
+                if (w._pageScroll?.Content != page || w._heroes.FirstOrDefault(h => h.Id == hero.Id)?.Sheet?.Revision != revision)
+                {
+                    panel.Children.Add(Text("Лист изменился или закрыт. Откройте умение заново."));
+                    return;
+                }
+                CloseDialog(panel);
                 string report = "";
                 Commit(() => report = action(),report: () => report);
             }

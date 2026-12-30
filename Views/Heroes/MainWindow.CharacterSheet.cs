@@ -66,9 +66,13 @@ public partial class MainWindow
             var old = w._heroes.Single(x => x.Id == hero.Id);
 
             int pending = S.Checks.Count;
+            int spent = S.UsedSlots.Sum() + S.UsedPact.Sum();
+            WildMagic2014.Check? wild = null;
             try
             {
                 change();
+                if (S.UsedSlots.Sum() + S.UsedPact.Sum() > spent)
+                    wild = WildMagic2014.Spend(S,Auto);
                 new HeroStats(S).Sync(hero);
                 var saved = hero.CopyForEditing();
                 string? error = recipient != null ? w.SaveHealing([saved,recipient]) :
@@ -83,6 +87,7 @@ public partial class MainWindow
             }
             catch (ArgumentException ex) { w.ShowSheet(old, tab); Notice(ex.Message); return; }
             Redraw(hero);
+            if (wild != null) ShowWildMagic(wild);
             if (Life2014.Dead(S) && !Life2014.Dead(old.Sheet!)) Death();
             if (S.Used.GetValueOrDefault(Life2014.Endurance) > old.Sheet!.Used.GetValueOrDefault(Life2014.Endurance))
                 Notice("Непоколебимая стойкость · у героя остался 1 хит.");
@@ -94,7 +99,14 @@ public partial class MainWindow
             if (message != null) Notice(message);
             if (S.Number(ClassAbilities2014.Ward) != old.Sheet!.Number(ClassAbilities2014.Ward))
                 Notice($"Магическая защита · {old.Sheet.Number(ClassAbilities2014.Ward)} → {S.Number(ClassAbilities2014.Ward)}");
-            if (S.Checks.Count > pending) Notice($"Концентрация · совершите спасбросок ТЕЛ, СЛ {S.Checks.Last()}.");
+            if (S.Checks.Count <= pending) return;
+            if (Auto.RollConcentration)
+            {
+                var current = new HeroStats(S);
+                D20("Концентрация · ТЕЛ", current.ConcentrationBonus, S.Checks[pending],
+                    current.ConcentrationAdvantage, concentration: true, automaticCheck: pending);
+            }
+            else Notice($"Концентрация · совершите спасбросок ТЕЛ, СЛ {S.Checks.Last()}.");
         }
 
         private SheetAutomation Auto => w._store.Automation;
@@ -255,7 +267,16 @@ public partial class MainWindow
             }
             var critical = new CheckBox { Content = "Критический удар", IsVisible = S.Current == 0 };
             var saves = Stack(Text($"Кости хитов   {string.Join("  ·  ", S.Classes.Select(c => $"{c.Level-c.Spent}/{c.Level}к{c.Die}"))}",14,true),
-                Text($"Успехи  {S.Successes}/3     Провалы  {S.Failures}/3"));
+                Text("Спасброски от смерти",14,true));
+            Control Counter(string label,int value,bool success)
+            {
+                void Adjust(int delta) => Commit(() => Life2014.AdjustSave(S,success,delta,Auto.RiseAfterSaves));
+                return FieldRow("*,Auto,Auto",Text($"{label}  {value}/3"),
+                    Button("−",()=>Adjust(-1),enabled:S.Current==0 && value>0),
+                    Button("+",()=>Adjust(1),enabled:Life2014.Dying(S)));
+            }
+            saves.Children.Add(Counter("Успехи",S.Successes,true));
+            saves.Children.Add(Counter("Провалы",S.Failures,false));
             if (ClassAbilities2014.WardLimit(S,stats) is > 0 and var maxWard)
                 saves.Children.Add(Text(S.Fields.ContainsKey(ClassAbilities2014.Ward) ?
                     $"Магическая защита · {S.Number(ClassAbilities2014.Ward)}/{maxWard}" :

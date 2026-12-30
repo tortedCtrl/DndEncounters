@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     private void SaveMonster(Monster? original, MonsterSpellcasting? spellcasting)
     {

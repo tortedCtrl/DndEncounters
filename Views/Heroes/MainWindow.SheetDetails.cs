@@ -94,10 +94,10 @@ public partial class MainWindow
                 }
                 panel.Children.Add(w.ActionButton("Применить", () =>
                 {
-                    (TopLevel.GetTopLevel(panel) as Window)?.Close();
+                    CloseDialog(panel);
                     Commit(() => S.Conditions = selected);
                 }, true));
-                w.ShowSpellWindow("Состояния", panel);
+                w.ShowSpellWindow("Состояния", panel, modal: true);
             }), Button(S.Concentrating ? "Завершить концентрацию" : "Концентрация", () => Commit(() =>
                 {
                     if (S.Concentrating) stats.EndConcentration(); else S.Concentrating = true;

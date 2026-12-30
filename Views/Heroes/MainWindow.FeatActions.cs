@@ -1,4 +1,4 @@
-﻿using Avalonia.Controls;
+using Avalonia.Controls;
 using Avalonia.Media;
 
 namespace DndEncounters;
@@ -19,6 +19,7 @@ public partial class MainWindow
             select.SelectedIndex = 0;
             var status = new TextBlock { TextWrapping = TextWrapping.Wrap };
             bool applied = false;
+            WildMagic2014.Check? wild = null;
             var use = new Button { Content = "Применить", Classes = { "primary" } };
             use.Click += (_, _) => Apply();
             void Update()
@@ -46,6 +47,7 @@ public partial class MainWindow
                 try
                 {
                     var outcome = action.Apply(feat, actor.Sheet!, recipient.Sheet!, Auto);
+                    var check = action.Slot > 0 && Auto.SpellSlots ? WildMagic2014.Spend(actor.Sheet!,Auto) : null;
                     bool saveActor = outcome.ActorChanged || recipient == actor && outcome.TargetChanged;
                     bool saveTarget = recipient != actor && outcome.TargetChanged;
                     if (saveTarget) new HeroStats(recipient.Sheet!).Sync(recipient);
@@ -66,6 +68,7 @@ public partial class MainWindow
                         use.IsEnabled = false;
                         return;
                     }
+                    wild = check;
                     applied = true;
                     controls.IsVisible = false;
                     result.Text = (action.Targeted ? $"Цель · {recipient.Name}\n" : "") + outcome.Report;
@@ -87,7 +90,9 @@ public partial class MainWindow
                 var current = w._heroes.FirstOrDefault(x => x.Id == hero.Id);
                 if (current == null || current.Sheet?.Revision == S.Revision) return;
                 var offset = w._pageScroll?.Offset ?? default;
-                w.ShowSheet(current, tab);
+                var view = new SheetView(w,current.CopyForEditing(),tab);
+                view.Render(false);
+                if (wild != null) view.ShowWildMagic(wild);
                 var scroll = w._pageScroll;
                 Dispatcher.UIThread.Post(() => { if (scroll != null) scroll.Offset = offset; }, DispatcherPriority.Loaded);
             });

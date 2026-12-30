@@ -109,13 +109,11 @@ public partial class MainWindow
         {
             var title = SelfEffects.Parameters[key].Title;
             var row = new StackPanel { Spacing = 8 };
-            var undo = ActionButton($"Вернуть эффект «{title}»", () => { row.IsVisible = true; Refresh(); });
-            undo.IsVisible = false;
-            undo.Click += (_, _) => undo.IsVisible = false;
-            var remove = ActionButton("Убрать эффект", () =>
+            Func<SelfEffect?> reader = null!;
+            var remove = Trash($"Удалить эффект «{title}»", () =>
             {
-                row.IsVisible = false;
-                undo.IsVisible = true;
+                rows.Children.Remove(row);
+                readers.Remove(reader);
                 Refresh();
             });
             row.Children.Add(FieldRow("*,Auto", new TextBlock
@@ -134,13 +132,13 @@ public partial class MainWindow
             }
             var rowId = Guid.NewGuid();
             var read = AddEffectInputs(row, key, saved, Refresh);
-            readers.Add(() => !row.IsVisible ? null : read() with
+            reader = () => read() with
             {
                 EditorRow = rowId,
                 When = when?.SelectedIndex >= 0 ? triggers[when.SelectedIndex] : null
-            });
+            };
+            readers.Add(reader);
             rows.Children.Add(row);
-            rows.Children.Add(undo);
             if (saved == null)
             {
                 Refresh();

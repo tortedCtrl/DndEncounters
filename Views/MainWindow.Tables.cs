@@ -22,7 +22,7 @@ public partial class MainWindow
             for (var col = 0; col < count; col++)
             {
                 var value = rows[r][col];
-                var text = widths == null ? FormattedLines(value) : new TextBlock { Text = value, TextWrapping = TextWrapping.Wrap };
+                var text = widths == null ? FormattedLines(value) : new SelectableTextBlock { Text = value, TextWrapping = TextWrapping.Wrap };
                 if (r == 0) text.FontWeight = FontWeight.SemiBold;
                 var cell = new Border
                 {
@@ -58,10 +58,10 @@ public partial class MainWindow
         var text = input.Text ?? "";
         var caret = input.CaretIndex;
         var original = TextTable.Find(text).FirstOrDefault(t => caret >= t.Start && caret <= t.End);
-        var dialog = new Window
+        var dialog = new AppDialog()
         {
             Title = original == null ? "Вставить таблицу" : "Изменить таблицу",
-            Width = 780, Height = 560, MinWidth = 480, MinHeight = 320, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Width = 780, Height = 560, MinWidth = 480, MinHeight = 320,
             Background = ThemeBrush("CardBrush"), Foreground = ThemeBrush("TextBrush"), FontFamily = FontFamily
         };
         var actions = new WrapPanel { ItemSpacing = 6, LineSpacing = 6 };

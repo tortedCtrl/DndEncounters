@@ -51,7 +51,7 @@ public partial class MainWindow
     private Control OriginCard(CharacterOrigin item, bool expanded, string entity, Action edit, Action remove, Action refresh)
     {
         var summary = new StackPanel { Spacing = 4 };
-        summary.Children.Add(new TextBlock { Text = item.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
+        summary.Children.Add(new SelectableTextBlock { Text = item.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
         var tags = new List<string>();
         var details = new StackPanel { Spacing = 10 };
         if (item.Roll is { } roll) details.Children.Add(SpellRollButton(roll));
@@ -60,7 +60,7 @@ public partial class MainWindow
         {
             if (string.IsNullOrWhiteSpace(text)) return;
             details.Children.Add(formatted ? LabeledDescription(label, text)
-                : new TextBlock { Text = $"{label} · {text}", TextWrapping = TextWrapping.Wrap });
+                : new SelectableTextBlock { Text = $"{label} · {text}", TextWrapping = TextWrapping.Wrap });
         }
         if (item is HomebrewBackground b)
         {
@@ -99,7 +99,7 @@ public partial class MainWindow
             Add("Изменение характеристик", f.AbilityIncrease);
         }
         if (tags.Count > 0)
-            summary.Children.Add(new TextBlock { Text = string.Join(" · ", tags), Foreground = ThemeBrush("SummaryBrush"), TextWrapping = TextWrapping.Wrap });
+            summary.Children.Add(new SelectableTextBlock { Text = string.Join(" · ", tags), Foreground = ThemeBrush("SummaryBrush"), TextWrapping = TextWrapping.Wrap });
         return HomebrewCard(summary, details, expanded, entity, edit, remove, refresh);
     }
 }

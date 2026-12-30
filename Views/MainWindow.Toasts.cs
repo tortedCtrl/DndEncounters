@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     // Всплывающая подсказка в правом нижнем углу: линия сокращается около 5 секунд,
     // при наведении курсора отсчёт останавливается, после окончания подсказка плавно исчезает.

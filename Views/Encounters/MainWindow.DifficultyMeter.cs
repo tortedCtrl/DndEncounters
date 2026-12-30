@@ -15,7 +15,7 @@ using Avalonia.Styling;
 
 namespace DndEncounters;
 
-public partial class MainWindow : Window
+public partial class MainWindow
 {
     // Подписи и число сегментов определяются действующими правилами.
     private Control CreateDifficultyMeter(out Action<List<EncounterMember>, List<EncounterMember>> update)

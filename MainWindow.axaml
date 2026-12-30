@@ -1,15 +1,9 @@
-<Window xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="DndEncounters.MainWindow"
-        Title="D&amp;D Encounters"
-        Icon="/icon.ico"
-        Width="1280"
-        Height="900"
-        MinWidth="900"
-        MinHeight="650"
         Background="#10131B"
         FontFamily="Inter">
-    <Window.Resources>
+    <UserControl.Resources>
         <SolidColorBrush x:Key="WindowBrush" Color="#10131B" />
         <SolidColorBrush x:Key="HeaderBrush" Color="#151923" />
         <SolidColorBrush x:Key="CardBrush" Color="#191E29" />
@@ -20,8 +14,8 @@
         <SolidColorBrush x:Key="InputTextBrush" Color="#F2F0EA" />
         <SolidColorBrush x:Key="BorderBrush" Color="#303746" />
         <SolidColorBrush x:Key="AccentBrush" Color="#C69A53" />
-    </Window.Resources>
-    <Window.Styles>
+    </UserControl.Resources>
+    <UserControl.Styles>
         <Style Selector="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
         </Style>
@@ -97,12 +91,12 @@
             <Setter Property="Background" Value="{DynamicResource CardBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         </Style>
-    </Window.Styles>
+    </UserControl.Styles>
     <Grid x:Name="RootGrid" RowDefinitions="Auto,*" Background="{DynamicResource WindowBrush}">
-        <Border Grid.Row="0" Background="{DynamicResource HeaderBrush}" BorderBrush="{DynamicResource BorderBrush}"
+        <Border x:Name="Header" Grid.Row="0" Background="{DynamicResource HeaderBrush}" BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="0,0,0,1" Padding="24,12">
             <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
-                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <StackPanel x:Name="Brand" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                     <Border Width="36" Height="36" CornerRadius="10" Background="#302719">
                         <TextBlock Text="✦" Foreground="#D5A95F" FontSize="21"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
@@ -184,4 +178,4 @@
                     Margin="0,0,28,24" Spacing="8" />
         <Border x:Name="ThemeSnapshot" Grid.RowSpan="2" IsVisible="False" IsHitTestVisible="False" />
     </Grid>
-</Window>
+</UserControl>

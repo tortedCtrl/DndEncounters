@@ -69,6 +69,7 @@ public sealed class CharacterSheet : SaveRecord
     public List<Gear> Gear { get; set; } = [];
     public List<HomebrewSpell> Spells { get; set; } = [];
     public HashSet<Guid> Prepared { get; set; } = [];
+    public int[][]? ScoreDice { get; set; }
     public ScoreMethod Method { get; set; }
     public int[] Scores { get; set; } = [10, 10, 10, 10, 10, 10];
     public int[] Increases { get; set; } = new int[6];

@@ -170,16 +170,14 @@ public partial class MainWindow
                     S.Fields.Remove("Подраса");
                 S.Race = x;
             }, x => x.DisplayDescription(), S.Race == null);
-            if (S.Race?.Subraces.Length is not > 0) Fields("Подраса");
+
             if (S.Race is { Source: not null } selected && selected.Sizes.Contains(','))
             {
                 var sizes = selected.Sizes.Split(',', StringSplitOptions.TrimEntries);
                 Row(w.Field("Размер", Choice(sizes, S.Get($"Размер/{selected.Id}") is { Length: > 0 } size ? size : sizes[0],
                     value => S.Fields[$"Размер/{selected.Id}"] = value)));
             }
-            if (S.Race?.Source == null || S.Get("Размер").Length > 0) Fields("Размер");
-            if (S.Race == null) Fields("Раса");
-            Fields("Языки", "Особенности происхождения");
+
             if (Training2014.RaceFeat(S)) Feats();
         }
 
@@ -201,7 +199,7 @@ public partial class MainWindow
                 Note("При смене предыстории заменится выданное ей снаряжение.");
             }
             Pick("Выбрать предысторию", BackgroundFields(Lib.Backgrounds.Concat(OriginCatalog.Books.Backgrounds.Where(x => !x.ReferenceOnly))), x => x.Label, SetBackground, x => x.DisplayDescription(), S.Background == null);
-            if (S.Background == null) Fields("Предыстория");
+
         }
 
         private void Abilities()
@@ -210,21 +208,36 @@ public partial class MainWindow
             page.Children.Add(Choice(methods, methods[(int)S.Method], value =>
             {
                 S.Method = (ScoreMethod)Array.IndexOf(methods, value);
+                S.ScoreDice = null;
+                if (S.Method == ScoreMethod.Roll) HeroRules2014.RollAbilities(S);
                 S.Scores = S.Method switch
                 {
                     ScoreMethod.Standard => [.. HeroRules2014.Standard],
                     ScoreMethod.Buy => Enumerable.Repeat(8, 6).ToArray(),
-                    ScoreMethod.Roll => Enumerable.Range(0, 6).Select(_ => HeroRules2014.RollScore()).ToArray(),
+
                     _ => S.Scores
                 };
             }));
             if (S.Method == ScoreMethod.Buy) Note($"Осталось очков · {27 - HeroRules2014.Cost(S.Scores)} из 27");
             if (S.Method == ScoreMethod.Roll) Row(Btn("Бросить заново", () =>
             {
-                S.Scores = Enumerable.Range(0, 6).Select(_ => HeroRules2014.RollScore()).ToArray();
+                HeroRules2014.RollAbilities(S);
                 Refresh();
             }));
-            Note("Распределите базовые значения. В столбце «Поправка» добавьте только бонусы, не заданные эффектами, в том числе повышения за уровни.");
+            Note("Распределите базовые значения. Добавляйте вручную только бонусы, которые ещё не учтены эффектами.");
+            const string widths = "72,*,*,*";
+            const int height = 46;
+            Border Cell(string value)
+            {
+                var cell = w.Card(value);
+                cell.Height = height;
+                cell.Padding = new Avalonia.Thickness(4);
+                cell.Child!.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
+                cell.Child.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center;
+                return cell;
+            }
+            TextBlock Header(string value) => new() { Text=value,TextAlignment=TextAlignment.Center,FontWeight=FontWeight.SemiBold };
+            page.Children.Add(FieldRow(widths,Header("Хар."),Header("База"),Header("Поправка"),Header("Итог")));
             foreach (var index in Enumerable.Range(0, 6))
             {
                 var name = MonsterRules.AbilityNames[index];
@@ -238,14 +251,19 @@ public partial class MainWindow
                 };
                 var select = Choice(options.Select(n => n.ToString()), score.ToString(), value =>
                 {
-                    int n = int.Parse(value);
-                    if (S.Method is ScoreMethod.Standard or ScoreMethod.Roll) S.Scores[Array.IndexOf(S.Scores, n)] = score;
-                    S.Scores[index] = n;
+                    HeroRules2014.SetBase(S,index,int.Parse(value));
                 });
                 var bonus = Choice(Enumerable.Range(-10, 31).Select(n => n.ToString()), S.Increases[index].ToString(),
                     value => S.Increases[index] = int.Parse(value));
-                page.Children.Add(FieldRow("2*,*,*,*", w.Card(Training2014.Short(name)), w.Field("База", select), w.Field("Поправка", bonus),
-                    w.Card($"{stats.Abilities[name]}  ({FormatModifier(stats.Mod(name))})")));
+                select.Height = bonus.Height = height;
+                page.Children.Add(FieldRow(widths,Cell(Training2014.Short(name)),select,bonus,
+                    Cell($"{stats.Abilities[name]}  ({FormatModifier(stats.Mod(name))})")));
+                if (S.Method == ScoreMethod.Roll && S.ScoreDice is { Length:6 } rolls && rolls[index] is { Length:4 } dice)
+                {
+                    int drop = Array.IndexOf(dice,dice.Min());
+                    var values = dice.Select((d,i)=>i==drop ? $"[{d}]" : d.ToString());
+                    Note($"4к6 · {string.Join("  ",values)}   →   {score}   ·   отброшено {dice[drop]}");
+                }
             }
         }
 

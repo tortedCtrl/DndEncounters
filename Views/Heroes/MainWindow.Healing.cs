@@ -55,7 +55,7 @@ public partial class MainWindow
                     if (Auto.FeatUses) copies[hero.Id] = actor;
                     else if (!selected.ContainsKey(hero.Id)) copies.Remove(hero.Id);
                     var failure = w.SaveHealing(copies.Values);
-                    (TopLevel.GetTopLevel(panel) as Window)?.Close();
+                    CloseDialog(panel);
                     Redraw(w._heroes.Single(h => h.Id == hero.Id));
                     Notice(failure ?? message);
                 }

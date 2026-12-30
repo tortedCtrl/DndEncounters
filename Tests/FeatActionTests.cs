@@ -8,7 +8,7 @@ public sealed partial class StorageTests
     public void AutomationPersistsAcrossThemeFolderAndRestart()
     {
         var store = Open();
-        var manual = new SheetAutomation(false, false, true, false, false, false);
+        var manual = new SheetAutomation(false, false, true, false, false, false, RollConcentration: true);
         store.Configure("dark", manual);
         store.Configure("light");
         var restored = new AppDataStore(Settings);

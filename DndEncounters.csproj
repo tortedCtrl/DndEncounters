@@ -9,7 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Tests/**/*.cs" />
+    <Compile Remove="Tests/**/*.cs;Mobile/**/*.cs" />
+    <AvaloniaXaml Remove="Mobile/**/*.axaml" />
     <None Update="Library/Classes/2014/*.json" CopyToOutputDirectory="PreserveNewest"
           CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
     <EmbeddedResource Include="Library/Classes/2014/*.json" LogicalName="Classes2014.%(Filename).json" />

@@ -38,7 +38,7 @@ public partial class MainWindow
         ContentHost.Content = tabs;
     }
 
-    private StackPanel ClassArticlePage(ClassArticle article, Action back)
+    private StackPanel ClassArticlePage(ClassArticle article, Action back, string backLabel = "← Все классы")
     {
         var profile = article.Profile;
         var page = NewPage();
@@ -51,7 +51,7 @@ public partial class MainWindow
                 (anchor.Length == 0 ? "" : "#" + anchor))
         };
         var links = new WrapPanel { ItemSpacing = 8, LineSpacing = 6 };
-        links.Children.Add(ActionButton("← Все классы", back));
+        links.Children.Add(ActionButton(backLabel, back));
         links.Children.Add(SourceLink("Открыть"));
         switch (profile.Name)
         {
@@ -170,13 +170,13 @@ public partial class MainWindow
         }
         page.Children.Add(Collapsible("Об источниках", CreateFormattedTextBlock(
             "D&D 2014 · dnd.su\n\n" + article.Attribution), false));
-        page.Children.Add(ActionButton("← Все классы", back));
+        page.Children.Add(ActionButton(backLabel, back));
         return page;
     }
 
     private TextBlock ClassParagraph(string value, bool markdown = false)
     {
-        var paragraph = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        var paragraph = new SelectableTextBlock { TextWrapping = TextWrapping.Wrap };
         var start = 0;
         foreach (Match match in Regex.Matches(value, @"⟦([0-9]+)\|([^⟧]+)⟧"))
         {

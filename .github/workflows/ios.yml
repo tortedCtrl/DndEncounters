@@ -1,0 +1,27 @@
+name: iOS Simulator
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet workload install ios
+      - run: dotnet build Mobile/iOS/DndEncounters.iOS.csproj -c Debug -r iossimulator-arm64
+      - name: Package simulator app
+        run: |
+          app=$(find Mobile/iOS/bin -name '*.app' -type d -print -quit)
+          test -n "$app"
+          ditto -c -k --keepParent "$app" DndEncounters-iOS-Simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DndEncounters-iOS-Simulator
+          path: DndEncounters-iOS-Simulator.zip
+          if-no-files-found: error

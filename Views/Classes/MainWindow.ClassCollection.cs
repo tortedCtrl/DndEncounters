@@ -55,25 +55,7 @@ public partial class MainWindow
         void Fill()
         {
             if (body.Children.Count > 0) return;
-            void Add(string label, string value)
-            {
-                if (!string.IsNullOrWhiteSpace(value)) body.Children.Add(LabeledDescription(label, value));
-            }
-            Add("Источник", item.Source);
-            body.Children.Add(CreateFormattedTextBlock(item.Description));
-            Add("Основные характеристики", item.Abilities);
-            Add("Спасброски", item.Saves);
-            Add("Доспехи", item.Armor);
-            Add("Оружие", item.Weapons);
-            Add("Инструменты", item.Tools);
-            Add("Навыки", item.Skills);
-            Add("Снаряжение", item.Equipment);
-            Add("Характеристика магии", item.CastingAbility);
-            Add("Использование заклинаний", item.Spellcasting);
-            Add("Мультиклассирование", item.Multiclass);
-            AddProgression(body, item.Levels, item.EffectiveMagic);
-            Add("Подклассы", item.SubclassTitle);
-            foreach (var sub in item.Subclasses) body.Children.Add(SubclassCard(item, sub));
+            ClassDetails(body,item,false);
             body.Children.Add(ActionButton("+ Добавить подкласс", () => ShowClassEditor(item, true)));
         }
         if (expanded) Fill();
@@ -81,7 +63,30 @@ public partial class MainWindow
         return card;
     }
 
-    private Control SubclassCard(HomebrewClass owner, HomebrewSubclass sub)
+    private void ClassDetails(StackPanel body,HomebrewClass item,bool readOnly)
+    {
+        void Add(string label, string value)
+        {
+            if (!string.IsNullOrWhiteSpace(value)) body.Children.Add(LabeledDescription(label, value));
+        }
+        Add("Источник", item.Source);
+        body.Children.Add(CreateFormattedTextBlock(item.Description));
+        Add("Основные характеристики", item.Abilities);
+        Add("Спасброски", item.Saves);
+        Add("Доспехи", item.Armor);
+        Add("Оружие", item.Weapons);
+        Add("Инструменты", item.Tools);
+        Add("Навыки", item.Skills);
+        Add("Снаряжение", item.Equipment);
+        Add("Характеристика магии", item.CastingAbility);
+        Add("Использование заклинаний", item.Spellcasting);
+        Add("Мультиклассирование", item.Multiclass);
+        AddProgression(body, item.Levels, item.EffectiveMagic);
+        Add("Подклассы", item.SubclassTitle);
+        foreach (var sub in item.Subclasses) body.Children.Add(SubclassCard(item, sub,readOnly));
+    }
+
+    private Control SubclassCard(HomebrewClass owner, HomebrewSubclass sub,bool readOnly=false)
     {
         var details = new StackPanel { Spacing = 10 };
         var card = new Expander
@@ -95,7 +100,7 @@ public partial class MainWindow
             if (!string.IsNullOrWhiteSpace(sub.Source)) details.Children.Add(CreateFormattedTextBlock(sub.Source));
             details.Children.Add(CreateFormattedTextBlock(sub.Description));
             AddProgression(details, sub.Levels, sub.Magic ?? owner.EffectiveMagic);
-            details.Children.Add(ActionButton("Редактировать подкласс", () => ShowClassEditor(owner, focusSubclass: sub.Id)));
+            if (!readOnly) details.Children.Add(ActionButton("Редактировать подкласс", () => ShowClassEditor(owner, focusSubclass: sub.Id)));
         };
         return card;
     }

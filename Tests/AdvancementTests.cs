@@ -3,6 +3,41 @@ namespace DndEncounters.Tests;
 public sealed partial class StorageTests
 {
     [Fact]
+    public void RolledAbilitiesKeepAllFourDiceAfterAssignmentAndCopy()
+    {
+        var s=Character(("Воин",1));
+        s.Method=ScoreMethod.Roll;
+        HeroRules2014.RollAbilities(s);
+        HeroRules2014.SetBase(s,0,s.Scores[5]);
+        var copy=new Hero{Sheet=s}.CopyForEditing().Sheet!;
+        for(int i=0;i<6;i++)
+        {
+            var dice=copy.ScoreDice![i];
+            Assert.Equal(4,dice.Length);
+            Assert.All(dice,d=>Assert.InRange(d,1,6));
+            Assert.Equal(dice.Sum()-dice.Min(),copy.Scores[i]);
+        }
+    }
+
+    [Fact]
+    public void ManualDeathCountersAllowCorrectionsAndRespectRiseSetting()
+    {
+        var s=Character(("Воин",1));
+        s.Current=0;
+        for(int i=0;i<4;i++) Life2014.AdjustSave(s,false,1,false);
+        Assert.True(Life2014.Dead(s));
+        Life2014.AdjustSave(s,false,-1,false);
+        Assert.Equal(2,s.Failures);
+        for(int i=0;i<3;i++) Life2014.AdjustSave(s,true,1,false);
+        Assert.Equal(3,s.Successes);
+        Assert.Equal(0,s.Current);
+        Life2014.AdjustSave(s,true,-1,false);
+        Life2014.AdjustSave(s,true,1,true);
+        Assert.Equal(1,s.Current);
+        Assert.Equal(0,s.Failures);
+    }
+
+    [Fact]
     public void EveryClassAndSubclassGrantsItsActualFeaturesAtTheListedLevel()
     {
         int subCount = 0, grantCount = 0;

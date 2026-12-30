@@ -49,6 +49,14 @@ internal static class Life2014
         }
     }
 
+    internal static void AdjustSave(CharacterSheet s,bool success,int delta,bool rise)
+    {
+        if (s.Current != 0 || delta is not (-1 or 1) || delta > 0 && !Dying(s)) return;
+        if (success) s.Successes = Math.Clamp(s.Successes+delta,0,3);
+        else s.Failures = Math.Clamp(s.Failures+delta,0,3);
+        if (s.Successes == 3 && success && delta > 0 && rise) Rise(s);
+    }
+
     internal static string Save(CharacterSheet s,int roll,bool rise,int bonus = 0)
     {
         if (!Dying(s) || roll is < 1 or > 20) throw new ArgumentException("Спасбросок от смерти сейчас недоступен.");
