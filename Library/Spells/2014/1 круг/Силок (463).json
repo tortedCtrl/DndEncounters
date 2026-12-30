@@ -1,0 +1,28 @@
+{
+  "Id": "4eb81fdc-75b6-561a-bff7-2ec0207cb177",
+  "BookId": 463,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/463-snare/",
+  "EnglishName": "Snare",
+  "Name": "Силок",
+  "Level": 1,
+  "School": "Ограждение",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "8 часов",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "25 футов верёвки, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Установите скрытую ловушку, подвешивающую жертву над землёй.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Радиус, футы": 5
+  }
+}

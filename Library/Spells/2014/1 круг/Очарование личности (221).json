@@ -1,0 +1,35 @@
+{
+  "Id": "f02793a8-b6da-5662-9e5c-8b0bc9e5ea6d",
+  "BookId": 221,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/221-charm-person/",
+  "EnglishName": "Charm person",
+  "Name": "Очарование личности",
+  "Level": 1,
+  "School": "Очарование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Попытайтесь очаровать гуманоида и сделать его дружелюбным.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

@@ -1,0 +1,44 @@
+{
+  "Id": "5ec2fcc9-3cf3-56ad-8b7f-65c2067dc80d",
+  "BookId": 467,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/467-dragons-breath/",
+  "EnglishName": "Dragon's breath",
+  "Name": "Дыхание дракона",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "острый перец",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Позвольте цели выдыхать выбранную стихию конусом длиной 15 футов.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 6
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

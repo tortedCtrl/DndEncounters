@@ -1,0 +1,26 @@
+{
+  "Id": "30ebc063-4b6d-500b-9b4d-401aa1fba5da",
+  "BookId": 58,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/58-daylight/",
+  "EnglishName": "Daylight",
+  "Name": "Дневной свет",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Жрец, Паладин, Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создайте яркий свет на 60 футов и тусклый ещё на 60.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Яркий свет, фт.": 60
+  }
+}

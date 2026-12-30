@@ -1,0 +1,28 @@
+{
+  "Id": "09723542-6424-529b-b525-b3b7dda39041",
+  "BookId": 377,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/377-watery-sphere/",
+  "EnglishName": "Watery sphere",
+  "Name": "Водяная сфера",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля воды",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Перемещайте водяную сферу и захватывайте существ.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Радиус, футы": 5
+  }
+}

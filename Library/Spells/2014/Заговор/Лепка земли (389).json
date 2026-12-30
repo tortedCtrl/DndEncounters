@@ -1,0 +1,26 @@
+{
+  "Id": "b304986d-99d8-517c-96c7-abf8ec4e083d",
+  "BookId": 389,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/389-mold-earth/",
+  "EnglishName": "Mold earth",
+  "Name": "Лепка земли",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная или 1 час",
+  "Range": "30 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Измените форму или свойства грунта в пределах пятифутового куба.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Ребро куба, фт.": 5
+  }
+}

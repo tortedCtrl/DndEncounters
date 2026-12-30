@@ -1,0 +1,45 @@
+{
+  "Id": "5a396bb8-9b92-5fec-a4e7-1add629a6844",
+  "BookId": 11,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/11-spiritual-weapon/",
+  "EnglishName": "Spiritual weapon",
+  "Name": "Божественное оружие",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Жрец, Жрец — Домен жизни",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "1 минута",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Атакуйте призванным оружием бонусным действием. К урону добавьте модификатор заклинателя.",
+  "AttackOrSave": "Рукопашная атака заклинанием",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 8
+    },
+    "DamageType": 6
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 2,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо",
+  "DamageOrHealing": "За одно срабатывание"
+}

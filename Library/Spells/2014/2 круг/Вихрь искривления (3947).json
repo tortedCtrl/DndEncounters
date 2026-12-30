@@ -1,0 +1,35 @@
+{
+  "Id": "f6815427-70b0-5d4b-a272-2123078f9c87",
+  "BookId": 3947,
+  "Source": "Strixhaven: A Curriculum of Chaos",
+  "SourceUrl": "https://dnd.su/spells/3947-vortex-warp/",
+  "EnglishName": "Vortex warp",
+  "Name": "Вихрь искривления",
+  "Level": 2,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Телепортируйте цель в свободное место.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 30,
+      "Metric": "Дистанция, футы",
+      "Base": 90
+    }
+  ],
+  "Target": "Существо"
+}

@@ -142,7 +142,7 @@ public partial class MainWindow
             void Render()
             {
                 var oldOffset = viewport.Offset;
-                SpellRules2014.Sync(S,Lib.Spells);
+                SpellRules2014.Sync(S,Lib.AllSpells);
                 stats = new(S);
                 page = new StackPanel { Spacing = 10 };
                 var pages = new List<(string Title,Action Show)>();

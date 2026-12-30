@@ -22,6 +22,12 @@ public partial class MainWindow
         var row = HeroRow();
         if (!Loadout2014.Wearable(g)) return row;
         bool equipped = Loadout2014.Equipped(g);
+        if (g.Paired)
+        {
+            row.Children.Add(ActionButton("Снять с правой",() => apply(() => Loadout2014.Release(g,false))));
+            row.Children.Add(ActionButton("Снять с левой",() => apply(() => Loadout2014.Release(g,true))));
+            return row;
+        }
         void Action(string title,bool off)
         {
             var reason = Loadout2014.Block(s,g,off);

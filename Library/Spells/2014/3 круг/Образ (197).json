@@ -1,0 +1,27 @@
+{
+  "Id": "6bcf3cdf-617c-56cf-8277-81f8f2c36bdf",
+  "BookId": 197,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/197-major-image/",
+  "EnglishName": "Major image",
+  "Name": "Образ",
+  "Level": 3,
+  "School": "Иллюзия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусок овечьей шерсти",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создайте иллюзию с движением, звуком, температурой и запахом.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Ребро иллюзии, фт.": 20
+  }
+}

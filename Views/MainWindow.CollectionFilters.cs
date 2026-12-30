@@ -17,7 +17,8 @@ public partial class MainWindow
 
     private void AddCollection<T>(StackPanel page, CollectionFields<T> fields, SortState sort,
         Func<T, Action, Control> card, Func<Control> empty, Control? action = null, int spacing = 8,
-        double? maxListHeight = null, CollectionSelection? selection = null, Control? filterHint = null)
+        double? maxListHeight = null, CollectionSelection? selection = null, Control? filterHint = null,
+        Func<T,int?>? groupLevel = null, Func<int,Control>? groupHeading = null)
     {
         page.HorizontalAlignment = HorizontalAlignment.Stretch;
         var panel = new CollectionFilters<T>(this, fields, sort, selection);
@@ -26,8 +27,16 @@ public partial class MainWindow
         void Refresh()
         {
             list.Children.Clear();
+            int? previous = null;
             foreach (var item in panel.Results())
+            {
+                if (groupLevel?.Invoke(item) is int level && level != previous && groupHeading != null)
+                {
+                    list.Children.Add(groupHeading(level));
+                    previous = level;
+                }
                 list.Children.Add(card(item, Refresh));
+            }
             if (list.Children.Count == 0) list.Children.Add(empty());
         }
 

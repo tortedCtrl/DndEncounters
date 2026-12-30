@@ -1,0 +1,27 @@
+{
+  "Id": "71e6ec08-9b76-55fd-9282-3a174cf3e739",
+  "BookId": 154,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/154-minor-illusion/",
+  "EnglishName": "Minor illusion",
+  "Name": "Малая иллюзия",
+  "Level": 0,
+  "School": "Иллюзия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 минута",
+  "Range": "30 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "Materials": "кусок овечьей шерсти",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создайте простой неподвижный образ или звук.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Ребро иллюзии, фт.": 5
+  }
+}

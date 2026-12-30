@@ -1,0 +1,44 @@
+{
+  "Id": "88c6ed8e-c0d5-55bc-9e06-952e34c47f63",
+  "BookId": 212,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/212-ensnaring-strike/",
+  "EnglishName": "Ensnaring strike",
+  "Name": "Опутывающий удар",
+  "Level": 1,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Попадание оружием вызывает лозы, способные удерживать и ранить цель.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    },
+    "DamageType": 1
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

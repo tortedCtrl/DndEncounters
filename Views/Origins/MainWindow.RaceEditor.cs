@@ -14,7 +14,7 @@ public partial class MainWindow
         fields.Text("Размер", r => r.Sizes, CreatureChoices.Sizes, separator: ',');
         fields.Number("Скорость", r => r.Speed, "По скорости", n => $"{n} фт.");
         fields.Flag("Тёмное зрение", "С тёмным зрением", "Без тёмного зрения", r => r.Darkvision.HasValue);
-        fields.Text("Языки", r => OriginValues(r, SelfParameter.Language, r.Languages), search: true, separator: ',');
+        LanguageFilters(fields,r => r.Languages);
         fields.Text("Характеристики", r => OriginValues(r, SelfParameter.Ability, r.Abilities), separator: ',');
         return fields;
     }
@@ -63,7 +63,7 @@ public partial class MainWindow
         page.Children.Add(CardWithContent(Collapsible("Языки, мировоззрение и характеристики · 2014", classic, expanded: hasClassic)));
 
         var permanent = AddEffectEditor(page, existing?.PermanentEffects, EffectScope.Permanent, DescriptionSources(descriptionField));
-        FinishOriginEditor(page, roll =>
+        FinishOriginEditor(page, () =>
         {
             var vision = ParseInt(darkvision.Text);
             if (vision == null && OriginText(darkvision).Length > 0)
@@ -75,10 +75,10 @@ public partial class MainWindow
                 Lifespan = OriginText(lifespan), Speed = ParseInt(speed.Text), OtherMovement = OriginText(movement),
                 Darkvision = vision, Description = OriginText(description), Traits = OriginText(traits),
                 Variants = OriginText(variants), Languages = OriginText(languages), Alignment = OriginText(alignment),
-                Abilities = abilities(), AbilityIncrease = OriginText(increase), PermanentEffects = permanent(), Roll = roll
+                Abilities = abilities(), AbilityIncrease = OriginText(increase), PermanentEffects = permanent()
             };
             _library.SaveRace(draft);
             return draft.Id;
-        }, finish ?? ShowRaceCollection, existing);
+        }, finish ?? ShowRaceCollection, existing?.Id);
     }
 }

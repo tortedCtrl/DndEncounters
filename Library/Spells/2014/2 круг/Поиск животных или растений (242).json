@@ -1,0 +1,27 @@
+{
+  "Id": "4e4bb3d4-8115-567b-8a5d-da6f90d1023a",
+  "BookId": 242,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/242-locate-animals-or-plants/",
+  "EnglishName": "Locate animals or plants",
+  "Name": "Поиск животных или растений",
+  "Level": 2,
+  "School": "Прорицание",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек меха ищейки",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Узнайте направление и расстояние до ближайшего зверя или растения нужного вида.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, миль": 5
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "Id": "977da120-7267-54e5-b236-ed07333eca4a",
+  "BookId": 409,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/409-snillocs-snowball-swarm/",
+  "EnglishName": "Snilloc's snowball swarm",
+  "Name": "Снежный шквал Сниллока",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек льда или маленький осколок белого камня",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Град снежков наносит урон холодом в сфере.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 6
+    },
+    "DamageType": 4
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Область",
+  "Area": "Сфера радиусом 5 футов"
+}

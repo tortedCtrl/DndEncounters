@@ -35,7 +35,7 @@ public partial class MainWindow
                 new TextBlock { Text = "→", FontSize = 18 });
             return button;
         }, () => Card("Классы не найдены", "Измените запрос или сбросьте фильтры."));
-        ContentHost.Content = tabs;
+        ShowScreen(tabs, ScreenLevel.Catalog);
     }
 
     private StackPanel ClassArticlePage(ClassArticle article, Action back, string backLabel = "← Все классы")
@@ -192,7 +192,9 @@ public partial class MainWindow
                     Background = Brushes.Transparent
                 };
                 Avalonia.Automation.AutomationProperties.SetName(link, spell.Name);
-                link.Click += (_, _) => ShowSpellDetails(spell);
+                if (SpellBook2014.ByNumber.TryGetValue(int.Parse(match.Groups[1].Value), out var card))
+                    link.Click += (_, _) => ShowSpellDetails(new MonsterSpell(card.Id, card.Name, card.Level));
+                else link.Click += (_, _) => ShowSpellDetails(spell);
                 paragraph.Inlines!.Add(new InlineUIContainer { Child = link });
             }
             else paragraph.Inlines!.Add(new Run(label));

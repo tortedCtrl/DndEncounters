@@ -1,0 +1,27 @@
+{
+  "Id": "362deb65-e13f-5db9-96ea-4eb19f78cb0e",
+  "BookId": 376,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/376-wall-of-water/",
+  "EnglishName": "Wall of water",
+  "Name": "Водяная стена",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля воды",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создайте стену воды, затрудняющую движение и дальнобойные атаки.",
+  "Growth": [],
+  "Target": "Область",
+  "Measures": {
+    "Длина стены, фт.": 30
+  }
+}

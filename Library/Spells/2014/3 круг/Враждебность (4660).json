@@ -1,0 +1,45 @@
+{
+  "Id": "4a74d792-76be-54d9-a04f-d39e9420412c",
+  "BookId": 4660,
+  "Source": "The Book of Many Things",
+  "SourceUrl": "https://dnd.su/spells/4660-antagonize/",
+  "EnglishName": "Antagonize",
+  "Name": "Враждебность",
+  "Level": 3,
+  "School": "Очарование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "игральная карта с изображением плута",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Психический урон может заставить цель атаковать соседа.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 6
+    },
+    "DamageType": 10
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

@@ -1,0 +1,46 @@
+{
+  "Id": "123d49ba-11a1-5930-a175-5b592b2f71c1",
+  "BookId": 380,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/380-vitriolic-sphere/",
+  "EnglishName": "Vitriolic sphere",
+  "Name": "Едкий шар",
+  "Level": 4,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля желчи гигантского слизня",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Кислота поражает область и при провале наносит ещё 5к4 в конце следующего хода цели.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 10,
+      "DieSides": 4
+    },
+    "DamageType": 3
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 2,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Область",
+  "Area": "Сфера радиусом 20 футов"
+}

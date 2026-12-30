@@ -1,0 +1,46 @@
+{
+  "Id": "085ebe13-3629-56bc-b212-9eac8a94da86",
+  "BookId": 3047,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3047-tashas-caustic-brew/",
+  "EnglishName": "Tasha's Caustic Brew",
+  "Name": "Едкое варево Таши",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя (30-футовая линия)",
+  "Area": "30-футовая линия",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "немного тухлой пищи",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Струя кислоты продолжает наносить урон до её удаления.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 4
+    },
+    "DamageType": 3
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 2,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

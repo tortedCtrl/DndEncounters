@@ -1,0 +1,42 @@
+{
+  "Id": "38522d04-e5ef-5276-9035-a39c3c8b9ebf",
+  "BookId": 145,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/145-cure-wounds/",
+  "EnglishName": "Cure wounds",
+  "Name": "Лечение ран",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Жрец, Паладин, Следопыт, Жрец — Домен жизни",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "При касании восстановите хиты с учётом модификатора заклинателя.",
+  "Roll": {
+    "Kind": 1,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 8
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

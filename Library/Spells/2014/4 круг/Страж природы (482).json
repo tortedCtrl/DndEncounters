@@ -1,0 +1,23 @@
+{
+  "Id": "870d1dec-915f-575e-97a1-5f9ee27a2590",
+  "BookId": 482,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/482-guardian-of-nature/",
+  "EnglishName": "Guardian of nature",
+  "Name": "Страж природы",
+  "Level": 4,
+  "School": "Преобразование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Выберите форму могучего зверя или великого дерева.",
+  "Target": "На себя",
+  "Growth": []
+}

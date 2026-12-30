@@ -1,0 +1,34 @@
+{
+  "Id": "77e78f46-d71c-5d67-84b5-a4b76a46d81b",
+  "BookId": 108,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/108-protection-from-poison/",
+  "EnglishName": "Protection from poison",
+  "Name": "Защита от яда",
+  "Level": 2,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин, Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Нейтрализуйте один яд и получите сопротивление урону ядом.",
+  "Target": "Существо",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "DamageTypes": [
+          9
+        ]
+      }
+    ]
+  }
+}

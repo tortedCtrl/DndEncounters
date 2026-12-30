@@ -17,7 +17,7 @@ public partial class MainWindow
             (item, refresh) => ClassCard(item, item.Id == selected, refresh),
             () => Card(_library.Classes.Count == 0 ? "Создайте первый класс" : "Классы не найдены"),
             ActionButton("Создать класс", () => ShowClassEditor(null), true));
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private void ShowSubclassCollection(bool chooseParent)
@@ -37,7 +37,7 @@ public partial class MainWindow
             AddCollection(page, SubclassFields(_library.Classes), _subclassSort, (x, _) => SubclassCard(x.Owner, x.Sub),
                 () => Card("Подклассы не найдены"), ActionButton("Создать подкласс", () => ShowSubclassCollection(true), true));
         }
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private Control ClassCard(HomebrewClass item, bool expanded, Action refresh)

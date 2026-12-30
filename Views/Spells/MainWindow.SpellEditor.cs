@@ -14,6 +14,7 @@ public partial class MainWindow
     internal static CollectionFields<HomebrewSpell> SpellFields(IEnumerable<HomebrewSpell> spells)
     {
         var fields = new CollectionFields<HomebrewSpell>(spells, s => s.Name, "Поиск по названию, школе или классу");
+        fields.Text("Английское название", s => s.EnglishName, search: true);
         fields.Number("Уровень", s => s.Level, "По уровню", SpellLevel, SpellLevels);
         fields.Text("Школа", s => s.School, SpellChoices.Schools, sort: "По школе", search: true);
         fields.Text("Класс и подкласс", s => s.Classes, search: true, separator: ClassSeparator);
@@ -102,13 +103,27 @@ public partial class MainWindow
         SetPage(page);
     }
 
-    private void AddSpellEditor(StackPanel page, HomebrewSpell? existing, Action<HomebrewSpell?> finish)
+    private void AddSpellEditor(StackPanel page, HomebrewSpell? existing, Action<HomebrewSpell?> finish, bool chosen = false)
     {
+        if (existing == null && !chosen)
+        {
+            AddTemplateList(page, "Создание заклинания", SpellFields(_library.AllSpells),
+                s => $"{s.Name} · {SpellLevel(s.Level)} · {s.School} · {(SpellBook2014.Cards.Contains(s) ? "D&D 2014" : "Homebrew")}",
+                template =>
+                {
+                    page.Children.Clear();
+                    AddSpellEditor(page, template, finish, chosen: true);
+                    page.Children[0].BringIntoView();
+                });
+            page.Children.Insert(2, ActionButton("Отмена", () => finish(null)));
+            return;
+        }
+        bool copy = chosen && existing != null;
         page.HorizontalAlignment = HorizontalAlignment.Stretch;
-        page.Children.Add(Heading(existing is null ? "Создать заклинание" : "Редактировать заклинание",
+        page.Children.Add(Heading(existing is null || copy ? "Создать заклинание" : "Редактировать заклинание",
             "Homebrew · Поля со звёздочкой обязательны. Можно выбрать несколько классов и вариантов накладывания."));
 
-        var name = Input("Название заклинания", text: existing?.Name);
+        var name = Input("Название заклинания", text: copy ? existing!.Name + " (копия)" : existing?.Name);
         var level = Select(SpellLevels.Select(SpellLevel), "Уровень");
         level.SelectedIndex = existing?.Level ?? 0;
         var schools = SpellChoices.Schools;
@@ -163,7 +178,7 @@ public partial class MainWindow
         var description = Input("Что происходит при накладывании заклинания?", multiline: true, text: existing?.Description);
         var scaling = Input("Как меняется эффект с уровнем персонажа или ячейки?", multiline: true, text: existing?.AtHigherLevels);
         var descriptionField = Field("Описание", description, true);
-        var readSelfCast = AddSelfEffects(effectFields, existing?.SelfCast, DescriptionSources(descriptionField), target, range);
+        var readSelfCast = AddSelfEffects(effectFields, existing?.SelfCast, DescriptionSources(descriptionField), existing is { BookId: > 0 } ? null : target, range);
         effectFields.Children.Add(descriptionField);
         effectFields.Children.Add(Field("На более высоких уровнях", scaling));
         var readGrowth = GrowthEditor(effectFields, existing, level, readRoll, readSelfCast);
@@ -188,7 +203,11 @@ public partial class MainWindow
             }
             var spell = new HomebrewSpell
             {
-                Id = existing?.Id ?? Guid.NewGuid(), AdditionalData = existing?.AdditionalData,
+                Id = copy ? Guid.NewGuid() : existing?.Id ?? Guid.NewGuid(),
+                BookId = existing?.BookId ?? 0, Measures = existing == null ? [] : new(existing.Measures),
+                Source = existing?.Source ?? "", SourceUrl = existing?.SourceUrl ?? "",
+                EnglishName = existing?.EnglishName ?? "", OptionalClasses = existing?.OptionalClasses ?? "",
+                AdditionalData = existing?.AdditionalData,
                 Name = Value(name), Level = level.SelectedIndex, School = school.SelectedItem as string ?? "",
                 Edition = existing?.Edition, Classes = classes(),
                 CastingTime = time(), Range = Value(range), Duration = Value(duration),

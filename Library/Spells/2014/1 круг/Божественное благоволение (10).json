@@ -1,0 +1,32 @@
+{
+  "Id": "bf3db88e-8f1b-5852-9b1f-af32a57d21c3",
+  "BookId": 10,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/10-divine-favor/",
+  "EnglishName": "Divine favor",
+  "Name": "Божественное благоволение",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Попадания оружием наносят ещё 1к4 излучением.",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 4
+    },
+    "DamageType": 11
+  },
+  "Growth": []
+}

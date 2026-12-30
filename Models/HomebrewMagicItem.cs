@@ -5,7 +5,11 @@ namespace DndEncounters;
 public enum ItemTrigger { Worn, Held, Carried, Attuned, Activated }
 public sealed record ChargedSpell(MonsterSpell Spell, int Cost);
 
-public sealed class HomebrewMagicItem : HomebrewItem { }
+public sealed class HomebrewMagicItem : HomebrewItem
+{
+    public List<ArtifactPower> Powers { get; set; } = [];
+    public int ChargeLifetimeSeconds { get; set; }
+}
 
 public sealed record ToolAction(string Name, int? Difficulty);
 
@@ -85,8 +89,12 @@ public abstract class HomebrewItem : SaveRecord
             if (!RequiresAttunement && Effects.Effects.Any(e => e.When == ItemTrigger.Attuned))
                 return "Для эффекта «Пока настроено» отметьте «Требуется настройка» или измените условие действия.";
         }
-        if (this is HomebrewMagicItem && string.IsNullOrWhiteSpace(DisplayDescription()) && Spells.Count == 0)
-            return "Опишите свойства предмета.";
+        if (this is HomebrewMagicItem magic)
+        {
+            if (ArtifactRules.Validate(magic) is { } error) return error;
+            if (string.IsNullOrWhiteSpace(DisplayDescription()) && Spells.Count == 0 && magic.Powers.Count == 0)
+                return "Опишите свойства предмета.";
+        }
         return null;
     }
 }

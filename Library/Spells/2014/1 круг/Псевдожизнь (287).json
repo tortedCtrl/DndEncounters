@@ -1,0 +1,48 @@
+{
+  "Id": "96979567-1262-574e-b9a1-932e9314d5b9",
+  "BookId": 287,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/287-false-life/",
+  "EnglishName": "False life",
+  "Name": "Псевдожизнь",
+  "Level": 1,
+  "School": "Некромантия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "небольшое количество алкоголя или дистиллированного спирта",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Получите временные хиты в размере 1к4 + 4.",
+  "Target": "На себя",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 1,
+      "Dice": 0,
+      "Bonus": 5,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "TemporaryHitPoints",
+        "Amount": {
+          "Constant": 4,
+          "DiceCount": 1,
+          "DieSides": 4
+        }
+      }
+    ]
+  }
+}

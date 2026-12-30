@@ -17,7 +17,7 @@ internal static class Loadout2014
         (g.Item.Category is "Посох" or "Жезл" or "Волшебная палочка" || g.Item.Effects?.Effects.Any(e => e.When == ItemTrigger.Held) == true);
     internal static bool Wearable(Gear g) => Large(g) || g.Item.Effects?.Effects.Any(e => e.When is ItemTrigger.Worn or ItemTrigger.Held) == true;
     private static bool Two(Gear g) => Weapon(g) && Has(g,"двуручное");
-    internal static bool Left(Gear g) => Equipped(g) && (Shield(g) || g.Held && (g.LeftHand || Two(g)));
+    internal static bool Left(Gear g) => Equipped(g) && (Shield(g) || g.Held && (g.LeftHand || g.Paired || Two(g)));
     private static bool Right(Gear g) => g.Held && !Shield(g) && !g.LeftHand;
     internal static bool Offhand(CharacterSheet s,Gear g) => Weapon(g) && Category(g).Contains("рукопашное") &&
         !Two(g) && (Has(g,"легкое") || s.Feats.Any(f => f.Rules?.DualWielder == true));
@@ -43,24 +43,38 @@ internal static class Loadout2014
     internal static void Equip(CharacterSheet s,Gear g,bool off = false)
     {
         if (Block(s,g,off) is {} error) throw new ArgumentException(error);
-        if (Armor(g)) foreach (var old in s.Gear.Where(Armor)) Remove(old);
-        g.LeftHand = off;
+        bool pair = g.Held && g.Quantity >= 2 && (g.Paired || off != g.LeftHand) && Offhand(s,g);
+        if (Armor(g))
+        {
+            foreach (var old in s.Gear.Where(Armor)) Remove(old);
+            s.Active.RemoveAll(p => p.BookId == 60);
+        }
+        g.Paired = pair;
+        g.LeftHand = off && !pair;
         g.Held = Held(g);
         g.Worn = !g.Held;
     }
 
-    internal static void Remove(Gear g) => g.Worn = g.Held = g.LeftHand = false;
+    internal static void Remove(Gear g) => g.Worn = g.Held = g.LeftHand = g.Paired = false;
+
+    internal static void Release(Gear g,bool left)
+    {
+        if (!g.Paired) return;
+        g.Paired = false;
+        g.LeftHand = !left;
+    }
 
     // Старые листы могли содержать несколько предметов в одной руке.
     internal static void Normalize(CharacterSheet s)
     {
         var items = s.Gear.Where(g => Equipped(g) && (Weapon(g) || Armor(g) || Shield(g) || Held(g)))
-            .Select(g => (Gear:g, Off:g.LeftHand)).ToList();
-        foreach (var (gear,_) in items) Remove(gear);
-        foreach (var (gear,off) in items)
+            .Select(g => (Gear:g, Off:g.LeftHand, Pair:g.Paired)).ToList();
+        foreach (var (gear,_,_) in items) Remove(gear);
+        foreach (var (gear,off,pair) in items)
         {
             if (Block(s,gear,off) == null) Equip(s,gear,off);
             else if (!off && Block(s,gear,true) == null) Equip(s,gear,true);
+            if (pair && gear.Quantity >= 2 && Right(gear) && Block(s,gear,true) == null) Equip(s,gear,true);
         }
     }
 
@@ -143,7 +157,7 @@ internal static class Loadout2014
     private static int CriticalThreshold(CharacterSheet s) =>
         ClassAbilities2014.Level(s,"Чемпион") switch { >=15 => 18, >=3 => 19, _ => 20 };
 
-    internal static Strike Attack(CharacterSheet s,Gear g,bool power = false,bool thrown = false)
+    internal static Strike Attack(CharacterSheet s,Gear g,bool power = false,bool thrown = false,bool off = false)
     {
         if (!g.Held || !Weapon(g) || !Equipment2014.CanUse(s,g.Item) || g.Item.RequiresAttunement && !g.Attuned)
             throw new ArgumentException("Для атаки экипируйте доступное оружие.");
@@ -162,10 +176,10 @@ internal static class Loadout2014
         int hit = stats.Value(SelfParameter.Attack, mod + (trained ? stats.Mastery : 0)) +
             (ranged && Progression2014.Style(s,"Стрельба") ? 2 : 0) - (power ? 5 : 0);
         bool both = !thrown && Both(s,g);
-        if (g.LeftHand && !Progression2014.Style(s,"Сражение двумя оружиями")) mod = Math.Min(0,mod);
+        if ((g.LeftHand || g.Paired && off) && !Progression2014.Style(s,"Сражение двумя оружиями")) mod = Math.Min(0,mod);
         int bonus = stats.Value(SelfParameter.DamageBonus,mod) + (power ? 10 : 0);
         if (thrown && Progression2014.Style(s,"Сражение метательным оружием")) bonus += 2;
-        if (!ranged && !both && Progression2014.Style(s,"Дуэлянт") && !s.Gear.Any(o => o != g && Weapon(o) && o.Held)) bonus += 2;
+        if (!ranged && !both && !g.Paired && Progression2014.Style(s,"Дуэлянт") && !s.Gear.Any(o => o != g && Weapon(o) && o.Held)) bonus += 2;
         SpellRoll? damage = null;
         int barbarian = ClassAbilities2014.Level(s,"Варвар");
         if (barbarian > 0 && melee && ability == "Сила" && s.Get("Активно/Ярость") == "1" &&
@@ -182,7 +196,9 @@ internal static class Loadout2014
                 int level = s.Classes.First(c => c.Name == "Монах").Level;
                 sides = Math.Max(sides,level >= 17 ? 10 : level >= 11 ? 8 : level >= 5 ? 6 : 4);
             }
-            damage = roll with { Amount = roll.Amount with { DieSides = sides, Constant = roll.Amount.Constant + bonus } };
+            damage = stats.AdjustDamageDice(roll with
+                { Amount = roll.Amount with { DieSides = sides, Constant = roll.Amount.Constant + bonus } },
+                SelfParameter.WeaponDamageDice);
         }
         return new(ability,hit,damage,!ranged && both && Progression2014.Style(s,"Сражение большим оружием"),
             !melee ? 0 : (s.Race is { Edition:2014, Name:"Полуорк" } ? 1 : 0) +

@@ -1,0 +1,44 @@
+{
+  "Id": "cbd61d15-071d-588d-9f79-da003c57f89c",
+  "BookId": 3817,
+  "Source": "Fizban's Treasury of Dragons",
+  "SourceUrl": "https://dnd.su/spells/3817-raulothims-psychic-lance/",
+  "EnglishName": "Raulothim's Psychic Lance",
+  "Name": "Психическое копьё Раулотима",
+  "Level": 4,
+  "School": "Очарование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Психический удар временно лишает цель возможности действовать.",
+  "AttackOrSave": "Спасбросок — Интеллект",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 7,
+      "DieSides": 6
+    },
+    "DamageType": 10
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

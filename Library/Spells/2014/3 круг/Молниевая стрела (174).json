@@ -1,0 +1,45 @@
+{
+  "Id": "3316ed85-47da-5196-96b2-59fe4315029c",
+  "BookId": 174,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/174-lightning-arrow/",
+  "EnglishName": "Lightning arrow",
+  "Name": "Молниевая стрела",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Следующий дальнобойный выстрел превращается в молнию. Окружающие получают отдельный разряд 2к8.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 8
+    },
+    "DamageType": 7
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "DamageOrHealing": "Урон основной цели"
+}

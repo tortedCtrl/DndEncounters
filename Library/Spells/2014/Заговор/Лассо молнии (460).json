@@ -1,0 +1,65 @@
+{
+  "Id": "734bb320-b9f9-5426-9c3f-d29188101c4a",
+  "BookId": 460,
+  "Source": "Sword Coast Adventurer's Guide, Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/460-lightning-lure/",
+  "EnglishName": "Lightning lure",
+  "Name": "Лассо молнии",
+  "Level": 0,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (15-футовый радиус)",
+  "Area": "15-футовый радиус",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Притяните существо на 10 футов и ударьте электричеством вблизи.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 8
+    },
+    "DamageType": 7
+  },
+  "Growth": [
+    {
+      "BySlot": false,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 11,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 17,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

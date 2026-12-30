@@ -1,0 +1,44 @@
+{
+  "Id": "f7534b1f-d51b-5838-9ae1-24e20854f620",
+  "BookId": 405,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/405-flame-arrows/",
+  "EnglishName": "Flame arrows",
+  "Name": "Пылающие стрелы",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Зачаруйте до двенадцати боеприпасов для дополнительного огненного урона.",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 2,
+      "Metric": "Боеприпасы",
+      "Base": 12
+    }
+  ],
+  "Target": "Предмет",
+  "DamageOrHealing": "За одно срабатывание"
+}

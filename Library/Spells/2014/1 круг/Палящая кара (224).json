@@ -1,0 +1,45 @@
+{
+  "Id": "e07bab21-d9dc-526d-81cf-c970837ebc35",
+  "BookId": 224,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/224-searing-smite/",
+  "EnglishName": "Searing smite",
+  "OptionalClasses": "Следопыт",
+  "Name": "Палящая кара",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Паладин, Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Первое попадание в ближнем бою поджигает цель. Последующее горение наносит 1к6.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

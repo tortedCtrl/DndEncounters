@@ -1,0 +1,27 @@
+{
+  "Id": "912203fb-fe70-56ac-a821-89d159cd9187",
+  "BookId": 332,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/332-resistance/",
+  "EnglishName": "Resistance",
+  "Name": "Сопротивление",
+  "Level": 0,
+  "School": "Ограждение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "крошечный плащ",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Добавьте к4 к одному спасброску.",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Грани бонусной кости": 4
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "Id": "6319324e-eb93-538f-b614-00ab00d0349d",
+  "BookId": 455,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/455-word-of-radiance/",
+  "EnglishName": "Word of radiance",
+  "Name": "Слово сияния",
+  "Level": 0,
+  "School": "Воплощение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "5 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "Materials": "священный символ",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Излучение поражает выбранных существ рядом с вами.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    },
+    "DamageType": 11
+  },
+  "Growth": [
+    {
+      "BySlot": false,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 11,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 17,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

@@ -1,0 +1,27 @@
+{
+  "Id": "b2c93a07-b877-5209-95bd-d8d2bc73bc3b",
+  "BookId": 85,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/85-grasping-vine/",
+  "EnglishName": "Grasping vine",
+  "Name": "Цепкая лоза",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Лоза притягивает выбранное существо на расстояние до 20 футов.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Притягивание, футы": 20
+  }
+}

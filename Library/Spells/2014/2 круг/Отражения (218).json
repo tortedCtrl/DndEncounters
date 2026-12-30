@@ -1,0 +1,26 @@
+{
+  "Id": "05fe8bb5-51ed-5d50-ab21-67b13e2f790a",
+  "BookId": 218,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/218-mirror-image/",
+  "EnglishName": "Mirror image",
+  "Name": "Отражения",
+  "Level": 2,
+  "School": "Иллюзия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 минута",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создайте три отражения, которые могут принять атаку на себя.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Отражения": 3
+  }
+}

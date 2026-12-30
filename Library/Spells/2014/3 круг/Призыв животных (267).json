@@ -1,0 +1,54 @@
+{
+  "Id": "dbb77813-59ce-5185-8a48-7de89c8e3726",
+  "BookId": 267,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/267-conjure-animals/",
+  "EnglishName": "Conjure animals",
+  "Name": "Призыв животных",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призовите зверей в количестве, зависящем от их опасности.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Множитель количества",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 7,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Множитель количества",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 9,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Множитель количества",
+      "Base": 1
+    }
+  ],
+  "Target": "Выбранное место в пределах дистанции"
+}

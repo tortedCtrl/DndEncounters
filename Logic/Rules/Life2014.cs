@@ -16,6 +16,11 @@ internal static class Life2014
     internal static void Damage(CharacterSheet s,int previous,int maximum,int taken,bool critical,bool automatic,DamageType? type = null,Func<int>? die = null)
     {
         if (taken <= 0 || s.Current != 0) return;
+        if (automatic && previous > 0 && s.Active.RemoveAll(p => p.BookId == 104) > 0)
+        {
+            Rise(s);
+            return;
+        }
         if (taken - previous >= maximum)
         {
             s.Failures = 3;

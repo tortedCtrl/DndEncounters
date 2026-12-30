@@ -1,0 +1,32 @@
+{
+  "Id": "cd041422-8248-5910-84a0-d40e5c2374b5",
+  "BookId": 255,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/255-gust-of-wind/",
+  "EnglishName": "Gust of wind",
+  "OptionalClasses": "Следопыт",
+  "Name": "Порыв ветра",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя (60-футовая линия)",
+  "Area": "60-футовая линия",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "семя гороха",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создайте сильный ветер, отталкивающий существ.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Длина, футы": 60,
+    "Ширина, футы": 10,
+    "Отталкивание, футы": 15
+  }
+}

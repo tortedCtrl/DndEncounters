@@ -65,7 +65,11 @@ internal sealed class AppDialog : ContentControl
 #else
 internal sealed class AppDialog : Window
 {
-    public AppDialog() => WindowStartupLocation = WindowStartupLocation.CenterOwner;
+    public AppDialog()
+    {
+        WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        MainWindow.ClearInputOnBackground(this);
+    }
 
     public Task ShowDialog(MainWindow host, Window? owner = null)
     {

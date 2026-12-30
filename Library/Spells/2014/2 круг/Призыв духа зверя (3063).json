@@ -1,0 +1,45 @@
+{
+  "Id": "15dc8424-bb28-57ef-be85-3d4a839d32f2",
+  "BookId": 3063,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3063-summon-beast/",
+  "EnglishName": "Summon Beast",
+  "Name": "Призыв духа зверя",
+  "Level": 2,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "перо, пучок меха и рыбий хвост внутри позолоченного жёлудя стоимостью не менее 200 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призовите звериного духа и выберите его среду обитания.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "КД духа",
+      "Base": 13
+    },
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 5,
+      "Metric": "Дополнительные хиты духа",
+      "Base": 0
+    }
+  ],
+  "Target": "Выбранное место в пределах дистанции"
+}

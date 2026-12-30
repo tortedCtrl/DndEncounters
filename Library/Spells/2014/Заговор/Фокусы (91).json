@@ -1,0 +1,26 @@
+{
+  "Id": "290e6cf0-e88d-5022-81ee-4dbabf4fbac3",
+  "BookId": 91,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/91-prestidigitation/",
+  "EnglishName": "Prestidigitation",
+  "Name": "Фокусы",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Вплоть до 1 часа",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Выполните небольшой магический трюк, создайте метку, запах или искры.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Одновременные эффекты": 3
+  }
+}

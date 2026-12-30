@@ -1,0 +1,27 @@
+{
+  "Id": "10a9f4d1-4983-5a59-b461-32a64eefcc66",
+  "BookId": 413,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/413-earthbind/",
+  "EnglishName": "Earthbind",
+  "Name": "Узы земли",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "300 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Заставьте летающее существо спуститься на землю.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Снижение высоты за раунд, футы": 60
+  }
+}

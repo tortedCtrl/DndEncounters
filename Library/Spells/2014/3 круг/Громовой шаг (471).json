@@ -1,0 +1,44 @@
+{
+  "Id": "fedd302d-da4b-51a3-8492-fc98b101f047",
+  "BookId": 471,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/471-thunder-step/",
+  "EnglishName": "Thunder step",
+  "Name": "Громовой шаг",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Телепортируйтесь с громовым взрывом в точке отправления.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 10
+    },
+    "DamageType": 12
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

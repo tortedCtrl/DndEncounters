@@ -1,0 +1,43 @@
+{
+  "Id": "8c6d00df-57ec-55bd-bb28-9487106af346",
+  "BookId": 131,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/131-branding-smite/",
+  "EnglishName": "Branding smite",
+  "Name": "Клеймящая кара",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Следующее попадание наносит дополнительное излучение и проявляет невидимую цель.",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 6
+    },
+    "DamageType": 11
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

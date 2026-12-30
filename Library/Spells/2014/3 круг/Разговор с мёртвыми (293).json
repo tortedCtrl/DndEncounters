@@ -1,0 +1,27 @@
+{
+  "Id": "8157e0f0-a5a7-5ab4-a05a-8c4b7b8c61ac",
+  "BookId": 293,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/293-speak-with-dead/",
+  "EnglishName": "Speak with dead",
+  "Name": "Разговор с мёртвыми",
+  "Level": 3,
+  "School": "Некромантия",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "10 минут",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "горящие благовония",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Задайте останкам до пяти вопросов.",
+  "Growth": [],
+  "Target": "Останки",
+  "Measures": {
+    "Вопросы": 5
+  }
+}

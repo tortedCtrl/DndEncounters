@@ -1,0 +1,66 @@
+{
+  "Id": "bb89d104-44cf-506b-a32e-82ae0335081f",
+  "BookId": 458,
+  "Source": "Sword Coast Adventurer's Guide, Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/458-booming-blade/",
+  "EnglishName": "Booming blade",
+  "Name": "Громовой клинок",
+  "Level": 0,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 раунд",
+  "Range": "На себя (5-футовый радиус)",
+  "Area": "5-футовый радиус",
+  "Verbal": false,
+  "Somatic": true,
+  "Materials": "рукопашное оружие стоимостью не менее 1 см",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "После попадания оружием добровольное движение цели вызывает урон звуком.",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 8
+    },
+    "DamageType": 12
+  },
+  "Growth": [
+    {
+      "BySlot": false,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 11,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 17,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "DamageOrHealing": "За одно срабатывание"
+}

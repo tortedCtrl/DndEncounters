@@ -1,4 +1,4 @@
-﻿namespace DndEncounters.Tests;
+namespace DndEncounters.Tests;
 
 public sealed partial class StorageTests
 {
@@ -167,13 +167,13 @@ public sealed partial class StorageTests
     }
 
     [Fact]
-    public void CustomFeatReportsRollAndOnlyAppliesSelfEffectsWhenEnabled()
+    public void CustomFeatOnlyAppliesSelfEffectsWhenEnabled()
     {
         var s = Character(("Бард", 1));
-        var feat = new HomebrewFeat { Name = "Защита", Roll = new(SpellRollKind.Damage, new(0, null, 1, 6)),
+        var feat = new HomebrewFeat { Name = "Защита",
             SelfCast = new(false, [new() { Parameter = SelfParameter.TemporaryHitPoints, Amount = new(4) }]) };
         var action = FeatActions2014.Actions(feat, s, new(s)).Single();
-        Assert.Contains("выпало", action.Apply(feat, s, s, new(Effects: false)).Report);
+        Assert.DoesNotContain("выпало", action.Apply(feat, s, s, new(Effects: false)).Report);
         Assert.Equal(0, s.Temporary);
         action.Apply(feat, s, s, new());
         Assert.Equal(4, s.Temporary);

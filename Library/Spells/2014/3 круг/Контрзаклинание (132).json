@@ -1,0 +1,23 @@
+{
+  "Id": "9b616979-695a-5dad-a261-e10caa2704f1",
+  "BookId": 132,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/132-counterspell/",
+  "EnglishName": "Counterspell",
+  "Name": "Контрзаклинание",
+  "Level": 3,
+  "School": "Ограждение",
+  "Classes": "Чародей, Паладин — Клятва искупления",
+  "Edition": 2014,
+  "CastingTime": "1 реакция, совершаемая вами, когда вы видите, как существо в пределах 60 футов от вас накладывает заклинание",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Прервите чужое заклинание. Если его круг выше вашей ячейки, нужна проверка против 10 плюс его круг.",
+  "Growth": [],
+  "Target": "Чужое заклинание"
+}

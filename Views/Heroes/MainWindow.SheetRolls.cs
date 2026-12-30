@@ -9,10 +9,11 @@ public partial class MainWindow
     private sealed partial class SheetView
     {
         private void D20(string label,int bonus,int? target = null,bool advantage = false,bool concentration = false,
-            bool initiative = false,Loadout2014.Strike? attack = null,bool death = false,int? automaticCheck = null)
+            bool initiative = false,Loadout2014.Strike? attack = null,bool death = false,int? automaticCheck = null,string? ability = null)
         {
             bool compare = automaticCheck.HasValue || Auto.CheckResults;
             bool saving = death || concentration || label.StartsWith("Спасбросок");
+            if (concentration) ability = "Телосложение";
             var panel = Stack();
             var used = new HashSet<string>();
             int RollDie()
@@ -23,6 +24,9 @@ public partial class MainWindow
             }
             if (initiative && ClassAbilities2014.Level(S,"Варвар") >= 7) advantage = true;
             bool Critical(int value) => value >= (attack?.CriticalAt ?? 20);
+            if (saving && ability == "Ловкость" && S.Active.Any(p => p.BookId == 100)) advantage = true;
+            if (saving && (death || ability == "Мудрость") && S.Active.Any(p => p.BookId == 158)) advantage = true;
+            if (saving && (ability is "Интеллект" or "Мудрость" or "Харизма") && S.Active.Any(p => p.BookId == 3049)) advantage = true;
             int die = RollDie();
             string dice = die.ToString();
             if (advantage)
@@ -30,6 +34,12 @@ public partial class MainWindow
                 int second = RollDie();
                 dice += $" и {second} → {Math.Max(die,second)}";
                 die = Math.Max(die,second);
+            }
+            if ((saving || attack != null || label.StartsWith("Атака")) && S.Active.Any(p => p.BookId == 9))
+            {
+                int bless = Random.Shared.Next(1, 5);
+                bonus += bless;
+                dice += $" (Благословение +{bless} учтено)";
             }
             var damage = attack?.Roll(Critical(die));
             if (initiative && Auto.FeatUses && FeatActions2014.InitiativePool(S) is { } key && S.Used.GetValueOrDefault(key) > 0)
@@ -68,6 +78,28 @@ public partial class MainWindow
                 bool passed = death && die == 20 || !(death && die == 1) && Math.Max(minimum,die) + bonus >= target;
                 if (target.HasValue && compare) result.Inlines.Add(new Run($" · СЛ {target} · " + (passed ? "Успех" : "Провал")));
                 panel.Children.Add(result);
+                bool legendary = false;
+                if (!passed && ability != null)
+                foreach (var g in S.Gear)
+                foreach (var power in g.Magic?.Powers ?? [])
+                {
+                    if (power.Mode != (saving ? ArtifactMode.LegendarySave : ArtifactMode.LegendaryCheck) ||
+                        power.Ability != "Все" && power.Ability != ability || !ArtifactRules.Available(S,g,power,Auto)) continue;
+                    legendary = true;
+                    panel.Children.Add(Button($"{g.Item.Name} · {power.Name} · заменить провал успехом (−{power.Cost})",() =>
+                    {
+                        if (!Current()) return;
+                        pending = null;
+                        string report = "";
+                        Commit(() =>
+                        {
+                            report = ArtifactRules.Use(S,g,power,Auto);
+                            if (concentration) S.Checks.RemoveAt(automaticCheck ?? 0);
+                        });
+                        panel.Children.Clear();
+                        panel.Children.Add(Text(report,16,true));
+                    }));
+                }
                 if (attack != null && damage is {} dmg)
                 {
                     if (die == 1) panel.Children.Add(Text("Промах · натуральная 1"));
@@ -140,7 +172,7 @@ public partial class MainWindow
                     });
                     if (death) panel.Children.Add(Text(note,16,true));
                 }
-                if (rerolls.Count == 0) Resolve();
+                if (rerolls.Count == 0 && !legendary) Resolve();
                 else
                 {
                     pending = Resolve;

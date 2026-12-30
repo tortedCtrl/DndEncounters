@@ -9,6 +9,7 @@ internal sealed record Library(AppDataStore Store, List<Monster> Monsters, List<
     List<HomebrewMagicItem> MagicItems, List<HomebrewBackground> Backgrounds, List<HomebrewFeat> Feats,
     List<HomebrewRace> Races, List<HomebrewClass> Classes, List<HomebrewEquipment> Equipment)
 {
+    internal IEnumerable<HomebrewSpell> AllSpells => Spells.Concat(SpellBook2014.Cards).DistinctBy(s => s.Id);
     internal List<Hero> Drafts { get; init; } = [];
 
     public void SaveClass(HomebrewClass item) => SaveOrigin("homebrew_classes.json", Classes, item);
@@ -131,6 +132,9 @@ public sealed partial class AppDataStore
         _settingsDirectory = settingsDirectory;
 #if MOBILE
         DataDirectory = settingsDirectory;
+#else
+        if (OperatingSystem.IsMacOS() && !Directory.Exists(DataDirectory))
+            DataDirectory = settingsDirectory;
 #endif
         if (dataDirectory is not null)
         {

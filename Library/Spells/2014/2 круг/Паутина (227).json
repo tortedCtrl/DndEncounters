@@ -1,0 +1,29 @@
+{
+  "Id": "7d86bf23-bc99-53be-b163-0cb4c91fa422",
+  "BookId": 227,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/227-web/",
+  "EnglishName": "Web",
+  "Name": "Паутина",
+  "Level": 2,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек паутины",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создайте липкую область, способную опутать и задержать существ.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Growth": [],
+  "Target": "Область",
+  "Area": "Куб со стороной 20 футов",
+  "Measures": {
+    "Ребро куба, футы": 20
+  }
+}

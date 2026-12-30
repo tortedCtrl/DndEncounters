@@ -1,0 +1,45 @@
+{
+  "Id": "9def275b-41db-5340-b67c-009f07e108fe",
+  "BookId": 397,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/397-aganazzars-scorcher/",
+  "EnglishName": "Aganazzar's scorcher",
+  "Name": "Пекло Аганаззара",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "чешуйка красного дракона",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Выпустите полосу огня длиной 30 футов.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 8
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

@@ -1,0 +1,28 @@
+{
+  "Id": "eb2e432d-88e5-5436-98fc-a12f025cc23c",
+  "BookId": 353,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/353-darkness/",
+  "EnglishName": "Darkness",
+  "Name": "Тьма",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "Materials": "мех летучей мыши и либо капля дегтя, либо кусочек угля",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Погрузите сферу радиусом 15 футов в магическую тьму.",
+  "Growth": [],
+  "Target": "Область",
+  "Area": "Сфера радиусом 15 футов",
+  "Measures": {
+    "Радиус, фт.": 15
+  }
+}

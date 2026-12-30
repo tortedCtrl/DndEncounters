@@ -89,10 +89,25 @@ internal static class SpellScaling
     internal static SpellResult ForCaster(this HomebrewSpell spell,CharacterSheet s,int rank,bool automatic = true,bool other = false,bool zero = false,DamageType? replacement = null)
     {
         var result = spell.At(rank,s.Level);
+        HeroStats? stats = null;
+        if (result.Roll is { Kind: SpellRollKind.Damage } damage)
+        {
+            stats = new HeroStats(s);
+            result = result with { Roll = stats.AdjustDamageDice(damage, SelfParameter.SpellDamageDice) };
+        }
+        if (spell.BookId > 0)
+        {
+            stats ??= new HeroStats(s);
+            var metrics = SpellBook2014.Preview(s, spell, stats, rank);
+            result = result with { Metrics = string.Join("\n", new[] { metrics, result.Metrics }.Where(x => x.Length > 0)) };
+            if (spell.BookId is 11 or 144 or 145 or 170 or 173 && result.Roll is { } baseRoll)
+                result = result with { Roll = baseRoll with { Amount = baseRoll.Amount with
+                    { Constant = baseRoll.Amount.Constant + SpellBook2014.Modifier(s, spell, stats) } } };
+        }
         if (!automatic) return result;
         int life = ClassAbilities2014.Level(s,"Домен жизни");
         int bonus = life > 0 && rank > 0 ? 2 + rank : 0;
-        bool maximum = life >= 17 || ClassAbilities2014.Level(s,"Домен упокоения") >= 1 && (other ? zero : s.Current == 0);
+        bool maximum = life >= 17 || !other && s.Active.Any(p => p.BookId == 158) || ClassAbilities2014.Level(s,"Домен упокоения") >= 1 && (other ? zero : s.Current == 0);
         EffectAmount Heal(EffectAmount a,bool resolve) => a with
         {
             Constant = (int)Math.Min(int.MaxValue,(long)a.Constant + bonus + (resolve && maximum ? (long)a.DiceCount*a.DieSides : 0)),
@@ -116,7 +131,7 @@ internal static class SpellScaling
     }
 
     internal static SpellResult Cast(CharacterSheet s, HomebrewSpell spell, int rank, bool pact, SheetAutomation? options = null,
-        bool other = false,bool zero = false,string metamagic = "",DamageType? element = null,bool free = false,bool discount = false)
+        bool other = false,bool zero = false,string metamagic = "",DamageType? element = null,bool free = false,bool discount = false, CharacterSheet? recipient = null, string? condition = null)
     {
         options ??= new();
         if (!SpellRules2014.Ready(s, spell)) throw new ArgumentException("Сначала подготовьте заклинание.");
@@ -131,18 +146,26 @@ internal static class SpellScaling
         else if (!Available(s, spell, options.SpellSlots).Any(o => o.Pact == pact && o.Rank == rank))
             throw new ArgumentException("Нет подходящей ячейки.");
         int cost = Metamagic2014.Validate(s,metamagic,spell,rank,options.FeatUses,element,discount);
-        var result = spell.ForCaster(s,rank,options.Effects,other,zero,metamagic == "Преобразованное заклинание" ? element : null);
+        if (options.Effects && spell.BookId == 3938 &&
+            (condition == null || !MonsterRules.SkillAbilities.ContainsKey(condition) || new HeroStats(s).Trained(condition)))
+            throw new ArgumentException("Выберите навык, которым ещё не владеете.");
+        var result = spell.ForCaster(s,rank,options.Effects,other,zero,metamagic == "Преобразованное заклинание" ? element : null).Choose(spell,condition);
         if (metamagic == "Преобразованное заклинание" && result.Roll is {} roll && element is {} type)
             result = result with { Roll = roll with { DamageType = type }, Effects = result.Effects.Select(e =>
                 e.Parameter == SelfParameter.Damage && e.DamageTypes.Contains(roll.DamageType!.Value)
                     ? e with { DamageTypes = [type] } : e).ToList() };
         if (options.Effects)
         {
+            bool transfer = other && SpellBook2014.SupportsAlly(spell);
+            var target = transfer ? recipient : s;
+            if (target != null) SpellBook2014.CheckTarget(target, spell);
             var stats = new HeroStats(s);
             if (result.Roll is { Kind:SpellRollKind.Damage, Maximum:true })
                 s.Active.RemoveAll(p=>p.Name==WildMagic2014.MaxDamage);
             ClassAbilities2014.Abjure(s,stats,spell.School,rank);
-            var applied = stats.Activate(spell.Id, spell.Name, spell.Concentration, result.Effects);
+            var applied = target == null ? [] : SpellBook2014.Apply(target, spell, result);
+            if (spell.BookId == 155 && condition is "Ослепление" or "Глухота" or "Паралич" or "Отравление")
+                target?.Conditions.Remove(condition);
             // Если бросок карточки дублирует эффект, показываем уже выпавшее значение.
             if (result.Roll is { Kind:SpellRollKind.Healing } heal && !heal.Maximum)
             {

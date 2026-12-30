@@ -1,0 +1,46 @@
+{
+  "Id": "52b4e19e-aeb5-5e3f-b00f-8e67fb467ac4",
+  "BookId": 62,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/62-shatter/",
+  "EnglishName": "Shatter",
+  "Name": "Дребезги",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек слюды",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Громовой взрыв повреждает существ и хрупкие предметы. Спасбросок уменьшает урон вдвое.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 8
+    },
+    "DamageType": 12
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Область",
+  "Area": "Сфера радиусом 10 футов"
+}

@@ -7,6 +7,18 @@ namespace DndEncounters;
 
 public partial class MainWindow
 {
+    private void ShowSpellLibrary()
+    {
+        var page = NewPage();
+        page.Children.Add(Heading("Заклинания · D&D 2014", "Заговоры и круги 1–4 · Жрец, паладин, следопыт и чародей"));
+        AddCollection(page, SpellFields(SpellBook2014.Cards), new(), (spell, _) =>
+        {
+            var (summary, details) = SpellContent(spell);
+            return new Expander { Header = summary, Content = details, HorizontalAlignment = HorizontalAlignment.Stretch };
+        }, () => Card("Заклинания не найдены", "Измените запрос или сбросьте фильтры."));
+        SetPage(page, ScreenLevel.Catalog);
+    }
+
     private void ShowSpellCollection(Guid? selected = null)
     {
         var page = NewPage();
@@ -17,7 +29,7 @@ public partial class MainWindow
                 ? Card("Коллекция пока пуста", "Создайте своё первое заклинание.")
                 : Card("Заклинания не найдены", "Измените запрос или сбросьте фильтры."),
             ActionButton("Создать заклинание", () => ShowSpellEditor(null), primary: true), spacing: 10);
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private Control SpellCard(HomebrewSpell spell, bool expanded, Action refresh)
@@ -32,7 +44,7 @@ public partial class MainWindow
 
     private void ShowSpellDetails(MonsterSpell selection)
     {
-        var spell = _library.Spells.FirstOrDefault(s => s.Id == selection.Id);
+        var spell = _library.AllSpells.FirstOrDefault(s => s.Id == selection.Id);
         var body = new StackPanel { Spacing = 16 };
         if (spell != null)
         {
@@ -109,7 +121,7 @@ public partial class MainWindow
         var summary = new StackPanel { Spacing = 4 };
         summary.Children.Add(new SelectableTextBlock
         {
-            Text = spell.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap
+            Text = spell.EnglishName.Length == 0 ? spell.Name : $"{spell.Name} [{spell.EnglishName}]", FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap
         });
         var tags = new List<string> { SpellLevel(spell.Level), spell.School };
         if (spell.Edition is int edition) tags.Add($"D&D {edition}");
@@ -126,6 +138,9 @@ public partial class MainWindow
                 details.Children.Add(new SelectableTextBlock { Text = $"{label} · {value}", TextWrapping = TextWrapping.Wrap });
         }
         Add("Классы и подклассы", spell.Classes);
+        Add("Расширенный список TCE", spell.OptionalClasses);
+        Add("Источник", spell.Source);
+        Add("Карточка dnd.su", spell.SourceUrl);
         Add("Время накладывания", spell.CastingTime);
         Add("Дистанция", spell.Range);
         Add("Длительность", spell.Duration);
@@ -136,6 +151,7 @@ public partial class MainWindow
             components.Add($"М ({materials}{(spell.ConsumesMaterials ? ", расходуются" : "")})");
         Add("Компоненты", components.Count == 0 ? "Нет" : string.Join(", ", components));
         Add("Цель", spell.Target);
+        foreach (var entry in spell.Measures) Add(entry.Key, entry.Value.ToString());
         Add("Область действия", spell.Area);
         Add("Атака или спасбросок", spell.AttackOrSave);
         if (spell.Roll is { } roll) details.Children.Add(SpellRollButton(roll));

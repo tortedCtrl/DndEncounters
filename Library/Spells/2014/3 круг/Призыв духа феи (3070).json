@@ -1,0 +1,45 @@
+{
+  "Id": "5fa82d81-7e66-5398-becd-5e97369b8ac1",
+  "BookId": 3070,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3070-summon-fey/",
+  "EnglishName": "Summon Fey",
+  "Name": "Призыв духа феи",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "позолоченный цветок стоимостью не менее 300 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призовите духа феи с выбранным настроением.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "КД духа",
+      "Base": 15
+    },
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 10,
+      "Metric": "Хиты духа",
+      "Base": 30
+    }
+  ],
+  "Target": "Выбранное место в пределах дистанции"
+}

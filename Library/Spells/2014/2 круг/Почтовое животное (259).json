@@ -1,0 +1,38 @@
+{
+  "Id": "ef1ea5b8-d43b-5ce2-865b-cdce1271f2a1",
+  "BookId": 259,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/259-animal-messenger/",
+  "EnglishName": "Animal messenger",
+  "Name": "Почтовое животное",
+  "Level": 2,
+  "School": "Очарование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "24 часа",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек пищи",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Поручите зверю доставить сообщение длиной до 25 слов.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 48,
+      "Metric": "Длительность, ч",
+      "Base": 24
+    }
+  ],
+  "Target": "Зверь",
+  "Measures": {
+    "Слова": 25
+  }
+}

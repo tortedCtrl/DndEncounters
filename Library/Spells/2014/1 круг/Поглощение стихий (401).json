@@ -1,0 +1,43 @@
+{
+  "Id": "6ce6b5e9-454c-5f4b-90f3-201d36c66c47",
+  "BookId": 401,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/401-absorb-elements/",
+  "EnglishName": "Absorb elements",
+  "Name": "Поглощение стихий",
+  "Level": 1,
+  "School": "Ограждение",
+  "Classes": "Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 реакция, совершаемая вами, когда вы получаете урон звуком, кислотой, огнём, холодом или электричеством",
+  "Duration": "1 раунд",
+  "Range": "На себя",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Получите сопротивление вызвавшему реакцию урону и усильте следующее рукопашное попадание.",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "DamageOrHealing": "За одно срабатывание"
+}

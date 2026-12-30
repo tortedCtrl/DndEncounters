@@ -1,0 +1,26 @@
+{
+  "Id": "395f55db-9665-5fff-9e23-f84e3c01a48d",
+  "BookId": 228,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/228-dimension-door/",
+  "EnglishName": "Dimension door",
+  "Name": "Переносящая дверь",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "500 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Перенеситесь на расстояние до 500 футов, при желании вместе с союзником.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Дальность переноса, фт.": 500
+  }
+}

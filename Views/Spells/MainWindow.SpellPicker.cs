@@ -46,7 +46,7 @@ public partial class MainWindow
             return check;
         }
 
-        var spells = _library.Spells;
+        var spells = _library.AllSpells.ToList();
         var ids = spells.Select(s => s.Id).ToHashSet();
         foreach (var saved in selected.Values.Where(s => !ids.Contains(s.Id)))
             picker.Children.Add(Option(saved, $"{saved.Name} · {SpellLevel(saved.Level)} · Нет в библиотеке"));

@@ -1,0 +1,64 @@
+{
+  "Id": "a92a50a8-22fc-5198-bc49-928d6f8d0ae7",
+  "BookId": 311,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/311-sacred-flame/",
+  "EnglishName": "Sacred flame",
+  "Name": "Священное пламя",
+  "Level": 0,
+  "School": "Воплощение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Поразите цель излучением, игнорируя укрытие при спасброске.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 8
+    },
+    "DamageType": 11
+  },
+  "Growth": [
+    {
+      "BySlot": false,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 11,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 17,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

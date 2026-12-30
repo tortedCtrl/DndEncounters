@@ -1,0 +1,48 @@
+{
+  "Id": "f8248716-8db8-5aea-80b8-2e504b5b725d",
+  "BookId": 316,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/316-longstrider/",
+  "EnglishName": "Longstrider",
+  "Name": "Скороход",
+  "Level": 1,
+  "School": "Преобразование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка земли",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Увеличьте скорость цели на 10 футов.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 10
+        },
+        "Choice": "Ходьба"
+      }
+    ]
+  }
+}

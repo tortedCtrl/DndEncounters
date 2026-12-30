@@ -1,0 +1,44 @@
+{
+  "Id": "69fb27fc-289a-587c-962c-b7c1f2d308ef",
+  "BookId": 178,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/178-guiding-bolt/",
+  "EnglishName": "Guiding bolt",
+  "Name": "Направляющий снаряд",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 раунд",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Попадание даёт преимущество на следующую атаку по цели.",
+  "AttackOrSave": "Дальнобойная атака заклинанием",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 6
+    },
+    "DamageType": 11
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

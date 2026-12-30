@@ -30,9 +30,11 @@ public partial class MainWindow : UserControl
     public MainWindow()
     {
         InitializeComponent();
+        ClearInputOnBackground(this);
         _isLightTheme = _store.Theme.Equals("light", StringComparison.OrdinalIgnoreCase);
         ApplyTheme();
         ThemeButton.Click += (_, _) => ToggleTheme();
+        ImportButton.Click += async (_, _) => await ImportCards();
         DetachedFromVisualTree += (_, _) => EndThemeTransition();
 #if MOBILE
         Brand.IsVisible = false;
@@ -78,6 +80,9 @@ public partial class MainWindow : UserControl
         DisableAutoScrollToFocus(SidePanelScroll, _sideMonsterPanel);
 
         BuildNavigation();
+#if MOBILE
+        SetupMobileNavigation();
+#endif
         ShowHome();
 
     }
@@ -92,6 +97,7 @@ public partial class MainWindow : UserControl
             Width = 1280, Height = 900, MinWidth = 900, MinHeight = 650,
             WindowState = WindowState.Maximized
         };
+        SetupDesktopNavigation(window);
         window.Closing += (_, e) => { if (BlockSheetExit()) e.Cancel = true; };
         window.PropertyChanged += (_, e) =>
         {

@@ -1,0 +1,45 @@
+{
+  "Id": "11ce48ee-a492-5e2e-b1e0-965a42d5f097",
+  "BookId": 202,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/202-wall-of-fire/",
+  "EnglishName": "Wall of fire",
+  "Name": "Огненная стена",
+  "Level": 4,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "небольшой кусочек фосфора",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Стена наносит огненный урон при появлении и со стороны, которую вы выбрали.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 5,
+      "DieSides": 8
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Область"
+}

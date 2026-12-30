@@ -1,0 +1,23 @@
+{
+  "Id": "51a65c14-5dbd-59cb-8746-de2a90ae2d0d",
+  "BookId": 243,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/243-find-traps/",
+  "EnglishName": "Find traps",
+  "Name": "Поиск ловушек",
+  "Level": 2,
+  "School": "Прорицание",
+  "Classes": "Жрец, Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Почувствуйте наличие ловушек в пределах видимости.",
+  "Growth": [],
+  "Target": "Область в пределах видимости"
+}

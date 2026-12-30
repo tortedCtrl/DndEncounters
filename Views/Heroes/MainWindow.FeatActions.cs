@@ -9,6 +9,7 @@ public partial class MainWindow
     {
         private void OpenFeat(HomebrewFeat feat, FeatAction[] actions)
         {
+            if (editor != null) { Notice("Сохраните лист перед применением черты."); return; }
             var dialog = Stack();
             var controls = Stack();
             var result = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 16, LineHeight = 24 };

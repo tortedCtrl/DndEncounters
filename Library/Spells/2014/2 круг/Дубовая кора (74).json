@@ -1,0 +1,27 @@
+{
+  "Id": "34ed66e5-1e9f-530a-9cde-0d48ba41de72",
+  "BookId": 74,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/74-barkskin/",
+  "EnglishName": "Barkskin",
+  "Name": "Дубовая кора",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "пригоршня дубовой коры",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "КД цели сохраняется на уровне не ниже 16.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Минимальный КД": 16
+  }
+}

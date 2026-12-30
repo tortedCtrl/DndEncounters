@@ -1,0 +1,45 @@
+{
+  "Id": "a766c5ff-d7ff-55fb-8aa7-0960ece29c7f",
+  "BookId": 277,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/277-vampiric-touch/",
+  "EnglishName": "Vampiric touch",
+  "OptionalClasses": "Чародей",
+  "Name": "Прикосновение вампира",
+  "Level": 3,
+  "School": "Некромантия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Рукопашное попадание восстанавливает половину нанесённого некротического урона.",
+  "AttackOrSave": "Рукопашная атака заклинанием",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 6
+    },
+    "DamageType": 8
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "Id": "8c85daff-07cf-5006-ae08-f48944b3ebd3",
+  "BookId": 18,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/18-continual-flame/",
+  "EnglishName": "Continual flame",
+  "Name": "Вечный огонь",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Пока не рассеяно",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "порошок рубина на 50 зм, расходуемый заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Предмет испускает свет без тепла и расхода топлива.",
+  "Growth": [],
+  "Target": "Предмет",
+  "Measures": {
+    "Яркий свет, фт.": 20
+  }
+}

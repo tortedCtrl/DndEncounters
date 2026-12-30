@@ -14,7 +14,9 @@ public static class CombatRules
         members.OrderByDescending(member => member.Initiative).ToList();
 
     public static List<EncounterMember> Combatants(CombatState combat) =>
-        ByInitiative(combat.Heroes.Concat(combat.Monsters));
+        combat.Heroes.Concat(combat.Monsters)
+            .OrderByDescending(m => combat.Round == 1 && m.Snapshot?.FirstRoundPriority == true)
+            .ThenByDescending(m => m.Initiative).ToList();
 
     // Используем только при старте, загрузке старого боя или добавлении новых участников.
     // Пустой уровень и отсутствие карточки тоже фиксируются, чтобы не подменить их позднее.
@@ -32,6 +34,8 @@ public static class CombatRules
                 continue;
             member.MaxHitPoints ??= monster?.EffectiveHitPoints ?? hero?.MaxHitPoints ?? member.HitPoints;
             CaptureMember(member, monster, hero?.Level);
+            if (hero?.Sheet != null && new HeroStats(hero.CopyForEditing().Sheet!).Effects.Any(e => e.Parameter == SelfParameter.FirstRoundPriority))
+                member.Snapshot = member.Snapshot! with { FirstRoundPriority = true };
             changed = true;
         }
         return changed;

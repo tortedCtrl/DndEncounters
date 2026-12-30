@@ -1,0 +1,35 @@
+{
+  "Id": "554ca995-e11f-5e4d-876e-b1a4ce53c74d",
+  "BookId": 472,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/472-catnap/",
+  "EnglishName": "Catnap",
+  "Name": "Дрёма",
+  "Level": 3,
+  "School": "Очарование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "10 минут",
+  "Range": "30 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "Materials": "щепотка песка",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "До трёх согласных существ могут завершить короткий отдых за 10 минут сна.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 3
+    }
+  ],
+  "Target": "Существо"
+}

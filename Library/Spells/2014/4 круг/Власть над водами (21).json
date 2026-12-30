@@ -1,0 +1,29 @@
+{
+  "Id": "af655673-d60e-5420-9d8d-9b9c02063030",
+  "BookId": 21,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/21-control-water/",
+  "EnglishName": "Control water",
+  "Name": "Власть над водами",
+  "Level": 4,
+  "School": "Преобразование",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "300 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля воды и щепотка пыли",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Управляйте водой, меняя уровень, направление потока или создавая водоворот.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Growth": [],
+  "Area": "Куб со стороной до 100 футов",
+  "Target": "Существа в области",
+  "Measures": {
+    "Ребро куба, футы": 100
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "Id": "fb2574be-b7c9-5b28-a3ac-1d7061bfad41",
+  "BookId": 63,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/63-poison-spray/",
+  "EnglishName": "Poison spray",
+  "Name": "Ядовитые брызги",
+  "Level": 0,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Выпустите ядовитое облако в лицо цели.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 12
+    },
+    "DamageType": 9
+  },
+  "Growth": [
+    {
+      "BySlot": false,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 11,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 17,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

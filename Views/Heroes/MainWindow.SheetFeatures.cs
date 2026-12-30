@@ -158,17 +158,19 @@ public partial class MainWindow
                 FontSize = 14, TextWrapping = Avalonia.Media.TextWrapping.Wrap, LineHeight = 19.04
             };
 
+        private TabControl? classTabs;
+        private Action<object, string, Func<Action, StackPanel>>? openClass;
+
         private void OpenClass(HeroClass c)
         {
             const string backLabel = "← К умениям";
-            var refresh = w._refreshSheet;
-            var status = w._status;
-            var scroll = (ScrollViewer)page.Tag!;
-            var offset = scroll.Offset;
-            w.ContentHost.Content = null;
-            var tabs = w.ArticleTabs(page,"IV   Умения",out var open);
-            w.ContentHost.Content = tabs;
-            open(c,c.Name,back =>
+            if (classTabs == null || w.ContentHost.Content != classTabs)
+            {
+                w.ContentHost.Content = null;
+                classTabs = w.ArticleTabs(page,"IV   Умения",out openClass);
+                w.ContentHost.Content = classTabs;
+            }
+            openClass!(c,c.Name,back =>
             {
                 if (c.Article is {} article) return w.ClassArticlePage(article,back,backLabel);
                 var detail = w.NewPage();
@@ -177,16 +179,6 @@ public partial class MainWindow
                 w.ClassDetails(detail,c.Custom!,true);
                 return detail;
             });
-            tabs.SelectionChanged += (_,e) =>
-            {
-                if (e.Source != tabs || tabs.SelectedIndex != 0) return;
-                ((TabItem)tabs.Items[0]!).Content = null;
-                w._refreshSheet = refresh;
-                w._status = status;
-                w.SetPage(page);
-                scroll.UpdateLayout();
-                scroll.Offset = offset;
-            };
         }
 
         private void Features()
@@ -227,7 +219,6 @@ public partial class MainWindow
                 }
                 else
                 {
-                    if (origin.Roll != null) panel.Children.Add(w.SpellRollButton(origin.Roll));
                     body.Children.Add(origin.Source == null ? Box(origin.Name, panel) : w.Collapsible(origin.Label, panel, false));
                 }
             }
@@ -251,12 +242,50 @@ public partial class MainWindow
             Traits();
         }
 
+        private Action? flushHistory;
         private void History()
         {
-            body.Children.Add(Box("Портрет", SheetDescription(string.Join("   ·   ", new[] { "Вера", "Образ жизни", "Возраст",
-                "Рост", "Вес", "Глаза", "Кожа", "Волосы", "Пол", "Фракция", "Титул" }.Select(k => $"{k}  {S.Get(k)}")))));
-            foreach (var key in Biography) body.Children.Add(Box(key, SheetDescription(S.Get(key))));
-            body.Children.Add(Button("Изменить личность", () => EditHere(9)));
+            var timer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(450) };
+            bool dirty = false;
+            void Flush()
+            {
+                timer.Stop();
+                if (!dirty) return;
+                var copy = hero.CopyForEditing();
+                if (!w.SaveSheet(copy)) { Notice(w._status?.Text ?? "Не удалось сохранить личность"); return; }
+                S.Revision = copy.Sheet!.Revision;
+                dirty = false;
+            }
+            timer.Tick += (_,_) => Flush();
+            flushHistory = Flush;
+            body.DetachedFromVisualTree += (_,_) => Flush();
+            void Update(string key,string value)
+            {
+                if (S.Get(key) == value) return;
+                S.Fields[key] = value;
+                if (editor != null) return;
+                dirty = true;
+                timer.Stop();
+                timer.Start();
+            }
+            Control Field(string key,bool multi = false)
+            {
+                var input = w.Input(key,multi,S.Get(key));
+                input.TextChanging += (_,_) => Update(key,input.Text ?? "");
+                input.LostFocus += (_,_) => Flush();
+                return multi ? Box(key,input) : w.Field(key,input);
+            }
+            var alignment = w.Select(Alignments.Append(S.Get("Мировоззрение")).Distinct(),"Мировоззрение");
+            alignment.SelectedItem = S.Get("Мировоззрение");
+            alignment.SelectionChanged += (_,_) =>
+            {
+                if (alignment.SelectedItem is string value) Update("Мировоззрение",value);
+            };
+            var portrait = Stack(w.Field("Мировоззрение",alignment));
+            foreach (var group in PortraitFields.Chunk(3))
+                portrait.Children.Add(FieldRow(string.Join(",",group.Select(_ => "*")),group.Select(k => Field(k)).ToArray()));
+            body.Children.Add(Box("Портрет",portrait));
+            foreach (var key in Biography) body.Children.Add(Field(key,true));
         }
     }
 }

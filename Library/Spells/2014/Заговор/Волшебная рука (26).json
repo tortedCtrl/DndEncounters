@@ -1,0 +1,26 @@
+{
+  "Id": "e8f22f51-e7df-5b03-bc26-2315458310e9",
+  "BookId": 26,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/26-mage-hand/",
+  "EnglishName": "Mage hand",
+  "Name": "Волшебная рука",
+  "Level": 0,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 минута",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Призрачная рука переносит до 10 фунтов и взаимодействует с предметами.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Груз, фунтов": 10
+  }
+}

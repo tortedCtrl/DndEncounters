@@ -1,0 +1,35 @@
+{
+  "Id": "fe36ecb9-e649-532c-a2a2-b889babb0144",
+  "BookId": 479,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/479-charm-monster/",
+  "EnglishName": "Charm monster",
+  "Name": "Очарование чудовища",
+  "Level": 4,
+  "School": "Очарование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Очаруйте существо и измените его отношение к вам.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

@@ -1,0 +1,27 @@
+{
+  "Id": "173e07ab-6113-5acb-96a9-1fa4c6d76f25",
+  "BookId": 223,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/223-feather-fall/",
+  "EnglishName": "Feather fall",
+  "Name": "Падение пёрышком",
+  "Level": 1,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 реакция, совершаемая вами, когда вы или существо в пределах 60 футов от вас падаете",
+  "Duration": "1 минута",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "Materials": "небольшое перо или кусочек пуха",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Замедлите падение максимум пяти существ до 60 футов за раунд.",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Скорость падения, фт. за раунд": 60
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "Id": "ad947f7f-e424-58d8-9ab3-1ca66489e053",
+  "BookId": 205,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/205-fireball/",
+  "EnglishName": "Fireball",
+  "Name": "Огненный шар",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "крошечный шарик из гуано летучей мыши и серы",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Взрыв радиусом 20 футов наносит огненный урон. Успешный спасбросок уменьшает его вдвое.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 8,
+      "DieSides": 6
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Область",
+  "Area": "Сфера радиусом 20 футов"
+}

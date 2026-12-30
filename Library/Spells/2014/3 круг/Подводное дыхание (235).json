@@ -1,0 +1,27 @@
+{
+  "Id": "69983988-349e-5939-9157-d3fd7ec709ee",
+  "BookId": 235,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/235-water-breathing/",
+  "EnglishName": "Water breathing",
+  "Name": "Подводное дыхание",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "24 часа",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "камыш или соломинка",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Дайте максимум десяти существам возможность дышать под водой.",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Цели": 10
+  }
+}

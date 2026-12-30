@@ -1,0 +1,34 @@
+{
+  "Id": "ead4af59-216b-50e3-9f50-af42bbf7e7b7",
+  "BookId": 77,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/77-spike-growth/",
+  "EnglishName": "Spike growth",
+  "Name": "Шипы",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "семь острых шипов или семь заострённых веточек",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "За каждые 5 футов движения по зарослям цель получает 2к4 колющего урона.",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 4
+    },
+    "DamageType": 1
+  },
+  "Growth": [],
+  "Target": "Область",
+  "Area": "Радиус 20 футов"
+}

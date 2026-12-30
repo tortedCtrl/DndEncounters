@@ -19,7 +19,7 @@ public partial class MainWindow
             () => _library.Races.Count == 0 ? Card("Коллекция пока пуста", "Создайте первую расу.")
                 : Card("Расы не найдены", "Измените запрос или сбросьте фильтры."),
             ActionButton("Создать расу", () => ShowRaceEditor(null), primary: true));
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private void ShowBackgroundCollection(Guid? selected = null)
@@ -32,7 +32,7 @@ public partial class MainWindow
             () => _library.Backgrounds.Count == 0 ? Card("Коллекция пока пуста", "Создайте первую предысторию.")
                 : Card("Предыстории не найдены", "Измените запрос или сбросьте фильтры."),
             ActionButton("Создать предысторию", () => ShowBackgroundEditor(null), primary: true));
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private void ShowFeatCollection(Guid? selected = null)
@@ -45,7 +45,7 @@ public partial class MainWindow
             () => _library.Feats.Count == 0 ? Card("Коллекция пока пуста", "Создайте первую черту.")
                 : Card("Черты не найдены", "Измените запрос или сбросьте фильтры."),
             ActionButton("Создать черту", () => ShowFeatEditor(null), primary: true));
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private Control OriginCard(CharacterOrigin item, bool expanded, string entity, Action edit, Action remove, Action refresh)
@@ -54,7 +54,6 @@ public partial class MainWindow
         summary.Children.Add(new SelectableTextBlock { Text = item.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
         var tags = new List<string>();
         var details = new StackPanel { Spacing = 10 };
-        if (item.Roll is { } roll) details.Children.Add(SpellRollButton(roll));
         details.Children.Add(OriginDescription(item));
         void Add(string label, string? text, bool formatted = false)
         {

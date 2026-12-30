@@ -1,0 +1,36 @@
+{
+  "Id": "277d4f56-fc37-5789-addc-07ef01b8bbd1",
+  "BookId": 254,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/254-bane/",
+  "EnglishName": "Bane",
+  "Name": "Порча",
+  "Level": 1,
+  "School": "Очарование",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля крови",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "До трёх целей вычитают к4 из атак и спасбросков.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 3
+    }
+  ],
+  "Target": "Область"
+}

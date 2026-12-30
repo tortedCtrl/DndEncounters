@@ -1,0 +1,23 @@
+{
+  "Id": "cf759720-4906-529c-8012-f6438ce94244",
+  "BookId": 323,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/323-alter-self/",
+  "EnglishName": "Alter self",
+  "Name": "Смена обличья",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Выберите водную адаптацию, изменение внешности или естественное оружие.",
+  "Target": "На себя",
+  "Growth": []
+}

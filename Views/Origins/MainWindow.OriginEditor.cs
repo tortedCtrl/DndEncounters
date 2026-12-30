@@ -14,6 +14,28 @@ public partial class MainWindow
             .Where(e => e.Parameter == parameter).Select(e => e.Choice).Prepend(text)
             .Where(value => !string.IsNullOrWhiteSpace(value)));
 
+    private static void LanguageFilters<T>(CollectionFields<T> fields, Func<T,string> description) where T : CharacterOrigin
+    {
+        string Languages(T origin)
+        {
+            var names = origin.KnownLanguages != null ? string.Join(",",origin.KnownLanguages)
+                : origin.Source == null ? description(origin) : "";
+            var values = OriginValues(origin,SelfParameter.Language,names)
+                .Split([',',';','\n'],StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Where(x => !x.Contains("выбор",StringComparison.OrdinalIgnoreCase) &&
+                    !x.Contains("выберите",StringComparison.OrdinalIgnoreCase) && !x.Contains('.'))
+                .Select(x => x.ToLowerInvariant() switch
+                {
+                    "дварфский" or "дварфийский" => "Дварфийский",
+                    "бездны" or "язык бездны" => "Бездна",
+                    _ => x
+                });
+            return string.Join(",",values);
+        }
+        fields.Text("Язык", Languages, search:true, separator:',');
+        fields.Text("Язык на выбор", x => string.Join(",",x.LanguageOptions ?? []), search:true, separator:',');
+    }
+
     internal static CollectionFields<HomebrewBackground> BackgroundFields(IEnumerable<HomebrewBackground> items)
     {
         var fields = new CollectionFields<HomebrewBackground>(items, b => b.Name,
@@ -22,7 +44,7 @@ public partial class MainWindow
         fields.Text("Снаряжение", b => string.Join("\n", b.StartingEquipment.Select(i => i.Name).Append(b.Equipment)), search: true, separator: '\n');
         fields.Text("Навыки", b => OriginValues(b, SelfParameter.SkillProficiency, b.Skills), search: true, separator: ',');
         fields.Text("Инструменты", b => OriginValues(b, SelfParameter.ToolProficiency, b.Tools), search: true, separator: ',');
-        fields.Text("Языки", b => OriginValues(b, SelfParameter.Language, b.Languages), search: true, separator: ',');
+        LanguageFilters(fields,b => b.Languages);
         fields.Text("Характеристики", b => OriginValues(b, SelfParameter.Ability, b.Abilities), separator: ',');
         fields.Text("Черта", b => b.FeatName, sort: "По черте", search: true);
         return fields;
@@ -68,7 +90,7 @@ public partial class MainWindow
         var body = (StackPanel)proficiencies.Child!;
         body.Children.Add(OriginChoices("Навыки", MonsterRules.SkillAbilities.Keys.Order(), existing?.Skills, out var skills));
         var tools = Input("Например, инструменты картографа", text: existing?.Tools);
-        var languages = Input("Например, один язык на выбор", text: existing?.Languages);
+        var languages = Input("Названия языков через запятую", text: existing?.Languages);
         body.Children.Add(FieldRow("*,*", Field("Инструменты", tools), Field("Языки", languages)));
         var equipment = Input("Начальные предметы, деньги и варианты выбора", multiline: true, text: existing?.Equipment);
         body.Children.Add(Field("Снаряжение", equipment));
@@ -101,7 +123,7 @@ public partial class MainWindow
             expanded: !string.IsNullOrEmpty(existing?.Abilities) || !string.IsNullOrEmpty(existing?.FeatName))));
 
         var permanent = AddEffectEditor(page, existing?.PermanentEffects, EffectScope.Permanent, DescriptionSources(descriptionField));
-        FinishOriginEditor(page, roll =>
+        FinishOriginEditor(page, () =>
         {
             var draft = new HomebrewBackground
             {
@@ -110,11 +132,11 @@ public partial class MainWindow
                 Tools = OriginText(tools), Languages = OriginText(languages), Equipment = OriginText(equipment),
                 StartingEquipment = startingEquipment(),
                 Feature = OriginText(feature), Personality = OriginText(personality),
-                Abilities = abilities(), FeatName = OriginText(feat), PermanentEffects = permanent(), Roll = roll
+                Abilities = abilities(), FeatName = OriginText(feat), PermanentEffects = permanent()
             };
             _library.SaveBackground(draft);
             return draft.Id;
-        }, finish ?? ShowBackgroundCollection, existing);
+        }, finish ?? ShowBackgroundCollection, existing?.Id);
     }
 
     private void ShowFeatEditor(HomebrewFeat? existing, Action<Guid?>? finish = null)
@@ -145,7 +167,7 @@ public partial class MainWindow
         var sources = DescriptionSources(descriptionField);
         var permanent = AddEffectEditor(page, existing?.PermanentEffects, EffectScope.Permanent, sources);
         var self = AddSelfEffects(page, existing?.SelfCast, sources);
-        FinishOriginEditor(page, roll =>
+        FinishOriginEditor(page, () =>
         {
             var minimum = ParseInt(level.Text);
             if (minimum == null && OriginText(level).Length > 0)
@@ -156,22 +178,11 @@ public partial class MainWindow
                 Name = OriginText(name), Category = category.SelectedItem as string ?? FeatCategories[0],
                 MinimumLevel = minimum, Prerequisites = OriginText(requirements), Repeatable = repeatable.IsChecked == true,
                 Abilities = abilities(), AbilityIncrease = OriginText(increase), Description = OriginText(description),
-                PermanentEffects = permanent(), SelfCast = self(), Roll = roll
+                PermanentEffects = permanent(), SelfCast = self()
             };
             _library.SaveFeat(draft);
             return draft.Id;
-        }, finish ?? ShowFeatCollection, existing);
-    }
-
-    private void FinishOriginEditor(StackPanel page, Func<SpellRoll?, Guid> save, Action<Guid?> collection, CharacterOrigin? original)
-    {
-        var readRoll = AddCardRoll(page, original?.Roll);
-        FinishOriginEditor(page, () =>
-        {
-            var (roll, error) = readRoll();
-            if (error != null) throw new ArgumentException(error);
-            return save(roll);
-        }, collection, original?.Id);
+        }, finish ?? ShowFeatCollection, existing?.Id);
     }
 
     private void FinishOriginEditor(StackPanel page, Func<Guid> save, Action<Guid?> collection, Guid? original)

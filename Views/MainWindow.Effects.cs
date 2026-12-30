@@ -56,6 +56,7 @@ public partial class MainWindow
     {
         var (heading, help) = scope switch
         {
+            EffectScope.Outcome => ("Эффекты результата", "Эффекты на цель применяются вручную. Для состояний можно выбрать получателя отдельно."),
             EffectScope.Permanent => ("Постоянные эффекты", "Для листа персонажа. Текстовые поля выше не создают эффектов. Добавляйте каждый язык или владение отдельно."),
             EffectScope.Item => ("Эффекты предмета", "Выберите условие для каждого эффекта. Если нужна настройка, она обязательна для всех эффектов."),
             _ => ("Эффекты на себя", "При использовании. Эффекты применяются в листе персонажа.")
@@ -74,14 +75,20 @@ public partial class MainWindow
         body.Children.Add(rows);
         var parameters = SelfEffects.Parameters.Keys
             .Where(p => scope != EffectScope.Permanent || !SelfEffects.RequiresActivation(p)).ToArray();
-        var parameter = Select(parameters.Select(p => SelfEffects.Parameters[p].Title), "Параметр");
+        string ParameterTitle(SelfParameter key) => (scope,key) switch
+        {
+            (EffectScope.Outcome,SelfParameter.Damage) => "Урон",
+            (EffectScope.Outcome,SelfParameter.Healing) => "Лечение",
+            _ => SelfEffects.Parameters[key].Title
+        };
+        var parameter = Select(parameters.Select(ParameterTitle), "Параметр");
         parameter.SelectedIndex = scope == EffectScope.Permanent ? Array.IndexOf(parameters, SelfParameter.Ability) : 0;
         var add = ActionButton("+ Добавить эффект", () =>
         {
             if (parameter.SelectedIndex >= 0) AddRow(parameters[parameter.SelectedIndex], null);
         });
         body.Children.Add(FieldRow("*,Auto", parameter, add));
-        body.Children.Add(include);
+        if (scope != EffectScope.Outcome) body.Children.Add(include);
         body.Children.Add(preview);
 
         EffectSet? Read()
@@ -102,12 +109,12 @@ public partial class MainWindow
             if (effects is not { Count: > 0 }) return;
             var error = SelfEffects.ValidationError(effects, scope);
             preview.Foreground = error == null ? ThemeBrush("TextBrush") : Brush.Parse("#E58C7A");
-            preview.Text = error ?? (include.IsChecked == true ? "" : "Только в конструкторе · ") + SelfEffects.Describe(effects, heading);
+            preview.Text = error ?? (include.IsChecked == true ? "" : "Только в конструкторе · ") + SelfEffects.Describe(effects, heading, scope == EffectScope.Outcome);
         }
 
         void AddRow(SelfParameter key, SelfEffect? saved)
         {
-            var title = SelfEffects.Parameters[key].Title;
+            var title = ParameterTitle(key);
             var row = new StackPanel { Spacing = 8 };
             Func<SelfEffect?> reader = null!;
             var remove = Trash($"Удалить эффект «{title}»", () =>
@@ -130,11 +137,20 @@ public partial class MainWindow
                 when.SelectionChanged += (_, _) => Refresh();
                 row.Children.Add(Field("Когда действует", when));
             }
+            ComboBox? recipient = null;
+            if (scope == EffectScope.Outcome && key is SelfParameter.GainCondition or SelfParameter.RemoveCondition)
+            {
+                recipient = Select(["Как у результата","На себя","Цель"],"На кого действует состояние");
+                recipient.SelectedIndex = saved?.OnTarget switch { false => 1, true => 2, _ => 0 };
+                recipient.SelectionChanged += (_,_) => Refresh();
+                row.Children.Add(Field("На кого действует состояние",recipient));
+            }
             var rowId = Guid.NewGuid();
             var read = AddEffectInputs(row, key, saved, Refresh);
             reader = () => read() with
             {
                 EditorRow = rowId,
+                OnTarget = recipient?.SelectedIndex switch { 1 => false, 2 => true, _ => null },
                 When = when?.SelectedIndex >= 0 ? triggers[when.SelectedIndex] : null
             };
             readers.Add(reader);

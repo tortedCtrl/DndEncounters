@@ -1,0 +1,46 @@
+{
+  "Id": "34994447-71a4-53ef-9c71-b462df93e8e6",
+  "BookId": 175,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/175-lightning-bolt/",
+  "EnglishName": "Lightning bolt",
+  "Name": "Молния",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (100-футовая линия)",
+  "Area": "100-футовая линия",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек меха и жезл из янтаря, кристалла или стекла",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Молния поражает существ на линии длиной 100 футов. Успех уменьшает урон вдвое.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 8,
+      "DieSides": 6
+    },
+    "DamageType": 7
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

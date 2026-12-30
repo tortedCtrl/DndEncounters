@@ -1,0 +1,34 @@
+{
+  "Id": "cae9e115-ecd2-55dc-9ae9-ac034e674bc2",
+  "BookId": 42,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/42-heroism/",
+  "EnglishName": "Heroism",
+  "Name": "Героизм",
+  "Level": 1,
+  "School": "Очарование",
+  "Classes": "Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "В начале каждого хода цель получает временные хиты по модификатору заклинателя и защиту от испуга.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

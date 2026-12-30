@@ -1,0 +1,36 @@
+{
+  "Id": "e4f60d4e-18cb-5a5b-a3b0-838a970030e8",
+  "BookId": 5,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/5-aura-of-purity/",
+  "EnglishName": "Aura of purity",
+  "OptionalClasses": "Жрец",
+  "Name": "Аура очищения",
+  "Level": 4,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя (30-футовый радиус)",
+  "Area": "30-футовый радиус",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Аура защищает от болезней и ядов, помогает сопротивляться состояниям.",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "DamageTypes": [
+          9
+        ]
+      }
+    ]
+  }
+}

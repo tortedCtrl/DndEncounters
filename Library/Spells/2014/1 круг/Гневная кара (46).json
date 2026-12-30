@@ -1,0 +1,33 @@
+{
+  "Id": "ccffa904-1f64-5139-b188-d81848fdc4eb",
+  "BookId": 46,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/46-wrathful-smite/",
+  "EnglishName": "Wrathful smite",
+  "Name": "Гневная кара",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Следующее попадание в ближнем бою наносит дополнительный урон и может испугать цель.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    },
+    "DamageType": 10
+  },
+  "Growth": []
+}

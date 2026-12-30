@@ -1,0 +1,37 @@
+{
+  "Id": "6737f3a4-14af-551b-806c-f1d9c631e86f",
+  "BookId": 368,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/368-darkvision/",
+  "EnglishName": "Darkvision",
+  "Name": "Тёмное зрение",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "8 часов",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка сушеной морковки или агат",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Дайте цели тёмное зрение на 60 футов.",
+  "Target": "Существо",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Sense",
+        "Operation": "Set",
+        "Amount": {
+          "Constant": 60
+        },
+        "Choice": "Тёмное зрение"
+      }
+    ]
+  }
+}

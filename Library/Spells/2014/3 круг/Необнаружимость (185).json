@@ -1,0 +1,27 @@
+{
+  "Id": "129211fa-43ac-5c01-835c-909c20650441",
+  "BookId": 185,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/185-nondetection/",
+  "EnglishName": "Nondetection",
+  "Name": "Необнаружимость",
+  "Level": 3,
+  "School": "Ограждение",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "8 часов",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка алмазной пыли, стоящая 25 зм, которой посыпается цель, расходуемая заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Скройте цель от прорицания и магического наблюдения.",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Предельный размер, фт.": 10
+  }
+}

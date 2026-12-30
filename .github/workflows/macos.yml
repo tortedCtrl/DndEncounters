@@ -23,13 +23,26 @@ jobs:
         run: |
           rid=${{ matrix.rid }}
           app=DndEncounters.app
-          mkdir -p "$app/Contents"
-          mv "publish/$rid" "$app/Contents/MacOS"
+          mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+          mv "publish/$rid/DndEncounters" "$app/Contents/MacOS/"
+          mv "publish/$rid/Library" "$app/Contents/Resources/"
           cp macOS/Info.plist "$app/Contents/"
           plutil -lint "$app/Contents/Info.plist"
           test -x "$app/Contents/MacOS/DndEncounters"
-          test -f "$app/Contents/MacOS/Library/Classes/2014/barbarian.json"
+          test -f "$app/Contents/Resources/Library/Classes/2014/barbarian.json"
+          codesign --force --sign - --timestamp=none "$app"
+          codesign --verify --deep --strict --verbose=2 "$app"
           ditto -c -k --keepParent "$app" "DndEncounters-$rid.zip"
+          ditto -x -k "DndEncounters-$rid.zip" "$RUNNER_TEMP/unpacked"
+          codesign --verify --deep --strict --verbose=2 "$RUNNER_TEMP/unpacked/$app"
+      - name: Check startup on Apple Silicon
+        if: matrix.rid == 'osx-arm64'
+        run: |
+          "$RUNNER_TEMP/unpacked/DndEncounters.app/Contents/MacOS/DndEncounters" &
+          pid=$!
+          sleep 8
+          kill -0 "$pid"
+          kill "$pid"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.rid }}

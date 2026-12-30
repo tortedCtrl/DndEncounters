@@ -1,0 +1,44 @@
+{
+  "Id": "78ac84c7-6ee7-5aa9-84ae-f78c3325675e",
+  "BookId": 177,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/177-inflict-wounds/",
+  "EnglishName": "Inflict wounds",
+  "Name": "Нанесение ран",
+  "Level": 1,
+  "School": "Некромантия",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Рукопашная атака заклинанием наносит некротический урон.",
+  "AttackOrSave": "Рукопашная атака заклинанием",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 10
+    },
+    "DamageType": 8
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

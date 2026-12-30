@@ -1,0 +1,34 @@
+{
+  "Id": "ca77ed60-8ad4-5816-936e-fff6b705960b",
+  "BookId": 4760,
+  "Source": "Spelljammer: Adventures in Space",
+  "SourceUrl": "https://dnd.su/spells/4760-air-bubble/",
+  "EnglishName": "Air bubble",
+  "Name": "Воздушный пузырь",
+  "Level": 2,
+  "School": "Вызов",
+  "Classes": "Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "24 часа",
+  "Range": "60 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создайте вокруг головы цели запас воздуха.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 2,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

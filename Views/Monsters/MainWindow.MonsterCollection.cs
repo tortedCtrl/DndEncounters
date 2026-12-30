@@ -27,7 +27,7 @@ public partial class MainWindow
 #if !MOBILE
         topExportRow.Children.Add(ActionButton("Экспорт статблоков в PDF…", ShowMonsterPdfExport, primary: true));
 #endif
-        topExportRow.Children.Add(ActionButton("Создать монстра", () => ShowMonsterEditor(null)));
+        topExportRow.Children.Add(ActionButton("Создать монстра", ShowMonsterCreationChoice));
         page.Children.Add(topExportRow);
 
         AddCollection(page, MonsterFields(_monsters), _monsterSort, BuildMonsterCollectionCard,
@@ -37,11 +37,11 @@ public partial class MainWindow
 #if !MOBILE
         exportRow.Children.Add(ActionButton("Экспорт статблоков в PDF…", ShowMonsterPdfExport, primary: true));
 #endif
-        exportRow.Children.Add(ActionButton("Создать монстра", () => ShowMonsterEditor(null)));
+        exportRow.Children.Add(ActionButton("Создать монстра", ShowMonsterCreationChoice));
         page.Children.Add(exportRow);
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };
         page.Children.Add(_status);
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private Control BuildMonsterCollectionCard(Monster monster, Action refresh)

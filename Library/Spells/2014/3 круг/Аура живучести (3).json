@@ -1,0 +1,34 @@
+{
+  "Id": "71a5b46c-9ede-54bb-a5b7-1ce299e22969",
+  "BookId": 3,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/3-aura-of-vitality/",
+  "EnglishName": "Aura of vitality",
+  "OptionalClasses": "Жрец",
+  "Name": "Аура живучести",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя (30-футовый радиус)",
+  "Area": "30-футовый радиус",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Восстанавливайте союзнику в ауре 2к6 хитов бонусным действием.",
+  "Target": "Существо в области",
+  "Roll": {
+    "Kind": 1,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 6
+    }
+  },
+  "Growth": [],
+  "DamageOrHealing": "За одно срабатывание"
+}

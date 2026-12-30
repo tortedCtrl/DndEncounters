@@ -1,0 +1,29 @@
+{
+  "Id": "9dc336f5-2e6d-5a8e-a0a1-3988bfa438d1",
+  "BookId": 315,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/315-grease/",
+  "EnglishName": "Grease",
+  "OptionalClasses": "Чародей",
+  "Name": "Скольжение",
+  "Level": 1,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 минута",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусок масла или свиного сала",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Покройте поверхность скользким веществом, способным сбивать с ног.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Сторона квадрата, футы": 10
+  }
+}

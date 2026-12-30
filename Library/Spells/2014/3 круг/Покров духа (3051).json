@@ -1,0 +1,42 @@
+{
+  "Id": "fa8d5c6d-403f-5930-98c5-0c5a97eba6e3",
+  "BookId": 3051,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3051-spirit-shroud/",
+  "EnglishName": "Spirit shroud",
+  "Name": "Покров духа",
+  "Level": 3,
+  "School": "Некромантия",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Покров духов усиливает попадания по близким целям и мешает лечению.",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 8
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 2,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

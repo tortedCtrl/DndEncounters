@@ -1,0 +1,45 @@
+{
+  "Id": "77292781-7fd3-5260-8b76-d709abdfc1fc",
+  "BookId": 81,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/81-cordon-of-arrows/",
+  "EnglishName": "Cordon of arrows",
+  "Name": "Завеса стрел",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "8 часов",
+  "Range": "5 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "как минимум четыре стрелы или арбалетных болта",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Зачаруйте четыре боеприпаса для охраны области. Бросок указан для одного срабатывания.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    },
+    "DamageType": 1
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 2,
+      "Metric": "Боеприпасы",
+      "Base": 4
+    }
+  ],
+  "Target": "Существо"
+}

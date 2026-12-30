@@ -32,6 +32,7 @@ public partial class MainWindow
     {
         private void DistributeLife(StackPanel panel,int level,ResourcePool pool)
         {
+            if (editor != null) { Notice("Сохраните лист перед лечением других героев."); return; }
             int budget = level*5;
             int left = pool.Max-S.Used.GetValueOrDefault(pool.Name);
             var prompt = Text("",16,true);

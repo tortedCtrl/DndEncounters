@@ -1,0 +1,26 @@
+{
+  "Id": "acab11dc-7412-5332-b146-8a29d0cf6d8f",
+  "BookId": 195,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/195-detect-magic/",
+  "EnglishName": "Detect magic",
+  "Name": "Обнаружение магии",
+  "Level": 1,
+  "School": "Прорицание",
+  "Classes": "Жрец, Паладин, Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": true,
+  "Description": "Почувствуйте магию поблизости и изучите её школу.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Обнаружение, фт.": 30
+  }
+}

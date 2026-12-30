@@ -3,6 +3,33 @@ namespace DndEncounters.Tests;
 public class CollectionFieldsTests
 {
     [Fact]
+    public void OriginLanguagesUseNamesAndSeparateOptionalLanguages()
+    {
+        var books = OriginCatalog.Books;
+        Assert.All(books.Races,r => Assert.NotEmpty(r.KnownLanguages!));
+        var races = MainWindow.RaceFields(books.Races);
+        var language = races.Filters.Single(f => f.Title == "Язык");
+        Assert.Equal(24,language.Options.Count());
+        Assert.Contains("Бездна",language.Options);
+        Assert.Contains("Дварфийский",language.Options);
+        language.Selected.Add("Орочий");
+        Assert.Contains(races.Apply("",0,false),r => r.Name == "Полуорк");
+        language.Selected.Clear();
+        language.Selected.Add("Общий");
+        Assert.DoesNotContain(races.Apply("",0,false),r => r.Name == "Грунг");
+        var hybrid = books.Races.Single(r => r.Name == "Гибрид Симиков");
+        Assert.Equal(["Общий"],hybrid.KnownLanguages!);
+        Assert.Contains("Эльфийский",hybrid.LanguageOptions!);
+        var backgrounds = MainWindow.BackgroundFields(books.Backgrounds);
+        Assert.Equal(["Великаний","Дварфийский"],backgrounds.Filters.Single(f => f.Title == "Язык").Options.Order());
+        var choice = backgrounds.Filters.Single(f => f.Title == "Язык на выбор");
+        choice.Selected.Add("Бездна");
+        Assert.Contains(backgrounds.Apply("",0,false),b => b.Name == "Преследуемый");
+        var custom = MainWindow.RaceFields([new HomebrewRace { Languages = "Общий, Лунный, один на выбор" }]);
+        Assert.Equal(["Лунный","Общий"],custom.Filters.Single(f => f.Title == "Язык").Options.Order());
+    }
+
+    [Fact]
     public void MonsterChoicesCombineAlternativesWithinAFieldAndRequireEverySelectedField()
     {
         Monster wolf = new() { Name = "Волк", Type = "Зверь", Size = "Средний", ChallengeRating = "1/4", Alignment = "Доброе" };

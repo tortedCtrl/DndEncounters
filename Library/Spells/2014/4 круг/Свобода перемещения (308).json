@@ -1,0 +1,27 @@
+{
+  "Id": "1db05867-fc6a-555b-b9e2-a81fb3276f30",
+  "BookId": 308,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/308-freedom-of-movement/",
+  "EnglishName": "Freedom of movement",
+  "Name": "Свобода перемещения",
+  "Level": 4,
+  "School": "Ограждение",
+  "Classes": "Жрец, Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кожаный ремешок, обмотанный вокруг предплечья или аналогичной конечности",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Обеспечьте свободное перемещение сквозь препятствия и магические ограничения.",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Освобождение, фт. скорости": 5
+  }
+}

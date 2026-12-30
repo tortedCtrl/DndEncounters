@@ -5,6 +5,12 @@ namespace DndEncounters;
 public sealed class HomebrewSpell : SaveRecord
 {
     public Guid Id { get; init; } = Guid.NewGuid();
+    public Dictionary<string,int> Measures { get; init; } = [];
+    public int BookId { get; init; }
+    public string Source { get; init; } = "";
+    public string SourceUrl { get; init; } = "";
+    public string EnglishName { get; init; } = "";
+    public string OptionalClasses { get; init; } = "";
     public string Name { get; init; } = "";
     public int Level { get; init; }
     public string School { get; init; } = "";
@@ -35,7 +41,7 @@ public sealed class HomebrewSpell : SaveRecord
 
     // Лист персонажа сможет читать параметры независимо от текста и его видимости.
     public IReadOnlyList<SelfEffect> EffectsForCast(bool targetIsCaster) =>
-        targetIsCaster && Target == SelfCast.TargetName && SelfCast != null ? SelfCast.Effects : [];
+        targetIsCaster && (Target == SelfCast.TargetName || BookId > 0) && SelfCast != null ? SelfCast.Effects : [];
 
     public string DisplayDescription() => SelfCast?.AppendTo(Description, "Эффекты на себя") ?? Description;
 
@@ -53,7 +59,7 @@ public sealed class HomebrewSpell : SaveRecord
         if (Roll?.ValidationError() is { } rollError) return rollError;
         if (SelfCast != null)
         {
-            if (Target != SelfCast.TargetName) return "Эффекты заклинателя доступны только для цели «На себя».";
+            if (BookId == 0 && Target != SelfCast.TargetName) return "Эффекты заклинателя доступны только для цели «На себя».";
             if (SelfEffects.ValidationError(SelfCast.Effects) is { } error) return error;
         }
         if (SpellScaling.Error(this) is { } scalingError) return scalingError;

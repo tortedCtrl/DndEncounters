@@ -1,0 +1,47 @@
+{
+  "Id": "5d592fac-0224-5d50-a8ff-30722ba5400f",
+  "BookId": 75,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/75-spirit-guardians/",
+  "EnglishName": "Spirit guardians",
+  "Name": "Духовные стражи",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя (15-футовый радиус)",
+  "Area": "15-футовый радиус",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "символ веры",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Духи замедляют врагов и наносят излучение или некротический урон при входе или начале хода.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 8
+    },
+    "DamageType": 11
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "DamageOrHealing": "За одно срабатывание"
+}

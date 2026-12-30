@@ -1,0 +1,46 @@
+{
+  "Id": "dd5cdd98-c1fe-5a44-9f66-db7e64cf0f1c",
+  "BookId": 384,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/384-erupting-earth/",
+  "EnglishName": "Erupting earth",
+  "Name": "Извержение земли",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек обсидиана",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Разорвите землю, создавая труднопроходимый участок.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 12
+    },
+    "DamageType": 0
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Область",
+  "Area": "Куб со стороной 20 футов"
+}

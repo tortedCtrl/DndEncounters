@@ -1,0 +1,29 @@
+{
+  "Id": "d8239b34-2ebf-5422-a91d-fc648cf9cc78",
+  "BookId": 139,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/139-levitate/",
+  "EnglishName": "Levitate",
+  "Name": "Левитация",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "либо маленькая кожаная петля, либо кусочек золотой проволоки, согнутый в форме кубка с длинной ножкой",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Поднимите цель вертикально и меняйте высоту до 20 футов за ход.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Предел веса, фунты": 500,
+    "Подъём, футы": 20
+  }
+}

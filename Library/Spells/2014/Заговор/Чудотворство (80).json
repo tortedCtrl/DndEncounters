@@ -1,0 +1,26 @@
+{
+  "Id": "605c8ee7-285d-550d-a05e-c4fe79211925",
+  "BookId": 80,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/80-thaumaturgy/",
+  "EnglishName": "Thaumaturgy",
+  "Name": "Чудотворство",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создайте малое чудо, например усильте голос или заставьте дверь открыться.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Одновременные эффекты": 3
+  }
+}

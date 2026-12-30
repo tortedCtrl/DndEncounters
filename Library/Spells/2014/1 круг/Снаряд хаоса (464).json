@@ -1,0 +1,33 @@
+{
+  "Id": "c9139d8a-6cf5-54db-8f61-096a9ff7be8f",
+  "BookId": 464,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/464-chaos-bolt/",
+  "EnglishName": "Chaos bolt",
+  "Name": "Снаряд хаоса",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Бросьте 2к8 и 1к6. Одинаковые результаты к8 позволяют атаковать ещё одну цель.",
+  "AttackOrSave": "Дальнобойная атака заклинанием",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 8
+    }
+  },
+  "Growth": [],
+  "Target": "Существо",
+  "DamageOrHealing": "Основные к8. Дополнительные к6 рассчитываются отдельно"
+}

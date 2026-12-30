@@ -1,0 +1,23 @@
+{
+  "Id": "10971702-4dac-5d6e-8d68-86bb0cc26910",
+  "BookId": 3946,
+  "Source": "Strixhaven: A Curriculum of Chaos",
+  "SourceUrl": "https://dnd.su/spells/3946-silvery-barbs/",
+  "EnglishName": "Silvery barbs",
+  "Name": "Искусная острота",
+  "Level": 1,
+  "School": "Очарование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 реакция, совершаемая вами, когда видимое вами в пределах 60 футов от вас существо преуспевает в броске атаки, проверке характеристики или спасброске",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Вынудите существо перебросить успешный к20 и передайте преимущество союзнику.",
+  "Growth": [],
+  "Target": "Существо"
+}

@@ -1,0 +1,45 @@
+{
+  "Id": "bc829a1a-fabc-547e-8446-13ec0e64a4ff",
+  "BookId": 153,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/153-magic-weapon/",
+  "EnglishName": "Magic weapon",
+  "OptionalClasses": "Следопыт, Чародей",
+  "Name": "Магическое оружие",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Паладин, Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Оружие становится магическим и получает бонус к атакам и урону.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "К атакам и урону оружия",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "К атакам и урону оружия",
+      "Base": 1
+    }
+  ],
+  "Target": "Предмет"
+}

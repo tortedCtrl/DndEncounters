@@ -1,0 +1,44 @@
+{
+  "Id": "2486414e-3ccb-5dbe-b309-90d13081ae1b",
+  "BookId": 475,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/475-life-transference/",
+  "EnglishName": "Life transference",
+  "Name": "Передача жизни",
+  "Level": 3,
+  "School": "Некромантия",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Получите некротический урон. Союзник восстанавливает удвоенное количество фактически потерянных вами хитов.",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 8
+    },
+    "DamageType": 8
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо",
+  "DamageOrHealing": "Урон самому заклинателю"
+}

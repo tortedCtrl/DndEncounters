@@ -1,0 +1,23 @@
+{
+  "Id": "b9441883-5543-598e-905a-36937407eaae",
+  "BookId": 104,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/104-death-ward/",
+  "EnglishName": "Death ward",
+  "Name": "Защита от смерти",
+  "Level": 4,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин, Жрец — Домен жизни",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "8 часов",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Первое смертельное воздействие предотвращается. Вместо падения до нуля остаётся 1 хит.",
+  "Growth": [],
+  "Target": "Существо"
+}

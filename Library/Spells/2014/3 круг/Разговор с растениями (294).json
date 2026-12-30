@@ -1,0 +1,27 @@
+{
+  "Id": "9f63961a-f8a1-51e6-8de1-bb2e01594b22",
+  "BookId": 294,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/294-speak-with-plants/",
+  "EnglishName": "Speak with plants",
+  "Name": "Разговор с растениями",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "10 минут",
+  "Range": "На себя (30-футовый радиус)",
+  "Area": "30-футовый радиус",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Говорите с растениями и изменяйте проходимость зарослей.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, фт.": 30
+  }
+}

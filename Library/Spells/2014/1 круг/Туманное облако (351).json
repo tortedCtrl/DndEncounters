@@ -1,0 +1,35 @@
+{
+  "Id": "7e824abd-f11f-5a83-873f-9ca5a436c544",
+  "BookId": 351,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/351-fog-cloud/",
+  "EnglishName": "Fog cloud",
+  "Name": "Туманное облако",
+  "Level": 1,
+  "School": "Вызов",
+  "Classes": "Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создайте непрозрачный туман.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 20,
+      "Metric": "Радиус, фт.",
+      "Base": 20
+    }
+  ],
+  "Target": "Область",
+  "Area": "Сфера радиусом 20 футов"
+}

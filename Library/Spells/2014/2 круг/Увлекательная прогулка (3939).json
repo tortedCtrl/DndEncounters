@@ -1,0 +1,36 @@
+{
+  "Id": "83e0f6bb-3925-546f-8480-100b98ada752",
+  "BookId": 3939,
+  "Source": "Strixhaven: A Curriculum of Chaos",
+  "SourceUrl": "https://dnd.su/spells/3939-kinetic-jaunt/",
+  "EnglishName": "Kinetic Jaunt",
+  "Name": "Увлекательная прогулка",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Увеличьте скорость на 10 футов и избегайте провоцированных атак.",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 10
+        },
+        "Choice": "Ходьба"
+      }
+    ]
+  }
+}

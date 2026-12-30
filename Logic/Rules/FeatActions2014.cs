@@ -1,4 +1,4 @@
-﻿namespace DndEncounters;
+namespace DndEncounters;
 
 internal enum FeatEffect { Reference, Roll, Heal, Stabilize, Inspire, Temporary, Self, Spell, Chaos, Check, Portal, ExtraHealing }
 
@@ -118,11 +118,6 @@ internal sealed record FeatAction(string Title, FeatEffect Effect = FeatEffect.R
         {
             var rows = OriginCatalog.Books.Blocks(feat).FirstOrDefault(b => b.Rows != null)?.Rows;
             if (rows != null && total < rows.Length) lines.Add(string.Join(" ", rows[total].Skip(1)));
-        }
-        if (Effect == FeatEffect.Self && feat.Roll is { } roll)
-        {
-            var result = roll.Roll();
-            lines.Add($"{roll.Label()} · выпало {string.Join(", ", result.Dice)} · итог {result.Total}");
         }
         if (Effect == FeatEffect.Self && feat.SelfCast is { } cast)
         {
@@ -359,7 +354,7 @@ internal static class FeatActions2014
             case "knight-of-the-sword": yield return new("Деморализующий удар", Pool: pool); break;
             case "metamagic-adept": yield return new("Потратить 1 единицу на метамагию", Pool: pool); break;
             default:
-                if (feat.SelfCast != null || feat.Roll != null) yield return new("Применить черту", FeatEffect.Self, Pool: pool);
+                if (feat.SelfCast != null) yield return new("Применить черту", FeatEffect.Self, Pool: pool);
                 else if (pool != null) yield return new("Использовать · " + feat.Name, Pool: pool);
                 else if (!magic) yield return new("Условия и действие черты", FeatEffect.Reference);
                 break;

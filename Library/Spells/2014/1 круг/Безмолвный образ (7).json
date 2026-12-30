@@ -1,0 +1,27 @@
+{
+  "Id": "aa2147a5-59a2-5a32-a86c-b1b17e25c483",
+  "BookId": 7,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/7-silent-image/",
+  "EnglishName": "Silent image",
+  "Name": "Безмолвный образ",
+  "Level": 1,
+  "School": "Иллюзия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусок овечьей шерсти",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создайте движущуюся зрительную иллюзию в кубе со стороной 15 футов.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Ребро иллюзии, фт.": 15
+  }
+}

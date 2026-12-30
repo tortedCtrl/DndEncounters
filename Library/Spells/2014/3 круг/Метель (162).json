@@ -1,0 +1,30 @@
+{
+  "Id": "1d4e8efa-d3c2-500c-bef8-8c98ba5f3987",
+  "BookId": 162,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/162-sleet-storm/",
+  "EnglishName": "Sleet storm",
+  "Name": "Метель",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка пыли и несколько капель воды",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Ледяной дождь закрывает обзор и мешает сохранять концентрацию.",
+  "AttackOrSave": "Спасбросок — Ловкость, Телосложение",
+  "Growth": [],
+  "Target": "Область",
+  "Area": "Цилиндр радиусом 40 футов и высотой 20 футов",
+  "Measures": {
+    "Радиус, футы": 40,
+    "Высота, футы": 20
+  }
+}

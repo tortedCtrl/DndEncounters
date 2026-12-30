@@ -27,20 +27,20 @@ public sealed partial class StorageTests
     }
 
     [Fact]
-    public void CharacterAndItemRollsSurviveRestartAlongsideEffectsAndCharges()
+    public void LegacyOriginRollIsPreservedAsExtensionDataAlongsideEffects()
     {
         var library = Open().LoadLibrary();
         var damage = new SpellRoll(SpellRollKind.Damage, new(3, null, 2, 8), DamageType.Cold);
-        var healing = new SpellRoll(SpellRollKind.Healing, new(1, null, 1, 4));
+        var legacy = System.Text.Json.JsonSerializer.SerializeToElement(new { Kind = "Healing", Amount = new EffectAmount(1, null, 1, 4) });
         library.SaveFeat(new HomebrewFeat
         {
-            Name = "Дар", Description = "Свет", Roll = healing, SelfCast = new(false, [ArmorEffect()])
+            Name = "Дар", Description = "Свет", AdditionalData = new() { ["Roll"] = legacy }, SelfCast = new(false, [ArmorEffect()])
         });
-        library.SaveBackground(new HomebrewBackground { Name = "Медик", Description = "Помощь", Roll = healing });
+        library.SaveBackground(new HomebrewBackground { Name = "Медик", Description = "Помощь", AdditionalData = new() { ["Roll"] = legacy } });
         library.SaveRace(new HomebrewRace
         {
             Name = "Дракон", CreatureType = "Дракон", Sizes = "Средний", Speed = 30,
-            PermanentEffects = new(true, [ArmorEffect()]), Roll = damage
+            PermanentEffects = new(true, [ArmorEffect()]), AdditionalData = new() { ["Roll"] = legacy }
         });
         library.SaveMagicItem(new HomebrewMagicItem
         {
@@ -49,10 +49,9 @@ public sealed partial class StorageTests
         });
         var saved = Open().LoadLibrary();
         Assert.Empty(saved.Store.LoadWarnings);
-        Assert.Equal(healing, Assert.Single(saved.Feats).Roll);
+        foreach (var origin in new CharacterOrigin[] { Assert.Single(saved.Feats), Assert.Single(saved.Backgrounds), Assert.Single(saved.Races) })
+            Assert.Equal("Healing", origin.AdditionalData!["Roll"].GetProperty("Kind").GetString());
         Assert.NotNull(saved.Feats[0].SelfCast);
-        Assert.Equal(healing, Assert.Single(saved.Backgrounds).Roll);
-        Assert.Equal(damage, Assert.Single(saved.Races).Roll);
         Assert.NotNull(saved.Races[0].PermanentEffects);
         var item = Assert.Single(saved.MagicItems);
         Assert.Equal(damage, item.Roll);
@@ -60,20 +59,15 @@ public sealed partial class StorageTests
     }
 
     [Fact]
-    public void InvalidRollCannotReplaceCharacterOrItemCard()
+    public void InvalidRollCannotReplaceItemCard()
     {
         var library = Open().LoadLibrary();
-        var feat = new HomebrewFeat { Name = "Дар", Description = "Свет" };
         var item = Item();
-        library.SaveFeat(feat);
         library.SaveMagicItem(item);
         var invalid = new SpellRoll(SpellRollKind.Damage, new(0, null, 0, 6));
-        Assert.Throws<ArgumentException>(() => library.SaveFeat(new HomebrewFeat
-            { Id = feat.Id, Name = feat.Name, Description = feat.Description, Roll = invalid }));
         Assert.Throws<ArgumentException>(() => library.SaveMagicItem(new HomebrewMagicItem
             { Id = item.Id, Name = item.Name, Category = item.Category, Rarity = item.Rarity, Description = item.Description, Roll = invalid }));
         var saved = Open().LoadLibrary();
-        Assert.Null(Assert.Single(saved.Feats).Roll);
         Assert.Null(Assert.Single(saved.MagicItems).Roll);
     }
 

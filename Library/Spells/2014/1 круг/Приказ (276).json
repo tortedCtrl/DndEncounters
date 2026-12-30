@@ -1,0 +1,35 @@
+{
+  "Id": "3da44512-e8ed-5b36-a20a-cbc31ff3a5dc",
+  "BookId": 276,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/276-command/",
+  "EnglishName": "Command",
+  "Name": "Приказ",
+  "Level": 1,
+  "School": "Очарование",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 раунд",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Отдайте существу однословный приказ на следующий ход.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

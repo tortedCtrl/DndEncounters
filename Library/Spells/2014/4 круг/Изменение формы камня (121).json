@@ -1,0 +1,27 @@
+{
+  "Id": "fab46705-805a-5d32-bcdd-c8c400f4f7ac",
+  "BookId": 121,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/121-stone-shape/",
+  "EnglishName": "Stone shape",
+  "Name": "Изменение формы камня",
+  "Level": 4,
+  "School": "Преобразование",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "мягкая глина, из которой делается грубая копия желаемого каменного предмета",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Измените форму небольшого каменного объекта или участка камня.",
+  "Growth": [],
+  "Target": "Предмет",
+  "Measures": {
+    "Размер камня, фт.": 5
+  }
+}

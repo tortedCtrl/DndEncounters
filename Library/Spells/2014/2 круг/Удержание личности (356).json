@@ -1,0 +1,36 @@
+{
+  "Id": "a60ec33a-2b69-526d-b676-b15288687395",
+  "BookId": 356,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/356-hold-person/",
+  "EnglishName": "Hold person",
+  "Name": "Удержание личности",
+  "Level": 2,
+  "School": "Очарование",
+  "Classes": "Жрец, Чародей, Паладин — Клятва искупления",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "небольшой прямой кусочек железа",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Парализуйте гуманоида. В конце каждого хода он повторяет спасбросок.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

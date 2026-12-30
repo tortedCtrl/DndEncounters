@@ -19,9 +19,9 @@ public partial class MainWindow
         new SheetView(this, hero.CopyForEditing(), tab).Render(celebrate);
     }
 
-    private sealed partial class SheetView(MainWindow w, Hero hero, int tab)
+    private sealed partial class SheetView(MainWindow w, Hero hero, int tab, Wizard? editor = null)
     {
-        private CollectionSelection filters = new();
+        private CollectionSelection filters = new() { Sort = { Index = tab == 2 ? 1 : 0 } };
         private CharacterSheet S => hero.Sheet!;
         private HeroStats stats = null!;
         private StackPanel body = null!;
@@ -63,6 +63,12 @@ public partial class MainWindow
 
         private void Commit(Action change, string? message = null, Func<string>? report = null, Hero? recipient = null)
         {
+            if (editor != null)
+            {
+                try { editor.Change(change); }
+                catch (ArgumentException ex) { Notice(ex.Message); }
+                return;
+            }
             var old = w._heroes.Single(x => x.Id == hero.Id);
 
             int pending = S.Checks.Count;
@@ -113,13 +119,14 @@ public partial class MainWindow
         private void Redraw(Hero current)
         {
             if (w._pageScroll is not {} scroll || scroll.Content != page) return;
+            flushHistory?.Invoke();
             var offset = scroll.Offset;
             new SheetView(w, current.CopyForEditing(), tab) { filters = filters, packFilters = packFilters }.Render(false, page);
             scroll.UpdateLayout();
             scroll.Offset = offset;
         }
 
-        private Button Roll(string label, int bonus, int? dc = null, bool advantage = false, bool check = false, bool initiative = false, TextBox? toolDc = null, string? caption = null)
+        private Button Roll(string label, int bonus, int? dc = null, bool advantage = false, bool check = false, bool initiative = false, TextBox? toolDc = null, string? caption = null, string? ability = null)
         {
             var b = Button($"{label}   {FormatModifier(bonus)}", () =>
             {
@@ -138,7 +145,7 @@ public partial class MainWindow
                     else Notice(success);
                     return;
                 }
-                D20(caption ?? label,bonus,target,advantage,concentration,initiative);
+                D20(caption ?? label,bonus,target,advantage,concentration,initiative,ability:ability);
             });
             b.HorizontalAlignment = HorizontalAlignment.Stretch;
             if (check && dc == null && toolDc == null)
@@ -155,11 +162,11 @@ public partial class MainWindow
         public void Render(bool celebrate, StackPanel? reuse = null, CharacterSheet? previous = null)
         {
             Loadout2014.Normalize(S);
-            SpellRules2014.Sync(S, w._library.Spells);
+            SpellRules2014.Sync(S, w._library.AllSpells);
             stats = new(S);
             page = reuse ?? w.NewPage();
             page.Children.Clear();
-            w._refreshSheet = tab < 5 ? () => Redraw(hero) : null;
+            w._refreshSheet = editor == null && tab < 5 ? () => Redraw(hero) : null;
             page.HorizontalAlignment = HorizontalAlignment.Stretch;
             page.Spacing = 10;
             w._status = w.EditorNote();
@@ -178,14 +185,20 @@ public partial class MainWindow
             var level = Box("Уровень", Text(S.Level.ToString(), 30, true), Text($"{S.Number("Опыт")} XP", 12));
             foreach (var line in ((StackPanel)level.Child!).Children.OfType<TextBlock>())
                 line.TextAlignment = TextAlignment.Center;
-            body.Children.Add(FieldRow("82,*,155", crest, identity, level));
+            if (editor == null) body.Children.Add(FieldRow("82,*,155", crest, identity, level));
+            else
+            {
+                body.Children.Add(editor.SaveRow());
+                body.Children.Add(FieldRow("*,155",editor.Editor(0),level));
+            }
             var edit = Button("✎", () => EditHere(tab switch { 1 => 7, 2 => 8, 3 => 4, 4 => 9, _ => 0 }));
             ToolTip.SetTip(edit, "Изменить лист");
             var rest = Button("☼ ☾  Отдых",OpenRest,enabled:!Life2014.Dead(S));
-            body.Children.Add(FieldRow("Auto,*",HeroRow(edit,rest,Button("✦ Повысить уровень",LevelUp,true,S.Level < 20 && !Life2014.Dead(S))), Status()));
+            if (editor == null) body.Children.Add(FieldRow("Auto,*",HeroRow(edit,rest,Button("✦ Повысить уровень",LevelUp,true,S.Level < 20 && !Life2014.Dead(S))), Status()));
+            else body.Children.Add(Status());
             if (Life2014.Dead(S)) body.Children.Add(Box("Герой погиб",Button("Вернуть к жизни",Death)));
             var tabs = SheetTabs;
-            if (tab < 5) body.Children.Add(HeroRow(tabs.Select((name, i) => Button(name, () => w.ShowSheet(hero, i), i == tab)).ToArray()));
+            if (tab < 5) body.Children.Add(HeroRow(tabs.Select((name, i) => Button(name, () => { if (editor == null) { flushHistory?.Invoke(); w.ShowSheet(hero,i); } else editor.ChangeTab(i); }, i == tab)).ToArray()));
             if (tab < 5 && S.Checks.Count > 0)
                 body.Children.Add(Box("Требуется проверка концентрации", HeroRow(
                     Roll($"ТЕЛ · СЛ {S.Checks[0]}", stats.ConcentrationBonus, S.Checks[0], stats.ConcentrationAdvantage),
@@ -196,8 +209,16 @@ public partial class MainWindow
                     Button($"{(a.Concentration ? "✦ " : "")}{a.Name}  ×", () => Commit(() =>
                     {
                         if (a.Concentration) stats.EndConcentration();
-                        else S.Active.Remove(a);
+                        else ArtifactRules.EndEffect(S,a.Id);
                     }))).ToArray())));
+            if (editor != null)
+            {
+                body.Children.Add(editor.Editor(-1));
+                if (tab == 1) body.Children.Add(editor.Editor(7));
+                if (tab == 2) body.Children.Add(editor.Editor(8,true));
+                if (tab == 3)
+                    foreach (var section in new[] {4,1,2}) body.Children.Add(editor.Editor(section));
+            }
             switch (tab)
             {
                 case 0: Main(); break;
@@ -207,6 +228,7 @@ public partial class MainWindow
                 case 4: History(); break;
 
             }
+            if (editor != null) body.Children.Add(editor.SaveRow());
             var paper = new Border
             {
                 Background = w.ThemeBrush("SheetBase"), BorderBrush = Gold, BorderThickness = new Thickness(2),
@@ -214,7 +236,7 @@ public partial class MainWindow
                     Padding = new Thickness(18), BorderThickness = new Thickness(1) }
             };
             page.Children.Add(paper);
-            if (reuse == null) w.SetPage(page);
+            if (reuse == null) w.SetPage(page, ScreenLevel.Sheet);
 
         }
 
@@ -223,7 +245,8 @@ public partial class MainWindow
             var dc = S.Classes.Where(c => SpellRules2014.CanCast(c) && c.Casting.Length > 0)
                 .Select(c => stats.Value(SpellSaveDc, 8 + stats.Mastery + stats.Mod(c.Casting))).Distinct().ToArray();
             Metrics(dc);
-            var abilities = MonsterRules.AbilityNames.Select(a =>
+            if (editor != null) body.Children.Add(editor.Editor(10));
+            var abilities = MonsterRules.AbilityNames.Select((a,index) =>
             {
                 var mod = Text(FormatModifier(stats.Mod(a)), 27, true);
                 mod.TextAlignment = TextAlignment.Center;
@@ -231,9 +254,15 @@ public partial class MainWindow
                 score.TextAlignment = TextAlignment.Center;
                 var badge = new Border { CornerRadius = new CornerRadius(18), Width = 48, Background = w.ThemeBrush("SheetBase"),
                     BorderBrush = Gold, BorderThickness = new Thickness(1), Child = score };
-                var btn = Roll(Short(a), stats.Check(a), check: true, caption: "Бросок на " + Accusative(a));
+                var btn = Roll(Short(a), stats.Check(a), check: true, caption: "Бросок на " + Accusative(a), ability:a);
                 var title = Text(Short(a), 13, true);
                 title.TextAlignment = TextAlignment.Center;
+                if (editor != null)
+                {
+                    var value = editor.Ability(index);
+                    ToolTip.SetTip(value,"Базовое значение · " + a);
+                    return (Control)Box(Short(a),mod,value);
+                }
                 btn.BorderThickness = new Thickness(1,2,1,1);
                 btn.CornerRadius = new CornerRadius(12,12,24,24);
                 btn.Padding = new Thickness(6,9);
@@ -242,11 +271,25 @@ public partial class MainWindow
                 return btn;
             }).ToArray();
             body.Children.Add(FieldRow("*,*,*,*,*,*", abilities));
-            var left = Stack(Box("Спасброски", MonsterRules.AbilityNames.Select(a => Roll(Mark(a) + Short(a), stats.Saving(a),
-                check: true, caption: "Спасбросок " + Genitive(a))).ToArray()),
-                Senses());
+            if (editor != null)
+            {
+                body.Children.Add(editor.Editor(3));
+                body.Children.Add(editor.Editor(5));
+                body.Children.Add(editor.Editor(6));
+            }
+            var saves = Stack();
+            foreach (var a in MonsterRules.AbilityNames)
+            {
+                bool advantage = stats.AdvantageOnSave(a);
+                saves.Children.Add(Roll(Mark(a) + Short(a) + (advantage ? " ↑" : ""),stats.Saving(a),
+                    advantage:advantage, check:true, caption:"Спасбросок " + Genitive(a), ability:a));
+                if (!advantage && stats.AdvantageOnSave(a,true))
+                    saves.Children.Add(Roll(Short(a) + " против эффекта ↑",stats.Saving(a),
+                        advantage:true,check:true,caption:"Спасбросок " + Genitive(a) + " против эффекта",ability:a));
+            }
+            var left = Stack(Box("Спасброски",saves), Senses());
             var skills = Box("Навыки", MonsterRules.SkillAbilities.Keys.Order().Select(k => Roll(Mark(k) + SkillLabel(k), stats.SkillBonus(k),
-                advantage: stats.Dancing && k == "Акробатика", check: true, caption: "Проверка · " + SkillLabel(k))).ToArray());
+                advantage: stats.Dancing && k == "Акробатика", check: true, caption: "Проверка · " + SkillLabel(k), ability:MonsterRules.SkillAbilities[k])).ToArray());
             var right = Stack(Health());
             body.Children.Add(FieldRow("1*,1.38*,1.25*", left, skills, right));
             Resources(right);
@@ -294,6 +337,7 @@ public partial class MainWindow
                 saves.Children.Add(Text(Auto.RiseAfterSaves ? "3 успеха · 1 хит (домашнее правило)" : "3 успеха · стабильность"));
             }
             else if (S.Current == 0) saves.Children.Add(Text(Life2014.Dead(S) ? "Герой погиб" : "Стабилен · 1 хит через 1к4 ч.",16,true));
+            if (editor != null) return Box("Хиты",editor.HitPoints(),saves);
             return Box("Хиты", Text($"{S.Current} / {stats.Maximum}   + {S.Temporary} врем.", 21, true),
                 FieldRow("*,2*", amount, type),critical,
                 HeroRow(Button("Урон", () => Apply(n => stats.ChangeHealth(n, true, DamageTypes.Parse(type.SelectedItem as string),critical.IsChecked == true,Auto.Effects)), true),

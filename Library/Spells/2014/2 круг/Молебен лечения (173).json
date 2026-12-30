@@ -1,0 +1,43 @@
+{
+  "Id": "e4ff6813-22e6-5b49-ac30-2bbbffab2422",
+  "BookId": 173,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/173-prayer-of-healing/",
+  "EnglishName": "Prayer of healing",
+  "OptionalClasses": "Паладин",
+  "Name": "Молебен лечения",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "После молитвы до шести существ восстанавливают хиты.",
+  "Roll": {
+    "Kind": 1,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 8
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

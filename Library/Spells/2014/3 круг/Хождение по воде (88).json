@@ -1,0 +1,27 @@
+{
+  "Id": "fc147fff-2975-5005-90f1-93419df53f22",
+  "BookId": 88,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/88-water-walk/",
+  "EnglishName": "Water walk",
+  "Name": "Хождение по воде",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Жрец, Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек пробки",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "До десяти существ могут перемещаться по поверхности жидкости.",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Цели": 10
+  }
+}

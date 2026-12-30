@@ -1,0 +1,35 @@
+{
+  "Id": "15639093-b90b-5cc2-bd26-ae31ab49d3f2",
+  "BookId": 70,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/70-shield/",
+  "EnglishName": "Shield",
+  "Name": "Щит",
+  "Level": 1,
+  "School": "Ограждение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 реакция, совершаемая вами, когда по вам попадает атака или вы становитесь целью волшебной стрелы",
+  "Duration": "1 раунд",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "До начала следующего хода КД возрастает на 5. Волшебные стрелы блокируются.",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "ArmorClass",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 5
+        }
+      }
+    ]
+  }
+}

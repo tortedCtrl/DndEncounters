@@ -1,0 +1,36 @@
+{
+  "Id": "0e527b6c-469f-5065-9097-dcbb91794a9c",
+  "BookId": 152,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/152-magic-circle/",
+  "EnglishName": "Magic circle",
+  "Name": "Магический круг",
+  "Level": 3,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "1 час",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "святая вода или порошок серебра и железа, стоящий как минимум 100 зм, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создайте защитную границу для выбранных типов существ.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Длительность, ч",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

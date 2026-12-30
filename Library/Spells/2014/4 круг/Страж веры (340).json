@@ -1,0 +1,27 @@
+{
+  "Id": "9fc46ca9-903b-51e9-9798-a9b3dd2d559f",
+  "BookId": 340,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/340-guardian-of-faith/",
+  "EnglishName": "Guardian of faith",
+  "Name": "Страж веры",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Жрец, Жрец — Домен жизни",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "8 часов",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Страж наносит излучение приблизившимся врагам до суммарного предела 60.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Предел урона": 60
+  }
+}

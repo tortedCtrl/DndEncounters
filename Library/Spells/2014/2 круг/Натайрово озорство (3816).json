@@ -1,0 +1,28 @@
+{
+  "Id": "e8ece35b-168f-5049-b2b0-3404b66e106f",
+  "BookId": 3816,
+  "Source": "Fizban's Treasury of Dragons",
+  "SourceUrl": "https://dnd.su/spells/3816-nathairs-mischief/",
+  "EnglishName": "Nathair's Mischief",
+  "Name": "Натайрово озорство",
+  "Level": 2,
+  "School": "Иллюзия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "Materials": "кусочек корочки яблочного пирога",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Бросьте к4 для определения эффекта магического озорства в области.",
+  "AttackOrSave": "Спасбросок — Ловкость, Мудрость",
+  "Growth": [],
+  "Target": "Область",
+  "Measures": {
+    "Сторона куба, футы": 20
+  }
+}

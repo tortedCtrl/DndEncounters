@@ -1,0 +1,36 @@
+{
+  "Id": "4d503ab8-59bf-5666-85af-90915befc4ec",
+  "BookId": 103,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/103-enhance-ability/",
+  "EnglishName": "Enhance ability",
+  "OptionalClasses": "Следопыт",
+  "Name": "Улучшение характеристики",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Жрец, Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "мех или перо Зверя",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Выберите характеристику. Проверки этой характеристики совершаются с преимуществом.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

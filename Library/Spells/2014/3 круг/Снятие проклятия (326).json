@@ -1,0 +1,23 @@
+{
+  "Id": "1f14c2f5-76ce-5124-9ccd-e1db416bdff3",
+  "BookId": 326,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/326-remove-curse/",
+  "EnglishName": "Remove curse",
+  "Name": "Снятие проклятия",
+  "Level": 3,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Снимите проклятия с существа или ослабьте связь с проклятым предметом.",
+  "Growth": [],
+  "Target": "Существо или предмет"
+}

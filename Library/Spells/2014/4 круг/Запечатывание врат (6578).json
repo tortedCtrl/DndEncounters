@@ -1,0 +1,27 @@
+{
+  "Id": "a3997623-78d7-5274-9573-9a712b5b3994",
+  "BookId": 6578,
+  "Source": "Planescape: Adventures in the Multiverse",
+  "SourceUrl": "https://dnd.su/spells/6578-gate-seal/",
+  "EnglishName": "Gate seal",
+  "Name": "Запечатывание врат",
+  "Level": 4,
+  "School": "Ограждение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "24 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "сломанный ключ портала, расходуемый заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Временно заприте портал или другой способ межпланарного перехода.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Ребро куба, фт.": 30
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "Id": "2808dd3a-804d-5b9a-9daf-920bc55ac4d2",
+  "BookId": 333,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/333-create-or-destroy-water/",
+  "EnglishName": "Create or destroy water",
+  "Name": "Сотворение или уничтожение воды",
+  "Level": 1,
+  "School": "Преобразование",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля воды, если вода создаётся, или несколько песчинок, если вода уничтожается",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создайте или уничтожьте воду в сосуде либо области.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 10,
+      "Metric": "Объём, галлонов",
+      "Base": 10
+    },
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 5,
+      "Metric": "Сторона куба, фт.",
+      "Base": 30
+    }
+  ],
+  "Target": "Выбранное место в пределах дистанции"
+}

@@ -22,7 +22,8 @@ public enum SelfParameter
     Resistance, Vulnerability, Immunity, ConditionImmunity, GainCondition, RemoveCondition,
     Ability, Size, Speed, Sense, Initiative, Proficiency, Save, Skill, AbilityCheck,
     PassivePerception, Attack, DamageBonus, SpellAttack, SpellSaveDc, Reach, Custom,
-    Language, SkillProficiency, SaveProficiency, ToolProficiency, WeaponProficiency, ArmorProficiency, OtherProficiency
+    Language, SkillProficiency, SaveProficiency, ToolProficiency, WeaponProficiency, ArmorProficiency, OtherProficiency,
+    SaveAdvantage, FirstRoundPriority, SaveAdvantageVsEffect, WeaponDamageDice, SpellDamageDice, HitBonus
 }
 
 public enum SelfOperation { None, Set, Increase, Decrease }
@@ -34,6 +35,8 @@ public sealed record SelfEffect
     public required SelfParameter Parameter { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public ItemTrigger? When { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public bool? OnTarget { get; init; }
     public SelfOperation Operation { get; init; }
     public string? Choice { get; init; }
     public EffectAmount? Amount { get; init; }

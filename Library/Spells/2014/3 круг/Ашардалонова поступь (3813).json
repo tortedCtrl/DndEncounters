@@ -1,0 +1,66 @@
+{
+  "Id": "8b0c63eb-bfa5-5371-b60f-f688e0cf2d9c",
+  "BookId": 3813,
+  "Source": "Fizban's Treasury of Dragons",
+  "SourceUrl": "https://dnd.su/spells/3813-ashardalons-stride/",
+  "EnglishName": "Ashardalon's Stride",
+  "Name": "Ашардалонова поступь",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Увеличьте скорость на 20 футов и наносите огненный урон при сближении.",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 1,
+      "Dice": 0,
+      "Bonus": 5,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 20
+        },
+        "Choice": "Ходьба"
+      }
+    ]
+  }
+}

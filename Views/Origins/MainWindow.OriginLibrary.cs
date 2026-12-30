@@ -24,7 +24,7 @@ public partial class MainWindow
                 new TextBlock { Text = "→", FontSize = 18 });
             return button;
         }, () => Card("Расы не найдены", "Измените запрос или сбросьте фильтры."));
-        ContentHost.Content = tabs;
+        ShowScreen(tabs, ScreenLevel.Catalog);
     }
 
     private StackPanel RaceArticlePage(HomebrewRace race, Action back)
@@ -108,6 +108,6 @@ public partial class MainWindow
             section.Expanding += (_, _) => section.Content ??= OriginDescription(item);
             return section;
         }, () => Card("Ничего не найдено", "Измените запрос или сбросьте фильтры."));
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 }

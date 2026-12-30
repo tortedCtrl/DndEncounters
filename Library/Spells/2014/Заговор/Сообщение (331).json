@@ -1,0 +1,27 @@
+{
+  "Id": "4c91ffae-b09d-5dda-95bb-0a0dfda2ba47",
+  "BookId": 331,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/331-message/",
+  "EnglishName": "Message",
+  "Name": "Сообщение",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 раунд",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек медной проволоки",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Отправьте шёпотом сообщение и получите тихий ответ.",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Слов до": 25
+  }
+}

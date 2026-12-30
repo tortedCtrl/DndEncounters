@@ -1,0 +1,23 @@
+{
+  "Id": "6b204f0f-3d17-54e5-86a0-eb103dc1fbca",
+  "BookId": 94,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/94-spare-the-dying/",
+  "EnglishName": "Spare the dying",
+  "Name": "Уход за умирающим",
+  "Level": 0,
+  "School": "Некромантия",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Стабилизируйте живое существо при нуле хитов.",
+  "Growth": [],
+  "Target": "Существо с 0 хитов"
+}

@@ -1,0 +1,34 @@
+{
+  "Id": "61bc0467-8d6b-572d-b5ed-632cfa87e0f0",
+  "BookId": 2018,
+  "Source": "Acquisition Incorporated",
+  "SourceUrl": "https://dnd.su/spells/2018-distort-value/",
+  "EnglishName": "Distort Value",
+  "Name": "Искажение цены",
+  "Level": 1,
+  "School": "Иллюзия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "8 часов",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Измените воспринимаемую стоимость предмета.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Размер, фт.",
+      "Base": 1
+    }
+  ],
+  "Target": "Предмет"
+}

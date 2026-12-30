@@ -1,0 +1,26 @@
+{
+  "Id": "a33b795a-932b-5920-ae82-e5c2d9e6a816",
+  "BookId": 217,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/217-knock/",
+  "EnglishName": "Knock",
+  "Name": "Открывание",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Откройте один замок или засов с громким стуком.",
+  "Growth": [],
+  "Target": "Предмет",
+  "Measures": {
+    "Слышимость, фт.": 300
+  }
+}

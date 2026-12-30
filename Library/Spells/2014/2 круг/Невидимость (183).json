@@ -1,0 +1,35 @@
+{
+  "Id": "2b9b5704-2a12-52a4-a8f0-a2e82f494fe3",
+  "BookId": 183,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/183-invisibility/",
+  "EnglishName": "Invisibility",
+  "Name": "Невидимость",
+  "Level": 2,
+  "School": "Иллюзия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "ресница в смоле",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Цель становится невидимой до атаки или накладывания заклинания.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

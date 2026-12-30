@@ -1,0 +1,27 @@
+{
+  "Id": "e398536f-e52a-53d8-babd-d99511c4da2d",
+  "BookId": 40,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/40-augury/",
+  "EnglishName": "Augury",
+  "Name": "Гадание",
+  "Level": 2,
+  "School": "Прорицание",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Мгновенная",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "особые палочки, костяшки или фигурки с отметинами, стоящие как минимум 25 зм",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Узнайте вероятный исход плана на ближайшие 30 минут.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Горизонт предсказания, мин.": 30
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "Id": "207e1ba4-1c1d-504e-afe6-ee315651f4e4",
+  "BookId": 234,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/234-dancing-lights/",
+  "EnglishName": "Dancing lights",
+  "Name": "Пляшущие огоньки",
+  "Level": 0,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек фосфора, гнилушка или светлячок",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Перемещайте до четырёх источников тусклого света.",
+  "Growth": [],
+  "Target": "Область",
+  "Measures": {
+    "Огни": 4
+  }
+}

@@ -8,13 +8,26 @@ public partial class MainWindow
     private sealed partial class Wizard
     {
         private Library Lib => w._library;
+        private readonly Dictionary<string,StackPanel> gearPickers = [];
+        private Action<HomebrewItem>? quickAdd;
+        internal void GearPicker(StackPanel target, Action<HomebrewItem> add)
+        {
+            page = target;
+            quickAdd = add;
+            GearLists();
+        }
+
         private void Pick<T>(string title, CollectionFields<T> fields, Func<T, string> label, Action<T> select,
             Func<T, string>? description = null, bool expanded = false)
         {
             var panel = new StackPanel { Spacing = 8 };
             w.AddCollection(panel, fields, new(), (item, _) =>
             {
-                var button = Btn(label(item), () => { select(item); Refresh(); });
+                var button = Btn(label(item), () =>
+                {
+                    if (quickAdd != null && item is HomebrewItem gear) quickAdd(gear);
+                    else { select(item); Refresh(); }
+                });
                 if (description == null) return button;
                 var preview = description(item);
                 int pipe = preview.IndexOf(" | ", StringComparison.Ordinal);
@@ -24,6 +37,11 @@ public partial class MainWindow
                 if (preview.Length > 250) preview = preview[..250] + "…";
                 return FieldRow("Auto,*", button, new TextBlock { Text = preview, TextWrapping = TextWrapping.Wrap, MaxHeight = 75 });
             }, () => w.Card("Нет вариантов", "Проверьте фильтры или создайте компонент выше."), maxListHeight: 295);
+            if (typeof(HomebrewItem).IsAssignableFrom(typeof(T)))
+            {
+                if (gearPickers.TryGetValue(title,out var previous)) expanded = previous.IsVisible;
+                gearPickers[title] = panel;
+            }
             page.Children.Add(w.Collapsible(title, panel, expanded));
         }
 
@@ -101,10 +119,11 @@ public partial class MainWindow
             });
         }
 
-        private void AddGear(HomebrewItem item, int count = 1, Guid? origin = null)
+        internal void AddGear(HomebrewItem item, int count = 1, Guid? origin = null)
         {
             S.Gear.Add(new Gear { Equipment = item as HomebrewEquipment, Magic = item as HomebrewMagicItem,
-                Quantity = count, FromBackground = origin, Spells = Lib.Spells.Where(s => s.Edition != 2024 &&
+                Used = item is HomebrewMagicItem { ChargeLifetimeSeconds: > 0 } ? item.MaxCharges ?? 0 : 0,
+                Quantity = count, FromBackground = origin, Spells = Lib.AllSpells.Where(s => s.Edition != 2024 &&
                     item.Spells.Any(entry => entry.Spell.Id == s.Id)).ToList() });
         }
 
@@ -242,17 +261,7 @@ public partial class MainWindow
             {
                 var name = MonsterRules.AbilityNames[index];
                 var score = S.Scores[index];
-                var options = S.Method switch
-                {
-                    ScoreMethod.Manual => Enumerable.Range(1, 30),
-                    ScoreMethod.Buy => Enumerable.Range(8, 8).Where(n => HeroRules2014.Cost(S.Scores) -
-                        HeroRules2014.Cost([score]) + HeroRules2014.Cost([n]) <= 27),
-                    _ => S.Scores.Distinct().OrderDescending()
-                };
-                var select = Choice(options.Select(n => n.ToString()), score.ToString(), value =>
-                {
-                    HeroRules2014.SetBase(S,index,int.Parse(value));
-                });
+                var select = Ability(index);
                 var bonus = Choice(Enumerable.Range(-10, 31).Select(n => n.ToString()), S.Increases[index].ToString(),
                     value => S.Increases[index] = int.Parse(value));
                 select.Height = bonus.Height = height;
@@ -305,7 +314,7 @@ public partial class MainWindow
 
         private void Inventory()
         {
-            Fields(Coins);
+            if (editHost == null) Fields(Coins);
             StartingGear();
             if (S.Classes.FirstOrDefault() is {} first) ClassGear(first);
             foreach (var g in S.Gear)
@@ -313,7 +322,7 @@ public partial class MainWindow
                 void Remove()
                 {
                     if (g.OriginChoice != null) S.Fields.Remove(g.OriginChoice);
-                    S.Gear.Remove(g);
+                    ArtifactRules.RemoveGear(S,g);
                     Refresh();
                 }
                 var quantity = Edit(g.Quantity.ToString(), v => { if (int.TryParse(v, out int n) && n > 0) g.Quantity = n; });
@@ -326,11 +335,16 @@ public partial class MainWindow
                     w.GearControls(S,g,a => { a(); Refresh(); }),attune,w.Trash(Remove));
             }
             page.Children.Add(w.Heading("Добавить по разрешению мастера", "Дополнительное снаряжение и магические предметы"));
+            GearLists();
+            page.Children.Add(Entry("Прочее снаряжение", true));
+            page.Children.Add(Entry("Атаки, бонусы и урон", true));
+        }
+
+        private void GearLists()
+        {
             Pick("Снаряжение", EquipmentFields(Lib.Equipment.Concat(Equipment2014.Items)), g => g.Name, g => AddGear(g), g =>
                 $"{g.Category} · {(Equipment2014.Requirement(g) is { Length: > 0 } need ? "Владение · " + need : "Без владения")} · {g.Price} {g.Properties} {g.DisplayDescription()}", true);
             Pick("Магические предметы", MagicItemFields(Lib.MagicItems), g => g.Name, g => AddGear(g), g => g.DisplayDescription(), true);
-            page.Children.Add(Entry("Прочее снаряжение", true));
-            page.Children.Add(Entry("Атаки, бонусы и урон", true));
         }
 
     }

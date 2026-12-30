@@ -29,7 +29,7 @@ public partial class MainWindow
         page.Children.Add(ActionButton("Создать героя", () => ShowHeroEditor(null), primary: true));
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };
         page.Children.Add(_status);
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private Control BuildHeroCollectionCard(Hero hero, Action refresh)

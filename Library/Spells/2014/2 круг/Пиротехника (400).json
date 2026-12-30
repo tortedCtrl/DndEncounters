@@ -1,0 +1,28 @@
+{
+  "Id": "2d0d8bd4-ef90-5a22-9da2-21009d304e89",
+  "BookId": 400,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/400-pyrotechnics/",
+  "EnglishName": "Pyrotechnics",
+  "Name": "Пиротехника",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Превратите огонь в ослепительную вспышку или дымовую завесу.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Радиус вспышки, футы": 10,
+    "Радиус дыма, футы": 20
+  }
+}

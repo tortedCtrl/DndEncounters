@@ -1,0 +1,44 @@
+{
+  "Id": "3bd54b89-353f-532f-bda5-7d5850365b5f",
+  "BookId": 469,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/469-mind-spike/",
+  "EnglishName": "Mind spike",
+  "Name": "Пронзание разума",
+  "Level": 2,
+  "School": "Прорицание",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "60 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Нанесите психический урон и отслеживайте местоположение цели.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 8
+    },
+    "DamageType": 10
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

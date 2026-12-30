@@ -1,0 +1,27 @@
+{
+  "Id": "e3b4925f-5f89-53df-a9a9-1778cbac51f9",
+  "BookId": 37,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/37-compelled-duel/",
+  "EnglishName": "Compelled duel",
+  "Name": "Вызов на дуэль",
+  "Level": 1,
+  "School": "Очарование",
+  "Classes": "Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Вызовите противника на поединок. Ему сложнее атаковать остальных и удаляться от вас.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Предел удаления, футы": 30
+  }
+}

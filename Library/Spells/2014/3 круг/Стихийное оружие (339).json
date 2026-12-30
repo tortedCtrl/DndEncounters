@@ -1,0 +1,69 @@
+{
+  "Id": "047a1df2-d842-5926-b5f2-120cad18e510",
+  "BookId": 339,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/339-elemental-weapon/",
+  "EnglishName": "Elemental weapon",
+  "OptionalClasses": "Следопыт",
+  "Name": "Стихийное оружие",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Паладин, Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Оружие получает бонус к атаке и дополнительный стихийный урон.",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 4
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "К атакам оружия",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 7,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "К атакам оружия",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0
+    },
+    {
+      "BySlot": true,
+      "Start": 7,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0
+    }
+  ],
+  "Target": "Предмет"
+}

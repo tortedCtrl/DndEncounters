@@ -1,0 +1,45 @@
+{
+  "Id": "59a537c5-cbe2-53ca-8e76-218b0cd5d757",
+  "BookId": 15,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/15-witch-bolt/",
+  "EnglishName": "Witch bolt",
+  "Name": "Ведьмин снаряд",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "веточка дерева, в которое ударила молния",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Попадание создаёт связь. Действием повторяйте базовый урон, пока связь сохраняется.",
+  "AttackOrSave": "Дальнобойная атака заклинанием",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 12
+    },
+    "DamageType": 7
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

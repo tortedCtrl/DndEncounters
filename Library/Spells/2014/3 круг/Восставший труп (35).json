@@ -1,0 +1,45 @@
+{
+  "Id": "f215ff2e-e1be-5a39-a1ab-7ebacd5ccb23",
+  "BookId": 35,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/35-animate-dead/",
+  "EnglishName": "Animate dead",
+  "Name": "Восставший труп",
+  "Level": 3,
+  "School": "Некромантия",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Мгновенная",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля крови, кусочек плоти и щепотка костной пыли",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Поднимите скелет или зомби либо продлите контроль над нежитью.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 2,
+      "Metric": "Новая нежить",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 2,
+      "Metric": "Продление контроля",
+      "Base": 4
+    }
+  ],
+  "Target": "Останки"
+}

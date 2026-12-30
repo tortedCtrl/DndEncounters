@@ -1,0 +1,27 @@
+{
+  "Id": "d432f6a3-1362-5136-9441-fe27b9742e44",
+  "BookId": 415,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/415-gust/",
+  "EnglishName": "Gust",
+  "Name": "Шквал",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Толкните цель порывом воздуха или сдвиньте небольшой предмет.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Отталкивание, футы": 5
+  }
+}

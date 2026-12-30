@@ -1,0 +1,46 @@
+{
+  "Id": "bac2de7f-27d5-58a2-b805-4f0a02e44c81",
+  "BookId": 48,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/48-flame-blade/",
+  "EnglishName": "Flame blade",
+  "OptionalClasses": "Чародей",
+  "Name": "Горящий клинок",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "лист сумаха",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создайте огненный клинок и используйте его для рукопашных атак заклинанием.",
+  "AttackOrSave": "Рукопашная атака заклинанием",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 6
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 2,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

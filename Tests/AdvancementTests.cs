@@ -120,6 +120,39 @@ public sealed partial class StorageTests
         Assert.False(heal.ForCaster(s,2).Roll!.Maximum);
     }
 
+    [Theory]
+    [InlineData("Кинжал",2,false)]
+    [InlineData("Короткий меч",5,true)]
+    public void PairFromOneStack(string name,int quantity,bool leftFirst)
+    {
+        var s = Character(("Воин",3));
+        var g = new Gear { Equipment = BookItem(name), Quantity = quantity };
+        s.Gear.Add(g);
+        Loadout2014.Equip(s,g,leftFirst);
+        Loadout2014.Equip(s,g,!leftFirst);
+        var json = System.Text.Json.JsonSerializer.Serialize(s);
+        s = System.Text.Json.JsonSerializer.Deserialize<CharacterSheet>(json)!;
+        Loadout2014.Normalize(s);
+        g = Assert.Single(s.Gear);
+        Assert.True(g.Paired);
+        Assert.Equal(quantity,g.Quantity);
+        Assert.NotNull(Loadout2014.Block(s,new Gear { Equipment = BookItem("Щит") }));
+        Assert.NotNull(Loadout2014.Block(s,new Gear { Equipment = BookItem("Кинжал") }));
+        Assert.Equal(2,Loadout2014.Attack(s,g).Damage!.Amount.Constant);
+        Assert.Equal(0,Loadout2014.Attack(s,g,off:true).Damage!.Amount.Constant);
+        s.Fields["Умения/Воин/Боевой стиль/0"] = "Сражение двумя оружиями";
+        Assert.Equal(2,Loadout2014.Attack(s,g,off:true).Damage!.Amount.Constant);
+        Loadout2014.Release(g,leftFirst);
+        Assert.False(g.Paired);
+        Assert.Equal(!leftFirst,g.LeftHand);
+        Loadout2014.Equip(s,g,leftFirst);
+        g.Quantity = 1;
+        Loadout2014.Normalize(s);
+        Assert.False(g.Paired);
+        Assert.True(g.Held);
+        Assert.False(Loadout2014.Left(g));
+    }
+
     [Fact]
     public void GearUsesBothHandsAndVersatileDiceAndStyles()
     {

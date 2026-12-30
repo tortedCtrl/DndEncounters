@@ -1,0 +1,23 @@
+{
+  "Id": "fd5f8090-291d-55b7-91ae-86a1ad65cf12",
+  "BookId": 295,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/295-blur/",
+  "EnglishName": "Blur",
+  "Name": "Размытый образ",
+  "Level": 2,
+  "School": "Иллюзия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Размытый силуэт мешает противникам попадать по вам.",
+  "Target": "На себя",
+  "Growth": []
+}

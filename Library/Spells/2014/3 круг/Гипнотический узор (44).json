@@ -1,0 +1,29 @@
+{
+  "Id": "b389f898-0a18-53c3-85fb-01a4fd44f0f7",
+  "BookId": 44,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/44-hypnotic-pattern/",
+  "EnglishName": "Hypnotic pattern",
+  "Name": "Гипнотический узор",
+  "Level": 3,
+  "School": "Иллюзия",
+  "Classes": "Чародей, Паладин — Клятва искупления",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "Materials": "зажжённая палочка благовоний или хрустальный сосуд, заполненный фосфоресцирующим материалом",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Заворожённые существа теряют возможность действовать до получения урона или помощи.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Growth": [],
+  "Target": "Область",
+  "Area": "Куб со стороной 30 футов",
+  "Measures": {
+    "Ребро куба, футы": 30
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "Id": "d521f176-dd87-52c5-a4ed-63d4880f4765",
+  "BookId": 247,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/247-locate-creature/",
+  "EnglishName": "Locate creature",
+  "Name": "Поиск существа",
+  "Level": 4,
+  "School": "Прорицание",
+  "Classes": "Жрец, Паладин, Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек меха ищейки",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Почувствуйте направление к знакомому существу.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, фт.": 1000
+  }
+}

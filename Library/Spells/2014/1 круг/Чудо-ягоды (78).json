@@ -1,0 +1,28 @@
+{
+  "Id": "946cb114-5e9c-59c5-a141-59d2c7ed3741",
+  "BookId": 78,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/78-goodberry/",
+  "EnglishName": "Goodberry",
+  "Name": "Чудо-ягоды",
+  "Level": 1,
+  "School": "Преобразование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "ветка омелы",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создайте до десяти ягод. Одна ягода восстанавливает 1 хит и даёт дневное питание.",
+  "Growth": [],
+  "Target": "До десяти ягод",
+  "Measures": {
+    "Ягоды": 10,
+    "Лечение одной ягодой": 1
+  }
+}

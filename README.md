@@ -4,20 +4,20 @@
 
 ## Скачать для Windows
 
-[Скачать DndEncounters для Windows x64 (ZIP, 57 МБ)](https://github.com/tortedCtrl/DndEncounters/releases/download/downloads-1.0.1/DndEncounters-win-x64.zip)
+[Скачать DndEncounters для Windows x64 (ZIP, 57 МБ)](https://github.com/tortedCtrl/DndEncounters/releases/download/downloads-2026-12-31/DndEncounters-win-x64.zip)
 
 Распакуйте архив целиком и запустите `DndEncounters.exe` в папке `win-x64`. Устанавливать .NET отдельно не нужно.
 
 ## Скачать для macOS
 
-После успешной сборки на GitHub распакуйте ZIP и откройте `DndEncounters.app`. Сборки выпускаются без подписи разработчика Apple.
+После успешной сборки на GitHub распакуйте ZIP и откройте `DndEncounters.app`. В новой сборке предусмотрена локальная подпись без сертификата Developer ID и нотариального заверения Apple. macOS может заблокировать запуск. При сообщении о повреждении не отключайте защиту системы.
 
 - [Mac с чипом Apple M1 и новее](https://github.com/tortedCtrl/DndEncounters/releases/latest/download/DndEncounters-osx-arm64.zip)
 - [Mac с процессором Intel](https://github.com/tortedCtrl/DndEncounters/releases/latest/download/DndEncounters-osx-x64.zip)
 
 ## Скачать для Android
 
-[Скачать DndEncounters 1.0.1 (APK, 72 МБ)](https://github.com/tortedCtrl/DndEncounters/releases/download/downloads-1.0.1/DndEncounters.apk)
+[Скачать DndEncounters 1.0.1 (APK, 72 МБ)](https://github.com/tortedCtrl/DndEncounters/releases/download/downloads-2026-12-31/DndEncounters.apk)
 
 Перенесите APK на телефон и откройте его в приложении «Файлы». Это тестовая сборка для 64-битных устройств. Исправление вылета на Android 14 ещё требует проверки на телефоне.
 

@@ -1,0 +1,26 @@
+{
+  "Id": "601ba518-971e-53b0-bcee-f97db0ea47e6",
+  "BookId": 381,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/381-warding-wind/",
+  "EnglishName": "Warding wind",
+  "Name": "Защитный ветер",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Ветер вокруг вас рассеивает газы и мешает дальнобойным атакам.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, фт.": 10
+  }
+}

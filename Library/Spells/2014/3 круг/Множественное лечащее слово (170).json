@@ -1,0 +1,42 @@
+{
+  "Id": "30f207d5-57a3-500a-a270-4d58bdc83c0b",
+  "BookId": 170,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/170-mass-healing-word/",
+  "EnglishName": "Mass healing word",
+  "Name": "Множественное лечащее слово",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Восстановите хиты максимум шести целям одним бонусным действием.",
+  "Roll": {
+    "Kind": 1,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 4
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

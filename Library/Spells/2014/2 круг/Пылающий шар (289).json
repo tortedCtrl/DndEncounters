@@ -1,0 +1,46 @@
+{
+  "Id": "29b29528-1fa5-5782-a24e-4c942fd6de69",
+  "BookId": 289,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/289-flaming-sphere/",
+  "EnglishName": "Flaming sphere",
+  "OptionalClasses": "Чародей",
+  "Name": "Пылающий шар",
+  "Level": 2,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусок сала, щепотка серы и толченого железа",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Перемещайте огненную сферу и обжигайте существ рядом с ней.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 6
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

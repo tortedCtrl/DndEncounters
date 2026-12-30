@@ -1,0 +1,27 @@
+{
+  "Id": "1340bf7b-e365-530f-ab19-4fffb558ef56",
+  "BookId": 349,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/349-silence/",
+  "EnglishName": "Silence",
+  "Name": "Тишина",
+  "Level": 2,
+  "School": "Иллюзия",
+  "Classes": "Жрец, Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": true,
+  "Description": "Заглушите все звуки в сфере радиусом 20 футов.",
+  "Growth": [],
+  "Target": "Область",
+  "Area": "Сфера радиусом 20 футов",
+  "Measures": {
+    "Радиус, фт.": 20
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "Id": "fb9c7412-50bf-5549-a8b7-5319804bfe6a",
+  "BookId": 468,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/468-healing-spirit/",
+  "EnglishName": "Healing spirit",
+  "Name": "Исцеляющий дух",
+  "Level": 2,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Дух исцеляет вошедших в область или начавших там ход. Бросок указан за одно лечение.",
+  "Roll": {
+    "Kind": 1,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо в области",
+  "DamageOrHealing": "За одно срабатывание"
+}

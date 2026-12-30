@@ -1,0 +1,34 @@
+{
+  "Id": "5c26e139-5d4f-58dc-808a-62fc3fbaa5f4",
+  "BookId": 337,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/337-wind-wall/",
+  "EnglishName": "Wind wall",
+  "Name": "Стена ветров",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "крошечный веер и перо экзотического происхождения",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Стена ветра наносит дробящий урон и отклоняет обычные снаряды.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 8
+    },
+    "DamageType": 0
+  },
+  "Growth": [],
+  "Target": "Существо"
+}

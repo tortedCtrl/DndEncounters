@@ -19,7 +19,10 @@ internal sealed class HeroStats
     private int UniversalSaveBonus => (sheet.Concentrating && ClassAbilities2014.Level(sheet,"Военная магия") >= 10 ? 2 : 0)
         + (ClassAbilities2014.Level(sheet,"Изобретатель") >= 20 ? sheet.Gear.Count(g => g.Attuned && g.Item.RequiresAttunement) : 0);
     internal int DeathSaveBonus => Value(Save,UniversalSaveBonus + (ClassAbilities2014.Level(sheet,"Монах") >= 14 ? Mastery : 0),"Смерть");
-    internal bool ConcentrationAdvantage => sheet.Feats.Any(f => f.Rules?.ConcentrationAdvantage == true);
+    internal bool AdvantageOnSave(string ability, bool againstEffect = false) =>
+        Effects.Any(e => (e.Parameter == SaveAdvantage || againstEffect && e.Parameter == SaveAdvantageVsEffect)
+            && (e.Choice == "Все" || e.Choice == ability));
+    internal bool ConcentrationAdvantage => AdvantageOnSave("Телосложение") || sheet.Feats.Any(f => f.Rules?.ConcentrationAdvantage == true);
     internal bool PowerAttack(HomebrewItem item) =>
         item.Category.Contains("дальнобойное оружие") && sheet.Feats.Any(f => f.Rules?.RangedAttack == true) ||
         item.Category.Contains("рукопашное оружие") && item is HomebrewEquipment weapon &&
@@ -30,6 +33,7 @@ internal sealed class HeroStats
     {
         var race = OriginRules2014.Selected(sheet);
         int distance = race?.Movement.GetValueOrDefault(name) ?? 0;
+        if (name == "Лазание" && sheet.Active.Any(p => p.BookId == 226)) distance = WalkingSpeed;
         if (name == "Полёт" && race?.LightArmorFlight == true &&
             sheet.Gear.Any(g => Equipment2014.CanUse(sheet, g.Item) && g.Worn && g.Item.Category is "Средний доспех" or "Тяжёлый доспех")) distance = 0;
         if (distance == -1) distance = WalkingSpeed;
@@ -65,7 +69,13 @@ internal sealed class HeroStats
             Add(item.Id, item.EquippedEffects(usable.Any(g => g.Worn), usable.Any(g => g.Held), usable.Any(g => g.Attuned)));
         }
         foreach (var a in s.Active)
-            if (!s.Gear.Any(g => g.Item.Id == a.Id && !Equipment2014.CanUse(s, g.Item))) Add(a.Id, a.Effects);
+        {
+            if (s.Gear.Any(g => g.Item.Id == a.Id && !Equipment2014.CanUse(s, g.Item))) continue;
+            if (s.Gear.Any(g => g.ArtifactResults.Any(pair => pair.Value.EffectId == a.Id &&
+                (!usableGear.Contains(g) || g.Item.RequiresAttunement && !g.Attuned ||
+                 !Loadout2014.Equipped(g) && g.Magic?.Powers.Any(p=>p.Id==pair.Key && p.Equipped)==true)))) continue;
+            Add(a.Id, a.Effects);
+        }
 
         for (int i = 0; i < 6; i++) Abilities[MonsterRules.AbilityNames[i]] = s.Scores[i] + s.Increases[i];
         if (s.Classes.Any(c => c.Custom == null && c.Subclass == "Скаут"))
@@ -158,8 +168,7 @@ internal sealed class HeroStats
         var unarmored = s.Classes.FirstOrDefault(c => c.Custom == null && c.Name is "Монах" or "Варвар");
         bool shield = usableGear.Any(g => Loadout2014.Shield(g) && (g.Held || g.Worn));
         if (!shield && s.Feats.Any(f => f.Rules?.DualWielder == true) &&
-            usableGear.Count(g => g.Held && g.Item.Category.Contains("рукопашное оружие") &&
-                g.Equipment?.Properties.Contains("двуручное", StringComparison.OrdinalIgnoreCase) != true) >= 2)
+            usableGear.Where(g => g.Held && Loadout2014.Offhand(s,g)).Sum(g => g.Paired ? 2 : 1) >= 2)
             bonus++;
         bool armored = usableGear.Any(g => g.Worn && Loadout2014.Armor(g));
         if (Dancing) bonus += Math.Max(1,Mod("Интеллект"));
@@ -189,8 +198,11 @@ internal sealed class HeroStats
         foreach (var (_, rule) in OriginRules2014.Active(s))
             if (rule.NaturalArmor > 0 && (!armored || rule.AllowWornArmor))
                 ac = Math.Max(ac, rule.NaturalArmor + (rule.ArmorAbility == null ? 0 : Mod(rule.ArmorAbility)));
+        if (!armored && s.Active.Any(p => p.BookId == 60)) ac = Math.Max(ac, 13 + dex);
         if (race?.FixedArmor == true) ac = race.NaturalArmor;
         Armor = Value(ArmorClass, s.Number("КД", ac) + bonus);
+        if (s.Active.Any(p => p.BookId == 74)) Armor = Math.Max(16, Armor);
+        if (s.Active.Any(p => p.BookId == 100)) WalkingSpeed *= 2;
         var sizes = s.Race?.Sizes.Split(',', StringSplitOptions.TrimEntries) ?? ["Средний"];
         var selectedSize = s.Get($"Размер/{s.Race?.Id}");
         SizeName = s.Get("Размер") is { Length: > 0 } size ? size :
@@ -207,7 +219,7 @@ internal sealed class HeroStats
         }
     }
 
-    private static int Roll(EffectAmount a, List<string>? report = null)
+    internal static int Roll(EffectAmount a, List<string>? report = null)
     {
         if (a.DiceCount > SpellRoll.MaxDice) throw new ArgumentException("Слишком много костей эффекта.");
         long total = a.Constant;
@@ -232,7 +244,7 @@ internal sealed class HeroStats
             SpellSaveDc => sheet.Number("СЛ заклинаний", initial),
             _ => initial
         };
-        foreach (var e in Effects.Where(e => e.Parameter == parameter && (e.Choice == choice || e.Choice == "Все"))
+        foreach (var e in Effects.Where(e => (e.Parameter == parameter || parameter is Attack or SpellAttack && e.Parameter == HitBonus) && (e.Choice == choice || e.Choice == "Все"))
             .OrderByDescending(e => e.Operation == SelfOperation.Set))
         {
             var n = e.Amount!.Resolve(Abilities);
@@ -245,6 +257,12 @@ internal sealed class HeroStats
             };
         }
         return (int)Math.Clamp(result, int.MinValue, int.MaxValue);
+    }
+
+    internal SpellRoll AdjustDamageDice(SpellRoll roll, SelfParameter parameter)
+    {
+        int count = Math.Clamp(Value(parameter,roll.Amount.DiceCount),1,SpellRoll.MaxDice);
+        return roll with { Amount = roll.Amount with { DiceCount = count } };
     }
 
     internal int Mod(string ability) => MonsterRules.AbilityModifier(Abilities.GetValueOrDefault(ability, 10));
@@ -319,7 +337,7 @@ internal sealed class HeroStats
     }
 
     internal List<SelfEffect> Activate(Guid id, string name, bool concentration, IEnumerable<SelfEffect> source,
-        bool apply = true, List<string>? report = null)
+        bool apply = true, List<string>? report = null, int bookId = 0)
     {
         var effects = source.Select(e => e with { When = null, Amount = e.Amount is { } a
             ? new EffectAmount(e.Operation == SelfOperation.Set ? Roll(a, report) : Math.Max(0, Roll(a, report)), a.Modifier) : null }).ToList();
@@ -328,7 +346,7 @@ internal sealed class HeroStats
         sheet.Active.RemoveAll(p => p.Id == id);
         if (concentration) sheet.Concentrating = true;
         var lasting = effects.Where(e => !SelfEffects.RequiresActivation(e.Parameter)).ToList();
-        if (lasting.Count > 0 || concentration) sheet.Active.Add(new(id, name, concentration, lasting));
+        if (lasting.Count > 0 || concentration || bookId != 0) sheet.Active.Add(new(id, name, concentration, lasting, bookId));
         var stats = new HeroStats(sheet);
         foreach (var e in effects.Where(e => SelfEffects.RequiresActivation(e.Parameter)))
         {

@@ -109,9 +109,12 @@
                 </StackPanel>
                 <StackPanel x:Name="NavigationPanel" Grid.Column="1" Orientation="Horizontal"
                             Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                <Button x:Name="ThemeButton" Grid.Column="2" Classes="quiet"
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                <Button x:Name="ImportButton" Content="Импорт" Classes="quiet" Height="44" />
+                <Button x:Name="ThemeButton" Classes="quiet"
                         Width="54" Height="44" Padding="0" HorizontalContentAlignment="Center"
                         VerticalContentAlignment="Center" VerticalAlignment="Center" />
+                </StackPanel>
                 <WrapPanel x:Name="MenuPanel" Grid.Row="1" Grid.ColumnSpan="3"
                            ItemSpacing="8" LineSpacing="8" Margin="46,8,0,0" />
             </Grid>

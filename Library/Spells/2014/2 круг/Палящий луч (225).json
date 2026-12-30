@@ -1,0 +1,45 @@
+{
+  "Id": "20b538ec-3dd5-5e5b-87ba-e91ec76420a8",
+  "BookId": 225,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/225-scorching-ray/",
+  "EnglishName": "Scorching ray",
+  "Name": "Палящий луч",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Совершите три независимые атаки огнём. Бросок указан для одного луча.",
+  "AttackOrSave": "Дальнобойная атака заклинанием",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 6
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Лучи",
+      "Base": 3
+    }
+  ],
+  "Target": "Существо",
+  "DamageOrHealing": "Урон одного луча"
+}

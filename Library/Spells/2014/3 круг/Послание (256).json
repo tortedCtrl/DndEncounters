@@ -1,0 +1,27 @@
+{
+  "Id": "7b3565a2-489d-5b6b-970a-4bd6a492e15f",
+  "BookId": 256,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/256-sending/",
+  "EnglishName": "Sending",
+  "Name": "Послание",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 раунд",
+  "Range": "Неограниченная",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусок тонкой медной проволоки",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Передайте до 25 слов знакомому существу и получите ответ.",
+  "Growth": [],
+  "Target": "Знакомое существо",
+  "Measures": {
+    "Слова": 25
+  }
+}

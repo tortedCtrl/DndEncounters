@@ -41,14 +41,17 @@ public sealed class Gear
     public bool Worn { get; set; }
     public bool Held { get; set; }
     public bool LeftHand { get; set; }
+    public bool Paired { get; set; }
     public bool Attuned { get; set; }
     public int Used { get; set; }
+    public List<int> ChargeSeconds { get; set; } = [];
+    public Dictionary<Guid, ArtifactResult> ArtifactResults { get; set; } = [];
     public string? OriginChoice { get; set; }
     public Guid? FromBackground { get; set; }
     public List<HomebrewSpell> Spells { get; set; } = [];
 }
 
-public sealed record ActivePower(Guid Id, string Name, bool Concentration, List<SelfEffect> Effects);
+public sealed record ActivePower(Guid Id, string Name, bool Concentration, List<SelfEffect> Effects, int BookId = 0);
 public sealed record ResourcePool(string Name, int Max, bool ShortRest);
 public enum ScoreMethod { Manual, Standard, Buy, Roll }
 
@@ -106,7 +109,7 @@ public sealed class CharacterSheet : SaveRecord
         Feats != null && Feats.All(f => f != null && f.ValidationError() == null) &&
         Spells != null && Spells.All(s => s != null && s.ValidationError() == null) &&
         Gear != null && Gear.All(g => g?.Item != null && g.Item.ValidationError() == null && g.Quantity > 0 &&
-            g.Spells != null && g.Spells.All(s => s != null && s.ValidationError() == null)) &&
+            ArtifactRules.ValidState(g) && g.Spells != null && g.Spells.All(s => s != null && s.ValidationError() == null)) &&
         Skills != null && Expertise != null && Saves != null && Prepared != null && Checks != null &&
         Rolls != null && Conditions != null && Used != null && ExtraPools != null && ExtraPools.All(p => p?.Max > 0 && !string.IsNullOrWhiteSpace(p.Name)) &&
         Active != null && Active.All(a => a?.Effects != null && SelfEffects.ValidationError(a.Effects) == null);

@@ -1,0 +1,29 @@
+{
+  "Id": "1015b2ca-a91b-5cf7-abb5-059f05cb2a7a",
+  "BookId": 109,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/109-fear/",
+  "EnglishName": "Fear",
+  "Name": "Ужас",
+  "Level": 3,
+  "School": "Иллюзия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя (30-футовый конус)",
+  "Area": "30-футовый конус",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "белое перо или сердце курицы",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Испуганные существа бросают предметы и стараются убежать.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Конус, футы": 30
+  }
+}

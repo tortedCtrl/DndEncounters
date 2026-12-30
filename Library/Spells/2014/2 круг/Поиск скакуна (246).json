@@ -1,0 +1,26 @@
+{
+  "Id": "dff27253-c79a-5c34-b6b5-460c59f7cc2f",
+  "BookId": 246,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/246-find-steed/",
+  "EnglishName": "Find steed",
+  "Name": "Поиск скакуна",
+  "Level": 2,
+  "School": "Вызов",
+  "Classes": "Паладин",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Призовите разумного скакуна и установите с ним связь.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Телепатия, миль": 1
+  }
+}

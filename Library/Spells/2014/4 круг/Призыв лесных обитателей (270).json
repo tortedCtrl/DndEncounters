@@ -1,0 +1,45 @@
+{
+  "Id": "bd5d5b42-e6ef-5bf1-b246-efefdfc5c629",
+  "BookId": 270,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/270-conjure-woodland-beings/",
+  "EnglishName": "Conjure woodland beings",
+  "Name": "Призыв лесных обитателей",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "по одной ягоде падуба за каждое призываемое существо",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призовите фей с общим пределом опасности.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Множитель количества",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 8,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Множитель количества",
+      "Base": 1
+    }
+  ],
+  "Target": "Выбранное место в пределах дистанции"
+}

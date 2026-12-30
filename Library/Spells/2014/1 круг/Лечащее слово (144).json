@@ -1,0 +1,42 @@
+{
+  "Id": "4a38ed94-4210-5a47-b603-1610b096af5c",
+  "BookId": 144,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/144-healing-word/",
+  "EnglishName": "Healing word",
+  "Name": "Лечащее слово",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Восстановите хиты на расстоянии бонусным действием. Учитывается модификатор заклинателя.",
+  "Roll": {
+    "Kind": 1,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 4
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Существо"
+}

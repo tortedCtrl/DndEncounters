@@ -1,0 +1,36 @@
+{
+  "Id": "a25936fb-bfa5-5afa-9bc8-bb10f899dad1",
+  "BookId": 69,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/69-shield-of-faith/",
+  "EnglishName": "Shield of faith",
+  "Name": "Щит веры",
+  "Level": 1,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "небольшой пергамент со святыми письменами",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Защитное поле увеличивает КД цели на 2.",
+  "Target": "Существо",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "ArmorClass",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 2
+        }
+      }
+    ]
+  }
+}

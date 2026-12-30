@@ -55,7 +55,11 @@ internal static class ClassCatalog
         using var stream = typeof(ClassCatalog).Assembly.GetManifestResourceStream("Spells2014.json")!;
         return JsonSerializer.Deserialize<Dictionary<string, LibrarySpell>>(stream)!;
     }
-    public static readonly ClassArticle[] Articles = Load(Path.Combine(AppContext.BaseDirectory, "Library", "Classes", "2014"), Warnings);
+    private static readonly string Resources = OperatingSystem.IsMacOS() &&
+        File.Exists(Path.Combine(AppContext.BaseDirectory, "..", "Info.plist"))
+        ? Path.Combine(AppContext.BaseDirectory, "..", "Resources")
+        : AppContext.BaseDirectory;
+    public static readonly ClassArticle[] Articles = Load(Path.Combine(Resources, "Library", "Classes", "2014"), Warnings);
 
     internal static ClassArticle[] Load(string directory, List<string> warnings)
     {

@@ -1,0 +1,40 @@
+{
+  "Id": "a9159818-8162-5159-9d14-f1ef96385dcb",
+  "BookId": 100,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/100-haste/",
+  "EnglishName": "Haste",
+  "Name": "Ускорение",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "стружка корня лакрицы",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Удвойте скорость, прибавьте 2 к КД и получите дополнительное ограниченное действие. По окончании наступает вялость.",
+  "Target": "Согласное существо",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "ArmorClass",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 2
+        }
+      },
+      {
+        "Parameter": "SaveAdvantage",
+        "Choice": "Ловкость"
+      }
+    ]
+  }
+}

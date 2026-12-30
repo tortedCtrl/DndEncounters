@@ -1,0 +1,30 @@
+{
+  "Id": "e210a037-750b-55b2-950f-3d4092a5f518",
+  "BookId": 220,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/220-warding-bond/",
+  "EnglishName": "Warding bond",
+  "OptionalClasses": "Паладин",
+  "Name": "Охраняющая связь",
+  "Level": 2,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "пара платиновых колец, каждое из которых стоит как минимум 50 зм, которые вы с целью должны носить всю длительность заклинания",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Союзник получает +1 к КД и спасброскам и сопротивление урону. Заклинатель разделяет полученный урон.",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Бонус КД": 1,
+    "Бонус спасбросков": 1,
+    "Предел удаления, футы": 60
+  }
+}

@@ -25,6 +25,19 @@ public partial class MainWindow
     private long _lastTypingTick;
     private TextBlock? _status;
 
+    internal static void ClearInputOnBackground(Control root)
+    {
+        root.AddHandler(PointerPressedEvent, (_, e) =>
+        {
+            if (e.Source is not Visual source || !e.GetCurrentPoint(root).Properties.IsLeftButtonPressed) return;
+            var focus = TopLevel.GetTopLevel(root)?.FocusManager;
+            if (focus?.GetFocusedElement() is not TextBox) return;
+            if (source.GetSelfAndVisualAncestors().Any(v => v is TextBox or Button or ComboBox or
+                Avalonia.Controls.Primitives.RangeBase or Avalonia.Controls.Primitives.Thumb)) return;
+            focus.ClearFocus();
+        }, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+    }
+
     private void RestoreScrollPositions()
     {
         void Apply()
@@ -117,7 +130,16 @@ public partial class MainWindow
         return PageStackProxy(page, scroll);
     }
 
-    private void SetPage(StackPanel page) => ContentHost.Content = page.Tag as Control ?? page;
+    private enum ScreenLevel { Home, Catalog, Sheet, Editor }
+
+    private void SetPage(StackPanel page, ScreenLevel level = ScreenLevel.Editor) =>
+        ShowScreen(page.Tag as Control ?? page, level);
+
+    private void ShowScreen(Control content, ScreenLevel level)
+    {
+        ContentHost.Content = content;
+        RememberScreen(level);
+    }
 
     private static StackPanel PageStackProxy(StackPanel panel, Control scroll)
     {

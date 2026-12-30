@@ -7,6 +7,7 @@ namespace DndEncounters;
 // У героя остальные поля (имя, хиты, инициатива и портрет) уже есть в EncounterMember.
 public sealed record CombatSnapshot(Monster? Monster, int? HeroLevel)
 {
+    public bool FirstRoundPriority { get; init; }
     [JsonExtensionData] public Dictionary<string, JsonElement>? AdditionalData { get; set; }
 }
 

@@ -1,0 +1,27 @@
+{
+  "Id": "618c2d90-d487-5032-8638-73877a703cda",
+  "BookId": 286,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/286-jump/",
+  "EnglishName": "Jump",
+  "Name": "Прыжок",
+  "Level": 1,
+  "School": "Преобразование",
+  "Classes": "Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 минута",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "задняя лапка кузнечика",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Утройте дистанцию прыжка.",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Множитель прыжка": 3
+  }
+}

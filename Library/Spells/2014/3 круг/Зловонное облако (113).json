@@ -1,0 +1,29 @@
+{
+  "Id": "a4443937-991b-5199-968e-d5ecd2712421",
+  "BookId": 113,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/113-stinking-cloud/",
+  "EnglishName": "Stinking cloud",
+  "Name": "Зловонное облако",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "тухлое яйцо или несколько гнилых листьев капусты",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Ядовитый туман может заставить существ потратить действие на приступ тошноты.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Growth": [],
+  "Target": "Область",
+  "Area": "Сфера радиусом 20 футов",
+  "Measures": {
+    "Радиус, футы": 20
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "Id": "df60085f-d19e-5a97-aa86-37ec04b54f68",
+  "BookId": 194,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/194-detect-evil-and-good/",
+  "EnglishName": "Detect evil and good",
+  "Name": "Обнаружение зла и добра",
+  "Level": 1,
+  "School": "Прорицание",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Почувствуйте присутствие сверхъестественных существ и освящённых мест.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Обнаружение, фт.": 30
+  }
+}

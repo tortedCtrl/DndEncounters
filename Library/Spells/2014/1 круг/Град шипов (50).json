@@ -1,0 +1,74 @@
+{
+  "Id": "216726fc-df24-5b33-8640-28fb02f91050",
+  "BookId": 50,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/50-hail-of-thorns/",
+  "EnglishName": "Hail of thorns",
+  "Name": "Град шипов",
+  "Level": 1,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Следующее дальнобойное попадание вызывает взрыв шипов радиусом 5 футов.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 10
+    },
+    "DamageType": 1
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0
+    },
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0
+    },
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0
+    },
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0
+    },
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0
+    }
+  ]
+}

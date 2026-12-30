@@ -1,0 +1,26 @@
+{
+  "Id": "965f408f-3a4c-56a3-9407-31a27bfadd36",
+  "BookId": 304,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/304-plant-growth/",
+  "EnglishName": "Plant growth",
+  "Name": "Рост растений",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие или 8 часов",
+  "Duration": "Мгновенная",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Ускорьте рост растений или повысьте урожайность земли.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Радиус зарослей, фт.": 100
+  }
+}

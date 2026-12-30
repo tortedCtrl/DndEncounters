@@ -1,0 +1,26 @@
+{
+  "Id": "62d932d2-ff0f-533f-80e7-dfcf4cb2da73",
+  "BookId": 480,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/480-find-greater-steed/",
+  "EnglishName": "Find greater steed",
+  "Name": "Поиск высшего скакуна",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Паладин",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Призовите высшего скакуна и установите телепатическую связь.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Телепатия, миль": 1
+  }
+}

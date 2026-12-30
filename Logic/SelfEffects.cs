@@ -4,7 +4,7 @@ using static DndEncounters.SelfParameter;
 namespace DndEncounters;
 
 internal enum EffectInput { Adjustment, Quantity, Protection, Conditions, Choice, Named }
-internal enum EffectScope { Self, Permanent, Item }
+internal enum EffectScope { Self, Permanent, Item, Outcome }
 
 internal sealed record EffectSpec(string Title, EffectInput Input = EffectInput.Adjustment, string[]? Choices = null);
 
@@ -22,7 +22,7 @@ internal static class SelfEffects
             [Vulnerability] = new("Уязвимость к урону", EffectInput.Protection),
             [Immunity] = new("Иммунитет к урону", EffectInput.Protection),
             [ConditionImmunity] = new("Иммунитет к состояниям", EffectInput.Conditions),
-            [GainCondition] = new("Получить состояние", EffectInput.Conditions),
+            [GainCondition] = new("Состояние", EffectInput.Conditions),
             [RemoveCondition] = new("Снять состояние", EffectInput.Conditions),
             [Ability] = new("Характеристика", Choices: MonsterRules.AbilityNames),
             [Size] = new("Размер", EffectInput.Choice,
@@ -35,9 +35,12 @@ internal static class SelfEffects
             [Skill] = new("Навык", Choices: ["Все", .. MonsterRules.SkillAbilities.Keys.Order()]),
             [AbilityCheck] = new("Проверка характеристики", Choices: ["Все", .. MonsterRules.AbilityNames]),
             [PassivePerception] = new("Пассивное восприятие"),
-            [Attack] = new("Бонус атаки оружием"),
+            [HitBonus] = new("Попадание · оружие и заклинания"),
+            [Attack] = new("Попадание · оружие"),
+            [WeaponDamageDice] = new("Количество костей урона оружия"),
+            [SpellDamageDice] = new("Количество костей урона заклинания"),
             [DamageBonus] = new("Бонус к урону"),
-            [SpellAttack] = new("Бонус атаки заклинанием"),
+            [SpellAttack] = new("Попадание · заклинания"),
             [SpellSaveDc] = new("СЛ спасброска от заклинаний"),
             [Reach] = new("Досягаемость, фт."),
             [Custom] = new("Свой числовой параметр"),
@@ -47,7 +50,10 @@ internal static class SelfEffects
             [ToolProficiency] = new("Владение инструментом", EffectInput.Named),
             [WeaponProficiency] = new("Владение оружием", EffectInput.Named),
             [ArmorProficiency] = new("Владение доспехами", EffectInput.Named),
-            [OtherProficiency] = new("Другое владение", EffectInput.Named)
+            [OtherProficiency] = new("Другое владение", EffectInput.Named),
+            [SaveAdvantage] = new("Преимущество на спасбросок", EffectInput.Choice, ["Все", .. MonsterRules.AbilityNames]),
+            [SaveAdvantageVsEffect] = new("Преимущество против эффектов", EffectInput.Choice, ["Все", .. MonsterRules.AbilityNames]),
+            [FirstRoundPriority] = new("Первый ход", EffectInput.Choice, ["Только в первом раунде"])
         };
 
     internal static readonly IReadOnlyDictionary<ItemTrigger, string> Triggers =
@@ -91,7 +97,7 @@ internal static class SelfEffects
                 return $"Неизвестный параметр в эффекте № {i + 1}.";
             if (scope == EffectScope.Item ? effect.When == null || !Triggers.ContainsKey(effect.When.Value) : effect.When != null)
                 return $"Проверьте условие действия эффекта № {i + 1}.";
-            if (scope != EffectScope.Self && effect.When != ItemTrigger.Activated && RequiresActivation(effect.Parameter))
+            if (scope is EffectScope.Permanent or EffectScope.Item && effect.When != ItemTrigger.Activated && RequiresActivation(effect.Parameter))
                 return $"Эффект № {i + 1} · {spec.Title} нельзя применять постоянно.";
             if (Check(effect, spec) is { } error) return $"Эффект № {i + 1} · {spec.Title}. {error}";
         }
@@ -140,16 +146,18 @@ internal static class SelfEffects
         return null;
     }
 
-    internal static string Describe(IEnumerable<SelfEffect> effects, string title) =>
+    internal static string Describe(IEnumerable<SelfEffect> effects, string title, bool external = false) =>
         title + "\n" + string.Join("\n", effects.Select(e =>
-            "• " + (e.When is { } trigger ? Triggers[trigger] + " · " : "") + DescribeOne(e)));
+            "• " + (e.When is { } trigger ? Triggers[trigger] + " · " : "") + DescribeOne(e,external)));
 
-    private static string DescribeOne(SelfEffect effect)
+    private static string DescribeOne(SelfEffect effect, bool external)
     {
         var spec = Parameters[effect.Parameter];
         var label = effect.Parameter == Custom ? effect.Choice! : spec.Title;
+        if (external && effect.Parameter is Damage or Healing) label = effect.Parameter == Damage ? "Урон" : "Лечение";
         var damage = string.Join(", ", effect.DamageTypes.Select(t => DamageTypes.All.First(d => d.Type == t).Name));
         if (spec.Input == EffectInput.Protection) return $"{label} — {damage}";
+        if (effect.OnTarget is bool target) label += target ? " · цель" : " · на себя";
         if (spec.Input == EffectInput.Conditions) return $"{label} — {string.Join(", ", effect.Conditions)}";
         if (spec.Input is EffectInput.Choice or EffectInput.Named) return $"{label} — {effect.Choice}";
         if (spec.Choices != null) label += $" ({effect.Choice})";

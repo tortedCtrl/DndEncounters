@@ -1,0 +1,36 @@
+{
+  "Id": "74256892-dfcd-5498-a5b5-fc0df8e9e560",
+  "BookId": 4,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/4-aura-of-life/",
+  "EnglishName": "Aura of life",
+  "OptionalClasses": "Жрец",
+  "Name": "Аура жизни",
+  "Level": 4,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя (30-футовый радиус)",
+  "Area": "30-футовый радиус",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Аура защищает от некротического урона и возвращает 1 хит в начале хода при нуле хитов.",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "DamageTypes": [
+          8
+        ]
+      }
+    ]
+  }
+}

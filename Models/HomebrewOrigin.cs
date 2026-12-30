@@ -26,10 +26,11 @@ public abstract class CharacterOrigin : HomebrewOrigin
     public string? Url { get; init; }
     public int? Edition { get; init; }
     public OriginRules2014? Rules { get; init; }
-    internal string Label => Source == null ? Name : $"{Name} · {Source}";
-
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public SpellRoll? Roll { get; init; }
+    public string[]? KnownLanguages { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? LanguageOptions { get; init; }
+    internal string Label => Source == null ? Name : $"{Name} · {Source}";
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public EffectSet? PermanentEffects { get; init; }
@@ -41,7 +42,6 @@ public abstract class CharacterOrigin : HomebrewOrigin
     {
         if (Edition is not (null or 2014) || Rules?.Valid() == false)
             return "Проверьте редакцию и параметры происхождения.";
-        if (Roll?.ValidationError() is { } rollError) return rollError;
         if (PermanentEffects != null && SelfEffects.ValidationError(PermanentEffects.Effects, EffectScope.Permanent) is { } error)
             return error;
         return base.ValidationError();

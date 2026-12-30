@@ -1,0 +1,23 @@
+{
+  "Id": "827d2e56-009c-5c7b-829e-e713d076c7c7",
+  "BookId": 257,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/257-expeditious-retreat/",
+  "EnglishName": "Expeditious retreat",
+  "Name": "Поспешное отступление",
+  "Level": 1,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Получите возможность совершать Рывок бонусным действием.",
+  "Target": "На себя",
+  "Growth": []
+}

@@ -8,14 +8,6 @@ namespace DndEncounters;
 
 public partial class MainWindow
 {
-    private Func<(SpellRoll? Roll, string? Error)> AddCardRoll(StackPanel page, SpellRoll? saved)
-    {
-        var section = Section("Бросок урона или лечения",
-            "Нажмите на формулу здесь или в карточке, чтобы бросить кости. Хиты и заряды не меняются.");
-        page.Children.Add(section);
-        return AddSpellRollEditor((StackPanel)section.Child!, saved);
-    }
-
     private Func<(SpellRoll? Roll, string? Error)> AddSpellRollEditor(StackPanel parent, SpellRoll? saved)
     {
         var none = new RadioButton { Content = "Без броска", IsChecked = saved == null };

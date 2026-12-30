@@ -1,0 +1,27 @@
+{
+  "Id": "c3bf064a-a0a9-5a37-ba7a-3a86cfa0770e",
+  "BookId": 258,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/258-mending/",
+  "EnglishName": "Mending",
+  "Name": "Починка",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Жрец, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "два магнетита",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Почините небольшой разрыв или излом предмета.",
+  "Growth": [],
+  "Target": "Предмет",
+  "Measures": {
+    "Размер повреждения, фт.": 1
+  }
+}

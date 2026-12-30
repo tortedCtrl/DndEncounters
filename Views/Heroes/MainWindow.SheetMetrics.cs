@@ -20,7 +20,8 @@ public partial class MainWindow
                 var number = Text(value,25,true);
                 var title = Text(label.ToUpperInvariant(),11);
                 title.TextAlignment = number.TextAlignment = TextAlignment.Center;
-                var inside = Stack(number,title);
+                var inside = editor == null ? Stack(number,title) :
+                    Stack(editor.Value(label == "СЛ магии" ? "СЛ заклинаний" : label,value),title);
                 inside.VerticalAlignment = VerticalAlignment.Center;
                 if (shield) inside.Margin = new Thickness(0,0,0,8);
                 var face = new Grid { Height = 91, Children =
@@ -29,7 +30,7 @@ public partial class MainWindow
                     new Path { Data = geometry, Stroke = Gold, StrokeThickness = .7, Stretch = Stretch.Fill, Margin = new Thickness(4) },
                     inside
                 }};
-                if (button == null) return face;
+                if (button == null || editor != null) return face;
                 button.BorderThickness = new Thickness(0);
                 button.Padding = new Thickness(0);
                 button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
@@ -54,7 +55,7 @@ public partial class MainWindow
             inspire.BorderThickness = inspire.Padding = new Thickness(0);
             inspire.Content = Ribbon("Вдохновение",S.Inspired ? "★" : "☆",false);
             ToolTip.SetTip(inspire,"Вдохновение");
-            body.Children.Add(FieldRow("1.6*,*,1.18*,*,*",Stack(inspire,Ribbon("Мастерство",FormatModifier(stats.Mastery),true)),
+            body.Children.Add(FieldRow("1.6*,*,1.18*,*,*",Stack(inspire,editor == null ? Ribbon("Мастерство",FormatModifier(stats.Mastery),true) : w.Field("Мастерство",editor.Value("Мастерство",FormatModifier(stats.Mastery)))),
                 Frame("КД",stats.Armor.ToString(),true),Frame("Инициатива",FormatModifier(stats.InitiativeBonus),
                     button:Roll("Инициатива",stats.InitiativeBonus,initiative:true)),Frame("Скорость",$"{stats.WalkingSpeed}"),
                 Frame("СЛ магии",dc.Length > 0 ? string.Join("/",dc) : S.Get("СЛ заклинаний") is {Length:>0} n ? n : "—")));

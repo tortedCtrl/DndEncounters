@@ -1,0 +1,30 @@
+{
+  "Id": "079a03f6-4050-5eb5-9677-c3e646a16a39",
+  "BookId": 83,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/83-slow/",
+  "EnglishName": "Slow",
+  "Name": "Замедление",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля патоки",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "До шести целей замедляются, теряют реакции и получают штраф −2 к КД и спасброскам Ловкости.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Целей до": 6,
+    "Штраф к КД": 2,
+    "Делитель скорости": 2
+  }
+}

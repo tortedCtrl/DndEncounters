@@ -1,0 +1,27 @@
+{
+  "Id": "efdb7cad-9dbd-5237-a8ed-8144386b04ed",
+  "BookId": 313,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/313-alarm/",
+  "EnglishName": "Alarm",
+  "Name": "Сигнал тревоги",
+  "Level": 1,
+  "School": "Ограждение",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "8 часов",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "колокольчик и серебряная проволочка",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Установите звуковую или мысленную сигнализацию.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Ребро области, фт.": 20
+  }
+}

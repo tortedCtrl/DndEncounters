@@ -1,0 +1,28 @@
+{
+  "Id": "0150572a-49a2-573e-9a1d-4cba9bbcf921",
+  "BookId": 24,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/24-revivify/",
+  "EnglishName": "Revivify",
+  "OptionalClasses": "Следопыт",
+  "Name": "Возрождение",
+  "Level": 3,
+  "School": "Некромантия",
+  "Classes": "Жрец, Паладин, Следопыт, Жрец — Домен жизни",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "бриллианты, стоящие в сумме 300 зм, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Верните недавно погибшее существо к жизни с 1 хитом в течение минуты после смерти.",
+  "Growth": [],
+  "Target": "Погибшее существо",
+  "Measures": {
+    "Окно воскрешения, мин.": 1
+  }
+}

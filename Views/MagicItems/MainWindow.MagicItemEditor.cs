@@ -7,7 +7,7 @@ namespace DndEncounters;
 public partial class MainWindow
 {
     private static readonly string[] ItemCategories =
-        ["Волшебная палочка", "Доспех", "Жезл", "Зелье", "Кольцо", "Оружие", "Посох", "Свиток", "Чудесный предмет", "Другое"];
+        ["Волшебная палочка", "Доспех", "Жезл", "Зелье", "Кольцо", "Оружие", "Посох", "Свиток", "Чудесный предмет", "Щит", "Другое"];
     private static readonly string[] ItemRarities =
         ["Обычный", "Необычный", "Редкий", "Очень редкий", "Легендарный", "Артефакт", "Варьируется"];
 
@@ -43,7 +43,9 @@ public partial class MainWindow
         fields.Text("Базовый предмет", i => i.BaseItem, search: true);
         fields.Flag("Настройка", "Нужна настройка", "Без настройки", i => i.RequiresAttunement);
         fields.Flag("Заряды", "С зарядами", "Без зарядов", i => i.MaxCharges.HasValue);
-        fields.Text("Заклинания", i => string.Join("\n", i.Spells.Select(s => s.Spell.Name)), search: true, separator: '\n');
+        fields.Text("Заклинания", i => string.Join("\n", i.Spells.Select(s => s.Spell.Name)
+            .Concat(i is HomebrewMagicItem m ? m.Powers.SelectMany(p=>p.Rows)
+                .Select(r=>r?.Spell?.Name).OfType<string>() : [])), search: true, separator: '\n');
         return fields;
     }
 
@@ -87,15 +89,37 @@ public partial class MainWindow
     private void ShowEquipmentEditor(HomebrewEquipment? existing) =>
         ShowItemEditor(existing, _library.SaveEquipment, ShowEquipmentCollection);
 
-    private void ShowItemEditor<T>(T? existing, Action<T> saveItem, Action<Guid?> collection) where T : HomebrewItem, new()
+    private void ShowItemEditor<T>(T? existing, Action<T> saveItem, Action<Guid?> collection, bool template = false) where T : HomebrewItem, new()
     {
         var equipment = typeof(T) == typeof(HomebrewEquipment);
         var gear = existing as HomebrewEquipment;
         var page = NewPage();
         page.HorizontalAlignment = HorizontalAlignment.Stretch;
         var title = equipment ? "снаряжение" : "магический предмет";
-        page.Children.Add(Heading((existing is null ? "Создать " : "Редактировать ") + title,
+        page.Children.Add(Heading((existing is null || template ? "Создать " : "Редактировать ") + title,
             "Homebrew · Поля со звёздочкой обязательны."));
+        if (!equipment && (existing == null || template))
+        {
+            var examples = ArtifactExamples.Create();
+            var example = Select(examples.Select(e => e.Name), "Выберите пример артефакта");
+            var confirm = ActionButton("Подтвердить замену", () =>
+            {
+                if (example.SelectedIndex < 0) return;
+                ShowItemEditor((T)(HomebrewItem)examples[example.SelectedIndex],saveItem,collection,true);
+            });
+            var warning = HeroRow(confirm);
+            warning.Children.Add(ActionButton("Отмена", () => warning.IsVisible = false));
+            warning.IsVisible = false;
+            var replace = ActionButton("Заменить черновик примером", () => warning.IsVisible = true);
+            replace.IsEnabled = false;
+            example.SelectionChanged += (_,_) =>
+            {
+                warning.IsVisible = false;
+                replace.IsEnabled = example.SelectedIndex >= 0;
+            };
+            page.Children.Add(FieldRow("*,Auto",example,replace));
+            page.Children.Add(warning);
+        }
 
         ComboBox Choice(string[] options, string hint, string? value)
         {
@@ -167,12 +191,12 @@ public partial class MainWindow
             page.Children.Add(CardWithContent(Collapsible("Активация, настройка, заряды и заклинания", extra,
                 expanded: gear != null && (gear.RequiresAttunement || gear.MaxCharges != null || !string.IsNullOrEmpty(gear.Activation)))));
         var readEffects = AddEffectEditor(page, existing?.Effects, EffectScope.Item, sources);
-        var readRoll = AddCardRoll(page, existing?.Roll);
+        var readPowers = equipment ? null : AddArtifactEditor(page, existing as HomebrewMagicItem, sources);
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap };
         page.Children.Add(_status);
         var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         actions.Children.Add(ActionButton("Сохранить", Save, primary: true));
-        actions.Children.Add(ActionButton("Отмена", () => collection(existing?.Id)));
+        actions.Children.Add(ActionButton("Отмена", () => collection(template ? null : existing?.Id)));
         page.Children.Add(actions);
         SetPage(page);
 
@@ -199,11 +223,9 @@ public partial class MainWindow
                 ShowStatus("Введите целое число зарядов или оставьте поле пустым.", isError: true);
                 return;
             }
-            var (roll, rollError) = readRoll();
-            if (rollError != null) { ShowStatus(rollError, isError: true); return; }
             var item = new T
             {
-                Roll = roll,
+                Roll = existing?.Roll,
                 Id = existing?.Id ?? Guid.NewGuid(), AdditionalData = existing?.AdditionalData,
                 Name = Value(name), Category = category.SelectedItem as string ?? "",
                 Rarity = rarity.SelectedItem as string ?? "", BaseItem = Value(baseItem),
@@ -220,6 +242,7 @@ public partial class MainWindow
                 draft.Capacity = Value(capacity);
                 draft.ArmorClass = Value(armor);
             }
+            if (item is HomebrewMagicItem magic) readPowers!(magic);
             if (item.ValidationError() is { } error) { ShowStatus(error, isError: true); return; }
             if (imagePath != existing?.ImagePath && Path.IsPathFullyQualified(imagePath))
             {

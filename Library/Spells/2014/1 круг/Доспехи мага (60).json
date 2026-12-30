@@ -1,0 +1,27 @@
+{
+  "Id": "54a07559-8292-5fe4-a39a-d30b7b6b2ee3",
+  "BookId": 60,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/60-mage-armor/",
+  "EnglishName": "Mage armor",
+  "Name": "Доспехи мага",
+  "Level": 1,
+  "School": "Ограждение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "8 часов",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек выделанной кожи",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Базовый КД существа без доспеха равен 13 плюс модификатор Ловкости. Надевание доспеха завершает действие.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "База КД": 13
+  }
+}

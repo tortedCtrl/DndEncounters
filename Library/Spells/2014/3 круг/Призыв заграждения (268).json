@@ -1,0 +1,34 @@
+{
+  "Id": "8ff82709-a203-5b03-aabd-8118a4d67df3",
+  "BookId": 268,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/268-conjure-barrage/",
+  "EnglishName": "Conjure barrage",
+  "Name": "Призыв заграждения",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (60-футовый конус)",
+  "Area": "60-футовый конус",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "метательное оружие или один боеприпас",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Облако копий боеприпаса поражает существ в конусе.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 8
+    }
+  },
+  "Growth": []
+}

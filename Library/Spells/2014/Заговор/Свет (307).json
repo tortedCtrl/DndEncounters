@@ -1,0 +1,29 @@
+{
+  "Id": "036be00c-b87e-5de7-9ece-27330c5810cb",
+  "BookId": 307,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/307-light/",
+  "EnglishName": "Light",
+  "Name": "Свет",
+  "Level": 0,
+  "School": "Воплощение",
+  "Classes": "Жрец, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": false,
+  "Materials": "светлячок или фосфоресцирующий мох",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Заставьте предмет освещать пространство на 20 футов ярко и ещё на 20 тускло.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Яркий свет, футы": 20,
+    "Дополнительный тусклый свет, футы": 20
+  }
+}

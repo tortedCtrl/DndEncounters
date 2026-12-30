@@ -1,0 +1,45 @@
+{
+  "Id": "a33144ff-f6b5-5074-b48f-14154d445586",
+  "BookId": 25,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/25-thunderwave/",
+  "EnglishName": "Thunderwave",
+  "Name": "Волна грома",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (15-футовый куб)",
+  "Area": "15-футовый куб",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Ударная волна наносит урон и отталкивает на 10 футов. Успех уменьшает урон вдвое и предотвращает толчок.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 8
+    },
+    "DamageType": 12
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

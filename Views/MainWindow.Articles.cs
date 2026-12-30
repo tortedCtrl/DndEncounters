@@ -13,7 +13,8 @@ public partial class MainWindow
     {
         var tabs = new TabControl { HorizontalContentAlignment = HorizontalAlignment.Stretch, VerticalContentAlignment = VerticalAlignment.Stretch };
         var index = new TabItem { Header = title, Content = list.Tag };
-        var detail = new TabItem();
+        tabs.ItemsPanel = new Avalonia.Controls.Templates.FuncTemplate<Panel?>(() => new WrapPanel());
+        const int maxArticles = 15;
         tabs.Items.Add(index);
         tabs.SelectionChanged += (_, e) =>
         {
@@ -25,12 +26,35 @@ public partial class MainWindow
         };
         open = (item, name, build) =>
         {
-            if (!ReferenceEquals(detail.Tag, item))
+            var detail = tabs.Items.OfType<TabItem>().FirstOrDefault(t => ReferenceEquals(t.Tag, item));
+            if (detail == null)
             {
-                detail.Header = name;
-                detail.Content = build(() => tabs.SelectedItem = index).Tag;
-                detail.Tag = item;
-                if (tabs.Items.Count == 1) tabs.Items.Add(detail);
+                if (tabs.Items.Count - 1 >= maxArticles)
+                {
+                    ShowToast(new TextBlock { Text = $"Открыто {maxArticles} статей. Закройте одну из вкладок.", TextWrapping = TextWrapping.Wrap });
+                    return;
+                }
+                var close = new Button { Content = "×", Classes = { "quiet" }, Padding = new Thickness(6, 0), MinWidth = 28 };
+                ToolTip.SetTip(close, $"Закрыть «{name}»");
+                Avalonia.Automation.AutomationProperties.SetName(close, $"Закрыть «{name}»");
+                var status = _status;
+                var refresh = _refreshSheet;
+                detail = new TabItem
+                {
+                    Header = FieldRow("*,Auto", new TextBlock { Text = name, MaxWidth = 180, TextTrimming = TextTrimming.CharacterEllipsis,
+                        VerticalAlignment = VerticalAlignment.Center }, close),
+                    Content = build(() => tabs.SelectedItem = index).Tag,
+                    Tag = item
+                };
+                _status = status;
+                _refreshSheet = refresh;
+                close.Click += (_, e) =>
+                {
+                    e.Handled = true;
+                    if (tabs.SelectedItem == detail) tabs.SelectedIndex = tabs.Items.IndexOf(detail) - 1;
+                    tabs.Items.Remove(detail);
+                };
+                tabs.Items.Add(detail);
             }
             tabs.SelectedItem = detail;
         };

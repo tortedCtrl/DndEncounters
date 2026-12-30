@@ -1,0 +1,26 @@
+{
+  "Id": "1d8dc32e-8b5f-5ed5-8147-96e811e54bf6",
+  "BookId": 161,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/161-blink/",
+  "EnglishName": "Blink",
+  "Name": "Мерцание",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 минута",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "В конце хода бросьте к20. При 11 и выше исчезните на Эфирном плане до следующего хода.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Минимум на к20": 11
+  }
+}

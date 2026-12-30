@@ -93,7 +93,7 @@ public partial class MainWindow
             }
             if (!rest || FreeList(c))
             {
-                var options = _library.Spells.Where(sp => Eligible(s,sp).Contains(c) && (!rest || sp.Level > 0)).ToList();
+                var options = _library.AllSpells.Where(sp => Eligible(s,sp).Contains(c) && (!rest || sp.Level > 0)).ToList();
                 AddCollection(pool, SpellFields(options), new(), (sp,_) =>
                 {
                     var add = ActionButton("+", () =>

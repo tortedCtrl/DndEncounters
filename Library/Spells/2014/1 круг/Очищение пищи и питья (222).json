@@ -1,0 +1,26 @@
+{
+  "Id": "c84475a5-1f89-5229-9d04-727cc3a254d8",
+  "BookId": 222,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/222-purify-food-and-drink/",
+  "EnglishName": "Purify food and drink",
+  "Name": "Очищение пищи и питья",
+  "Level": 1,
+  "School": "Преобразование",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Очистите обычные пищу и воду от болезней и ядов.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Радиус, фт.": 5
+  }
+}

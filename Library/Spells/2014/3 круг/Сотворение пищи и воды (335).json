@@ -1,0 +1,27 @@
+{
+  "Id": "e302a4dd-c3e4-57f9-b843-c2b5b82083a2",
+  "BookId": 335,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/335-create-food-and-water/",
+  "EnglishName": "Create food and water",
+  "Name": "Сотворение пищи и воды",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создайте запас пищи и воды на сутки для 15 гуманоидов.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Еда, фунтов": 45,
+    "Вода, галлонов": 30
+  }
+}

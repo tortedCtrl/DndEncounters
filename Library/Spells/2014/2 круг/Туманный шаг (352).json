@@ -1,0 +1,26 @@
+{
+  "Id": "f771c983-e3ce-57c0-8230-6220fd95cfd0",
+  "BookId": 352,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/352-misty-step/",
+  "EnglishName": "Misty step",
+  "Name": "Туманный шаг",
+  "Level": 2,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Переместитесь бонусным действием на видимое свободное место в пределах 30 футов.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Дальность переноса, фт.": 30
+  }
+}

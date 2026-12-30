@@ -1,0 +1,27 @@
+{
+  "Id": "706da24f-963e-5b6f-bdd7-3b4c4d785aa4",
+  "BookId": 266,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/266-divination/",
+  "EnglishName": "Divination",
+  "Name": "Предсказание",
+  "Level": 4,
+  "School": "Прорицание",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "благовония и жертвенное подношение, подходящее вашей религии, стоящие вместе как минимум 25 зм, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Задайте высшей силе один вопрос о событии ближайших семи дней.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Срок предсказания, дней": 7
+  }
+}

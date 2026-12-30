@@ -15,7 +15,7 @@ public partial class MainWindow
         AddCollection(page, EquipmentFields(Equipment2014.Items), new(),
             (item, _) => ItemCard(item, false, "снаряжение", null, null, null),
             () => Card("Предметы не найдены", "Измените запрос или сбросьте фильтры."), spacing: 10);
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private void ShowEquipmentCollection(Guid? selected = null)
@@ -29,7 +29,7 @@ public partial class MainWindow
                 ? Card("Коллекция пока пуста", "Создайте первый предмет снаряжения.")
                 : Card("Предметы не найдены", "Измените запрос или сбросьте фильтры."),
             ActionButton("Создать снаряжение", () => ShowEquipmentEditor(null), primary: true), spacing: 10);
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private void ShowMagicItemCollection(Guid? selected = null)
@@ -43,7 +43,7 @@ public partial class MainWindow
                 ? Card("Коллекция пока пуста", "Создайте первый магический предмет.")
                 : Card("Предметы не найдены", "Измените запрос или сбросьте фильтры."),
             ActionButton("Создать предмет", () => ShowMagicItemEditor(null), primary: true), spacing: 10);
-        SetPage(page);
+        SetPage(page, ScreenLevel.Catalog);
     }
 
     private Control ItemCard(HomebrewItem item, bool expanded, string entity, Action? edit, Action? remove, Action? refresh)
@@ -78,7 +78,17 @@ public partial class MainWindow
         if (item.RequiresAttunement) Add("Условия настройки", item.AttunementCondition);
         Add("Активация", item.Activation);
         Add("Восстановление зарядов", item.Recharge);
-        if (item.Roll is { } roll) details.Children.Add(SpellRollButton(roll));
+        if (item is HomebrewMagicItem magic)
+        {
+            if (magic.ChargeLifetimeSeconds > 0) Add("Срок заряда",$"{magic.ChargeLifetimeSeconds} сек.");
+            foreach (var power in magic.Powers)
+            {
+                var caption = ArtifactRules.Caption(power);
+                if (power.Legendary) Add("Действие",caption);
+                else details.Children.Add(Collapsible(caption,new SelectableTextBlock
+                    { Text=ArtifactRules.Table(power), TextWrapping=TextWrapping.Wrap },false));
+            }
+        }
         if (item.Spells.Count > 0)
         {
             details.Children.Add(new SelectableTextBlock { Text = "Заклинания за заряды", FontWeight = FontWeight.SemiBold });

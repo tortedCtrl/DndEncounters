@@ -1,0 +1,23 @@
+{
+  "Id": "a3d01ecd-660b-5c98-836e-02816ee9cec9",
+  "BookId": 157,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/157-disguise-self/",
+  "EnglishName": "Disguise self",
+  "Name": "Маскировка",
+  "Level": 1,
+  "School": "Иллюзия",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Иллюзорно измените внешность и одежду.",
+  "Target": "На себя",
+  "Growth": []
+}

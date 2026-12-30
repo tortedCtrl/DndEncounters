@@ -1,0 +1,27 @@
+{
+  "Id": "e82bb699-3e83-521c-8441-1d7e46436831",
+  "BookId": 244,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/244-locate-object/",
+  "EnglishName": "Locate object",
+  "Name": "Поиск предмета",
+  "Level": 2,
+  "School": "Прорицание",
+  "Classes": "Жрец, Паладин, Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "раздвоенная веточка",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Определите направление к знакомому предмету.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, фт.": 1000
+  }
+}

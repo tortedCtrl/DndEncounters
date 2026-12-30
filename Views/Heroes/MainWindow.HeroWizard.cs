@@ -12,6 +12,7 @@ public partial class MainWindow
         "Спасброски и навыки", "Владения", "Инвентарь", "Магия", "Личность", "Итог"];
     private static readonly string[] Alignments = ["Законно-доброе", "Нейтрально-доброе", "Хаотично-доброе", "Законно-нейтральное",
         "Нейтральное", "Хаотично-нейтральное", "Законно-злое", "Нейтрально-злое", "Хаотично-злое", "Без мировоззрения"];
+    private static readonly string[] PortraitFields = ["Вера", "Образ жизни", "Возраст", "Рост", "Вес", "Глаза", "Кожа", "Волосы", "Пол", "Фракция", "Титул"];
     private static readonly string[] Biography = ["Внешность", "Черты характера", "Идеалы", "Привязанности",
         "Слабости", "История персонажа", "Союзники и организации", "Символ организации", "Дополнительные умения",
         "Сокровища", "Заметки"];
@@ -178,7 +179,7 @@ public partial class MainWindow
             previousTraining = sources;
             S.WizardVersion = 1;
             Loadout2014.Normalize(S);
-            SpellRules2014.Sync(S, Lib.Spells);
+            SpellRules2014.Sync(S, Lib.AllSpells);
             stats = new(S);
             page.Children.Add(w.Heading($"{S.Step + 1} / {HeroSteps.Length}   ·   {HeroSteps[S.Step]}",
                 $"D&D 2014   /   {hero.Name}   ·   Уровень {S.Level}   ·   КД {stats.Armor}   ·   Хиты {stats.Maximum}   ·   Инициатива {FormatModifier(stats.InitiativeBonus)}"));
@@ -192,7 +193,7 @@ public partial class MainWindow
             Row(back, Btn("Продолжить позже", () => { if (Save()) w.ShowHeroCollection(); }),
                 S.Step < HeroSteps.Length - 1 ? Btn("Далее →", () => Go(S.Step + 1), true) :
                     Btn("Сохранить и открыть лист", () => Finish(false), true));
-            if (tabs != null) w.ContentHost.Content = tabs;
+            if (tabs != null) w.ShowScreen(tabs, ScreenLevel.Editor);
             else w.SetPage(page);
             if (S.Step != 0 || w._library.Drafts.Any(d => d.Id == hero.Id) || S.Classes.Count > 0 ||
                 !string.IsNullOrEmpty(hero.ImagePath) || S.Race != null || S.Background != null || S.Feats.Count + S.Gear.Count + S.Spells.Count > 0)
@@ -215,7 +216,7 @@ public partial class MainWindow
                 case 9:
                     page.Children.Add(w.Field("Мировоззрение", Choice(Alignments.Append(S.Get("Мировоззрение")).Distinct(),
                         S.Get("Мировоззрение"), v => S.Fields["Мировоззрение"] = v)));
-                    Fields("Вера", "Образ жизни", "Возраст", "Рост", "Вес", "Глаза", "Кожа", "Волосы", "Пол", "Фракция", "Титул");
+                    Fields(PortraitFields);
                     foreach (var k in Biography) page.Children.Add(Entry(k, true));
                     break;
                 case 10: Summary(); break;
@@ -243,7 +244,8 @@ public partial class MainWindow
             Note($"Бонус мастерства +{stats.Mastery}   ·   Пассивное восприятие {stats.Passive}\n" +
                 $"Черты {S.Feats.Count}   ·   Снаряжение {S.Gear.Count}   ·   Заклинания {S.Spells.Count}");
             Note("Оставьте поля пустыми для автоматического расчёта. Укажите базовые значения до эффектов.");
-            Fields("Максимум хитов", "КД", "Инициатива", "Скорость", "Досягаемость", "Тёмное зрение",
+            if (editHost != null) Fields("Досягаемость","Тёмное зрение","Пассивное восприятие","Бонус урона","Бонус атаки","Атака заклинанием");
+            else Fields("Максимум хитов", "КД", "Инициатива", "Скорость", "Досягаемость", "Тёмное зрение",
                 "Мастерство", "Пассивное восприятие", "Бонус урона", "Бонус атаки", "Атака заклинанием", "СЛ заклинаний");
             if (w._heroes.Find(h => h.Id == hero.Id)?.Sheet == null)
             {
@@ -270,7 +272,7 @@ public partial class MainWindow
                 w._pageScroll?.ScrollToHome();
             }
             Loadout2014.Normalize(S);
-            SpellRules2014.Sync(S, Lib.Spells);
+            SpellRules2014.Sync(S, Lib.AllSpells);
             if (HeroRules2014.Error(hero) is { } error) { Error(error); return; }
             if (Training2014.Taken(S) > Math.Max(Training2014.FeatSlots(S), Original?.Sheet is {} old ? Training2014.Taken(old) : 0))
             { Error("Лишняя черта. Проверьте происхождение и повышения на вкладке «Классы»."); return; }

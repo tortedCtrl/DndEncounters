@@ -1,0 +1,36 @@
+{
+  "Id": "6cda245c-b406-57ac-aab2-aa9106cd9f17",
+  "BookId": 325,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/325-confusion/",
+  "EnglishName": "Confusion",
+  "Name": "Смятение",
+  "Level": 4,
+  "School": "Очарование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "три ореховые скорлупки",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Нарушьте способность существ выбирать действия. Поведение определяет к10.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 5,
+      "Metric": "Радиус, футы",
+      "Base": 10
+    }
+  ],
+  "Target": "Область"
+}

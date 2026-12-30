@@ -1,0 +1,29 @@
+{
+  "Id": "8ea2331a-8402-5836-a37e-68f365f944c8",
+  "BookId": 211,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/211-entangle/",
+  "EnglishName": "Entangle",
+  "OptionalClasses": "Следопыт",
+  "Name": "Опутывание",
+  "Level": 1,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Растения затрудняют движение и могут опутать существ.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Growth": [],
+  "Target": "Область",
+  "Area": "Квадрат со стороной 20 футов",
+  "Measures": {
+    "Сторона квадрата, футы": 20
+  }
+}

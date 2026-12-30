@@ -1,0 +1,23 @@
+{
+  "Id": "235c507d-ed30-5d1b-bf94-c5fc5a534ddb",
+  "BookId": 106,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/106-protection-from-energy/",
+  "EnglishName": "Protection from energy",
+  "Name": "Защита от энергии",
+  "Level": 3,
+  "School": "Ограждение",
+  "Classes": "Жрец, Следопыт, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Выберите сопротивление кислоте, холоду, огню, электричеству или звуку.",
+  "Growth": [],
+  "Target": "Существо"
+}

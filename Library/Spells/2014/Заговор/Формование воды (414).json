@@ -1,0 +1,26 @@
+{
+  "Id": "c3fac93e-2a3d-54bd-a250-cb4cc8debc57",
+  "BookId": 414,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/414-shape-water/",
+  "EnglishName": "Shape water",
+  "Name": "Формование воды",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная или 1 час",
+  "Range": "30 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Измените движение, форму, цвет или агрегатное состояние воды.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Ребро куба, фт.": 5
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "Id": "439923dd-35c1-5cad-8b37-45646dcf18ac",
+  "BookId": 45,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/45-blindnessdeafness/",
+  "EnglishName": "Blindness/deafness",
+  "Name": "Глухота/слепота",
+  "Level": 2,
+  "School": "Некромантия",
+  "Classes": "Жрец, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 минута",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Лишите цель зрения или слуха. Повторный спасбросок совершается в конце хода.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

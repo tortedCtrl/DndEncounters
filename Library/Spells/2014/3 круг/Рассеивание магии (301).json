@@ -1,0 +1,23 @@
+{
+  "Id": "1df5b911-ff8d-5dd5-a87d-0b4e4eda6b23",
+  "BookId": 301,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/301-dispel-magic/",
+  "EnglishName": "Dispel magic",
+  "Name": "Рассеивание магии",
+  "Level": 3,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Развейте магию. Для более высокого круга проверьте характеристику заклинателя против 10 плюс круг эффекта.",
+  "Growth": [],
+  "Target": "Существо, предмет или магический эффект"
+}

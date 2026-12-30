@@ -1,0 +1,23 @@
+{
+  "Id": "9c89b8fc-684d-5177-822e-39465ba1c9c2",
+  "BookId": 165,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/165-true-strike/",
+  "EnglishName": "True strike",
+  "Name": "Меткий удар",
+  "Level": 0,
+  "School": "Прорицание",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 раунда",
+  "Range": "30 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "На следующем ходу получите преимущество на первую атаку указанной цели.",
+  "Growth": [],
+  "Target": "Существо"
+}

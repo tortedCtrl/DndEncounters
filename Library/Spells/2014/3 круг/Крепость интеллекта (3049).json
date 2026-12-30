@@ -1,0 +1,46 @@
+{
+  "Id": "0eb34f6c-4014-5376-8f96-045c9522fca1",
+  "BookId": 3049,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3049-intellect-fortress/",
+  "EnglishName": "Intellect Fortress",
+  "Name": "Крепость интеллекта",
+  "Level": 3,
+  "School": "Ограждение",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создайте защиту разума от психического урона и ментальных воздействий.",
+  "Target": "Существо",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "DamageTypes": [
+          10
+        ]
+      },
+      {
+        "Parameter": "SaveAdvantage",
+        "Choice": "Интеллект"
+      },
+      {
+        "Parameter": "SaveAdvantage",
+        "Choice": "Мудрость"
+      },
+      {
+        "Parameter": "SaveAdvantage",
+        "Choice": "Харизма"
+      }
+    ]
+  }
+}

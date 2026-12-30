@@ -1,0 +1,23 @@
+{
+  "Id": "01073989-26af-5ce3-a402-3979dd68961e",
+  "BookId": 76,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/76-beast-sense/",
+  "EnglishName": "Beast sense",
+  "Name": "Животные чувства",
+  "Level": 2,
+  "School": "Прорицание",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": true,
+  "Description": "Передайте своё восприятие согласному зверю и используйте его чувства.",
+  "Growth": [],
+  "Target": "Зверь"
+}

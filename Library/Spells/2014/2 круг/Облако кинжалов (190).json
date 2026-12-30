@@ -1,0 +1,45 @@
+{
+  "Id": "796b8d56-1528-5742-bc91-8f6b1954c0f7",
+  "BookId": 190,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/190-cloud-of-daggers/",
+  "EnglishName": "Cloud of daggers",
+  "Name": "Облако кинжалов",
+  "Level": 2,
+  "School": "Вызов",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "осколок стекла",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Облако клинков ранит вошедших в область или начавших там ход.",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 4
+    },
+    "DamageType": 2
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 2,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Target": "Область",
+  "Area": "Куб со стороной 5 футов"
+}

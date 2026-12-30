@@ -1,0 +1,45 @@
+{
+  "Id": "aa4e2473-daba-5a7a-a8cf-e33b08b75372",
+  "BookId": 3068,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3068-summon-elemental/",
+  "EnglishName": "Summon Elemental",
+  "Name": "Призыв духа стихии",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "воздух, галька, пепел и вода во флаконе с золотой инкрустацией стоимостью не менее 400 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Выберите стихию и призовите соответствующего духа.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "КД духа",
+      "Base": 15
+    },
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 10,
+      "Metric": "Хиты духа",
+      "Base": 50
+    }
+  ],
+  "Target": "Выбранное место в пределах дистанции"
+}

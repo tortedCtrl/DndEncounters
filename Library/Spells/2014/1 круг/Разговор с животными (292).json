@@ -1,0 +1,23 @@
+{
+  "Id": "00a99964-6d49-594e-bae8-88dc3dce0b85",
+  "BookId": 292,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/292-speak-with-animals/",
+  "EnglishName": "Speak with animals",
+  "Name": "Разговор с животными",
+  "Level": 1,
+  "School": "Прорицание",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Общайтесь со зверями.",
+  "Target": "На себя",
+  "Growth": []
+}

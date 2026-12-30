@@ -1,0 +1,36 @@
+{
+  "Id": "82dce5a6-8845-5cd6-a137-e7a8d443e33a",
+  "BookId": 116,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/116-banishment/",
+  "EnglishName": "Banishment",
+  "Name": "Изгнание",
+  "Level": 4,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "неприятный для цели предмет",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Временно переместите существо на другой план.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо"
+}

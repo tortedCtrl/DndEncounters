@@ -1,0 +1,28 @@
+{
+  "Id": "c342691f-19bf-543b-aa72-4941e13c236a",
+  "BookId": 1923,
+  "Source": "Acquisition Incorporated",
+  "SourceUrl": "https://dnd.su/spells/1923-incite-greed/",
+  "EnglishName": "Incite Greed",
+  "Name": "Спровоцированная жадность",
+  "Level": 3,
+  "School": "Очарование",
+  "Classes": "Жрец, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "Драгоценный камень стоимостью не менее 50 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Отвлеките существ ценностью драгоценного камня.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Расстояние сближения, футы": 5
+  }
+}

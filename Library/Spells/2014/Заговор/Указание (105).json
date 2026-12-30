@@ -1,0 +1,26 @@
+{
+  "Id": "609e659c-a287-56b3-8ca8-d796cd672de8",
+  "BookId": 105,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/105-guidance/",
+  "EnglishName": "Guidance",
+  "Name": "Указание",
+  "Level": 0,
+  "School": "Прорицание",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Прибавьте к4 к одной проверке характеристики.",
+  "Growth": [],
+  "Target": "Существо",
+  "Measures": {
+    "Грани бонусной кости": 4
+  }
+}

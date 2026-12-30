@@ -1,0 +1,48 @@
+{
+  "Id": "a2a0ba34-cf82-544f-975d-8c6b979891aa",
+  "BookId": 249,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/249-fly/",
+  "EnglishName": "Fly",
+  "Name": "Полёт",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "перо из крыла любой птицы",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Дайте цели скорость полёта 60 футов.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "Operation": "Set",
+        "Amount": {
+          "Constant": 60
+        },
+        "Choice": "Полёт"
+      }
+    ]
+  }
+}

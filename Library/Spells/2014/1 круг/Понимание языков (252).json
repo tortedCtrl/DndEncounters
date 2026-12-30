@@ -1,0 +1,27 @@
+{
+  "Id": "0fa5bbd7-90c8-56ec-87bb-84f9fad56b46",
+  "BookId": 252,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/252-comprehend-languages/",
+  "EnglishName": "Comprehend languages",
+  "Name": "Понимание языков",
+  "Level": 1,
+  "School": "Прорицание",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка сажи и соли",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Понимайте буквальное значение устной и письменной речи.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Минут на страницу": 1
+  }
+}

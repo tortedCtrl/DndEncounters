@@ -72,6 +72,9 @@ public partial class MainWindow
 
     private void BuildMenu(bool animate = false)
     {
+#if MOBILE
+        UpdateArrows();
+#endif
         MenuPanel.Children.Clear();
         MenuPanel.IsVisible = _openMenu >= 0;
         if (_openMenu < 0)
@@ -103,7 +106,7 @@ public partial class MainWindow
             {
                 0 or 1 => item is "Монстр" or "Персонаж" or "Энкаунтер" or "Заклинание" or "Снаряжение" or "Магический предмет"
                     or "Предыстория" or "Черта" or "Раса" or "Класс" or "Подкласс",
-                2 => item is "Снаряжение" or "Классы" or "Черты" or "Расы" or "Предыстории",
+                2 => item is "Список заклинаний" or "Снаряжение" or "Классы" or "Черты" or "Расы" or "Предыстории",
                 _ => false
             };
             var button = new Button
@@ -120,9 +123,16 @@ public partial class MainWindow
                     if (BlockSheetExit()) return;
                     _openMenu = -1;
                     BuildMenu();
+                    // Создание из главного меню не наследует открытый ранее лист.
+                    if (_lastMenuIndex == 0)
+                    {
+                        _screens.Remove(ScreenLevel.Sheet);
+                        _screens.Remove(ScreenLevel.Catalog);
+                    }
                     if (_lastMenuIndex == 2)
                     {
-                        if (item == "Снаряжение") ShowEquipmentLibrary();
+                        if (item == "Список заклинаний") ShowSpellLibrary();
+                        else if (item == "Снаряжение") ShowEquipmentLibrary();
                         else if (item == "Классы") ShowClassLibrary();
                         else if (item == "Расы") ShowRaceLibrary();
                         else if (item == "Черты") ShowOriginLibrary(item, FeatFields(OriginCatalog.Books.Feats));
@@ -277,35 +287,29 @@ public partial class MainWindow
                 Foreground = Brush.Parse("#E58C7A"),
                 TextWrapping = TextWrapping.Wrap
             });
-        SetPage(page);
+        SetPage(page, ScreenLevel.Home);
+    }
+
+    private void AddTemplateList<T>(StackPanel page, string title, CollectionFields<T> fields,
+        Func<T,string> label, Action<T?> create) where T : class
+    {
+        page.Children.Add(Heading(title, "Начните с нуля или выберите основу из списка. Оригинал сохранится."));
+        page.Children.Add(ActionButton("Создать с нуля", () => create(null), primary: true));
+        AddCollection(page, fields, new(), (item, _) =>
+        {
+            var button = ActionButton(label(item), () => create(item));
+            button.HorizontalAlignment = HorizontalAlignment.Stretch;
+            button.HorizontalContentAlignment = HorizontalAlignment.Left;
+            return button;
+        }, () => Card("Нет подходящих записей", "Измените фильтры или начните с нуля."));
     }
 
     private void ShowMonsterCreationChoice()
     {
         var page = NewPage();
-        page.Children.Add(Heading("Создание монстра", "Начните с пустой формы или возьмите за основу монстра из коллекции."));
-        page.Children.Add(ActionButton("Создать с нуля", () => ShowMonsterEditor(null), primary: true));
-        if (_monsters.Count == 0)
-        {
-            page.Children.Add(Card("Коллекция пока пуста", "Создайте первого монстра с нуля."));
-        }
-        else
-        {
-            var selector = Select(_monsters.Select(monster => $"{monster.Name} · опасность {monster.ChallengeRating}"),
-                "Выберите монстра для копирования");
-            page.Children.Add(selector);
-            page.Children.Add(ActionButton("Создать на основе выбранного", () =>
-            {
-                if (selector.SelectedIndex < 0 || selector.SelectedIndex >= _monsters.Count)
-                {
-                    ShowStatus("Выберите монстра из списка.", isError: true);
-                    return;
-                }
-                ShowMonsterEditor(CloneMonster(_monsters[selector.SelectedIndex]));
-            }));
-        }
-        _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };
-        page.Children.Add(_status);
+        AddTemplateList(page, "Создание монстра", MonsterFields(_monsters),
+            monster => $"{monster.Name} · Опасность {monster.ChallengeRating}",
+            monster => ShowMonsterEditor(monster == null ? null : CloneMonster(monster)));
         SetPage(page);
     }
 }

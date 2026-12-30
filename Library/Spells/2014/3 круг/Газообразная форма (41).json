@@ -1,0 +1,45 @@
+{
+  "Id": "8dcba057-e0df-5822-9b81-f10034f86167",
+  "BookId": 41,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/41-gaseous-form/",
+  "EnglishName": "Gaseous form",
+  "Name": "Газообразная форма",
+  "Level": 3,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусок марли и клуб дыма",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Цель превращается в туман, летает и проникает через узкие щели.",
+  "Growth": [],
+  "Target": "Существо",
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "Choice": "Полёт",
+        "Operation": "Set",
+        "Amount": {
+          "Constant": 10
+        }
+      },
+      {
+        "Parameter": "Speed",
+        "Choice": "Ходьба",
+        "Operation": "Set",
+        "Amount": {
+          "Constant": 0
+        }
+      }
+    ]
+  }
+}

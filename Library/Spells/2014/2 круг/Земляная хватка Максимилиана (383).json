@@ -1,0 +1,34 @@
+{
+  "Id": "57c2188b-ba2d-546c-9046-da55bf43bc85",
+  "BookId": 383,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/383-maximilians-earthen-grasp/",
+  "EnglishName": "Maximilian's earthen grasp",
+  "Name": "Земляная хватка Максимилиана",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "миниатюрная рука из глины",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Земляная рука хватает и сжимает цель.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 6
+    },
+    "DamageType": 0
+  },
+  "Growth": [],
+  "Target": "Существо"
+}

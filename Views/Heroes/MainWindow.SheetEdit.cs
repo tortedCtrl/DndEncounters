@@ -20,16 +20,11 @@ public partial class MainWindow
     {
         private void EditHere(int section)
         {
-            w._editingSheet = true;
-            w._refreshSheet = null;
-            while (body.Children.Count > 1) body.Children.RemoveAt(1);
-            var editor = Stack();
-            editor.Tag = w._pageScroll;
-            body.Children.Add(editor);
+            flushHistory?.Invoke();
             var copy = hero.CopyForEditing();
             copy.Sheet!.Step = section;
-            new Wizard(w,copy,true,editor).BeginEdit(tab);
-            w._pageScroll?.ScrollToHome();
+            w._editingSheet = true;
+            new Wizard(w,copy,true,page).BeginEdit(tab);
         }
     }
 
@@ -55,7 +50,7 @@ public partial class MainWindow
             if (previousTraining != null && previousTraining != sources) Training2014.Normalize(S);
             previousTraining = sources;
             Loadout2014.Normalize(S);
-            SpellRules2014.Sync(S, Lib.Spells);
+            SpellRules2014.Sync(S, Lib.AllSpells);
             stats = new(S);
             if (editTab == 3)
                 open = (_,title,build) =>
@@ -69,53 +64,74 @@ public partial class MainWindow
                     w._pageScroll = host;
                     host.ScrollToHome();
                 };
-            void Cancel()
+            new SheetView(w,hero,editTab,this).Render(false,editHost);
+        }
+
+        internal void ChangeTab(int i)
+        {
+            editTab = i;
+            S.Step = new[] {0,7,8,4,9}[i];
+            ShowInline();
+            w._pageScroll?.ScrollToHome();
+        }
+
+        internal void Change(Action change)
+        {
+            change();
+            Refresh();
+        }
+
+        internal Control SaveRow() => HeroRow(Btn("Сохранить изменения",() => Finish(false),true),
+            w.ConfirmHeroAction("Отменить правку",() =>
             {
                 w._editingSheet = false;
                 w.ShowSheet(Original!,editTab);
-            }
-            WrapPanel SaveRow() => HeroRow(Btn("Сохранить изменения",() => Finish(false),true),
-                w.ConfirmHeroAction("Отменить правку",Cancel));
-            editHost.Children.Add(SaveRow());
-            editHost.Children.Add(HeroRow(SheetTabs.Select((name,i) => Btn(name,() =>
+            }));
+
+        internal TextBox Value(string key,string hint)
+        {
+            var input = Edit(S.Get(key), value => S.Fields[key] = value);
+            input.Watermark = hint;
+            input.TextAlignment = TextAlignment.Center;
+            ToolTip.SetTip(input,key + " · оставьте пустым для автоматического расчёта");
+            return input;
+        }
+
+        internal Control Ability(int index)
+        {
+            var score = S.Scores[index];
+            var options = S.Method switch
             {
-                editTab = i;
-                S.Step = new[] {0,7,8,4,9}[i];
-                ShowInline();
-                host.ScrollToHome();
-            },editTab == i)).ToArray()));
-            editHost.Children.Add(w._status);
-            page = new StackPanel();
-            AddConstructors();
-            editHost.Children.Add(page);
-            int[] sections = editTab switch
-            {
-                0 => [0,3,10,5,6],
-                1 => [7],
-                2 => [8],
-                3 => [4,1,2],
-                _ => [9]
+                ScoreMethod.Manual => Enumerable.Range(1,30),
+                ScoreMethod.Buy => Enumerable.Range(8,8).Where(n => HeroRules2014.Cost(S.Scores) -
+                    HeroRules2014.Cost([score]) + HeroRules2014.Cost([n]) <= 27),
+                _ => S.Scores.Distinct().OrderDescending()
             };
-            foreach (var section in sections)
+            return Choice(options.Select(n => n.ToString()),score.ToString(),
+                value => HeroRules2014.SetBase(S,index,int.Parse(value)));
+        }
+
+        internal Control HitPoints() => new StackPanel
+        {
+            Spacing = 5, Children =
             {
-                page = new StackPanel { Spacing = 9, HorizontalAlignment = HorizontalAlignment.Stretch };
-                Section(section);
-                var title = section == 10 ? "Показатели и хиты" : HeroSteps[section];
-                if (section == 10)
-                {
-                    Row(w.Field("Текущие хиты",Edit((S.Current ?? stats.Maximum).ToString(),x => { if (int.TryParse(x,out int n) && n >= 0) S.Current = n; })),
-                        w.Field("Временные хиты",Edit(S.Temporary.ToString(),x => { if (int.TryParse(x,out int n) && n >= 0) S.Temporary = n; })));
-                    Fields("Поправка хитов");
-                }
-                if (sections.Length == 1) editHost.Children.Add(page);
-                else
-                {
-                    bool expanded = editSections.TryGetValue(section,out var previous) ? previous.IsVisible : section == S.Step || section == 0;
-                    editSections[section] = page;
-                    editHost.Children.Add(w.Collapsible(title,page,expanded));
-                }
+                w.Field("Текущие",Edit((S.Current ?? stats.Maximum).ToString(),x => { if (int.TryParse(x,out int n) && n >= 0) S.Current = n; })),
+                w.Field("Максимум",Value("Максимум хитов",stats.Maximum.ToString())),
+                w.Field("Временные",Edit(S.Temporary.ToString(),x => { if (int.TryParse(x,out int n) && n >= 0) S.Temporary = n; })),
+                Entry("Поправка хитов")
             }
-            editHost.Children.Add(SaveRow());
+        };
+
+        internal Control Editor(int section, bool expanded = false)
+        {
+            page = new StackPanel { Spacing = 9, HorizontalAlignment = HorizontalAlignment.Stretch };
+            if (section == -1) AddConstructors();
+            else Section(section);
+            if (section is -1 or 0) return page;
+            var title = section == 10 ? "Показатели и хиты" : HeroSteps[section];
+            if (editSections.TryGetValue(section,out var previous)) expanded = previous.IsVisible;
+            editSections[section] = page;
+            return w.Collapsible(title,page,expanded);
         }
 
         private void Options(HeroClass c,Progression2014.Group group)

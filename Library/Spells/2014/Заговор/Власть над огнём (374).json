@@ -1,0 +1,26 @@
+{
+  "Id": "99dc872b-2c77-535a-819e-123b5c571399",
+  "BookId": 374,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/374-control-flames/",
+  "EnglishName": "Control flames",
+  "Name": "Власть над огнём",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная или 1 час",
+  "Range": "60 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Измените пламя в пределах пятифутового куба.",
+  "Growth": [],
+  "Target": "Выбранное место в пределах дистанции",
+  "Measures": {
+    "Ребро куба, фт.": 5
+  }
+}

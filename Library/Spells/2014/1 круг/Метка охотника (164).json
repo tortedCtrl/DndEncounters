@@ -1,0 +1,32 @@
+{
+  "Id": "72640ec6-ff53-5fbb-ad7d-4590b21aa618",
+  "BookId": 164,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/164-hunters-mark/",
+  "EnglishName": "Hunter's mark",
+  "Name": "Метка охотника",
+  "Level": 1,
+  "School": "Прорицание",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Попадания оружием по отмеченной добыче наносят ещё 1к6 урона.",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    }
+  },
+  "Growth": [],
+  "Target": "Существо",
+  "DamageOrHealing": "За одно срабатывание"
+}

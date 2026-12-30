@@ -1,0 +1,23 @@
+{
+  "Id": "6d7e79ff-45f4-5716-a4ae-599cd3595b9c",
+  "BookId": 155,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/155-lesser-restoration/",
+  "EnglishName": "Lesser restoration",
+  "Name": "Малое восстановление",
+  "Level": 2,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин, Следопыт, Жрец — Домен жизни",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Устраните болезнь либо одно из состояний — слепоту, глухоту, паралич или отравление.",
+  "Growth": [],
+  "Target": "Существо"
+}

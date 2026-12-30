@@ -91,8 +91,8 @@ internal static class HeroRules2014
             item.MaxCharges == null || options.ItemCharges && item.MaxCharges - gear.Used < entry.Cost ||
             gear.Spells.Find(x => x.Id == entry.Spell.Id) is not { } spell)
             throw new ArgumentException("Проверьте настройку, заряды и наличие заклинания.");
-        if (options.Effects) new HeroStats(s).Activate(spell.Id, spell.Name, spell.Concentration, spell.ForCaster(s,spell.Level).Effects);
-        if (options.ItemCharges) gear.Used += entry.Cost;
+        if (options.Effects) SpellBook2014.Apply(s, spell, spell.ForCaster(s,spell.Level));
+        if (options.ItemCharges) ArtifactRules.Spend(gear,entry.Cost);
     }
 
     internal static int[] Slots(CharacterSheet s, bool pact)
