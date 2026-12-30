@@ -188,6 +188,8 @@ DocProject/Help/html
 
 # Click-Once directory
 publish/
+/DndEncounters.apk
+/DndEncounters-win-x64.zip
 
 # Publish Web Output
 *.[Pp]ublish.xml
