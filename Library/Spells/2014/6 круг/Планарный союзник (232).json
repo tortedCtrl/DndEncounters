@@ -1,0 +1,26 @@
+{
+  "Id": "905ce63d-cb98-5540-88ec-bca4ddbcac00",
+  "BookId": 232,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/232-planar-ally/",
+  "EnglishName": "Planar ally",
+  "Name": "Планарный союзник",
+  "Level": 6,
+  "School": "Вызов",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Призывает помощника для переговоров об услуге.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Призываемых союзников": 1
+  }
+}

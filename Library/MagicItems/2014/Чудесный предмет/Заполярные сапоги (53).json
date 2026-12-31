@@ -1,0 +1,45 @@
+{
+  "Id": "95b65da0-28c5-5c74-a249-493a610ff349",
+  "Name": "Заполярные сапоги",
+  "EnglishName": "Boots of the winterlands",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/53-boots-of-the-winterlands/",
+  "Edition": 2014,
+  "Number": 53,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Эти меховые сапоги очень плотные и тёплые. Пока вы их носите, вы получаете следующие преимущества:\n- Вы получаете сопротивление урону холодом.\n- Вы игнорируете труднопроходимую местность, созданную льдом или снегом.\n- Вы нормально переносите температуру до -50 °F (-45 °C) без тёплой одежды. Если вы одеты в теплую одежду, то можете переносить температуру до -100 °F (-73 °C).",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "When": "Worn",
+        "DamageTypes": [
+          4
+        ]
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Worn"
+    }
+  ]
+}

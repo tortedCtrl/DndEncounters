@@ -1,0 +1,27 @@
+{
+  "Id": "f124b9d7-6725-5efe-a0f3-e61f99269115",
+  "BookId": 262,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/262-antilife-shell/",
+  "EnglishName": "Antilife shell",
+  "Name": "Преграда жизни",
+  "Level": 5,
+  "School": "Ограждение",
+  "Classes": "Друид, Жрец — Домен смерти, Жрец — Домен упокоения, Колдун — Нежить",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "На себя (10-футовый радиус)",
+  "Area": "10-футовый радиус",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Удерживает живых существ за пределами подвижного барьера.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 10
+  }
+}

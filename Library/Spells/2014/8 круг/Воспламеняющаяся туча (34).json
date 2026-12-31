@@ -1,0 +1,37 @@
+{
+  "Id": "c8aa9e6b-4aaf-507b-b85f-5601d4719a25",
+  "BookId": 34,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/34-incendiary-cloud/",
+  "EnglishName": "Incendiary cloud",
+  "OptionalClasses": "Друид",
+  "Name": "Воспламеняющаяся туча",
+  "Level": 8,
+  "School": "Вызов",
+  "Classes": "Волшебник, Друид, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Движущееся облако огня обжигает существ внутри.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 10,
+      "DieSides": 8
+    },
+    "DamageType": 5
+  },
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 20
+  }
+}

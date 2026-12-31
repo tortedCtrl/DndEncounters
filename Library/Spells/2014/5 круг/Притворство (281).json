@@ -1,0 +1,27 @@
+{
+  "Id": "f1915291-5063-5e11-9a7f-63b3cc374f7f",
+  "BookId": 281,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/281-seeming/",
+  "EnglishName": "Seeming",
+  "Name": "Притворство",
+  "Level": 5,
+  "School": "Иллюзия",
+  "Classes": "Бард, Волшебник, Чародей, Колдун — Архифея, Колдун — Гений, Следопыт — Сумрачный охотник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "8 часов",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Меняет видимые облики группы.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Допустимое изменение роста, футы": 1
+  }
+}

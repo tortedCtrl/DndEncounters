@@ -1,0 +1,28 @@
+{
+  "Id": "f4f725f3-823d-5075-91dd-f5e399a5d507",
+  "BookId": 19,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/19-dream/",
+  "EnglishName": "Dream",
+  "Name": "Вещий сон",
+  "Level": 5,
+  "School": "Иллюзия",
+  "Classes": "Бард, Волшебник, Колдун, Друид — Круг земли",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "8 часов",
+  "Range": "Особая",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "горсть песка, капля чернил и перо, выдернутое у спящей птицы",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Посланник приходит к спящему и передаёт весть либо кошмар.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Часов связи до": 8
+  }
+}

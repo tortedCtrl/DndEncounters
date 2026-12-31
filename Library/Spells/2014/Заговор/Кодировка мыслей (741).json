@@ -1,0 +1,25 @@
+{
+  "Id": "35136b3c-6893-5386-9fc5-d6cb1ef2c376",
+  "BookId": 741,
+  "Source": "Guildmasters' guide to Ravnica",
+  "SourceUrl": "https://dnd.su/spells/741-encode-thoughts/",
+  "EnglishName": "Encode thoughts",
+  "Name": "Кодировка мыслей",
+  "Level": 0,
+  "School": "Очарование",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Вплоть до 8 часов",
+  "Range": "На себя",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Извлекает мысль в виде доступной для чтения нити.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Нитей за применение": 1
+  }
+}

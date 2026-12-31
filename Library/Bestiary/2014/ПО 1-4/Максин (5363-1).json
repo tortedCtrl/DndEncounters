@@ -1,0 +1,30 @@
+{
+  "Id": "bd32a640-4de2-5d60-840c-6c4827e81713",
+  "Name": "Максин",
+  "EnglishName": "Maxeene",
+  "Source": "Waterdeep: Dragon Heist",
+  "SourceUrl": "https://dnd.su/bestiary/5363-maxeene/",
+  "Edition": 2014,
+  "Size": "Большой",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения, именной НИП",
+  "Abilities": {
+    "Сила": 18,
+    "Ловкость": 10,
+    "Телосложение": 12,
+    "Интеллект": 10,
+    "Мудрость": 11,
+    "Харизма": 7
+  },
+  "Speed": "40 футов",
+  "Languages": "Общий",
+  "ChallengeRating": "1/4",
+  "ArmorClass": 10,
+  "AverageHitPoints": 19,
+  "HitDiceCount": 3,
+  "HitDie": "d10",
+  "HitPointModifier": 3,
+  "PassivePerception": 10,
+  "Traits": "***Копыта.*** *Рукопашная атака оружием:* **+6 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: Дробящий урон 9 (**2к4 + 4**).",
+  "Description": "Максин - говорящая лошадь."
+}

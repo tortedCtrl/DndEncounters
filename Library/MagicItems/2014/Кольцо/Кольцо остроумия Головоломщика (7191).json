@@ -1,0 +1,39 @@
+{
+  "Id": "76153672-f77d-59b8-b36a-cf1a8d099c73",
+  "Name": "Кольцо остроумия Головоломщика",
+  "EnglishName": "Ring of Puzzler’s Wit",
+  "Source": "The Book of Many Things",
+  "SourceUrl": "https://dnd.su/items/7191-ring-of-puzzlers-wit/",
+  "Edition": 2014,
+  "Number": 7191,
+  "Header": "Кольцо, необычное",
+  "Price": "101-500 зм",
+  "Description": "Это золотое кольцо украшено флюоритовым камнем и околдовано для улучшения ума носителя.\nУ кольца 3 заряда и оно восстанавливает ежедневно на рассвете **1к4** – 1 зарядов. Когда вы совершаете проверку Интеллекта, вы можете потратить 1 заряд, чтобы совершить эту проверку с преимуществом.",
+  "Category": "Кольцо",
+  "Rarity": "Необычный",
+  "MaxCharges": 3,
+  "Recharge": "У кольца 3 заряда и оно восстанавливает ежедневно на рассвете **1к4** – 1 зарядов.",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 4
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn",
+      "Cost": 1,
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 1,
+          "DieSides": 4
+        }
+      ]
+    }
+  ]
+}

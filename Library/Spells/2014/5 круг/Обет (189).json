@@ -1,0 +1,27 @@
+{
+  "Id": "f45cf112-51fd-56ac-a4a3-299e511bd20e",
+  "BookId": 189,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/189-geas/",
+  "EnglishName": "Geas",
+  "Name": "Обет",
+  "Level": 5,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Друид, Жрец, Паладин, Паладин — Клятва короны",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "30 дней",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Налагает длительное поручение и карает за неповиновение.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Костей психического урона к10": 5
+  }
+}

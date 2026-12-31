@@ -1,0 +1,31 @@
+{
+  "Id": "59b5e29f-d8fe-518b-a966-81a74149b6e0",
+  "Name": "Крылья полёта",
+  "EnglishName": "Wings of flying",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/118-wings-of-flying/",
+  "Edition": 2014,
+  "Number": 118,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Пока вы носите этот плащ, вы можете действием произнести командное слово. Это превратит плащ в пару крыльев летучей мыши, или птицы на вашей спине на 1 час или пока вы не повторите командное слово действием. Крылья дают вам скорость полёта 60 футов. Если они исчезают, вы не можете повторно вызвать их **1к12** часов.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Distance": 60,
+      "Seconds": 3600,
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 1,
+          "DieSides": 12
+        }
+      ]
+    }
+  ],
+  "Activation": "Действие"
+}

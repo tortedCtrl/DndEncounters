@@ -1,0 +1,27 @@
+{
+  "Id": "27633e0d-4c72-51ae-be35-b4b5bf0f6a18",
+  "BookId": 68,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/68-drawmijs-instant-summons/",
+  "EnglishName": "Drawmij's instant summons",
+  "Name": "Дромиджево появление",
+  "Level": 6,
+  "School": "Вызов",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Пока не рассеяно",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "сапфир стоимостью 1000 зм",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Призывает заранее отмеченный предмет при разрушении сапфира.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимальный вес, фунты": 10
+  }
+}

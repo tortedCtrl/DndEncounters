@@ -1,0 +1,28 @@
+{
+  "Id": "67bbbfdf-326d-5ed0-a680-b234d693a541",
+  "BookId": 160,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/160-rarys-telepathic-bond/",
+  "EnglishName": "Rary's telepathic bond",
+  "OptionalClasses": "Бард",
+  "Name": "Ментальная связь Рэри",
+  "Level": 5,
+  "School": "Прорицание",
+  "Classes": "Бард, Волшебник, Жрец — Домен мира, Чародей — Аберрантный разум, Чародей — Лунное чародейство",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочки яичной скорлупы двух разных видов существ",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Соединяет разумы группы для беззвучного общения.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Целей до": 8
+  }
+}

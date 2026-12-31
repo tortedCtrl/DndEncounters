@@ -1,0 +1,20 @@
+{
+  "Id": "67b03700-eee6-5255-a417-7b4f690ad412",
+  "Name": "Седло кавалериста",
+  "EnglishName": "Saddle of the Cavalier",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/213-saddle-of-the-cavalier/",
+  "Edition": 2014,
+  "Number": 213,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Если вы находитесь в этом седле на ездовом животном, и вы в сознании, вы не можете быть спешены против вашей воли, и броски атаки по вашему ездовому животному совершаются с помехой.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

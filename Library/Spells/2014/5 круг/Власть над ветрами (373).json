@@ -1,0 +1,27 @@
+{
+  "Id": "c3f8d19f-89f1-5ed7-98bd-69c729308048",
+  "BookId": 373,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/373-control-winds/",
+  "EnglishName": "Control winds",
+  "Name": "Власть над ветрами",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "300 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Изменяет воздушные потоки в области.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Сторона куба, футы": 100
+  }
+}

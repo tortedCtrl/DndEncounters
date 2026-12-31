@@ -1,0 +1,24 @@
+{
+  "Id": "6f146a92-846e-537e-bab2-b25b10b19a50",
+  "Name": "Камень контролирования земляных элементалей",
+  "EnglishName": "Stone of controlling earth elementals",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/80-stone-of-controlling-earth-elementals/",
+  "Edition": 2014,
+  "Number": 80,
+  "Header": "Чудесный предмет, редкий",
+  "Price": "501-5 000 зм",
+  "Description": "Если этот камень касается пола, вы можете действием произнести командное слово и призвать земляного элементаля [earth elemental], как если бы вы наложили заклинание **призыв элементаля [conjure elemental]**. После этого камень нельзя повторно использовать до следующего рассвета. Весит камень 5 фунтов.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "References": [
+    275
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие"
+}

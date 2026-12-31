@@ -1,0 +1,21 @@
+{
+  "Id": "cb630d0e-7e4d-5aff-a5fa-4ce2abf20a02",
+  "Name": "Развевающийся плащ",
+  "EnglishName": "Cloak of Billowing",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/420-cloak-of-billowing/",
+  "Edition": 2014,
+  "Number": 420,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Когда вы носите этот плащ, вы можете бонусным действием заставить его драматично развеваться.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "BonusAction"
+    }
+  ],
+  "Activation": "Бонусное действие"
+}

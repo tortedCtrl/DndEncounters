@@ -1,0 +1,37 @@
+{
+  "Id": "9b8a7036-bd9a-511d-bbf1-f2bc9048dae9",
+  "Name": "Диметродон",
+  "EnglishName": "Dimetrodon",
+  "Source": "Mordenkainen Presents: Monsters of the Multiverse",
+  "SourceUrl": "https://dnd.su/bestiary/6601-dimetrodon/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Зверь (динозавр)",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 14,
+    "Ловкость": 10,
+    "Телосложение": 15,
+    "Интеллект": 2,
+    "Мудрость": 10,
+    "Харизма": 5
+  },
+  "Speed": "30 футов, плавая 20 футов",
+  "Habitat": "болото, побережье",
+  "ChallengeRating": "1/4",
+  "ArmorClass": 12,
+  "ArmorType": "природный доспех",
+  "AverageHitPoints": 19,
+  "HitDiceCount": 3,
+  "HitDie": "d8",
+  "HitPointModifier": 6,
+  "PassivePerception": 12,
+  "Skills": [
+    "Восприятие"
+  ],
+  "PrintedBonuses": {
+    "Восприятие": 2
+  },
+  "Actions": "***Укус**. Рукопашная атака оружием:* **+4 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 9 (**2к6 + 2**) колющего урона.",
+  "Description": "Эту рептилию с гребнем на спине обычно можно найти в местах обитания динозавров. Он охотится на берегу и на мелкой воде, выполняя роль, схожую с крокодильей."
+}

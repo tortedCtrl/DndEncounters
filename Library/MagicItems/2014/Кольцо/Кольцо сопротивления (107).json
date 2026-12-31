@@ -1,0 +1,268 @@
+{
+  "Id": "43792534-516d-5dc5-9832-fc4e702bd9ca",
+  "Name": "Кольцо сопротивления",
+  "EnglishName": "Ring of resistance",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/107-ring-of-resistance/",
+  "Edition": 2014,
+  "Number": 107,
+  "Header": "Кольцо, редкое (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Вы обладаете сопротивлением одному виду урона, пока носите это кольцо. Драгоценный камень в кольце указывает на этот вид урона, который Мастер выбирает самостоятельно или с помощью данной таблицы:\nк10 | Вид урона | Камень\n1 | Кислота | Жемчужина\n2 | Холод | Турмалин\n3 | Огонь | Гранат\n4 | Силовое поле | Сапфир\n5 | Электричество | Цитрин\n6 | Некротическая энергия | Гагат\n7 | Яд | Аметист\n8 | Психическая энергия | Жадеит\n9 | Излучение | Топаз\n10 | Звук | Шпинель",
+  "Category": "Кольцо",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Forms": [
+    {
+      "Title": "Кислота",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            3
+          ]
+        }
+      ],
+      "Id": "cd67fb94-291c-56b5-83d1-14c5288dff4d"
+    },
+    {
+      "Title": "Холод",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            4
+          ]
+        }
+      ],
+      "Id": "2c890b43-7127-5ee5-bbf3-e99f7deafb3b"
+    },
+    {
+      "Title": "Огонь",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            5
+          ]
+        }
+      ],
+      "Id": "6e1c6518-bbd2-58f2-9b6d-e255db58d240"
+    },
+    {
+      "Title": "Силовое поле",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            6
+          ]
+        }
+      ],
+      "Id": "8fcec323-26f6-5b4a-b188-6459a4c4db52"
+    },
+    {
+      "Title": "Электричество",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            7
+          ]
+        }
+      ],
+      "Id": "d0f9a63c-65e8-553f-83c9-22f2269ef599"
+    },
+    {
+      "Title": "Некротическая энергия",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            8
+          ]
+        }
+      ],
+      "Id": "0af9bdaa-fdb5-5bd7-9b08-5559f92e47ce"
+    },
+    {
+      "Title": "Яд",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            9
+          ]
+        }
+      ],
+      "Id": "690f1138-d900-5b53-bda9-83faed26d0db"
+    },
+    {
+      "Title": "Психическая энергия",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            10
+          ]
+        }
+      ],
+      "Id": "4f479555-3ca8-5b18-b928-fe338ac76bd4"
+    },
+    {
+      "Title": "Излучение",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            11
+          ]
+        }
+      ],
+      "Id": "91186662-d5af-513d-993a-210ee2ee42f7"
+    },
+    {
+      "Title": "Звук",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            12
+          ]
+        }
+      ],
+      "Id": "514abbab-3b61-5965-9efe-8191aea5d101"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 4,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 5,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 6,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 7,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 8,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 9,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 10,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 11,
+      "Trigger": "Table"
+    }
+  ],
+  "Powers": [
+    {
+      "Id": "36af1760-ab22-54eb-87a9-51465bb9f6ef",
+      "Name": "Бросить к10 · Вид урона | Камень",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Кислота | Жемчужина",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Холод | Турмалин",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Огонь | Гранат",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Силовое поле | Сапфир",
+          "Effects": []
+        },
+        {
+          "Through": 5,
+          "Text": "Электричество | Цитрин",
+          "Effects": []
+        },
+        {
+          "Through": 6,
+          "Text": "Некротическая энергия | Гагат",
+          "Effects": []
+        },
+        {
+          "Through": 7,
+          "Text": "Яд | Аметист",
+          "Effects": []
+        },
+        {
+          "Through": 8,
+          "Text": "Психическая энергия | Жадеит",
+          "Effects": []
+        },
+        {
+          "Through": 9,
+          "Text": "Излучение | Топаз",
+          "Effects": []
+        },
+        {
+          "Through": 10,
+          "Text": "Звук | Шпинель",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    }
+  ]
+}

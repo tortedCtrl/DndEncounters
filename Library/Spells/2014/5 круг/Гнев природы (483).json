@@ -1,0 +1,27 @@
+{
+  "Id": "61173212-34a7-5976-9be5-56e8645fcc45",
+  "BookId": 483,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/483-wrath-of-nature/",
+  "EnglishName": "Wrath of nature",
+  "Name": "Гнев природы",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Друид, Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Растительность и камни мешают врагам и атакуют их.",
+  "AttackOrSave": "Спасбросок — Сила, Ловкость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Сторона куба, футы": 60
+  }
+}

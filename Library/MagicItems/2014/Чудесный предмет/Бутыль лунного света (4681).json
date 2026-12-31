@@ -1,0 +1,22 @@
+{
+  "Id": "b63ed22c-8403-59ca-b44d-506ca368ca5e",
+  "Name": "Бутыль лунного света",
+  "EnglishName": "Bottle of moonlight",
+  "Source": "Saltmarsh Encounters",
+  "SourceUrl": "https://dnd.su/items/4681-bottle-of-moonlight/",
+  "Edition": 2014,
+  "Number": 4681,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Бутыль выполнена из белёсого камня в виде полумесяца. Внутри — густая серебристая жидкость. Если действием налить жидкость на ликантропа, он немедленно обращается в свою звериную форму на 1 час.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Seconds": 3600
+    }
+  ],
+  "Activation": "Действие"
+}

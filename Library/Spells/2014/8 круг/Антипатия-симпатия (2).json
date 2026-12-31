@@ -1,0 +1,29 @@
+{
+  "Id": "ec4837fa-d541-5087-a941-9e860c390864",
+  "BookId": 2,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/2-antipathysympathy/",
+  "EnglishName": "Antipathy/sympathy",
+  "OptionalClasses": "Бард",
+  "Name": "Антипатия/симпатия",
+  "Level": 8,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Друид",
+  "Edition": 2014,
+  "CastingTime": "1 час",
+  "Duration": "10 дней",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "пропитанный уксусом кусок квасцов для эффекта антипатии или капля мёда для эффекта симпатии",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Отталкивает или привлекает выбранный вид существ.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Радиус воздействия, футы": 60
+  }
+}

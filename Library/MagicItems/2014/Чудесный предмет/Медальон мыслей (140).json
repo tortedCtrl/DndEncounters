@@ -1,0 +1,45 @@
+{
+  "Id": "535836f3-0c8f-5569-8507-f9cf6e15d884",
+  "Name": "Медальон мыслей",
+  "EnglishName": "Medallion of thoughts",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/140-medallion-of-thoughts/",
+  "Edition": 2014,
+  "Number": 140,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "У этого медальона есть 3 заряда. Пока вы его носите, вы можете действием потратить 1 заряд, чтобы наложить им заклинание обнаружение мыслей [detect thoughts] (Сл спасброска 13). Медальон ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "MaxCharges": 3,
+  "Recharge": "Медальон ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 3
+  },
+  "References": [
+    196
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Cost": 1
+    }
+  ],
+  "Activation": "Действие",
+  "ItemDc": 13,
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "6462f17f-9146-53d2-a797-cf18db2ca390",
+        "Name": "Обнаружение мыслей",
+        "Level": 2
+      },
+      "Cost": 1
+    }
+  ]
+}

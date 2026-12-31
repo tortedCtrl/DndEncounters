@@ -1,0 +1,36 @@
+{
+  "Id": "b2f0ee25-ead3-5204-8a7d-4c1a06992933",
+  "BookId": 2450,
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/spells/2450-temporal-shunt/",
+  "EnglishName": "Temporal shunt",
+  "Name": "Временной сдвиг",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Волшебник — Магия хронургии, Волшебник — Магия гравитургии",
+  "Edition": 2014,
+  "CastingTime": "1 реакция, совершаемая вами, когда существо, которое вы видите, совершает бросок атаки или накладывает заклинание",
+  "Duration": "1 раунд",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Выбрасывает существо из текущего времени.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Measures": {}
+}

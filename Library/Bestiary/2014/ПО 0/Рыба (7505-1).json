@@ -1,0 +1,29 @@
+{
+  "Id": "9fc03b3a-e596-548d-9bad-4f51ac9ade35",
+  "Name": "Рыба",
+  "EnglishName": "Fish",
+  "Source": "Ghosts of Saltmarsh",
+  "SourceUrl": "https://dnd.su/bestiary/7505-fish/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 2,
+    "Ловкость": 16,
+    "Телосложение": 9,
+    "Интеллект": 1,
+    "Мудрость": 7,
+    "Харизма": 2
+  },
+  "Speed": "0 футов, плавая 40 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 13,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d4",
+  "HitPointModifier": -1,
+  "PassivePerception": 8,
+  "Senses": "тёмное зрение 60 футов",
+  "Traits": "***Подводное дыхание.*** Рыба может дышать только под водой."
+}

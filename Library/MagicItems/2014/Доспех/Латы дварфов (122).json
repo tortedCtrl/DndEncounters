@@ -1,0 +1,35 @@
+{
+  "Id": "5a3aebfb-9c70-51d7-8f04-b7800f1291e6",
+  "Name": "Латы дварфов",
+  "EnglishName": "Dwarven plate",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/122-dwarven-plate/",
+  "Edition": 2014,
+  "Number": 122,
+  "Header": "Доспех (латы), очень редкий",
+  "Price": "5 001-50 000 зм",
+  "Description": "Пока вы носите этот доспех, вы получаете бонус +2 к КД. Кроме того, если некий эффект перемещает вас по земле против вашей воли, вы можете реакцией уменьшить расстояние, на которое вас переместят, на расстояние до 10 футов.",
+  "Category": "Доспех",
+  "Rarity": "Очень редкий",
+  "BaseItem": "Латы",
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "ArmorClass",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 2
+        }
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Reaction",
+      "Distance": 10
+    }
+  ]
+}

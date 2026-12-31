@@ -1,0 +1,44 @@
+{
+  "Id": "8b3b5584-33fa-5bee-9e67-1e2637eda0e8",
+  "BookId": 159,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/159-melfs-acid-arrow/",
+  "EnglishName": "Melf's acid arrow",
+  "Name": "Мельфова кислотная стрела",
+  "Level": 2,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Друид — Круг земли, Изобретатель — Алхимик",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "порошок из листьев ревеня и желудок гадюки",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Кислота поражает сразу и повторно в конце следующего хода.",
+  "AttackOrSave": "Дальнобойная атака заклинанием",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 4
+    },
+    "DamageType": 3
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

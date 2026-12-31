@@ -1,0 +1,303 @@
+{
+  "Id": "056ca29a-4aea-51e5-855d-bd1718a70ff2",
+  "Name": "Сумка фокусов",
+  "EnglishName": "Bag of tricks",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/226-bag-of-tricks/",
+  "Edition": 2014,
+  "Number": 226,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Эта обычная с виду сумка, изготовленная из серой, рыжей или коричневой ткани, выглядит пустой. Однако если засунуть в неё руку, можно нащупать маленький пушистый предмет. Весит сумка половину фунта.\nВы можете действием вынуть из сумки пушистый предмет и бросить его на 20 футов. Когда предмет приземляется, он превращается в существо, которое вы выбираете броском к8, консультируясь с приведённой таблицей, соответствующей цвету сумки. Характеристики существ смотрите в Бестиарии. Существо исчезает на следующем рассвете или когда его хиты будут уменьшены до 0.\nСущество дружественно к вам и вашим спутникам, и действует в ваш ход. Вы можете бонусным действием отдать команду, как существу перемещаться, и какое действие ему совершать в следующем ходу, или можете отдать общий приказ, такой как «атакуй врагов». Если приказов нет, существо действует сообразно своей природе.\nКак только из сумки достанут три пушистых предмета, её нельзя будет использовать до следующего рассвета.\n**Серая сумка фокусов.**\nк8 | Существо\n1 | Куница [weasel]\n2 | Гигантская крыса [giant rat]\n3 | Барсук [badger]\n4 | Кабан [boar]\n5 | Пантера [panther]\n6 | Гигантский барсук [giant badger]\n7 | Лютый волк [dire wolf]\n8 | Гигантский лось [giant elk]\n**Рыжая сумка фокусов.**\nк8 | Существо\n1 | Крыса [rat]\n2 | Сова [owl]\n3 | Мастиф [mastiff]\n4 | Козёл [goat]\n5 | Гигантский козёл [giant goat]\n6 | Гигантский кабан [giant boar]\n7 | Лев [lion]\n8 | Бурый медведь [brown bear]\n**Коричневая сумка фокусов.**\nк8 | Существо\n1 | Шакал [jaсkal]\n2 | Человекообразная обезьяна [ape]\n3 | Бабуин [baboon]\n4 | Топороклюв [axe beak]\n5 | Чёрный медведь [black bear]\n6 | Гигантская куница [giant weasel]\n7 | Гигантская гиена [giant hyena]\n8 | Тигр [tiger]",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Action",
+      "Distance": 20
+    },
+    {
+      "Line": 2,
+      "Trigger": "BonusAction"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Dawn"
+    },
+    {
+      "Line": 4,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 5,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 6,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 7,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 8,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 9,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 10,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 11,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 12,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 13,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 14,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 15,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 16,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 17,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 18,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 19,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 20,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 21,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 22,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 23,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 24,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 25,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 26,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 27,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 28,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 29,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 30,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 31,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 32,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 33,
+      "Trigger": "Table"
+    }
+  ],
+  "Activation": "Бонусное действие",
+  "Powers": [
+    {
+      "Id": "e03c1319-31b1-54c9-a430-cefe375e8a4d",
+      "Name": "Бросить к8 · Существо",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Куница [weasel]",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Гигантская крыса [giant rat]",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Барсук [badger]",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Кабан [boar]",
+          "Effects": []
+        },
+        {
+          "Through": 5,
+          "Text": "Пантера [panther]",
+          "Effects": []
+        },
+        {
+          "Through": 6,
+          "Text": "Гигантский барсук [giant badger]",
+          "Effects": []
+        },
+        {
+          "Through": 7,
+          "Text": "Лютый волк [dire wolf]",
+          "Effects": []
+        },
+        {
+          "Through": 8,
+          "Text": "Гигантский лось [giant elk]",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    },
+    {
+      "Id": "e6cffddf-6c58-550d-b51e-86ded3167191",
+      "Name": "Бросить к8 · Существо",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Крыса [rat]",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Сова [owl]",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Мастиф [mastiff]",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Козёл [goat]",
+          "Effects": []
+        },
+        {
+          "Through": 5,
+          "Text": "Гигантский козёл [giant goat]",
+          "Effects": []
+        },
+        {
+          "Through": 6,
+          "Text": "Гигантский кабан [giant boar]",
+          "Effects": []
+        },
+        {
+          "Through": 7,
+          "Text": "Лев [lion]",
+          "Effects": []
+        },
+        {
+          "Through": 8,
+          "Text": "Бурый медведь [brown bear]",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    },
+    {
+      "Id": "b1876c8a-723e-5847-a08e-956eefca37ad",
+      "Name": "Бросить к8 · Существо",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Шакал [jaсkal]",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Человекообразная обезьяна [ape]",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Бабуин [baboon]",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Топороклюв [axe beak]",
+          "Effects": []
+        },
+        {
+          "Through": 5,
+          "Text": "Чёрный медведь [black bear]",
+          "Effects": []
+        },
+        {
+          "Through": 6,
+          "Text": "Гигантская куница [giant weasel]",
+          "Effects": []
+        },
+        {
+          "Through": 7,
+          "Text": "Гигантская гиена [giant hyena]",
+          "Effects": []
+        },
+        {
+          "Through": 8,
+          "Text": "Тигр [tiger]",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    }
+  ]
+}

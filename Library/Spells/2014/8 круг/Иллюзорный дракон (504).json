@@ -1,0 +1,27 @@
+{
+  "Id": "71c34b4d-8656-5a30-932f-05e5f6d2e971",
+  "BookId": 504,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/504-illusory-dragon/",
+  "EnglishName": "Illusory dragon",
+  "Name": "Иллюзорный дракон",
+  "Level": 8,
+  "School": "Иллюзия",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает призрачного дракона с разрушительным дыханием.",
+  "AttackOrSave": "Спасбросок — Интеллект, Мудрость",
+  "Target": "Область",
+  "Growth": [],
+  "Measures": {
+    "Конус, футы": 60
+  }
+}

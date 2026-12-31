@@ -1,0 +1,33 @@
+{
+  "Id": "2c29c388-769e-589f-ab48-a4d2101f73e4",
+  "Name": "Топор дровосека",
+  "EnglishName": "Woodcutter’s Axe",
+  "Source": "The Wild Beyond The Witchlight: A Feywild Adventure",
+  "SourceUrl": "https://dnd.su/items/2845-woodcutters-axe/",
+  "Edition": 2014,
+  "Number": 2845,
+  "Header": "Оружие (Секира), редкое",
+  "Price": "501-5 000 зм",
+  "Description": "Вы получаете бонус +1 к броскам атаки и урона этим магическим оружием.\nКогда вы используете этот топор для атаки по растению (обычное растение или существо с типом растение) или деревянному предмету, который никто не носит и не несёт, атака дополнительно наносит **2к6** рубящего урона при попадании.",
+  "Category": "Оружие",
+  "Rarity": "Редкий",
+  "BaseItem": "Секира",
+  "WeaponBonus": 1,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Hit",
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 2,
+          "DieSides": 6
+        }
+      ]
+    }
+  ]
+}

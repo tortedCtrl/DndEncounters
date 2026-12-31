@@ -1,0 +1,46 @@
+{
+  "Id": "07b92e6b-2857-5815-bb61-946d5ed4fb40",
+  "BookId": 171,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/171-mass-cure-wounds/",
+  "EnglishName": "Mass cure wounds",
+  "Name": "Множественное лечение ран",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Бард, Друид, Жрец, Друид — Круг дикого огня, Жрец — Домен жизни, Изобретатель — Боевой кузнец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Восстанавливает хиты нескольким существам в области.",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 1,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 8
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Радиус, футы": 30,
+    "Целей до": 6
+  }
+}

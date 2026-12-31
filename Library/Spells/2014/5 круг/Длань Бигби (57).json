@@ -1,0 +1,35 @@
+{
+  "Id": "686db151-41d1-5339-beeb-511560c52db1",
+  "BookId": 57,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/57-bigbys-hand/",
+  "EnglishName": "Bigby's Hand",
+  "OptionalClasses": "Чародей",
+  "Name": "Длань Бигби",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Изобретатель, Чародей, Колдун — Бездонный",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "яичная скорлупа и перчатка из змеиной кожи",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Силовая ладонь бьёт, толкает, удерживает или прикрывает.",
+  "AttackOrSave": "Рукопашная атака заклинанием",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 8
+    },
+    "DamageType": 6
+  },
+  "Growth": []
+}

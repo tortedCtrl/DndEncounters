@@ -1,0 +1,20 @@
+{
+  "Id": "0e8f11cf-299a-5a08-ad78-d02331b325e9",
+  "Name": "Медальон защиты от яда",
+  "EnglishName": "Periapt of proof against poison",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/138-periapt-of-proof-against-poison/",
+  "Edition": 2014,
+  "Number": 138,
+  "Header": "Чудесный предмет, редкий",
+  "Price": "501-5 000 зм",
+  "Description": "На этой изысканной серебряной цепочке висит подвеска из чёрного драгоценного камня бриллиантовой огранки. Пока вы её носите, яды не оказывают на вас эффекта. Вы обладаете иммунитетом к состоянию отравленный и к урону ядом.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

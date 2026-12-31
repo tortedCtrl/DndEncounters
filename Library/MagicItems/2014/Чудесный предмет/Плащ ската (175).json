@@ -1,0 +1,36 @@
+{
+  "Id": "55d5fe74-752f-5807-ae19-6ccaff7578ea",
+  "Name": "Плащ ската",
+  "EnglishName": "Cloak of the manta ray",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/175-cloak-of-the-manta-ray/",
+  "Edition": 2014,
+  "Number": 175,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Пока вы носите этот плащ с накинутым капюшоном, вы можете дышать под водой и у вас появляется скорость плавания 60 футов. Накидывание и снятие капюшона совершается действием.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Distance": 60
+    }
+  ],
+  "Activation": "Действие",
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "Choice": "Плавание",
+        "Operation": "Set",
+        "Amount": {
+          "Constant": 60
+        },
+        "When": "Worn"
+      }
+    ]
+  }
+}

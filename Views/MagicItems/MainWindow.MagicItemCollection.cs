@@ -8,6 +8,27 @@ public partial class MainWindow
     private readonly SortState _magicItemSort = new();
     private readonly SortState _equipmentSort = new();
 
+    private void ShowMagicItemLibrary()
+    {
+        var page = NewPage();
+        var cards = MagicItems2014.Cards;
+        page.Children.Add(Heading("Магические предметы · D&D 2014", $"Предметов в библиотеке · {cards.Count}"));
+        var fields = MagicItemFields(cards);
+        fields.Text("Источник", m => m.Source ?? "", pickerLabel:"Все источники");
+        AddCollection(page,fields,new(),(item,_) =>
+        {
+            var row = new Expander
+            {
+                Header = new TextBlock { Text = $"{item.Name} · {item.Header}", TextWrapping = TextWrapping.Wrap },
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch,
+                HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Stretch
+            };
+            row.Expanding += (_,_) => row.Content ??= CreateFormattedTextBlock(Equipment2014.Description(item));
+            return row;
+        }, () => Card("Предметы не найдены","Измените запрос или сбросьте фильтры."),batchSize:60);
+        SetPage(page,ScreenLevel.Catalog);
+    }
+
     private void ShowEquipmentLibrary()
     {
         var page = NewPage();
@@ -48,15 +69,23 @@ public partial class MainWindow
 
     private Control ItemCard(HomebrewItem item, bool expanded, string entity, Action? edit, Action? remove, Action? refresh)
     {
+        var (summary, details) = ItemContent(item);
+        if (edit == null || remove == null || refresh == null)
+            return new Expander { Header = summary, Content = details, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
+        return HomebrewCard(summary, details, expanded, entity, edit, remove, refresh);
+    }
+
+    private (StackPanel Summary, StackPanel Details) ItemContent(HomebrewItem item, bool showImage = true)
+    {
         var summary = new StackPanel { Spacing = 4 };
-        summary.Children.Add(new TextBlock { Text = item.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
+        summary.Children.Add(new SelectableTextBlock { Text = item.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
         var tags = new List<string> { item.Category };
         if (!string.IsNullOrWhiteSpace(item.Rarity)) tags.Add(item.Rarity);
         if (item.RequiresAttunement) tags.Add("Требуется настройка");
         if (item.MaxCharges.HasValue) tags.Add($"Заряды · {item.MaxCharges}");
-        summary.Children.Add(new TextBlock { Text = string.Join(" · ", tags), Foreground = ThemeBrush("SummaryBrush"), TextWrapping = TextWrapping.Wrap });
+        summary.Children.Add(new SelectableTextBlock { Text = string.Join(" · ", tags), Foreground = ThemeBrush("SummaryBrush"), TextWrapping = TextWrapping.Wrap });
         var details = new StackPanel { Spacing = 10 };
-        if (!string.IsNullOrWhiteSpace(item.ImagePath))
+        if (showImage && !string.IsNullOrWhiteSpace(item.ImagePath))
             details.Children.Add(BuildImageGrid([item.ImagePath], height: 170));
         void Add(string label, string? value)
         {
@@ -97,8 +126,6 @@ public partial class MainWindow
         }
         var description = Equipment2014.Description(item);
         if (!string.IsNullOrWhiteSpace(description)) details.Children.Add(CreateFormattedTextBlock(description));
-        if (edit == null || remove == null || refresh == null)
-            return new Expander { Header = summary, Content = details, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
-        return HomebrewCard(summary, details, expanded, entity, edit, remove, refresh);
+        return (summary, details);
     }
 }

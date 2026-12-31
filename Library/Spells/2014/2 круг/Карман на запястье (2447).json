@@ -1,0 +1,26 @@
+{
+  "Id": "7f7db68e-6f97-55e9-a209-05fbbc62113d",
+  "BookId": 2447,
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/spells/2447-wristpocket/",
+  "EnglishName": "Wristpocket",
+  "Name": "Карман на запястье",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Волшебник — Магия хронургии, Волшебник — Магия гравитургии",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "На себя",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": true,
+  "Description": "Прячет небольшой предмет вне пространства.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Максимальный вес, фунты": 5
+  }
+}

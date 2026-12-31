@@ -1,0 +1,48 @@
+{
+  "Id": "23b14522-8bc6-52fc-870d-34718dc3f71f",
+  "BookId": 2449,
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/spells/2449-gravity-sinkhole/",
+  "EnglishName": "Gravity sinkhole",
+  "Name": "Центр притяжения",
+  "Level": 4,
+  "School": "Воплощение",
+  "Classes": "Волшебник — Магия хронургии, Волшебник — Магия гравитургии",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "шарик из черного мрамора",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Сжимает область и затягивает существ внутрь.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 5,
+      "DieSides": 10
+    },
+    "DamageType": 6
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Радиус, футы": 20
+  }
+}

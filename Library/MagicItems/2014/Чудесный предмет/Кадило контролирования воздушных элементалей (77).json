@@ -1,0 +1,29 @@
+{
+  "Id": "2db5b167-4553-5e88-a964-85f0e37ee47d",
+  "Name": "Кадило контролирования воздушных элементалей",
+  "EnglishName": "Censer of controlling air elementals",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/77-censer-of-controlling-air-elementals/",
+  "Edition": 2014,
+  "Number": 77,
+  "Header": "Чудесный предмет, редкий",
+  "Price": "501-5 000 зм",
+  "Description": "Если в этом кадиле горит благовоние, вы можете действием произнести командное слово и призвать воздушного элементаля [air elemental], как если бы наложили заклинание призыв элементаля [conjure elemental]. Кадило нельзя использовать повторно, пока не наступит следующий рассвет.\nЭтот сосуд 6 дюймов шириной и 1 фут высотой напоминает чашу с декорированной крышкой. Весит кадило 1 фунт.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "References": [
+    275
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property",
+      "Distance": 1
+    }
+  ],
+  "Activation": "Действие"
+}

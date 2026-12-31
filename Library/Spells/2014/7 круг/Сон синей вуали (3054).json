@@ -1,0 +1,27 @@
+{
+  "Id": "272193c5-f58b-5656-a706-47e08e8feb43",
+  "BookId": 3054,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3054-dream-of-the-blue-veil/",
+  "EnglishName": "Dream of the Blue Veil",
+  "Name": "Сон синей вуали",
+  "Level": 7,
+  "School": "Вызов",
+  "Classes": "Бард, Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "6 часов",
+  "Range": "20 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "магический предмет или согласное существо из мира назначения",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Переносит спящих в другой мир.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Спутников до": 8
+  }
+}

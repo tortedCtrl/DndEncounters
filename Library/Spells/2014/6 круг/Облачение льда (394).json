@@ -1,0 +1,44 @@
+{
+  "Id": "5752cb3c-852b-5740-aa2d-02a3d2945f37",
+  "BookId": 394,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/394-investiture-of-ice/",
+  "EnglishName": "Investiture of ice",
+  "Name": "Облачение льда",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Защищает от холода, замедляет врагов и создаёт ледяной конус.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Immunity",
+        "DamageTypes": [
+          4
+        ]
+      },
+      {
+        "Parameter": "Resistance",
+        "DamageTypes": [
+          5
+        ]
+      }
+    ]
+  },
+  "Measures": {
+    "Конус, футы": 15
+  }
+}

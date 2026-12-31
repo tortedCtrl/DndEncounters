@@ -1,0 +1,26 @@
+{
+  "Id": "b1a41ea1-2b8a-5fc1-8fc4-2096dbe1de9d",
+  "Name": "Светящаяся булава",
+  "EnglishName": "Candle Mace",
+  "Source": "Baldur's Gate: Descent Into Avernus",
+  "SourceUrl": "https://dnd.su/items/2253-candle-mace/",
+  "Edition": 2014,
+  "Number": 2253,
+  "Header": "Оружие (булава)",
+  "Description": "Вы получаете +1 бонус к броскам атаки и урона этим оружием.\nНавершие этой булавы излучает яркий свет в радиусе 5 футов и тусклый свет в радиусе 5 футов. Пока вы держите это оружие, действием вы можете зажечь или погасить её свет.",
+  "Category": "Оружие",
+  "Rarity": "Не указана",
+  "BaseItem": "Булава",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Action",
+      "Distance": 5
+    }
+  ],
+  "Activation": "Действие"
+}

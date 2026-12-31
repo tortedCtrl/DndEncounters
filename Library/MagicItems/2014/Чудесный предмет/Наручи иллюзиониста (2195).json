@@ -1,0 +1,30 @@
+{
+  "Id": "1f9f27d8-4771-5802-a08e-24c19d7366e5",
+  "Name": "Наручи иллюзиониста",
+  "EnglishName": "Illusionist’s Bracers",
+  "Source": "Guildmasters' guide to Ravnica",
+  "SourceUrl": "https://dnd.su/items/2195-illusionists-bracers/",
+  "Edition": 2014,
+  "Number": 2195,
+  "Header": "Чудесный предмет, очень редкий (требуется настройка заклинателем)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Могущественная иллюзионистка дома Димиров изначально разработала эти наручи, чтобы создавать сразу несколько малых иллюзий [minor illusion]. Однако сила наручей простирается далеко за пределы иллюзий.\nПока вы в этих наручах, каждый раз, когда вы накладываете заговор, в тот же ход вы можете бонусным действием наложить этот же заговор ещё раз.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "AttunementCondition": "заклинателем",
+  "References": [
+    154
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "BonusAction"
+    }
+  ],
+  "Activation": "Бонусное действие"
+}

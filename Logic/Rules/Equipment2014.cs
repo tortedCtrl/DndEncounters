@@ -18,7 +18,7 @@ internal static class Equipment2014
     internal static string Description(HomebrewItem item)
     {
         string text = item.DisplayDescription();
-        if (item is not HomebrewEquipment { Edition:2014 } || !text.Contains(" | ") || TextTable.Find(text).Any()) return text;
+        if (item is not (HomebrewEquipment { Edition:2014 } or HomebrewMagicItem { Edition:2014 }) || !text.Contains(" | ") || TextTable.Find(text).Any()) return text;
         var lines = text.ReplaceLineEndings("\n").Split('\n');
         var result = new List<string>();
         for (int i=0;i<lines.Length;)
@@ -148,6 +148,8 @@ internal static class Equipment2014
             token == "все доспехи" && need.EndsWith("доспех") ||
             token == "особое оружие" && item.Category.StartsWith("Особое ") && item.Category.Contains("оружие") ||
             token == "все оружие" && need.EndsWith("оружие");
+        if (item.Name is "Длинный лук" or "Короткий лук" &&
+            sheet.Gear.Any(g=>g.Magic?.BowDamage>0 && MagicItems2014.Active(g))) return 1;
         bool tool = Tool(item);
         string choice = sheet.Get(TrainingKey(item));
         bool expert = tool && (sheet.Expertise.Contains(item.Name) || choice == "Компетентность" || Tokens(sheet.Get("Компетентность в инструментах")).Any(Match));
@@ -177,7 +179,7 @@ internal static class Equipment2014
     internal static HomebrewEquipment? Base(HomebrewItem item) => item as HomebrewEquipment ??
         (item.BaseItem.Length == 0 ? null : Items.FirstOrDefault(e => e.Name.Equals(item.BaseItem.Trim(),StringComparison.OrdinalIgnoreCase)));
     internal static bool CanUse(CharacterSheet sheet, HomebrewItem item) =>
-        Base(item) is not {} e || Requirement(e) == "" || Rank(sheet, e) > 0;
+        item is HomebrewMagicItem { Edition:2014, Number:259 } || Base(item) is not {} e || Requirement(e) == "" || Rank(sheet, e) > 0;
 
     internal static int ToolBonus(CharacterSheet sheet, HeroStats stats, HomebrewEquipment item, string ability)
     {

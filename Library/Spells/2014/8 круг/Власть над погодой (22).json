@@ -1,0 +1,28 @@
+{
+  "Id": "55048297-60e6-5bb8-9794-5a27477e648f",
+  "BookId": 22,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/22-control-weather/",
+  "EnglishName": "Control weather",
+  "Name": "Власть над погодой",
+  "Level": 8,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Жрец",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "Концентрация, вплоть до 8 часов",
+  "Range": "На себя (радиус 5 миль)",
+  "Area": "радиус 5 миль",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "горящее благовоние и кусочки земли и дерева, смешанные с водой",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Постепенно меняет осадки, ветер и температуру.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, мили": 5
+  }
+}

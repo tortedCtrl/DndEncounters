@@ -1,0 +1,26 @@
+{
+  "Id": "f03359b8-cfdd-59b9-81c0-da9deab540cd",
+  "BookId": 367,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/367-teleport/",
+  "EnglishName": "Teleport",
+  "Name": "Телепортация",
+  "Level": 7,
+  "School": "Вызов",
+  "Classes": "Бард, Волшебник, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Переносит группу с точностью, зависящей от знакомства с местом.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Спутников до": 8
+  }
+}

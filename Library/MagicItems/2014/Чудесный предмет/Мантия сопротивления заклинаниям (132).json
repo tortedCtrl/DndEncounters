@@ -1,0 +1,21 @@
+{
+  "Id": "a3470db4-9d7e-521e-b820-85d845756473",
+  "Name": "Мантия сопротивления заклинаниям",
+  "EnglishName": "Mantle of spell resistance",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/132-mantle-of-spell-resistance/",
+  "Edition": 2014,
+  "Number": 132,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Вы совершаете с преимуществом спасброски от заклинаний, пока носите этот плащ.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

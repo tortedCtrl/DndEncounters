@@ -1,0 +1,36 @@
+{
+  "Id": "55aa3cdc-e7c3-5219-8aa9-9fae17c09d36",
+  "Name": "Шапка маскировки",
+  "EnglishName": "Hat of disguise",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/248-hat-of-disguise/",
+  "Edition": 2014,
+  "Number": 248,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Пока вы носите эту шапку, вы можете неограниченно действием накладывать ей заклинание маскировка [disguise self]. Это заклинание оканчивается, если снять шапку.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "References": [
+    157
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "a3d01ecd-660b-5c98-836e-02816ee9cec9",
+        "Name": "Маскировка",
+        "Level": 1
+      },
+      "Cost": 0
+    }
+  ]
+}

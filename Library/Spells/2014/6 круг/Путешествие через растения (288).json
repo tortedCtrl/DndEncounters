@@ -1,0 +1,26 @@
+{
+  "Id": "fbaddc37-bb4e-515a-90ad-5ac2ffc85c1b",
+  "BookId": 288,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/288-transport-via-plants/",
+  "EnglishName": "Transport via plants",
+  "Name": "Путешествие через растения",
+  "Level": 6,
+  "School": "Вызов",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 раунд",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Связывает два растения проходом.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Длительность прохода, раунды": 1
+  }
+}

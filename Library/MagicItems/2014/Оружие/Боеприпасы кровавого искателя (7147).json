@@ -1,0 +1,20 @@
+{
+  "Id": "93d4ea1a-913f-5502-9250-76520e187364",
+  "Name": "Боеприпасы кровавого искателя",
+  "EnglishName": "Bloodseeker Ammunition",
+  "Source": "The Book of Many Things",
+  "SourceUrl": "https://dnd.su/items/7147-bloodseeker-ammunition/",
+  "Edition": 2014,
+  "Number": 7147,
+  "Header": "Оружие (любые боеприпасы), очень редкое",
+  "Price": "5 001-50 000 зм",
+  "Description": "Броски дальнобойной атаки, совершённые с помощью этого боеприпаса, совершаются с преимуществом против любого существа, у которого хиты были не полные.",
+  "Category": "Оружие",
+  "Rarity": "Очень редкий",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

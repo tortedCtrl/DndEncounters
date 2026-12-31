@@ -1,0 +1,22 @@
+{
+  "Id": "a7afd25b-842e-53b0-8373-7f07706de416",
+  "Name": "Щит от заклинаний",
+  "EnglishName": "Spellguard shield",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/255-spellguard-shield/",
+  "Edition": 2014,
+  "Number": 255,
+  "Header": "Доспех (щит), очень редкий (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Пока вы держите этот щит, вы совершаете с преимуществом спасброски от заклинаний и других магических эффектов, и броски атаки заклинаниями совершаются по вам с помехой.",
+  "Category": "Доспех",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "BaseItem": "Щит",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Held"
+    }
+  ]
+}

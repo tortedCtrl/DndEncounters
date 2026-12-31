@@ -1,0 +1,43 @@
+{
+  "Id": "3d7079f7-0b6a-5cb8-8986-433261b8370b",
+  "Name": "Трезубец командования рыбами",
+  "EnglishName": "Trident of fish command",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/238-trident-of-fish-command/",
+  "Edition": 2014,
+  "Number": 238,
+  "Header": "Оружие (трезубец), необычное (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Этот трезубец — магическое оружие. У него есть 3 заряда. Если вы его держите, вы можете действием потратить 1 заряд, чтобы наложить им заклинание подчинение зверя [dominate beast] (Сл спасброска 15) на зверя, у которого есть врождённая скорость плавания. Трезубец ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Category": "Оружие",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "BaseItem": "Трезубец",
+  "MaxCharges": 3,
+  "Recharge": "Трезубец ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 3
+  },
+  "References": [],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Cost": 1
+    }
+  ],
+  "Activation": "Действие",
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "d48938aa-6927-5b81-8472-51e2e2ed41ca",
+        "Name": "Подчинение зверя",
+        "Level": 4
+      },
+      "Cost": 1
+    }
+  ],
+  "ItemDc": 15
+}

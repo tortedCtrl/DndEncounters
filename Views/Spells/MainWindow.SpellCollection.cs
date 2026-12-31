@@ -10,7 +10,7 @@ public partial class MainWindow
     private void ShowSpellLibrary()
     {
         var page = NewPage();
-        page.Children.Add(Heading("Заклинания · D&D 2014", "Заговоры и круги 1–4 · Жрец, паладин, следопыт и чародей"));
+        page.Children.Add(Heading("Заклинания · D&D 2014", "Все классы · Заговоры и круги 1–9"));
         AddCollection(page, SpellFields(SpellBook2014.Cards), new(), (spell, _) =>
         {
             var (summary, details) = SpellContent(spell);

@@ -1,0 +1,36 @@
+{
+  "Id": "b5087259-1e06-5161-a094-dd9aa8420ccb",
+  "BookId": 485,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/485-infernal-calling/",
+  "EnglishName": "Infernal calling",
+  "Name": "Инфернальный зов",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "рубин стоимостью не менее 999 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Вызывает дьявола для заключения сделки.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Максимальный ПО",
+      "Base": 6
+    }
+  ],
+  "Measures": {}
+}

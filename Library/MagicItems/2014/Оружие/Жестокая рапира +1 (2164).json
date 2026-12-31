@@ -1,0 +1,21 @@
+{
+  "Id": "67849b9d-aa61-5432-b282-b0259164a2ab",
+  "Name": "Жестокая рапира +1",
+  "EnglishName": "+1 Vicious Rapier",
+  "Source": "Acquisition Incorporated",
+  "SourceUrl": "https://dnd.su/items/2164-1-vicious-rapier/",
+  "Edition": 2014,
+  "Number": 2164,
+  "Header": "Оружие (рапира), редкое",
+  "Price": "501-5 000 зм",
+  "Description": "Если у вас при броске атаки этим магическим оружием выпадает «20», цель получает 7 дополнительного урона того же вида, который причиняет это оружие.",
+  "Category": "Оружие",
+  "Rarity": "Редкий",
+  "BaseItem": "Рапира",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

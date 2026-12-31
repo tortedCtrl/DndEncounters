@@ -1,0 +1,30 @@
+{
+  "Id": "914b2c9d-d6e9-5bcb-8fa2-f0e3dde84057",
+  "Name": "Обыватель Баровии",
+  "EnglishName": "Barovian Commoner",
+  "Source": "Curse of Strahd",
+  "SourceUrl": "https://dnd.su/bestiary/4684-barovian-commoner/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Гуманоид (Любая раса)",
+  "Alignment": "любое мировоззрение",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 10,
+    "Телосложение": 10,
+    "Интеллект": 10,
+    "Мудрость": 10,
+    "Харизма": 10
+  },
+  "Speed": "30 футов",
+  "Languages": "Общий",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 4,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": 0,
+  "PassivePerception": 10,
+  "Actions": "***Вилы.*** *Рукопашная атака оружием:* **+2 к попаданию**, досягаемость 5 футов, одна цель. *Попадание:* Колющий урон 3 (**1к6**).",
+  "Description": "Обывателями считаются крестьяне и крепостные, рабы и слуги, скитальцы, торговцы, ремесленники и отшельники.\nОбыватели Баровии редко покидают свои поселения."
+}

@@ -1,0 +1,29 @@
+{
+  "Id": "b8a533d7-ceea-53e7-9f76-4d7c5fe303ee",
+  "Name": "Каалтар",
+  "EnglishName": "Kaaltar",
+  "Source": "Storm King's Thunder",
+  "SourceUrl": "https://dnd.su/bestiary/7759-kaaltar/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Великан",
+  "Alignment": "нейтральный, именной НИП",
+  "Abilities": {
+    "Сила": 14,
+    "Ловкость": 10,
+    "Телосложение": 10,
+    "Интеллект": 10,
+    "Мудрость": 10,
+    "Харизма": 10
+  },
+  "Speed": "30 футов",
+  "Languages": "Великаний",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 4,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": 0,
+  "PassivePerception": 10,
+  "Actions": "***Деревянная*** ***игрушка.*** *Рукопашная атака оружием:* **+2 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 2 (**1к4**) дробящего урона."
+}

@@ -1,0 +1,25 @@
+{
+  "Id": "d0e2dc79-1652-5d7a-9347-b3c701ac0422",
+  "BookId": 123,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/123-druidcraft/",
+  "EnglishName": "Druidcraft",
+  "Name": "Искусство друидов",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Друид, Воин — Мистический лучник, Варвар — Путь великана",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создаёт небольшой природный эффект или предсказывает погоду.",
+  "Growth": [],
+  "Measures": {
+    "Горизонт прогноза, часы": 24
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "Id": "11a0b384-2857-5a57-a050-0563c18435fa",
+  "BookId": 169,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/169-mass-suggestion/",
+  "EnglishName": "Mass suggestion",
+  "Name": "Множественное внушение",
+  "Level": 6,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "24 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "Materials": "язык змеи и либо кусочек медовых сот, либо капля сладкого масла",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Внушает группе общий курс действий.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Целей до": 12
+  }
+}

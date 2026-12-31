@@ -1,0 +1,58 @@
+{
+  "Id": "31fc1d57-0627-53bb-aa81-7724309b62a8",
+  "Name": "Жезл воскрешения",
+  "EnglishName": "Rod of resurrection",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/43-rod-of-resurrection/",
+  "Edition": 2014,
+  "Number": 43,
+  "Header": "Жезл, легендарный (требуется настройка друидом, жрецом или паладином)",
+  "Price": "от 50 001 зм",
+  "Description": "У этого жезла есть 5 зарядов. Если вы держите его, вы можете действием наложить им одно из следующих заклинаний: полное исцеление [heal] (тратит 1 заряд) или воскрешение [resurrection] (тратит 5 зарядов).\nЖезл ежедневно восстанавливает 1 заряд на рассвете. Если заряды жезла уменьшаются до 0, бросьте к20. Если выпадет «1», жезл исчезнет во вспышке света.",
+  "Category": "Жезл",
+  "Rarity": "Легендарный",
+  "RequiresAttunement": true,
+  "AttunementCondition": "друидом, жрецом или паладином",
+  "MaxCharges": 5,
+  "Recharge": "На рассвете",
+  "References": [],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn"
+    }
+  ],
+  "Activation": "Действие",
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "6261bad0-00c1-5147-93b2-f094edfdaf79",
+        "Name": "Полное исцеление",
+        "Level": 6
+      },
+      "Cost": 1
+    },
+    {
+      "Spell": {
+        "Id": "c3e1ae47-8b9e-5891-b8da-0585c23eef55",
+        "Name": "Воскрешение",
+        "Level": 7
+      },
+      "Cost": 5
+    }
+  ],
+  "RequiredClasses": [
+    "Друид",
+    "Жрец",
+    "Паладин"
+  ],
+  "Recovery": {
+    "Constant": 1,
+    "DiceCount": 0,
+    "DieSides": 0
+  }
+}

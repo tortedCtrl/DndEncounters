@@ -1,0 +1,27 @@
+{
+  "Id": "4c299c89-ba60-546e-b37c-b2847d6b7c51",
+  "BookId": 208,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/208-raise-dead/",
+  "EnglishName": "Raise dead",
+  "Name": "Оживление",
+  "Level": 5,
+  "School": "Некромантия",
+  "Classes": "Бард, Жрец, Паладин, Жрец — Домен жизни, Жрец — Домен упокоения, Изобретатель — Алхимик",
+  "Edition": 2014,
+  "CastingTime": "1 час",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "бриллиант, стоящий как минимум 500 зм, расходуемый заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Возвращает недавно умершего к жизни со штрафом на восстановление.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Давность смерти, дни": 10
+  }
+}

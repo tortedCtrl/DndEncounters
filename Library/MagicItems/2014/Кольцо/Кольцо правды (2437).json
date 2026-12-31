@@ -1,0 +1,21 @@
+{
+  "Id": "9f4f359d-c034-5391-9b0a-a518c6faea48",
+  "Name": "Кольцо правды",
+  "EnglishName": "Ring of Truth Telling",
+  "Source": "Waterdeep: Dragon Heist",
+  "SourceUrl": "https://dnd.su/items/2437-ring-of-truth-telling/",
+  "Edition": 2014,
+  "Number": 2437,
+  "Header": "Кольцо, необычное (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Надев это кольцо, вы получаете преимущество на проверки Мудрости (Проницательность) для определения, говорит ли кто-то правду или нет.",
+  "Category": "Кольцо",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

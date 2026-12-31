@@ -1,0 +1,21 @@
+{
+  "Id": "f7581545-842c-5ef5-976d-a8cda4fc9c6d",
+  "Name": "Амулет защиты от обнаружения и поиска",
+  "EnglishName": "Amulet of proof against detection and location",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/3-amulet-of-proof-against-detection-and-location/",
+  "Edition": 2014,
+  "Number": 3,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Пока вы носите этот амулет, вы скрыты от магии школы Прорицания. Вы не можете быть целью подобной магии, и вас не воспринимают магические сенсоры слежения.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

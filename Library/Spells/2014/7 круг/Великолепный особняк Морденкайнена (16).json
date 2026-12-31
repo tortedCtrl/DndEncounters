@@ -1,0 +1,27 @@
+{
+  "Id": "06d820d2-fd80-5eeb-acf4-e3898026f7e8",
+  "BookId": 16,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/16-mordenkainens-magnificent-mansion/",
+  "EnglishName": "Mordenkainen's magnificent mansion",
+  "Name": "Великолепный особняк Морденкайнена",
+  "Level": 7,
+  "School": "Вызов",
+  "Classes": "Бард, Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "24 часа",
+  "Range": "300 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "миниатюрная дверь из слоновой кости, кусочек полированного мрамора и крошечная серебряная ложка, каждый предмет должен стоить как минимум 5 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Открывает вход в обставленный внепространственный дом.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Кубов пространства до": 50
+  }
+}

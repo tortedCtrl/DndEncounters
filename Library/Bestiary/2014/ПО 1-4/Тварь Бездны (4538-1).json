@@ -1,0 +1,33 @@
+{
+  "Id": "c9c953e7-8418-5883-8cf1-1c8d90f39ed8",
+  "Name": "Тварь Бездны",
+  "EnglishName": "Abyssal Wretch",
+  "Source": "Mordenkainen's Tome of Foes",
+  "SourceUrl": "https://dnd.su/bestiary/4538-abyssal-wretch/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Исчадие (демон)",
+  "Alignment": "хаотично-злое",
+  "Abilities": {
+    "Сила": 9,
+    "Ловкость": 12,
+    "Телосложение": 11,
+    "Интеллект": 5,
+    "Мудрость": 8,
+    "Харизма": 5
+  },
+  "Speed": "20 футов",
+  "Resistances": "огонь, холод, электричество",
+  "DamageImmunities": "яд",
+  "ConditionImmunities": "отравление, очарование, испуг",
+  "Languages": "Понимает язык Бездны но не говорит",
+  "ChallengeRating": "1/4",
+  "ArmorClass": 11,
+  "AverageHitPoints": 18,
+  "HitDiceCount": 4,
+  "HitDie": "d8",
+  "HitPointModifier": 0,
+  "PassivePerception": 9,
+  "Senses": "тёмное зрение 120 футов",
+  "Actions": "***Укус.*** *Рукопашная атака оружием:* **+3 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 5 (**1к8 + 1**) рубящего урона."
+}

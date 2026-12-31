@@ -1,0 +1,34 @@
+{
+  "Id": "797bab0a-dd54-5b7a-b9e4-98ab0df077a5",
+  "Name": "Волшебная палочка секретов",
+  "EnglishName": "Wand of secrets",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/24-wand-of-secrets/",
+  "Edition": 2014,
+  "Number": 24,
+  "Header": "Волшебная палочка, необычная",
+  "Price": "101-500 зм",
+  "Description": "У этой волшебной палочки 3 заряда. Если вы держите её, вы можете действием потратить 1 заряд, и если в пределах 30 футов от вас есть потайные двери или ловушки, то палочка завибрирует и укажет на ту, что находится ближе всего к вам.\nПалочка ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Category": "Волшебная палочка",
+  "Rarity": "Необычный",
+  "MaxCharges": 3,
+  "Recharge": "Палочка ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 3
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Distance": 30,
+      "Cost": 1
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn"
+    }
+  ],
+  "Activation": "Действие"
+}

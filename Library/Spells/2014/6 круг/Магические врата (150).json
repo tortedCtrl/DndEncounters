@@ -1,0 +1,26 @@
+{
+  "Id": "fca3efcd-573a-5ade-a843-0df8808a7fb7",
+  "BookId": 150,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/150-arcane-gate/",
+  "EnglishName": "Arcane gate",
+  "Name": "Магические врата",
+  "Level": 6,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "500 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Соединяет две точки парой порталов.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Дальность второго портала, футы": 500
+  }
+}

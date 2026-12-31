@@ -1,0 +1,44 @@
+{
+  "Id": "c87a6d08-ba29-58b3-97d2-362643739728",
+  "Name": "Камень удачи",
+  "EnglishName": "Stone of good luck",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/82-stone-of-good-luck/",
+  "Edition": 2014,
+  "Number": 82,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Пока этот полированный агат находится у вас, вы получаете бонус +1 к проверкам характеристик и спасброскам.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Save",
+        "When": "Carried",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 1
+        },
+        "Choice": "Все"
+      },
+      {
+        "Parameter": "AbilityCheck",
+        "When": "Carried",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 1
+        },
+        "Choice": "Все"
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

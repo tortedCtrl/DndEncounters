@@ -1,0 +1,21 @@
+{
+  "Id": "22fa187e-86a9-5310-9807-fe28b53ab446",
+  "Name": "Счётчик костей",
+  "EnglishName": "Bonecounter",
+  "Source": "Essentials Kit: Sleeping Dragon's Wake",
+  "SourceUrl": "https://dnd.su/items/2396-bonecounter/",
+  "Edition": 2014,
+  "Number": 2396,
+  "Header": "Оружие (булава), редкое",
+  "Price": "501-5 000 зм",
+  "Description": "Это оружие-магическая булава +2, именуемая «Счётчик костей». Всякий раз, когда этим оружием уничтожается нежить, в кармане владельца появляется одна серебряная монета.",
+  "Category": "Оружие",
+  "Rarity": "Редкий",
+  "BaseItem": "Булава",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

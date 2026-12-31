@@ -1,0 +1,27 @@
+{
+  "Id": "0907e09d-db81-53e4-abd0-1f8ae88765fa",
+  "BookId": 207,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/207-faerie-fire/",
+  "EnglishName": "Faerie fire",
+  "Name": "Огонь фей",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Бард, Друид, Изобретатель, Жрец — Домен света, Жрец — Домен сумерек, Колдун — Архифея, Следопыт — Хранитель роя",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Подсвечивает цели и облегчает атаки по ним.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Сторона куба, футы": 20
+  }
+}

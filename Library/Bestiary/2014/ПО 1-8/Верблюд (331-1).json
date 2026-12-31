@@ -1,0 +1,29 @@
+{
+  "Id": "bc6bfed2-71fd-547a-a0e5-941b5a38b897",
+  "Name": "Верблюд",
+  "EnglishName": "Camel",
+  "Source": "Monster Manual",
+  "SourceUrl": "https://dnd.su/bestiary/331-camel/",
+  "Edition": 2014,
+  "Size": "Большой",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 16,
+    "Ловкость": 8,
+    "Телосложение": 14,
+    "Интеллект": 2,
+    "Мудрость": 8,
+    "Харизма": 5
+  },
+  "Speed": "50 футов",
+  "Habitat": "пустыня",
+  "ChallengeRating": "1/8",
+  "ArmorClass": 9,
+  "AverageHitPoints": 15,
+  "HitDiceCount": 2,
+  "HitDie": "d10",
+  "HitPointModifier": 4,
+  "PassivePerception": 9,
+  "Actions": "***Укус.** Рукопашная атака оружием*: **+5 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: Дробящий урон 2 (**1к4**)."
+}

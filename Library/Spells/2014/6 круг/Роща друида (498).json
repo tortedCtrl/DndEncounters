@@ -1,0 +1,27 @@
+{
+  "Id": "2663abe7-0a84-5ea3-9d9f-25fbd4fffdad",
+  "BookId": 498,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/498-druid-grove/",
+  "EnglishName": "Druid grove",
+  "Name": "Роща друида",
+  "Level": 6,
+  "School": "Ограждение",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "24 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "омела, расходуемая заклинанием, которая была собрана золотым серпом под светом полной луны",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Защищает природную область и пробуждает стражей.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимальная сторона куба, футы": 90
+  }
+}

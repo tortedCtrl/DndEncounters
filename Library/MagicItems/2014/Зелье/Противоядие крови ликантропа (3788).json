@@ -1,0 +1,21 @@
+{
+  "Id": "b05e4bb7-c3de-5f22-8216-f26a957cb7ef",
+  "Name": "Противоядие крови ликантропа",
+  "EnglishName": "Blood of the Lycanthrope Antidote",
+  "Source": "Infernal Machine Rebuild",
+  "SourceUrl": "https://dnd.su/items/3788-blood-of-the-lycanthrope-antidote/",
+  "Edition": 2014,
+  "Number": 3788,
+  "Header": "Зелье, необычное",
+  "Price": "101-500 зм",
+  "Description": "Это прозрачное зелье имеет внутри тёмно-красные пятна, напоминающие запекшуюся кровь. Когда вы выпиваете это зелье, оно снимает с вас проклятие ликантропии, если это проклятие было наложено укусом ликантропа или подобным эффектом.",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    }
+  ]
+}

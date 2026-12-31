@@ -1,0 +1,26 @@
+{
+  "Id": "b8ae2e6e-9d04-5c80-a570-3917a79d0f14",
+  "BookId": 484,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/484-far-step/",
+  "EnglishName": "Far step",
+  "Name": "Далёкий шаг",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Позволяет повторять короткую телепортацию бонусным действием.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Шаг телепортации, футы": 60
+  }
+}

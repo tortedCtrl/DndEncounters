@@ -1,0 +1,50 @@
+{
+  "Id": "c3f0a779-3aeb-57de-b4ca-491b08fb18b8",
+  "Name": "Серьга сообщения",
+  "EnglishName": "Earring of Message",
+  "Source": "Critical Role: Call of the Netherdeep",
+  "SourceUrl": "https://dnd.su/items/3605-earring-of-message/",
+  "Edition": 2014,
+  "Number": 3605,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Голубой кристалл этой серьги обмотан тонкой медной проволокой. Серьга имеет 5 зарядов. Пока она надета на вас, вы можете действием израсходовать 1 заряд и наложить заклинание сообщение [message]. Серьга восстанавливает **1к4 + 1** израсходованных зарядов ежедневно на рассвете.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "MaxCharges": 5,
+  "Recharge": "Серьга восстанавливает **1к4 + 1** израсходованных зарядов ежедневно на рассвете.",
+  "Recovery": {
+    "Constant": 1,
+    "DiceCount": 1,
+    "DieSides": 4
+  },
+  "References": [
+    331
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Cost": 1,
+      "Rolls": [
+        {
+          "Constant": 1,
+          "DiceCount": 1,
+          "DieSides": 4
+        }
+      ]
+    }
+  ],
+  "Activation": "Действие",
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "4c91ffae-b09d-5dda-95bb-0a0dfda2ba47",
+        "Name": "Сообщение",
+        "Level": 0
+      },
+      "Cost": 1
+    }
+  ]
+}

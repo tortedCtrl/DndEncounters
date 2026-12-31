@@ -1,0 +1,36 @@
+{
+  "Id": "1e1e9c7c-e803-5b2d-88cb-6cf0c7f038ef",
+  "BookId": 509,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/509-psychic-scream/",
+  "EnglishName": "Psychic scream",
+  "Name": "Психический крик",
+  "Level": 9,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "90 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Психический удар ошеломляет несколько существ.",
+  "AttackOrSave": "Спасбросок — Интеллект",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 14,
+      "DieSides": 6
+    },
+    "DamageType": 10
+  },
+  "Growth": [],
+  "Measures": {
+    "Целей до": 10
+  }
+}

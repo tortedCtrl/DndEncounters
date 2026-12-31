@@ -1,0 +1,29 @@
+{
+  "Id": "23058800-8fdd-5553-9304-5960b928fee8",
+  "BookId": 291,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/291-prismatic-spray/",
+  "EnglishName": "Prismatic spray",
+  "OptionalClasses": "Бард",
+  "Name": "Радужные брызги",
+  "Level": 7,
+  "School": "Воплощение",
+  "Classes": "Бард, Волшебник, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (60-футовый конус)",
+  "Area": "60-футовый конус",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Случайный цвет определяет воздействие луча на каждую цель.",
+  "AttackOrSave": "Спасбросок — Ловкость, Телосложение, Мудрость",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Конус, футы": 60
+  }
+}

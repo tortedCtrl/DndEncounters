@@ -1,0 +1,123 @@
+{
+  "Id": "2d727a74-9e8b-503e-b827-ce5524a7d1f2",
+  "Name": "Шлем богов",
+  "EnglishName": "Helm of the Gods",
+  "Source": "Mythic Odysseys of Theros",
+  "SourceUrl": "https://dnd.su/items/2103-helm-of-the-gods/",
+  "Edition": 2014,
+  "Number": 2103,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Нося этот шлем, вы знаете, есть ли в 30 футах от вас Небожитель или Исчадие, а также его местоположение, при условии, что оно не находится за полным укрытием.\nКаждый раз, когда вы заканчиваете продолжительный отдых и надеваете шлем, вы можете помолиться одному из богов, перечисленных в таблице «Шлем богов», и сохранить указанное заклинание в шлеме, заменяя любое заклинание, которое уже хранится в нем. Сл спасброска для этих заклинаний 13.\nУ шлема есть 3 заряда. Чтобы наложить заклинание с помощью шлема, вы должны израсходовать 1 заряд. Шлем восстанавливает 1к3 заряда ежедневно на рассвете.\n**Шлем богов**\nБог | Заклинание\nАтрей | защита от зла и добра [protection from evil and good]\nГелиод | направленный снаряд [guiding bolt]\nИрой | героизм [heroism]\nКараметра | чудо-ягоды [goodberry]\nКеран | громовая кара [thunderous smite]\nКлотида | опутывание [entangle]\nКруфикс | диссонирующий шёпот [dissonant whispers]\nМогий | адское возмездие [hellish rebuke]\nНилея | огонь фей [faerie fire]\nПирфор | палящая кара [searing smite]\nТасса | опознание [identify]\nФарика | малое восстановление [lesser restoration]\nФенакс | очарование личности [charm person]\nЭреб | нанесение ран [inflict wounds]\nЭфара | убежище [sanctuary]",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "MaxCharges": 3,
+  "Recharge": "Шлем восстанавливает 1к3 заряда ежедневно на рассвете.",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 3
+  },
+  "References": [
+    99,
+    178,
+    42,
+    78,
+    52,
+    211,
+    56,
+    1,
+    207,
+    224,
+    210,
+    155,
+    221,
+    177,
+    354
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 30
+    },
+    {
+      "Line": 1,
+      "Trigger": "Rest"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Dawn",
+      "Cost": 1
+    },
+    {
+      "Line": 3,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 4,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 5,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 6,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 7,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 8,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 9,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 10,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 11,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 12,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 13,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 14,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 15,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 16,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 17,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 18,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 19,
+      "Trigger": "Table"
+    }
+  ]
+}

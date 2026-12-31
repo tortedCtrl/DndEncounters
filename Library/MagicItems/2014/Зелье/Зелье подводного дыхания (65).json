@@ -1,0 +1,22 @@
+{
+  "Id": "80ce4e07-83c8-5b83-bcc9-7be91d3c110a",
+  "Name": "Зелье подводного дыхания",
+  "EnglishName": "Potion of water breathing",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/65-potion-of-water-breathing/",
+  "Edition": 2014,
+  "Number": 65,
+  "Header": "Зелье, необычное",
+  "Price": "51-250 зм",
+  "Description": "Вы можете дышать под водой в течение 1 часа после того, как выпьете это зелье. В мутно-зелёной жидкости, пахнущей морем, плавают небольшие пузырьки, похожие на медуз.",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink",
+      "Seconds": 3600
+    }
+  ]
+}

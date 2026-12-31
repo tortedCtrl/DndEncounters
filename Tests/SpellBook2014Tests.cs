@@ -5,18 +5,72 @@ public sealed partial class StorageTests
     [Fact]
     public void SpellBookValidatesAndScalesEachEntry()
     {
-        Assert.Equal(268, SpellBook2014.Cards.Count);
-        Assert.Equal(268, SpellBook2014.Cards.DistinctBy(x => x.Id).Count());
+        Assert.Equal(524, SpellBook2014.Cards.Count);
+        Assert.Equal(524, SpellBook2014.Cards.DistinctBy(x => x.Id).Count());
         foreach (var card in SpellBook2014.Cards)
         {
             Assert.True(card.ValidationError() == null, card.Name + " " + card.ValidationError());
             Assert.Equal(2014,card.Edition);
-            Assert.InRange(card.Level,0,4);
-            Assert.NotEmpty(card.Classes);
+            Assert.InRange(card.Level,0,9);
+            if (card.BookId != 741) Assert.NotEmpty(card.Classes);
             Assert.NotEmpty(card.SourceUrl);
+            Assert.True(card.Roll != null || card.SelfCast != null || card.Growth.Count > 0 ||
+                card.Measures.Count > 0,card.Name);
             card.At(card.Level,1);
             card.At(card.Level == 0 ? 0 : 9,20);
         }
+    }
+
+    [Theory]
+    [InlineData("Жрец","Домен жизни",9)]
+    [InlineData("Паладин","Клятва искупления",17)]
+    public void FifthCircleSubclassSpellsArePrepared(string name,string subclass,int level)
+    {
+        var s = Character((name,level));
+        s.Classes[0].Subclass = subclass;
+        SpellRules2014.Sync(s, SpellBook2014.Cards);
+        Assert.Equal(10,s.AutomaticSpells.Count);
+        Assert.Equal(2,s.Spells.Count(sp=>sp.Level==5 && SpellRules2014.Ready(s,sp)));
+    }
+
+    [Fact]
+    public void AllClassReferencesOpenFullCards()
+    {
+        foreach (var key in ClassCatalog.Spells.Keys)
+            Assert.True(SpellBook2014.ByNumber.ContainsKey(int.Parse(key)),key);
+    }
+
+    [Theory]
+    [InlineData(170)]
+    [InlineData(171)]
+    [InlineData(236)]
+    public void GroupCastChargesOnceAndRejectsTooManyOrRepeatedTargets(int number)
+    {
+        var c = Character(("Жрец",12));
+        var spell = SpellBook2014.ByNumber[number];
+        c.Prepared.Add(spell.Id);
+        var targets = Enumerable.Range(0,SpellBook2014.GroupLimit(spell))
+            .Select(_=>Character(("Воин",12))).Prepend(c).ToArray();
+        foreach (var target in targets) target.Current = 1;
+        SpellResult Cast(CharacterSheet[] group) => SpellScaling.Cast(c,spell,spell.Level,false,group:group);
+        Assert.Throws<ArgumentException>(()=>Cast(targets));
+        Assert.Throws<ArgumentException>(()=>Cast([c,c]));
+        Assert.Equal(0,c.UsedSlots.Sum());
+        var result = Cast(targets[..^1]);
+        Assert.Equal(1,c.UsedSlots.Sum());
+        Assert.Equal(1,targets[^1].Current);
+        Assert.All(targets[..^1],s=>Assert.Equal(1+(int)(result.RolledHealing ?? 5),s.Current));
+    }
+
+    [Fact]
+    public void FixedHealingAndMultipleBeamsScaleIndependently()
+    {
+        var heal = SpellBook2014.ByNumber[250];
+        Assert.Equal(70L,heal.At(6,11).Roll!.Roll().Total);
+        Assert.Equal(100L,heal.At(9,20).Roll!.Roll().Total);
+        var blast = SpellBook2014.ByNumber[168].At(0,17);
+        Assert.Contains("4",blast.Metrics);
+        Assert.Equal(1,blast.Roll!.Amount.DiceCount);
     }
 
     [Fact]

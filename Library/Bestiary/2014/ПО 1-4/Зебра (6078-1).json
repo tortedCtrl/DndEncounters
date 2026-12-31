@@ -1,0 +1,28 @@
+{
+  "Id": "ba4bd83f-f47e-541f-a0fd-2e4c6a3da5d9",
+  "Name": "Зебра",
+  "EnglishName": "Zebra",
+  "Source": "Tomb of Annihilation",
+  "SourceUrl": "https://dnd.su/bestiary/6078-zebra/",
+  "Edition": 2014,
+  "Size": "Большой",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 16,
+    "Ловкость": 10,
+    "Телосложение": 12,
+    "Интеллект": 2,
+    "Мудрость": 11,
+    "Харизма": 7
+  },
+  "Speed": "60 футов",
+  "ChallengeRating": "1/4",
+  "ArmorClass": 10,
+  "AverageHitPoints": 13,
+  "HitDiceCount": 2,
+  "HitDie": "d10",
+  "HitPointModifier": 2,
+  "PassivePerception": 10,
+  "Actions": "***Копыта.*** *Рукопашная атака оружием:* **+5 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: Дробящий урон 8 (**2к4 + 3**)."
+}

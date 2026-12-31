@@ -1,0 +1,47 @@
+{
+  "Id": "a29c1923-cb3b-57b9-83fb-e61bb5473405",
+  "BookId": 191,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/191-cloudkill/",
+  "EnglishName": "Cloudkill",
+  "Name": "Облако смерти",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Волшебник, Чародей, Друид — Круг земли, Друид — Круг спор, Жрец — Домен смерти, Изобретатель — Алхимик, Колдун — Нежить, Паладин — Клятва покорения",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Ядовитый туман постепенно удаляется от заклинателя.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 5,
+      "DieSides": 8
+    },
+    "DamageType": 9
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Радиус, футы": 20
+  }
+}

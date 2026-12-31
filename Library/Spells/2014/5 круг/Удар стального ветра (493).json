@@ -1,0 +1,37 @@
+{
+  "Id": "ac6c7cff-ad54-5cef-99d9-9bea78e900cf",
+  "BookId": 493,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/493-steel-wind-strike/",
+  "EnglishName": "Steel wind strike",
+  "Name": "Удар стального ветра",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Волшебник, Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "Materials": "рукопашное оружие стоимостью не менее 1 см",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Поражает несколько целей отдельными ударами и переносит к одной из них.",
+  "AttackOrSave": "Рукопашная атака заклинанием",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 6,
+      "DieSides": 10
+    },
+    "DamageType": 6
+  },
+  "Growth": [],
+  "Measures": {
+    "Целей до": 5
+  }
+}

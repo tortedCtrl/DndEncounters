@@ -1,0 +1,26 @@
+{
+  "Id": "4d5edb40-0e20-55a5-8bc6-49442eda62b6",
+  "BookId": 378,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/378-magic-stone/",
+  "EnglishName": "Magic stone",
+  "Name": "Волшебный камень",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Друид, Изобретатель, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "1 минута",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Зачаровывает камешки для метания.",
+  "AttackOrSave": "Дальнобойная атака заклинанием",
+  "Growth": [],
+  "Measures": {
+    "Камней": 3
+  }
+}

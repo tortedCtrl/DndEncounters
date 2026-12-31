@@ -1,0 +1,20 @@
+{
+  "Id": "bdd237c8-ee0c-593d-9614-59702a8a8922",
+  "Name": "Драконий длинный меч",
+  "EnglishName": "Draconic Longsword",
+  "Source": "Tomb of Annihilation",
+  "SourceUrl": "https://dnd.su/items/2347-draconic-longsword/",
+  "Edition": 2014,
+  "Number": 2347,
+  "Header": "Оружие (длинный меч)",
+  "Description": "Рукоять данного длинного меча выполнена в форме дракона. Пока вы им владеете, вы способны говорить и понимать Драконий.",
+  "Category": "Оружие",
+  "Rarity": "Не указана",
+  "BaseItem": "Длинный меч",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

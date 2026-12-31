@@ -53,6 +53,12 @@ public partial class MainWindow
         }
 
         var recommendation = MonsterRules.RecommendationFor(rating);
+        string PreserveList(string key, string? originalText)
+        {
+            var selected = GetSelectedOptions(key);
+            return originalText != null && selected.ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(SplitChoices(originalText))
+                ? originalText : string.Join(", ",selected);
+        }
         var savingThrows = GetSelectedOptions("SavingThrows");
         var skills = GetSelectedOptions("Skills");
         var wisdomScore = abilities.GetValueOrDefault("Мудрость", 10);
@@ -85,6 +91,16 @@ public partial class MainWindow
             Id = original?.Id ?? Guid.NewGuid(),
             AdditionalData = original?.AdditionalData is { } data ? new(data) : null,
             Name = name.Trim(),
+            Edition = original?.Edition, Source = original?.Source ?? "", SourceUrl = original?.SourceUrl ?? "",
+            EnglishName = original?.EnglishName ?? "",
+            HitPointText = original != null && original.AverageHitPoints == averageHp &&
+                original.HitDiceCount == hitDice && original.HitDie == hitDie &&
+                original.HitPointModifier == ParseInt(GetText("HitPointModifier")) ? original.HitPointText : "",
+            PrintedBonuses = original?.PrintedBonuses.Where(pair => rating == original.ChallengeRating &&
+                (skills.Contains(pair.Key) || savingThrows.Contains(pair.Key)) &&
+                abilities.GetValueOrDefault(MonsterRules.SkillAbilities.GetValueOrDefault(pair.Key,pair.Key)) ==
+                original.Abilities.GetValueOrDefault(MonsterRules.SkillAbilities.GetValueOrDefault(pair.Key,pair.Key)))
+                .ToDictionary() ?? [],
             Size = size,
             Type = type,
             Alignment = GetSelection("Alignment") ?? "",
@@ -106,9 +122,9 @@ public partial class MainWindow
             Vulnerabilities = original?.Vulnerabilities ?? "",
             Resistances = original?.Resistances ?? "",
             DamageImmunities = original?.DamageImmunities ?? "",
-            ConditionImmunities = string.Join(", ", GetSelectedOptions("ConditionImmunities")),
+            ConditionImmunities = PreserveList("ConditionImmunities",original?.ConditionImmunities),
             Senses = GetText("Senses"),
-            Languages = string.Join(", ", GetSelectedOptions("Languages")),
+            Languages = PreserveList("Languages",original?.Languages),
             Habitat = GetText("Habitat"),
             Traits = GetText("Traits"),
             Spellcasting = spellcasting,

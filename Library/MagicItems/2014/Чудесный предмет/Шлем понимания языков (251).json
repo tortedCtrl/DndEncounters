@@ -1,0 +1,35 @@
+{
+  "Id": "d33e1264-2bf6-5ff1-80c2-d61ee3f29c52",
+  "Name": "Шлем понимания языков",
+  "EnglishName": "Helm of comprehending languages",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/251-helm-of-comprehending-languages/",
+  "Edition": 2014,
+  "Number": 251,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Пока вы носите этот шлем, вы можете неограниченно действием накладывать заклинание понимание языков [comprehend languages].",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "References": [
+    252
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "0fa5bbd7-90c8-56ec-87bb-84f9fad56b46",
+        "Name": "Понимание языков",
+        "Level": 1
+      },
+      "Cost": 0
+    }
+  ]
+}

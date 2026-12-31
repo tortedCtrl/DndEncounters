@@ -1,0 +1,47 @@
+{
+  "Id": "c26055cf-10bb-5ef2-b2f0-448ab69edfd9",
+  "BookId": 508,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/508-invulnerability/",
+  "EnglishName": "Invulnerability",
+  "Name": "Неуязвимость",
+  "Level": 9,
+  "School": "Ограждение",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "небольшой кусочек адамантина стоящий не менее 500 зм, расходуемый заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Предотвращает весь входящий урон.",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Immunity",
+        "DamageTypes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    ]
+  }
+}

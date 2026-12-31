@@ -1,0 +1,27 @@
+{
+  "Id": "d8fd77c8-a3f9-57d7-9518-753df5064d31",
+  "BookId": 321,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/321-power-word-stun/",
+  "EnglishName": "Power word stun",
+  "Name": "Слово силы: ошеломление",
+  "Level": 8,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Ошеломляет цель с ограниченным запасом хитов.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Порог хитов": 150
+  }
+}

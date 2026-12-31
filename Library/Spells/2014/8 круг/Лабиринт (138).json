@@ -1,0 +1,26 @@
+{
+  "Id": "fdb444ea-2f58-5787-8723-a8db44947fa2",
+  "BookId": 138,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/138-maze/",
+  "EnglishName": "Maze",
+  "Name": "Лабиринт",
+  "Level": 8,
+  "School": "Вызов",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Отправляет врага в лабиринт до успешной проверки Интеллекта.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "СЛ проверки Интеллекта": 20
+  }
+}

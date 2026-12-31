@@ -1,0 +1,29 @@
+{
+  "Id": "bc2fb696-dede-53de-9f4d-e8f15a908870",
+  "BookId": 231,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/231-planar-binding/",
+  "EnglishName": "Planar binding",
+  "OptionalClasses": "Колдун",
+  "Name": "Планарные узы",
+  "Level": 5,
+  "School": "Ограждение",
+  "Classes": "Бард, Волшебник, Друид, Жрец, Колдун, Жрец — Домен магии",
+  "Edition": 2014,
+  "CastingTime": "1 час",
+  "Duration": "24 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "драгоценный камень, стоящий как минимум 1 000 зм, расходуемый заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Обязывает существо из другого плана служить заклинателю.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Срок службы, часы": 24
+  }
+}

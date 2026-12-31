@@ -1,0 +1,34 @@
+{
+  "Id": "cf54dcbc-cc73-5b24-98df-10e1aed12026",
+  "Name": "Пивафви сопротивления огню",
+  "EnglishName": "Piwafwi of Fire Resistance",
+  "Source": "Out of the Abyss",
+  "SourceUrl": "https://dnd.su/items/2376-piwafwi-of-fire-resistance/",
+  "Edition": 2014,
+  "Number": 2376,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Это эльфийский плащ [cloak of elvenkind]. Он также даёт сопротивление урону огнём, пока вы его носите. Он теряет свои магические свойства если в течение 1 часа непрерывно находится на солнечном свете.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "When": "Worn",
+        "DamageTypes": [
+          5
+        ]
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn",
+      "Seconds": 3600
+    }
+  ]
+}

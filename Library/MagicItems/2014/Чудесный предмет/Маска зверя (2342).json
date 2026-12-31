@@ -1,0 +1,41 @@
+{
+  "Id": "b16628f4-db8b-5125-9b43-b69ccbb8ab4f",
+  "Name": "Маска зверя",
+  "EnglishName": "Mask of the Beast",
+  "Source": "Tomb of Annihilation",
+  "SourceUrl": "https://dnd.su/items/2342-mask-of-the-beast/",
+  "Edition": 2014,
+  "Number": 2342,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Эта деревянная маска изображает голову животного и имеет 3 заряда. При ношении маски вы можете потратить 1 заряд и использовать маску, чтобы действием наложить заклинание дружба с животными [animal friendship]. Маска восстанавливает все потраченные заряды на рассвете.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "MaxCharges": 3,
+  "Recharge": "Маска восстанавливает все потраченные заряды на рассвете.",
+  "Recovery": {
+    "Constant": 3
+  },
+  "References": [
+    72
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Cost": 1
+    }
+  ],
+  "Activation": "Действие",
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "1a8fd971-0834-5b43-919a-b97e08501e47",
+        "Name": "Дружба с животными",
+        "Level": 1
+      },
+      "Cost": 1
+    }
+  ]
+}

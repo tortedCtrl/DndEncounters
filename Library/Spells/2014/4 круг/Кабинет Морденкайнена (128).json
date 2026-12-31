@@ -1,0 +1,36 @@
+{
+  "Id": "46167ce8-b828-5949-85bf-5773e1cfec2f",
+  "BookId": 128,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/128-mordenkainens-private-sanctum/",
+  "EnglishName": "Mordenkainen's private sanctum",
+  "Name": "Кабинет Морденкайнена",
+  "Level": 4,
+  "School": "Ограждение",
+  "Classes": "Волшебник, Изобретатель",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "24 часа",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "тонкий свинцовый лист, кусок матового стекла, шарик из ваты или ткани и толченый хризолит",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Изолирует область от наблюдения и перемещения.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 100,
+      "Metric": "Максимальная сторона куба, футы",
+      "Base": 100
+    }
+  ],
+  "Measures": {}
+}

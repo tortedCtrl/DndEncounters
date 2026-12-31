@@ -20,7 +20,9 @@ public partial class MainWindow
         parent.Children.Add(panel);
 
         var level = Select(Enumerable.Range(1, 20).Select(n => n.ToString()), "Уровень заклинателя");
-        level.SelectedIndex = (original?.Level ?? 1) - 1;
+        if (original?.SourceRules == true)
+            level.ItemsSource = Enumerable.Range(1,20).Select(n => n.ToString()).Append("Без уровня").ToArray();
+        level.SelectedIndex = original?.Level == 0 ? 20 : (original?.Level ?? 1) - 1;
         var ability = Select(MonsterRules.AbilityNames, "Характеристика");
         ability.SelectedItem = original?.Ability ?? "Интеллект";
         var preview = new Border();
@@ -49,7 +51,18 @@ public partial class MainWindow
                 var count = ParseInt(input.Text) ?? -1;
                 if (count != 0) counts[rank] = count;
             }
-            return new(level.SelectedIndex + 1, ability.SelectedItem as string ?? "", counts, [.. selected.Values]);
+            int rankValue = level.SelectedIndex == 20 ? 0 : level.SelectedIndex + 1;
+            var stat = ability.SelectedItem as string ?? "";
+            if (original?.SourceRules == true && original.Ability == stat && original.Level == rankValue)
+            {
+                var source = original with { Slots = counts, Spells = [.. selected.Values] };
+                if (stat == "" || _editingMonster == null ||
+                    _editingMonster.ChallengeRating == challenge.SelectedItem as string &&
+                    _editingMonster.Abilities.GetValueOrDefault(stat) == ParseInt(GetText($"Ability:{stat}")))
+                    return source;
+                return source with { SaveDc = null, AttackBonus = null, SourceRules = rankValue == 0 };
+            }
+            return new(rankValue,stat,counts,[.. selected.Values]) { SourceRules = rankValue == 0 };
         }
 
         void Refresh()
@@ -60,7 +73,7 @@ public partial class MainWindow
                 preview.Child = new TextBlock { Text = error, TextWrapping = TextWrapping.Wrap };
                 return;
             }
-            var raw = GetText($"Ability:{caster.Ability}");
+            var raw = caster.Ability == "" ? "" : GetText($"Ability:{caster.Ability}");
             var score = raw.Length == 0 ? 10 : ParseInt(raw);
             var proficiency = MonsterRules.RecommendationFor(challenge.SelectedItem as string ?? "0").ProficiencyBonus;
             preview.Child = score is >= 1 and <= 30

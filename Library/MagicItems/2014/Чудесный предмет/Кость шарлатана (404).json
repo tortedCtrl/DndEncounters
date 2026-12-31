@@ -1,0 +1,21 @@
+{
+  "Id": "865b7af9-dd94-50a1-8556-63ac2dfd91c3",
+  "Name": "Кость шарлатана",
+  "EnglishName": "Charlatan’s Die",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/404-charlatans-die/",
+  "Edition": 2014,
+  "Number": 404,
+  "Header": "Чудесный предмет, обычный (требуется настройка)",
+  "Price": "50-100 зм",
+  "Description": "Когда вы бросаете эту 6-гранную кость, вы можете выбрать, какой гранью она выпадет.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

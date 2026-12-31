@@ -1,0 +1,21 @@
+{
+  "Id": "625c9d1d-bfcc-5b9a-99e8-8fdfe82323a1",
+  "Name": "Рогатое кольцо",
+  "EnglishName": "Horned Ring",
+  "Source": "Waterdeep: Dungeon of the Mad Mage",
+  "SourceUrl": "https://dnd.su/items/2463-horned-ring/",
+  "Edition": 2014,
+  "Number": 2463,
+  "Header": "Кольцо, очень редкое (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Позволяет настроенному на него владельцу игнорировать ограничения в магии Подгорья.",
+  "Category": "Кольцо",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

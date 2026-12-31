@@ -1,0 +1,48 @@
+{
+  "Id": "67d47fc5-4e11-51e8-883f-42ed7e83bed9",
+  "BookId": 2448,
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/spells/2448-pulse-wave/",
+  "EnglishName": "Pulse wave",
+  "Name": "Силовая волна",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Волшебник — Магия хронургии, Волшебник — Магия гравитургии",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (30-футовый конус)",
+  "Area": "30-футовый конус",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Силовая волна отбрасывает или притягивает.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 6,
+      "DieSides": 6
+    },
+    "DamageType": 6
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Конус, футы": 30
+  }
+}

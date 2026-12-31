@@ -1,0 +1,27 @@
+{
+  "Id": "5075138a-8a80-538b-ae64-4aacf581ff3a",
+  "BookId": 122,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/122-sequester/",
+  "EnglishName": "Sequester",
+  "Name": "Изоляция",
+  "Level": 7,
+  "School": "Преобразование",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Пока не рассеяно",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "смесь порошков из бриллианта, изумруда, рубина и сапфира, стоящая как минимум 5 000 зм, расходуемая заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Скрывает цель от наблюдения и приостанавливает её жизненные процессы.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Скрываемых целей": 1
+  }
+}

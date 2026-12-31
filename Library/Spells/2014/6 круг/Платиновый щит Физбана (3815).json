@@ -1,0 +1,55 @@
+{
+  "Id": "d0c4c6d8-dbb5-512c-a1ae-0ed7eb01b39f",
+  "BookId": 3815,
+  "Source": "Fizban's Treasury of Dragons",
+  "SourceUrl": "https://dnd.su/spells/3815-fizbans-platinum-shield/",
+  "EnglishName": "Fizban's Platinum Shield",
+  "Name": "Платиновый щит Физбана",
+  "Level": 6,
+  "School": "Ограждение",
+  "Classes": "Волшебник, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "покрытая платиной чешуя Дракона, стоимостью не менее 500 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Прикрывает союзника и защищает от стихий.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Существо",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "DamageTypes": [
+          3,
+          4,
+          5,
+          7,
+          12
+        ]
+      },
+      {
+        "Parameter": "ArmorClass",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 2
+        }
+      },
+      {
+        "Parameter": "Save",
+        "Operation": "Increase",
+        "Choice": "Ловкость",
+        "Amount": {
+          "Constant": 2
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "Id": "88516cae-9652-5417-8bbe-655f4539efd4",
+  "Name": "Секира кровавой ярости",
+  "EnglishName": "Bloodrage Greataxe",
+  "Source": "The Book of Many Things",
+  "SourceUrl": "https://dnd.su/items/7146-bloodrage-greataxe/",
+  "Edition": 2014,
+  "Number": 7146,
+  "Header": "Оружие (секира), необычное",
+  "Price": "101-500 зм",
+  "Description": "Вы получаете бонус +2 к броскам атаки и урона, совершённым этой магическим секирой, пока у вас половина или меньше ваших хитов.",
+  "Category": "Оружие",
+  "Rarity": "Необычный",
+  "BaseItem": "Секира",
+  "WeaponBonus": 2,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

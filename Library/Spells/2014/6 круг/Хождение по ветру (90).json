@@ -1,0 +1,37 @@
+{
+  "Id": "5bce08bb-be9c-5b75-9865-c96c3059ebd8",
+  "BookId": 90,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/90-wind-walk/",
+  "EnglishName": "Wind walk",
+  "Name": "Хождение по ветру",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "8 часов",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "огонь и святая вода",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Превращает группу в быстро летящие облака.",
+  "Target": "Существо",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "Operation": "Set",
+        "Choice": "Полёт",
+        "Amount": {
+          "Constant": 300
+        }
+      }
+    ]
+  }
+}

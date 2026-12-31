@@ -1,0 +1,33 @@
+{
+  "Id": "7b35c736-0fae-5ebc-aca6-96dddab8c836",
+  "Name": "Изумрудное перо",
+  "EnglishName": "Emerald Pen",
+  "Source": "Fizban's Treasury of Dragons",
+  "SourceUrl": "https://dnd.su/items/2967-emerald-pen/",
+  "Edition": 2014,
+  "Number": 2967,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Это перо с изумрудным наконечником, не требующее чернил для письма. Держа это перо, вы можете неограниченно накладывать невидимое письмо [illusory script], без использования материальных компонентов.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "References": [
+    182
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ],
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "142ab510-f471-54e9-b196-fde73de8f6b5",
+        "Name": "Невидимое письмо",
+        "Level": 1
+      },
+      "Cost": 0
+    }
+  ]
+}

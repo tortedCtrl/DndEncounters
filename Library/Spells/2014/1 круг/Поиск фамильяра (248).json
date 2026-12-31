@@ -1,0 +1,27 @@
+{
+  "Id": "3e9f0b40-0570-5318-b39d-6cb7e9247f32",
+  "BookId": 248,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/248-find-familiar/",
+  "EnglishName": "Find familiar",
+  "Name": "Поиск фамильяра",
+  "Level": 1,
+  "School": "Вызов",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 час",
+  "Duration": "Мгновенная",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "стоящие 10 зм уголь, благовония и травы, сжигаемые в огне в латунной жаровне",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Призывает духа в облике животного и позволяет пользоваться его чувствами.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Дальность связи, футы": 100
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "Id": "34aec4f8-bfd4-5541-bfb0-86d1e7ff6c99",
+  "Name": "Заяц химера",
+  "EnglishName": "Chimeric Hare",
+  "Source": "Icewind Dale: Rime of the Frostmaiden",
+  "SourceUrl": "https://dnd.su/bestiary/5803-chimeric-hare/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 1,
+    "Ловкость": 17,
+    "Телосложение": 9,
+    "Интеллект": 2,
+    "Мудрость": 11,
+    "Харизма": 4
+  },
+  "Speed": "20 футов, летая 30 футов, копая 5 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 13,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d4",
+  "HitPointModifier": -1,
+  "PassivePerception": 12,
+  "Skills": [
+    "Восприятие",
+    "Скрытность"
+  ],
+  "PrintedBonuses": {
+    "Восприятие": 2,
+    "Скрытность": 5
+  },
+  "Traits": "***Побег***. Заяц может на каждом своём ходу бонусным действием совершать действия Засада, Отход или Рывок.",
+  "Description": "Зайцы-беляки — кроткие травоядные норные животные, обитающие по всей долине Ледяного Ветра. Их уши короче, чем у других зайцев, и они приспособились к холодам."
+}

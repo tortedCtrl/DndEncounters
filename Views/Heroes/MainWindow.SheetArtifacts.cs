@@ -6,6 +6,59 @@ public partial class MainWindow
 {
     private sealed partial class SheetView
     {
+        private void AddLibraryActions(StackPanel panel, Gear gear, HomebrewMagicItem item, bool available)
+        {
+            if (item.Consumable)
+                panel.Children.Add(Button(Auto.ItemCharges ? "Использовать · −1" : "Использовать · расход вручную", () =>
+                {
+                    string report = "";
+                    Commit(() => report = MagicItems2014.Consume(S,gear,Auto),report:()=>report);
+                },true,available));
+            if (item.Recovery != null && gear.Used > 0)
+                panel.Children.Add(Button("Восстановить заряды по описанию", () =>
+                {
+                    int restored = 0;
+                    Commit(() => restored = MagicItems2014.Recover(gear),report:()=> $"Восстановлено зарядов · {restored}");
+                }));
+            if (MagicItems2014.IsRing(gear)) return;
+            var lines = item.Description.ReplaceLineEndings("\n").Split('\n');
+            var tools = new StackPanel { Spacing = 6 };
+            foreach (var id in item.References)
+                if (SpellBook2014.ByNumber.TryGetValue(id,out var spell))
+                    tools.Children.Add(w.SpellLink(new MonsterSpell(spell.Id,spell.Name,spell.Level),""));
+            foreach (var r in item.Rules)
+            {
+                if (r.Line < 0 || r.Line >= lines.Length || r.Trigger == "Table") continue;
+                var line = lines[r.Line];
+                if (r.Rolls is not { Length: > 0 } && r.Difficulty == null && r.Cost == null) continue;
+                var details = new StackPanel { Spacing = 4 };
+                details.Children.Add(SheetDescription(line));
+                foreach (var amount in r.Rolls ?? [])
+                    details.Children.Add(Button($"Бросить {SelfEffects.AmountText(amount)}",() =>
+                    {
+                        var result = HeroStats.Roll(amount);
+                        Notice($"{item.Name} · {SelfEffects.AmountText(amount)} = {result}");
+                    }));
+                if (r.Save != null && r.Difficulty is int dc)
+                    details.Children.Add(Button($"Мой спасбросок · {r.Save} · СЛ {dc}",
+                        ()=>D20($"Спасбросок · {r.Save}",stats.Saving(r.Save),dc,ability:r.Save)));
+                if (r.Cost is > 0 && item.MaxCharges >= r.Cost && !item.Consumable)
+                    details.Children.Add(Button($"Потратить зарядов · {r.Cost}",
+                        ()=>Commit(()=>ArtifactRules.Spend(gear,r.Cost.Value),line),
+                        enabled:available && gear.Used+r.Cost <= item.MaxCharges));
+                var title = line.Replace("*","");
+                tools.Children.Add(w.Collapsible(title.Length>58 ? title[..58]+"…" : title,details,false));
+            }
+            if (tools.Children.Count > 0) panel.Children.Add(w.Collapsible("Действия по описанию",tools,false));
+        }
+
+        private Avalonia.Controls.Button PowerButton(Gear g, ArtifactPower power) =>
+            Button(ArtifactRules.Caption(power),() =>
+            {
+                string report = "";
+                Commit(() => report = ArtifactRules.Use(S,g,power,Auto),report:()=>report);
+            },true,ArtifactRules.Available(S,g,power,Auto));
+
         private void AddArtifactActions(StackPanel panel, Gear g, HomebrewMagicItem item)
         {
             if (g.ChargeSeconds.Count > 0)
@@ -25,11 +78,7 @@ public partial class MainWindow
                     continue;
                 }
                 var last = g.ArtifactResults.GetValueOrDefault(power.Id);
-                var action = Button(ArtifactRules.Caption(power),() =>
-                {
-                    string report = "";
-                    Commit(() => report = ArtifactRules.Use(S,g,power,Auto),report:()=>report);
-                },true,ArtifactRules.Available(S,g,power,Auto));
+                var action = PowerButton(g,power);
                 panel.Children.Add(action);
                 if (last == null) continue;
                 panel.Children.Add(Text(last.Report));

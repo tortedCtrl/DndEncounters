@@ -1,0 +1,33 @@
+{
+  "Id": "329bd39e-c3f2-5b0e-986c-e3afe91b1370",
+  "Name": "Скелет быка",
+  "EnglishName": "Skeletal Bull",
+  "Source": "Adventurers League",
+  "SourceUrl": "https://dnd.su/bestiary/20481-skeletal-bull/",
+  "Edition": 2014,
+  "Size": "Большой",
+  "Type": "Конструкт",
+  "Alignment": "нейтральный",
+  "Abilities": {
+    "Сила": 19,
+    "Ловкость": 19,
+    "Телосложение": 18,
+    "Интеллект": 6,
+    "Мудрость": 10,
+    "Харизма": 5
+  },
+  "Speed": "30 футов",
+  "Vulnerabilities": "дробящий",
+  "DamageImmunities": "яд",
+  "ConditionImmunities": "истощение, отравление",
+  "Languages": "понимает язык Бездны, но не говорит",
+  "ChallengeRating": "2",
+  "ArmorClass": 14,
+  "AverageHitPoints": 93,
+  "HitDiceCount": 11,
+  "HitDie": "d8",
+  "HitPointModifier": 44,
+  "PassivePerception": 9,
+  "Senses": "тёмное зрение 60 футов",
+  "Actions": "***Бодание.*** *Рукопашная атака оружием:* **+6 к попаданию**, дистанция 5 фт., одно существо. *Попадание:* 13 (**2к8 + 4**) дробящего урона.\n***Удар.*** *Рукопашная атака оружием:* **+6 к попаданию**, дистанция 5 фт., одно существо. *Попадание:* 17 (**2к12 + 4**) дробящего урона."
+}

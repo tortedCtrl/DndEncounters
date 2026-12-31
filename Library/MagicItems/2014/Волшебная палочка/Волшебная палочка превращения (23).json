@@ -1,0 +1,53 @@
+{
+  "Id": "33ff8683-9a51-5095-87f3-30c31499c137",
+  "Name": "Волшебная палочка превращения",
+  "EnglishName": "Wand of polymorph",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/23-wand-of-polymorph/",
+  "Edition": 2014,
+  "Number": 23,
+  "Header": "Волшебная палочка, очень редкая (требуется настройка заклинателем)",
+  "Price": "5 001-50 000 зм",
+  "Description": "У этой волшебной палочки 7 зарядов. Если вы её держите, вы можете действием потратить 1 заряд, чтобы наложить ей заклинание превращение [polymorph] (Сл спасброска 15).\nПалочка ежедневно восстанавливает **1к6 + 1** заряд на рассвете. Если вы истратили последний заряд в палочке, бросьте к20. Если выпадет «1», палочка рассыплется в пыль и уничтожится.",
+  "Category": "Волшебная палочка",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "AttunementCondition": "заклинателем",
+  "MaxCharges": 7,
+  "Recharge": "Палочка ежедневно восстанавливает **1к6 + 1** заряд на рассвете.",
+  "Recovery": {
+    "Constant": 1,
+    "DiceCount": 1,
+    "DieSides": 6
+  },
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "71b4585b-9736-5d68-ad7e-8fe5e1e4b54e",
+        "Name": "Превращение",
+        "Level": 4
+      },
+      "Cost": 1
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Cost": 1
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn",
+      "Rolls": [
+        {
+          "Constant": 1,
+          "DiceCount": 1,
+          "DieSides": 6
+        }
+      ]
+    }
+  ],
+  "Activation": "Действие",
+  "ItemDc": 15
+}

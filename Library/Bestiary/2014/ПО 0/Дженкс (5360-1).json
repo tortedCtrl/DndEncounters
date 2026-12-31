@@ -1,0 +1,28 @@
+{
+  "Id": "8b5d682d-a3cd-5a7e-986c-54b08a99a22e",
+  "Name": "Дженкс",
+  "EnglishName": "Jenks",
+  "Source": "Waterdeep: Dragon Heist",
+  "SourceUrl": "https://dnd.su/bestiary/5360-jenks/",
+  "Edition": 2014,
+  "Size": "Маленький",
+  "Type": "Гуманоид (мальчик турамиец)",
+  "Alignment": "нейтральный, именной НИП",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 10,
+    "Телосложение": 10,
+    "Интеллект": 10,
+    "Мудрость": 10,
+    "Харизма": 10
+  },
+  "Speed": "30 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": -3,
+  "PassivePerception": 10,
+  "Description": "Пухлый 9-летний мальчик-турамиец в плаще, с игрушечным магическим жезлом и «фамильяром» в виде плюшевого совомеда. Он стесняется незнакомцев, но храбро помогает друзьям."
+}

@@ -1,0 +1,65 @@
+{
+  "Id": "973022e9-9f4e-5aa9-b43b-35cd5d7fa9fc",
+  "Name": "Мантия архимага",
+  "EnglishName": "Robe of the archmagi",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/127-robe-of-the-archmagi/",
+  "Edition": 2014,
+  "Number": 127,
+  "Header": "Чудесный предмет, легендарный (требуется настройка Волшебником, Колдуном или Чародеем)",
+  "Price": "от 50 001 зм",
+  "Description": "Этот красивый наряд пошит из белой, серой или чёрной ткани и украшен серебристыми рунами. Цвет мантии соответствует мировоззрению, для которого она и создана. Белые мантии делают для добрых, серые для нейтральных, а чёрные для злых. Вы не можете настроиться на мантию архимага, чьё мировоззрение не совпадает с вашим.\nВы получаете следующие преимущества, пока носите мантию:\n- Если вы не носите доспех, ваш базовый Класс Доспеха равен 15 + ваш модификатор Ловкости.\n- Вы совершаете с преимуществом спасброски от заклинаний и других магических эффектов.\n- Сл спасбросков от ваших заклинаний и бонус атаки заклинаниями увеличиваются на 2.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Легендарный",
+  "RequiresAttunement": true,
+  "AttunementCondition": "Волшебником, Колдуном или Чародеем",
+  "UnarmoredBase": 15,
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "SpellAttack",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 2
+        }
+      },
+      {
+        "Parameter": "SpellSaveDc",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 2
+        }
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 4,
+      "Trigger": "Property"
+    }
+  ],
+  "RequiredClasses": [
+    "Волшебник",
+    "Колдун",
+    "Чародей"
+  ]
+}

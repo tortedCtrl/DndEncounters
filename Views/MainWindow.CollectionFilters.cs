@@ -18,7 +18,7 @@ public partial class MainWindow
     private void AddCollection<T>(StackPanel page, CollectionFields<T> fields, SortState sort,
         Func<T, Action, Control> card, Func<Control> empty, Control? action = null, int spacing = 8,
         double? maxListHeight = null, CollectionSelection? selection = null, Control? filterHint = null,
-        Func<T,int?>? groupLevel = null, Func<int,Control>? groupHeading = null)
+        Func<T,int?>? groupLevel = null, Func<int,Control>? groupHeading = null, int? batchSize = null)
     {
         page.HorizontalAlignment = HorizontalAlignment.Stretch;
         var panel = new CollectionFilters<T>(this, fields, sort, selection);
@@ -28,15 +28,29 @@ public partial class MainWindow
         {
             list.Children.Clear();
             int? previous = null;
-            foreach (var item in panel.Results())
+            var results = panel.Results();
+            int position = 0;
+            void Append()
             {
-                if (groupLevel?.Invoke(item) is int level && level != previous && groupHeading != null)
+                int end = Math.Min(results.Count,position + (batchSize ?? results.Count));
+                while (position < end)
                 {
-                    list.Children.Add(groupHeading(level));
-                    previous = level;
+                    var item = results[position++];
+                    if (groupLevel?.Invoke(item) is int level && level != previous && groupHeading != null)
+                    {
+                        list.Children.Add(groupHeading(level));
+                        previous = level;
+                    }
+                    list.Children.Add(card(item, Refresh));
                 }
-                list.Children.Add(card(item, Refresh));
+                if (position < results.Count)
+                    list.Children.Add(ActionButton($"Показать ещё · {position} из {results.Count}", () =>
+                    {
+                        list.Children.RemoveAt(list.Children.Count - 1);
+                        Append();
+                    }));
             }
+            Append();
             if (list.Children.Count == 0) list.Children.Add(empty());
         }
 

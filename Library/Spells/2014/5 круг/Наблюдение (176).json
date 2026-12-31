@@ -1,0 +1,28 @@
+{
+  "Id": "006b2563-d32d-56ea-833f-28fc0d6b42d3",
+  "BookId": 176,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/176-scrying/",
+  "EnglishName": "Scrying",
+  "Name": "Наблюдение",
+  "Level": 5,
+  "School": "Прорицание",
+  "Classes": "Бард, Волшебник, Друид, Жрец, Колдун, Друид — Круг земли, Жрец — Домен знаний, Жрец — Домен света, Паладин — Клятва мести, Паладин — Клятва смотрителей",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "фокусировка, стоящая как минимум 1000 зм, такая, как хрустальный шар, серебряное зеркало или чаша со святой водой",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Позволяет наблюдать за удалённой целью.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус перемещения сенсора от цели, футы": 10
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "Id": "dc6fcba3-5787-5e99-a5f5-840d2f4e9fd5",
+  "Name": "Краб",
+  "EnglishName": "Crab",
+  "Source": "Monster Manual",
+  "SourceUrl": "https://dnd.su/bestiary/370-crab/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 2,
+    "Ловкость": 11,
+    "Телосложение": 10,
+    "Интеллект": 1,
+    "Мудрость": 8,
+    "Харизма": 2
+  },
+  "Speed": "20 футов, плавая 20 футов",
+  "Habitat": "побережье",
+  "ChallengeRating": "0",
+  "ArmorClass": 11,
+  "ArmorType": "природный доспех",
+  "AverageHitPoints": 2,
+  "HitDiceCount": 1,
+  "HitDie": "d4",
+  "HitPointModifier": 0,
+  "PassivePerception": 9,
+  "Senses": "слепое зрение 30 футов",
+  "Skills": [
+    "Скрытность"
+  ],
+  "PrintedBonuses": {
+    "Скрытность": 2
+  },
+  "Traits": "***Амфибия.*** Краб может дышать и воздухом и под водой.",
+  "Actions": "***Клешня.*** *Рукопашная атака оружием:* **+0 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: Дробящий урон 1."
+}

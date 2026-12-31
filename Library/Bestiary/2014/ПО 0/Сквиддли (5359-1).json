@@ -1,0 +1,28 @@
+{
+  "Id": "53402d4c-1e2c-52fe-8747-69ebe49045b1",
+  "Name": "Сквиддли",
+  "EnglishName": "Squiddly",
+  "Source": "Waterdeep: Dragon Heist",
+  "SourceUrl": "https://dnd.su/bestiary/5359-squiddly/",
+  "Edition": 2014,
+  "Size": "Маленький",
+  "Type": "Гуманоид (тифлинг)",
+  "Alignment": "нейтральный, именной НИП",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 10,
+    "Телосложение": 10,
+    "Интеллект": 10,
+    "Мудрость": 10,
+    "Харизма": 10
+  },
+  "Speed": "30 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": -3,
+  "PassivePerception": 10,
+  "Description": "Тощий 9-летний мальчик-тифлинг с повязкой на глазу, небольшим луком и колчаном с игрушечными стрелами. Он вечно действует и говорит не подумав."
+}

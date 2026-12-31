@@ -1,0 +1,21 @@
+{
+  "Id": "244abe97-7bf7-5c55-855d-dd9d32c713e3",
+  "Name": "Драконий страж",
+  "EnglishName": "Dragonguard",
+  "Source": "Lost Mine of Phandelver",
+  "SourceUrl": "https://dnd.su/items/274-dragonguard/",
+  "Edition": 2014,
+  "Number": 274,
+  "Header": "Доспех (кираса), редкий",
+  "Price": "501-5 000 зм",
+  "Description": "На этой кирасе +1 изображен золотой дракон. Созданная для героя Невервинтера, человека по имени Тергон, она позволяет владельцу совершать с преимуществом спасброски против дыхания существ, имеющих тип «дракон».",
+  "Category": "Доспех",
+  "Rarity": "Редкий",
+  "BaseItem": "Кираса",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

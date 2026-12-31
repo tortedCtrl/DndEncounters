@@ -1,0 +1,27 @@
+{
+  "Id": "a1c67b51-ff37-5b4f-a239-c719fc3bf555",
+  "BookId": 345,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/345-telepathy/",
+  "EnglishName": "Telepathy",
+  "Name": "Телепатия",
+  "Level": 8,
+  "School": "Воплощение",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "24 часа",
+  "Range": "Без ограничений",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "два переплетённых серебряных кольца",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Открывает двустороннюю связь с согласным существом.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Собеседников": 1
+  }
+}

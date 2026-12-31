@@ -1,0 +1,33 @@
+{
+  "Id": "0e858b25-e70f-5b71-a2fa-ddd0acd1112c",
+  "Name": "Окаменевшее яйцо грунга",
+  "EnglishName": "Petrified Grung Egg",
+  "Source": "Tomb of Annihilation",
+  "SourceUrl": "https://dnd.su/items/2349-petrified-grung-egg/",
+  "Edition": 2014,
+  "Number": 2349,
+  "Header": "Чудесный предмет (требуется настройка заклинателем)",
+  "Description": "Данный предмет, функционирует как жемчужина силы [pearl of power]. Заклинатель, который настраивается на яйцо, также получает сопротивление урону ядом. Яйцо превращается в пыль и разрушается, если оно покидает Гробницу девяти богов.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Не указана",
+  "RequiresAttunement": true,
+  "AttunementCondition": "заклинателем",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "When": "Worn",
+        "DamageTypes": [
+          9
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "Id": "ceb4ed9b-1080-57ce-afd9-d1ea5853801d",
+  "BookId": 111,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/111-earthquake/",
+  "EnglishName": "Earthquake",
+  "Name": "Землетрясение",
+  "Level": 8,
+  "School": "Воплощение",
+  "Classes": "Друид, Жрец, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "500 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка земли, кусочек камня и комочек глины",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Сотрясает землю и разрушает сооружения.",
+  "AttackOrSave": "Спасбросок — Ловкость, Телосложение",
+  "Target": "Область",
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 100
+  }
+}

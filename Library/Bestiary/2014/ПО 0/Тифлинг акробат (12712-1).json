@@ -1,0 +1,36 @@
+{
+  "Id": "a1de46cb-cbae-5799-a244-3afd949f3bc6",
+  "Name": "Тифлинг акробат",
+  "EnglishName": "Tiefling Acrobat",
+  "Source": "Keys from the Golden Vault",
+  "SourceUrl": "https://dnd.su/bestiary/12712-tiefling-acrobat/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Гуманоид",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 10,
+    "Телосложение": 10,
+    "Интеллект": 10,
+    "Мудрость": 10,
+    "Харизма": 10
+  },
+  "Speed": "30 футов",
+  "Languages": "Любой 1 (обычно Общий)",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 4,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": 0,
+  "PassivePerception": 10,
+  "Skills": [
+    "Акробатика",
+    "Выступление"
+  ],
+  "PrintedBonuses": {
+    "Акробатика": 4,
+    "Выступление": 4
+  },
+  "Actions": "***Дубина**. Рукопашная атака оружием*: **+2 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 2 (**1к4**) дробящего урона."
+}

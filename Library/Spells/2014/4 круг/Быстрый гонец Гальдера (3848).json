@@ -1,0 +1,27 @@
+{
+  "Id": "ba0d9f39-7581-5fa1-a41f-02b4820b30de",
+  "BookId": 3848,
+  "Source": "Lost Laboratory of Kwalish",
+  "SourceUrl": "https://dnd.su/spells/3848-galders-speedy-courier/",
+  "EnglishName": "Galder's Speedy Courier",
+  "Name": "Быстрый гонец Гальдера",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "10 минут",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "25 зм или минералы равноценной стоимости, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Отправляет небольшой груз через посланника.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Сторона контейнера, футы": 3
+  }
+}

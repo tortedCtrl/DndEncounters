@@ -4,7 +4,7 @@
 
 ## Скачать для Windows
 
-[Скачать DndEncounters для Windows x64 (ZIP, 57 МБ)](https://github.com/tortedCtrl/DndEncounters/releases/download/downloads-2026-12-31/DndEncounters-win-x64.zip)
+[Скачать DndEncounters для Windows x64 (ZIP, 62 МБ)](https://github.com/tortedCtrl/DndEncounters/releases/download/downloads-2026-12-31-2/DndEncounters-win-x64.zip)
 
 Распакуйте архив целиком и запустите `DndEncounters.exe` в папке `win-x64`. Устанавливать .NET отдельно не нужно.
 
@@ -17,7 +17,7 @@
 
 ## Скачать для Android
 
-[Скачать DndEncounters 1.0.1 (APK, 72 МБ)](https://github.com/tortedCtrl/DndEncounters/releases/download/downloads-2026-12-31/DndEncounters.apk)
+[Скачать DndEncounters 1.0.1 (APK, 81 МБ)](https://github.com/tortedCtrl/DndEncounters/releases/download/downloads-2026-12-31-2/DndEncounters.apk)
 
 Перенесите APK на телефон и откройте его в приложении «Файлы». Это тестовая сборка для 64-битных устройств. Исправление вылета на Android 14 ещё требует проверки на телефоне.
 

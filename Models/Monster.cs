@@ -5,6 +5,12 @@ namespace DndEncounters;
 public sealed class Monster : SaveRecord
 {
     public Guid Id { get; set; } = Guid.NewGuid();
+    public int? Edition { get; set; }
+    public string Source { get; set; } = "";
+    public string SourceUrl { get; set; } = "";
+    public string EnglishName { get; set; } = "";
+    public string HitPointText { get; set; } = "";
+    public Dictionary<string,int> PrintedBonuses { get; set; } = [];
     public string Name { get; set; } = "";
     public string Size { get; set; } = "";
     public string Type { get; set; } = "";

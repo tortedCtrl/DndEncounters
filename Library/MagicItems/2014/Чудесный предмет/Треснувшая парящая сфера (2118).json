@@ -1,0 +1,25 @@
+{
+  "Id": "c848fada-10e4-55da-9164-c761c7a10384",
+  "Name": "Треснувшая парящая сфера",
+  "EnglishName": "Cracked Driftglobe",
+  "Source": "Candlekeep Mysteries",
+  "SourceUrl": "https://dnd.su/items/2118-cracked-driftglobe/",
+  "Edition": 2014,
+  "Number": 2118,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Эта небольшая сфера из толстого стекла весит 1 фунт. Находясь в пределах 60 футов от неё вы можете произнести командное слово и заставить сферу излучать свет, как если бы на неё было наложено заклинание *свет [light]*.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "References": [
+    307
+  ],
+  "Weight": "1 фунт",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 60
+    }
+  ]
+}

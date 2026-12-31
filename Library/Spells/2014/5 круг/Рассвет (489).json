@@ -1,0 +1,38 @@
+{
+  "Id": "0b1ea0c0-3b87-5bd6-bd12-01b67cd48dcd",
+  "BookId": 489,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/489-dawn/",
+  "EnglishName": "Dawn",
+  "Name": "Рассвет",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кулон солнечных лучей, стоимостью не менее 100 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Столб солнечного света обжигает существ.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 10
+    },
+    "DamageType": 11
+  },
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 30,
+    "Высота, футы": 40
+  }
+}

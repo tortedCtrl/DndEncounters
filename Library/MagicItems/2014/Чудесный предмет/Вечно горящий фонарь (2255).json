@@ -1,0 +1,24 @@
+{
+  "Id": "af174f54-e941-51e0-b8be-4a5772b6fa31",
+  "Name": "Вечно горящий фонарь",
+  "EnglishName": "Everbright Lantern",
+  "Source": "Eberron: Rising from the Last War",
+  "SourceUrl": "https://dnd.su/items/2255-everbright-lantern/",
+  "Edition": 2014,
+  "Number": 2255,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Этот фонарь типа «бычий глаз» содержит драконий осколок Эберрона, который испускает свет, сравнимый с тем, который создает заклинание вечный огонь [continual flame]. Вечно горящий фонарь испускает свет в 120-футовом конусе; ближайшие 60 футов — это яркий свет, а дальние 60 футов — тусклый свет.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "References": [
+    18
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 60
+    }
+  ]
+}

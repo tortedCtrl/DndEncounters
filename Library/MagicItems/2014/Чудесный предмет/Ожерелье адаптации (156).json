@@ -1,0 +1,25 @@
+{
+  "Id": "f31dbb6f-8ad4-5540-a6a4-3ec1c7cf8406",
+  "Name": "Ожерелье адаптации",
+  "EnglishName": "Necklace of adaptation",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/156-necklace-of-adaptation/",
+  "Edition": 2014,
+  "Number": 156,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Нося это ожерелье, вы можете нормально дышать в любой окружающей среде и совершаете с преимуществом спасброски от вредоносных газов и испарений (таких как эффекты облака смерти [cloudkill] и зловонного облака [stinking cloud], вдыхаемые яды и оружие дыхания некоторых драконов).",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "References": [
+    191,
+    113
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

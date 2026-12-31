@@ -1,0 +1,58 @@
+{
+  "Id": "4c7c750d-6f1b-5bb5-bbf8-ed1431f150c4",
+  "Name": "Доспех защиты",
+  "EnglishName": "Armor of Safeguarding",
+  "Source": "Bigby Presents: Glory of the Giants",
+  "SourceUrl": "https://dnd.su/items/6443-armor-of-safeguarding/",
+  "Edition": 2014,
+  "Number": 6443,
+  "Header": "Доспех (любой тяжёлый), очень редкий (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "В центре нагрудника этого доспеха находится цитрин, на котором выгравирована руна «Щит».\nКогда вы носите эти доспехи, максимальное количество ваших хитов увеличивается на величину, равную 10 + ваш уровень.\n***Пробуждение руны.*** Действием вы можете пробудить руну доспеха, чтобы наложить с её помощью заклинание маяк надежды [beacon of hope]; заклинание действует 1 минуту и не требует концентрации. После того как руна была вызвана, она не может быть вызвана снова до следующего рассвета.",
+  "Category": "Доспех",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "Bases": [
+    "Колечный",
+    "Кольчуга",
+    "Наборный",
+    "Латы"
+  ],
+  "References": [
+    158
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Action",
+      "Seconds": 60
+    }
+  ],
+  "Activation": "Действие",
+  "WornHitPoints": 10,
+  "HitPointsPerLevel": 1,
+  "MaxCharges": 1,
+  "Recharge": "До следующего рассвета",
+  "Recovery": {
+    "Constant": 1
+  },
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "bc603291-132d-5800-9ad8-4fa666c12ef2",
+        "Name": "Маяк надежды",
+        "Level": 3
+      },
+      "Cost": 1,
+      "NoConcentration": true
+    }
+  ]
+}

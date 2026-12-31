@@ -1,0 +1,27 @@
+{
+  "Id": "6461d377-9f16-5dfc-b102-6f00544a7d73",
+  "BookId": 167,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/167-hallucinatory-terrain/",
+  "EnglishName": "Hallucinatory terrain",
+  "Name": "Мираж",
+  "Level": 4,
+  "School": "Иллюзия",
+  "Classes": "Бард, Волшебник, Друид, Колдун, Друид — Круг земли, Чародей — Лунное чародейство",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "24 часа",
+  "Range": "300 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "камень, ветка, и кусочек зеленого растения",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Маскирует участок местности иллюзорным ландшафтом.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Сторона куба, футы": 150
+  }
+}

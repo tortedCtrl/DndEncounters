@@ -1,0 +1,41 @@
+{
+  "Id": "76e92394-bc9e-5a6c-abd6-a0d02bfedfc9",
+  "Name": "Зелье увеличения",
+  "EnglishName": "Potion of growth",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/70-potion-of-growth/",
+  "Edition": 2014,
+  "Number": 70,
+  "Header": "Зелье, необычное",
+  "Price": "51-250 зм",
+  "Description": "Когда вы выпиваете это зелье, вы получаете на **1к4** часа эффект «увеличение» заклинания увеличение/ уменьшение [enlarge/reduce] (концентрация не требуется). Маленький красный шарик в этой жидкости непрерывно расширяется, окрашивая прозрачную жидкость вокруг, и тут же сжимается вновь. Тряска пузырька не прерывает этот процесс.",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "References": [
+    355
+  ],
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink",
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 1,
+          "DieSides": 4
+        }
+      ]
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Size",
+        "When": "Activated",
+        "Choice": "На одну категорию больше"
+      }
+    ]
+  }
+}

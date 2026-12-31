@@ -1,0 +1,35 @@
+{
+  "Id": "7572e342-000e-558d-af5e-18c93c3c225f",
+  "Name": "Наручи защиты",
+  "EnglishName": "Bracers of defense",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/151-bracers-of-defense/",
+  "Edition": 2014,
+  "Number": 151,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Пока вы носите эти наручи, вы получаете бонус +2 к КД, если не носите доспех и не используете щит.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "UnarmoredOnly": true,
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "ArmorClass",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 2
+        }
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

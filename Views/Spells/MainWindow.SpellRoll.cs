@@ -23,7 +23,7 @@ public partial class MainWindow
         var type = Select(["Без типа", .. types.Select(t => t.Name)], "Тип урона");
         type.SelectedIndex = saved?.DamageType is { } value ? types.Select(t => t.Type).ToList().IndexOf(value) + 1 : 0;
         var typeField = Field("Тип урона", type);
-        var inputs = FieldRow("*,*,*,*", Field("Количество костей", count, true), Field("Вид кости", die, true),
+        var inputs = FieldRow("*,*,*,*", Field("Количество костей (0 для фиксированного лечения)", count, true), Field("Вид кости", die, true),
             Field("Модификатор", bonus), typeField);
         var preview = new Border();
         var editor = new StackPanel { Spacing = 8, Children = { inputs, preview } };
@@ -35,8 +35,8 @@ public partial class MainWindow
             var modifier = string.IsNullOrWhiteSpace(bonus.Text) ? 0 : ParseInt(bonus.Text);
             if (modifier == null) return (null, "Модификатор броска должен быть целым числом.");
             var isDamage = damage.IsChecked == true;
-            var amount = new EffectAmount(modifier.Value, DiceCount: ParseInt(count.Text) ?? 0,
-                DieSides: die.SelectedIndex >= 0 ? SpellRoll.Sides[die.SelectedIndex] : 0);
+            var amount = new EffectAmount(modifier.Value, DiceCount: ParseInt(count.Text) ?? -1,
+                DieSides: ParseInt(count.Text) != 0 && die.SelectedIndex >= 0 ? SpellRoll.Sides[die.SelectedIndex] : 0);
             var roll = new SpellRoll(isDamage ? SpellRollKind.Damage : SpellRollKind.Healing, amount,
                 isDamage && type.SelectedIndex > 0 ? types[type.SelectedIndex - 1].Type : null);
             return (roll, roll.ValidationError());
@@ -71,30 +71,49 @@ public partial class MainWindow
             Classes = { "quiet" }
         };
         ToolTip.SetTip(button, "Бросить кости");
-        button.Click += (_, _) =>
+        button.Click += (_, _) => ShowRoll(roll, label, TopLevel.GetTopLevel(button) as Window);
+        return button;
+    }
+
+    private void ShowRoll(SpellRoll roll, string label, Window? owner, DescriptionRoll? description = null)
+    {
+        var total = new TextBlock { FontSize = 38, FontWeight = FontWeight.Bold };
+        var breakdown = new TextBlock { TextWrapping = TextWrapping.Wrap, LineHeight = 22 };
+        void Throw()
         {
-            var total = new TextBlock { FontSize = 38, FontWeight = FontWeight.Bold };
-            var breakdown = new TextBlock { TextWrapping = TextWrapping.Wrap, LineHeight = 22 };
-            void Throw()
+            var (dice, sum) = roll.Roll();
+            total.Text = description?.Threshold != null
+                ? $"{sum} · {(description.Recharged(sum) ? "Готово" : "Не готово")}"
+                : sum.ToString();
+            var modifier = roll.Amount.Constant;
+            breakdown.Text = description != null && dice.Length > 20 ? $"{label} = {sum}" :
+                dice.Length == 0 ? "Фиксированное лечение" : string.Join(" + ", dice) +
+                (modifier == 0 ? "" : $" {(modifier > 0 ? "+" : "−")} {Math.Abs((long)modifier)}") + $" = {sum}";
+        }
+        Throw();
+        if (description != null)
+        {
+            total.FontSize = 23;
+            ShowToast(new StackPanel
             {
-                var (dice, sum) = roll.Roll();
-                total.Text = sum.ToString();
-                var modifier = roll.Amount.Constant;
-                breakdown.Text = string.Join(" + ", dice) +
-                    (modifier == 0 ? "" : $" {(modifier > 0 ? "+" : "−")} {Math.Abs((long)modifier)}") + $" = {sum}";
-            }
-            Throw();
-            var body = new StackPanel
-            {
-                Spacing = 12,
+                Spacing = 5,
                 Children =
                 {
-                    new TextBlock { Text = label, FontSize = 18, FontWeight = FontWeight.SemiBold },
-                    total, ActionButton("Бросить ещё раз", Throw), breakdown
+                    new TextBlock { Text = label, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
+                    total, breakdown
                 }
-            };
-            ShowSpellWindow("Бросок костей", body, TopLevel.GetTopLevel(button) as Window);
+            });
+            return;
+        }
+        var body = new StackPanel
+        {
+            Spacing = 12,
+            Children =
+            {
+                new TextBlock { Text = label, FontSize = 18, FontWeight = FontWeight.SemiBold },
+                total, ActionButton("Бросить ещё раз", Throw), breakdown
+            }
         };
-        return button;
+        ShowSpellWindow("Бросок костей", body, owner);
     }
 }

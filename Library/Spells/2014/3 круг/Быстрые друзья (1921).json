@@ -7,7 +7,7 @@
   "Name": "Быстрые друзья",
   "Level": 3,
   "School": "Очарование",
-  "Classes": "Жрец",
+  "Classes": "Бард, Волшебник, Жрец",
   "Edition": 2014,
   "CastingTime": "1 действие",
   "Duration": "Концентрация, вплоть до 1 часа",
@@ -19,6 +19,20 @@
   "Concentration": true,
   "Description": "Побудите гуманоида выполнить поручение.",
   "AttackOrSave": "Спасбросок — Мудрость",
-  "Growth": [],
-  "Target": "Существо"
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо",
+  "Measures": {
+    "Гуманоидов": 1
+  }
 }

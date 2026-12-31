@@ -1,0 +1,24 @@
+{
+  "Id": "eaed7685-9303-5c5b-a868-e8f718be9a0f",
+  "Name": "Зелье дружбы с животными",
+  "EnglishName": "Potion of animal friendship",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/58-potion-of-animal-friendship/",
+  "Edition": 2014,
+  "Number": 58,
+  "Header": "Зелье, необычное",
+  "Price": "51-250 зм",
+  "Description": "После того как вы выпили это зелье, вы можете в течение одного часа неограниченно накладывать заклинание дружба с животными [animal friendship] (Сл спасброска 13). При взбалтывании этой мутной жидкости вы видите рыбью чешую, кошачьи когти, беличью шерсть и прочие фрагменты.",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "References": [
+    72
+  ],
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    }
+  ]
+}

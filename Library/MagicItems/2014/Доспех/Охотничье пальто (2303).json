@@ -1,0 +1,41 @@
+{
+  "Id": "9e7b3580-67bf-5601-840d-4f422b47b610",
+  "Name": "Охотничье пальто",
+  "EnglishName": "Hunter’s Coat",
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/items/2303-hunters-coat/",
+  "Edition": 2014,
+  "Number": 2303,
+  "Header": "Доспех (кожаный), очень редкий (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Вы получаете бонус +1 к КД, пока вы носите этот доспех.\nПальто имеет 3 заряда. Когда вы попадаете атакой по раненому существу, вы можете потратить 1 заряд, чтобы дополнительно нанести **1к10** урона некротической энергией по цели. Пальто восстанавливает 1к3 израсходованных заряда ежедневно на рассвете.",
+  "Category": "Доспех",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "BaseItem": "Кожаный",
+  "MaxCharges": 3,
+  "Recharge": "Пальто восстанавливает 1к3 израсходованных заряда ежедневно на рассвете.",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 3
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Hit",
+      "Cost": 1,
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 1,
+          "DieSides": 10
+        }
+      ]
+    }
+  ]
+}

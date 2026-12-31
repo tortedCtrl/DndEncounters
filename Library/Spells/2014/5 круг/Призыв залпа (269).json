@@ -1,0 +1,29 @@
+{
+  "Id": "9626dcfd-9ef9-5673-98be-ff2621a859a1",
+  "BookId": 269,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/269-conjure-volley/",
+  "EnglishName": "Conjure volley",
+  "Name": "Призыв залпа",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "метательное оружие или один боеприпас",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Осыпает область копиями боеприпаса или оружия.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Область",
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 40,
+    "Высота, футы": 20
+  }
+}

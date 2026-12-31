@@ -1,0 +1,35 @@
+{
+  "Id": "f2feee30-214b-5db1-9248-074f953e6582",
+  "BookId": 117,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/117-banishing-smite/",
+  "EnglishName": "Banishing smite",
+  "Name": "Изгоняющая кара",
+  "Level": 5,
+  "School": "Ограждение",
+  "Classes": "Паладин, Изобретатель — Боевой кузнец, Колдун — Ведьмовской клинок",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Усиленный удар изгоняет цель с малым остатком хитов.",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 5,
+      "DieSides": 10
+    },
+    "DamageType": 6
+  },
+  "Growth": [],
+  "Measures": {
+    "Порог хитов": 50
+  }
+}

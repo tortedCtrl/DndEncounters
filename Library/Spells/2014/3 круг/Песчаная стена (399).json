@@ -1,0 +1,27 @@
+{
+  "Id": "f7a5f63d-ecaf-5ab8-a3e7-ff05c537c49b",
+  "BookId": 399,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/399-wall-of-sand/",
+  "EnglishName": "Wall of sand",
+  "Name": "Песчаная стена",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "горсть песка",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Песок перекрывает обзор и замедляет проход.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Длина стены, футы": 30
+  }
+}

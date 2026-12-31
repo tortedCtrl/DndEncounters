@@ -1,0 +1,29 @@
+{
+  "Id": "381b8da0-33ca-5883-ae6e-0cd4e781ee7f",
+  "Name": "Ездовая лошадь",
+  "EnglishName": "Riding horse",
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/bestiary/363-riding-horse/",
+  "Edition": 2014,
+  "Size": "Большой",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 16,
+    "Ловкость": 10,
+    "Телосложение": 12,
+    "Интеллект": 2,
+    "Мудрость": 11,
+    "Харизма": 7
+  },
+  "Speed": "60 футов",
+  "Habitat": "город, луг",
+  "ChallengeRating": "1/4",
+  "ArmorClass": 10,
+  "AverageHitPoints": 13,
+  "HitDiceCount": 2,
+  "HitDie": "d10",
+  "HitPointModifier": 2,
+  "PassivePerception": 10,
+  "Actions": "***Копыта.*** *Рукопашная атака оружием:* **+5 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 8 (**2к4 + 3**) дробящего урона."
+}

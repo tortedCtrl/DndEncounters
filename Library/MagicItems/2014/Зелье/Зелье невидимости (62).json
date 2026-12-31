@@ -1,0 +1,35 @@
+{
+  "Id": "1d2948d7-b195-5361-aef0-c6a3d8f2c83b",
+  "Name": "Зелье невидимости",
+  "EnglishName": "Potion of invisibility",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/62-potion-of-invisibility/",
+  "Edition": 2014,
+  "Number": 62,
+  "Header": "Зелье, очень редкое",
+  "Price": "2 501-25 000 зм",
+  "Description": "Контейнер с этим зельем выглядит пустым, но на вес чувствуется, что он всё же содержит жидкость. Выпив её, вы становитесь невидимым на 1 час. Всё, что вы несёте и носите, становится невидимым вместе с вами. Эффект оканчивается преждевременно, если вы атакуете или наложите заклинание.",
+  "Category": "Зелье",
+  "Rarity": "Очень редкий",
+  "Consumable": true,
+  "GrantedSpell": 183,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn",
+      "Seconds": 3600
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "GainCondition",
+        "When": "Activated",
+        "Conditions": [
+          "Невидимость"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "Id": "f985b44e-5b82-5e24-8e4a-984344f04053",
+  "Name": "Кинжал слепого зрения",
+  "EnglishName": "Dagger of Blindsight",
+  "Source": "Waterdeep: Dungeon of the Mad Mage",
+  "SourceUrl": "https://dnd.su/items/2458-dagger-of-blindsight/",
+  "Edition": 2014,
+  "Number": 2458,
+  "Header": "Оружие (кинжал), редкое (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Этот редкий магический предмет требует настройки. Настроившееся на него существо получает слепое зрение на расстоянии 30 футов. В рукоять кинжала с пилообразным лезвием вставлена чёрная жемчужина.",
+  "Category": "Оружие",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "BaseItem": "Кинжал",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 30
+    }
+  ]
+}

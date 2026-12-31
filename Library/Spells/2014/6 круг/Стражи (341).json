@@ -1,0 +1,27 @@
+{
+  "Id": "6695ebb2-084e-56e5-8079-624bbfbc460e",
+  "BookId": 341,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/341-guards-and-wards/",
+  "EnglishName": "Guards and wards",
+  "Name": "Стражи",
+  "Level": 6,
+  "School": "Ограждение",
+  "Classes": "Бард, Волшебник",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "24 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "горящее благовоние, немного серы и масла, завязанная узлом тетива, немного крови бурого увальня и маленький серебряный жезл, стоящий как минимум 10 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Защищает строение магическими препятствиями и ловушками.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Площадь до, кв. футы": 2500
+  }
+}

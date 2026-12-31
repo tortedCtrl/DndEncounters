@@ -1,0 +1,27 @@
+{
+  "Id": "419f4ed9-07c2-5452-8ed4-1bb8bb21321a",
+  "BookId": 327,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/327-passwall/",
+  "EnglishName": "Passwall",
+  "Name": "Создание прохода",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид — Круг земли, Изобретатель — Бронник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка кунжутного семени",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Открывает временный проход сквозь материал.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Глубина прохода, футы": 20
+  }
+}

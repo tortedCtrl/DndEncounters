@@ -1,0 +1,33 @@
+{
+  "Id": "53c55c2a-1a29-5e49-bb8e-fbe86f66366b",
+  "BookId": 312,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/312-hex/",
+  "EnglishName": "Hex",
+  "Name": "Сглаз",
+  "Level": 1,
+  "School": "Очарование",
+  "Classes": "Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "окаменевший глаз тритона",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Добавляет некротический урон при попаданиях и мешает проверкам выбранной характеристики.",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 6
+    },
+    "DamageType": 8
+  },
+  "Growth": []
+}

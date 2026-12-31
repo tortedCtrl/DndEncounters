@@ -1,0 +1,22 @@
+{
+  "Id": "09f9cb07-ecf3-5c2e-8b8a-8d7859664828",
+  "Name": "Маска сокола",
+  "EnglishName": "Peregrine Mask",
+  "Source": "Guildmasters' guide to Ravnica",
+  "SourceUrl": "https://dnd.su/items/2193-peregrine-mask/",
+  "Edition": 2014,
+  "Number": 2193,
+  "Header": "Чудесный предмет, очень редкий (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Пока вы носите этот крылатый шлем, вы получаете скорость полёта 60 футов. Кроме того, вы получаете преимущество на броски инициативы.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn",
+      "Distance": 60
+    }
+  ]
+}

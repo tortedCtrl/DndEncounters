@@ -1,0 +1,33 @@
+{
+  "Id": "ce39574f-8538-577b-89e9-e608e6b3bfe8",
+  "BookId": 385,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/385-immolation/",
+  "EnglishName": "Immolation",
+  "Name": "Испепеление",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Поджигает цель и может оставить от неё пепел.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 8,
+      "DieSides": 6
+    },
+    "DamageType": 5
+  },
+  "Growth": []
+}

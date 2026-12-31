@@ -1,0 +1,26 @@
+{
+  "Id": "1d5eb849-1679-567f-9f8a-cc19a43f8047",
+  "BookId": 199,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/199-commune-with-nature/",
+  "EnglishName": "Commune with nature",
+  "Name": "Общение с природой",
+  "Level": 5,
+  "School": "Прорицание",
+  "Classes": "Друид, Следопыт, Друид — Круг земли, Паладин — Клятва древних",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Мгновенная",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Открывает три факта о природном окружении.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Вопросов до": 3
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "Id": "8482a8b8-5e0f-51cd-a14c-019d2b50be60",
+  "Name": "Кольцо тепла",
+  "EnglishName": "Ring of warmth",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/110-ring-of-warmth/",
+  "Edition": 2014,
+  "Number": 110,
+  "Header": "Кольцо, необычное (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Нося это кольцо, вы обладаете сопротивлением урону холодом. Кроме того, вы и всё, что вы несёте и носите, не получают вреда от температур не ниже -50 °F.",
+  "Category": "Кольцо",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "When": "Worn",
+        "DamageTypes": [
+          4
+        ]
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

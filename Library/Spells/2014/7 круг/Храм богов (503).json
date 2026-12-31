@@ -1,0 +1,28 @@
+{
+  "Id": "5a1f3df4-6bff-52fd-bc56-157996bbb5aa",
+  "BookId": 503,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/503-temple-of-the-gods/",
+  "EnglishName": "Temple of the gods",
+  "Name": "Храм богов",
+  "Level": 7,
+  "School": "Вызов",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 час",
+  "Duration": "24 часа",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "святой символ стоимостью не менее 5 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создаёт защищённый храм.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимальная сторона куба, футы": 120
+  }
+}

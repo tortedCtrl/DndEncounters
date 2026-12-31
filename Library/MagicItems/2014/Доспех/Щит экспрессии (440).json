@@ -1,0 +1,22 @@
+{
+  "Id": "f380fb52-3c20-55d0-9664-c7ddabc8d42a",
+  "Name": "Щит экспрессии",
+  "EnglishName": "Shield of Expression",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/440-shield-of-expression/",
+  "Edition": 2014,
+  "Number": 440,
+  "Header": "Доспех (щит), обычный",
+  "Price": "50-100 зм",
+  "Description": "Передняя сторона щита имеет форму лица. Когда вы носите щит, вы можете бонусным действием поменять выражение лица на нём.",
+  "Category": "Доспех",
+  "Rarity": "Обычный",
+  "BaseItem": "Щит",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "BonusAction"
+    }
+  ],
+  "Activation": "Бонусное действие"
+}

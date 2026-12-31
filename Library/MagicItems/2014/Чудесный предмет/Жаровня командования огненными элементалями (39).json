@@ -1,0 +1,28 @@
+{
+  "Id": "9aee66a7-53da-537e-9ba1-c29113179668",
+  "Name": "Жаровня командования огненными элементалями",
+  "EnglishName": "Brazier of commanding fire elementals",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/39-brazier-of-commanding-fire-elementals/",
+  "Edition": 2014,
+  "Number": 39,
+  "Header": "Чудесный предмет, редкий",
+  "Price": "501-5 000 зм",
+  "Description": "Если в этой латунной жаровне горит огонь, вы можете действием произнести командное слово и призвать огненного элементаля [fire elemental], как если бы наложили заклинание призыв элементаля [conjure elemental]. Жаровню нельзя использовать повторно, пока не наступит следующий рассвет.\nВесит жаровня 5 фунтов.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "References": [
+    275
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property"
+    }
+  ],
+  "Activation": "Действие"
+}

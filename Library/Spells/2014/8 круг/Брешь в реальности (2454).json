@@ -1,0 +1,28 @@
+{
+  "Id": "3b067f69-dc24-571c-9330-38e2db8638ea",
+  "BookId": 2454,
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/spells/2454-reality-break/",
+  "EnglishName": "Reality break",
+  "Name": "Брешь в реальности",
+  "Level": 8,
+  "School": "Вызов",
+  "Classes": "Волшебник — Магия хронургии, Волшебник — Магия гравитургии",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кристаллическая призма",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Разрыв пространства переносит цели и ранит их.",
+  "AttackOrSave": "Спасбросок — Ловкость, Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Кость искажения, граней": 10
+  }
+}

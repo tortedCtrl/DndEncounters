@@ -1,0 +1,44 @@
+{
+  "Id": "9130ea15-c257-5b30-b0cc-592c75cc8b5a",
+  "Name": "Шлем-череп",
+  "EnglishName": "Skull Helm",
+  "Source": "The Book of Many Things",
+  "SourceUrl": "https://dnd.su/items/7257-skull-helm/",
+  "Edition": 2014,
+  "Number": 7257,
+  "Header": "Чудесный предмет, очень редкий (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Надевая этот шлем в форме черепа, вы получаете сопротивление урону холодом, ядом и некротической энергией.\nКроме того, нося этот шлем, вы можете наложить с его помощью дух смерти [spirit of Death], без материальных компонентов. Как только вы наложите заклинание с помощью шлема, вы не можете наложить это заклинание подобным образом снова до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "References": [
+    4663
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn"
+    }
+  ],
+  "MaxCharges": 1,
+  "Recharge": "До следующего рассвета",
+  "Recovery": {
+    "Constant": 1
+  },
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "9bf7dbc6-ffa2-5e94-9141-2b79dab713d7",
+        "Name": "Дух смерти",
+        "Level": 4
+      },
+      "Cost": 1
+    }
+  ]
+}

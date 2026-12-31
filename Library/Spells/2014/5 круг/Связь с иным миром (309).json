@@ -1,0 +1,27 @@
+{
+  "Id": "6dccc779-2fd5-5f4f-8deb-9df74c5284f2",
+  "BookId": 309,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/309-contact-other-plane/",
+  "EnglishName": "Contact other plane",
+  "Name": "Связь с иным миром",
+  "Level": 5,
+  "School": "Прорицание",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "1 минута",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Позволяет задать вопросы иномировому разуму с риском для рассудка.",
+  "AttackOrSave": "Спасбросок — Интеллект",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Вопросов до": 5
+  }
+}

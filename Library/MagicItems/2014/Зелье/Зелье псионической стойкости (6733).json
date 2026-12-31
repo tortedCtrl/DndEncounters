@@ -1,0 +1,26 @@
+{
+  "Id": "a4187cb9-3d75-5618-b753-5f484f80b7b1",
+  "Name": "Зелье псионической стойкости",
+  "EnglishName": "Potion of Psionic Fortitude",
+  "Source": "Phandelver and Below: The Shattered Obelisk",
+  "SourceUrl": "https://dnd.su/items/6733-potion-of-psionic-fortitude/",
+  "Edition": 2014,
+  "Number": 6733,
+  "Header": "Зелье, необычное",
+  "Price": "51-250 зм",
+  "Description": "Когда вы выпиваете это зелье, в течение 1 часа вы совершаете с преимуществом спасброски, совершаемые для избегания или снятия с себя эффекта очарования или ошеломления.\nЭто чёрное зелье переливается мерцающими розовыми и фиолетовыми пятнами.",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink",
+      "Seconds": 3600
+    },
+    {
+      "Line": 1,
+      "Trigger": "Drink"
+    }
+  ]
+}

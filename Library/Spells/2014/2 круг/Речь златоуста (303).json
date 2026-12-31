@@ -1,0 +1,27 @@
+{
+  "Id": "c50e7b92-f40c-5f95-8269-eadd1fbfab61",
+  "BookId": 303,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/303-enthrall/",
+  "EnglishName": "Enthrall",
+  "Name": "Речь златоуста",
+  "Level": 2,
+  "School": "Очарование",
+  "Classes": "Бард, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 минута",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Отвлекает слушателей и мешает замечать других существ.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Длительность отвлечения, минуты": 1
+  }
+}

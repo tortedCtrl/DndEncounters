@@ -1,0 +1,21 @@
+{
+  "Id": "e64ad4e4-8461-5fb8-b697-247b7ff19e0e",
+  "Name": "Тепловой куб",
+  "EnglishName": "Thermal Cube",
+  "Source": "Icewind Dale: Rime of the Frostmaiden",
+  "SourceUrl": "https://dnd.su/items/2329-thermal-cube/",
+  "Edition": 2014,
+  "Number": 2329,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Этот 3-дюймовый куб из твердой серы генерирует достаточно сухого тепла, чтобы поддерживать в пределах 15 футов от него температуру на уровне 95 градусов по Фаренгейту (35 градусов по Цельсию).",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 15
+    }
+  ]
+}

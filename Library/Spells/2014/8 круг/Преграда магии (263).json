@@ -1,0 +1,28 @@
+{
+  "Id": "7499d5a9-5b13-5f5d-a1d1-04f17b1ad0ac",
+  "BookId": 263,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/263-antimagic-field/",
+  "EnglishName": "Antimagic Field",
+  "Name": "Преграда магии",
+  "Level": 8,
+  "School": "Ограждение",
+  "Classes": "Волшебник, Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "На себя (10-футовый радиус)",
+  "Area": "10-футовый радиус",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка толчёного железа или железная стружка",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Подавляет заклинания и магические свойства в сфере.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 10
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "Id": "c6d8cf9f-852c-52d9-be41-c28ee38c8d2a",
+  "Name": "Волшебная палочка опутывания",
+  "EnglishName": "Wand of Entangle",
+  "Source": "Tales from the Yawning Portal",
+  "SourceUrl": "https://dnd.su/items/2418-wand-of-entangle/",
+  "Edition": 2014,
+  "Number": 2418,
+  "Header": "Волшебная палочка, необычная (требуется настройка заклинателем)",
+  "Price": "101-500 зм",
+  "Description": "Эта волшебная палочка имеет 7 зарядов. Если вы её держите, вы можете действием потратить 1 заряд и наложить заклинание опутывание [entangle] (Cл спасброска 13).\nПалочка ежедневно восстанавливает **1к6 + 1** заряд на рассвете. Если вы израсходовали последний заряд в палочке, бросьте к20. Если выпадет «1», палочка рассыплется в пыль и уничтожится.",
+  "Category": "Волшебная палочка",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "AttunementCondition": "заклинателем",
+  "MaxCharges": 7,
+  "Recharge": "Палочка ежедневно восстанавливает **1к6 + 1** заряд на рассвете.",
+  "Recovery": {
+    "Constant": 1,
+    "DiceCount": 1,
+    "DieSides": 6
+  },
+  "References": [],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Cost": 1
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn",
+      "Rolls": [
+        {
+          "Constant": 1,
+          "DiceCount": 1,
+          "DieSides": 6
+        }
+      ]
+    }
+  ],
+  "Activation": "Действие",
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "8ea2331a-8402-5836-a37e-68f365f944c8",
+        "Name": "Опутывание",
+        "Level": 1
+      },
+      "Cost": 1
+    }
+  ],
+  "ItemDc": 13
+}

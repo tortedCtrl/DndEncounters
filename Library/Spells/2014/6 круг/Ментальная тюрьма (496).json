@@ -1,0 +1,33 @@
+{
+  "Id": "f87e0607-fc97-567f-aa07-8fa6be5c895d",
+  "BookId": 496,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/496-mental-prison/",
+  "EnglishName": "Mental prison",
+  "Name": "Ментальная тюрьма",
+  "Level": 6,
+  "School": "Иллюзия",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Запирает разум в опасной иллюзии.",
+  "AttackOrSave": "Спасбросок — Интеллект",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 5,
+      "DieSides": 10
+    },
+    "DamageType": 10
+  },
+  "Growth": []
+}

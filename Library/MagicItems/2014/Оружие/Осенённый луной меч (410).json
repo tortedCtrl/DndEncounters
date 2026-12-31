@@ -1,0 +1,28 @@
+{
+  "Id": "68b60b97-ebe9-5d84-a5e4-430425e3205c",
+  "Name": "Осенённый луной меч",
+  "EnglishName": "Moon-Touched Sword",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/410-moon-touched-sword/",
+  "Edition": 2014,
+  "Number": 410,
+  "Header": "Оружие (любой меч), обычное",
+  "Price": "50-100 зм",
+  "Description": "В темноте обнажённое лезвие этого меча излучает лунный свет, создавая яркий свет в радиусе 15 футов и тусклый свет в радиусе ещё 15 футов.",
+  "Category": "Оружие",
+  "Rarity": "Обычный",
+  "Bases": [
+    "Двуручный меч",
+    "Длинный меч",
+    "Короткий меч",
+    "Рапира",
+    "Скимитар"
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 15
+    }
+  ]
+}

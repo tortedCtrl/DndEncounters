@@ -1,0 +1,26 @@
+{
+  "Id": "978a575b-c635-51c5-8827-0d057f81f3fb",
+  "Name": "Зелье скорости",
+  "EnglishName": "Potion of speed",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/68-potion-of-speed/",
+  "Edition": 2014,
+  "Number": 68,
+  "Header": "Зелье, очень редкое",
+  "Price": "2 501-25 000 зм",
+  "Description": "Когда вы выпьете это зелье, вы получите на 1 минуту эффект заклинания ускорение [haste] (концентрация не требуется). В жёлтой жидкости этого зелья видны чёрные полоски, и она перемешивается сама собой.",
+  "Category": "Зелье",
+  "Rarity": "Очень редкий",
+  "References": [
+    100
+  ],
+  "Consumable": true,
+  "GrantedSpell": 100,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink",
+      "Seconds": 60
+    }
+  ]
+}

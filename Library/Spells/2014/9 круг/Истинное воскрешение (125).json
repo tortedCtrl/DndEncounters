@@ -1,0 +1,27 @@
+{
+  "Id": "9a949570-5fac-5455-8fab-7d377caa863b",
+  "BookId": 125,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/125-true-resurrection/",
+  "EnglishName": "True resurrection",
+  "Name": "Истинное воскрешение",
+  "Level": 9,
+  "School": "Некромантия",
+  "Classes": "Друид, Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 час",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "немного святой воды и бриллианты, стоящие как минимум 25 000 зм, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Возвращает умершего к жизни и при необходимости восстанавливает тело.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Давность смерти, годы": 200
+  }
+}

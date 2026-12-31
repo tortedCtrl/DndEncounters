@@ -57,6 +57,10 @@ public partial class MainWindow
         var table = Tool("Таблица", () => EditTable(input));
         ToolTip.SetTip(table, "Вставить таблицу или изменить таблицу под курсором");
         toolbar.Children.Add(table);
+        toolbar.Children.Add(Tool("Попадание", () => InsertDescriptionRoll(input, true)));
+        toolbar.Children.Add(Tool("Урон", () => InsertDescriptionRoll(input, false)));
+
+        toolbar.Children.Add(Tool("Перезарядка", () => InsertDescriptionRoll(input, false, true)));
 
         input.KeyDown += (_, e) =>
         {
@@ -83,6 +87,81 @@ public partial class MainWindow
         editor.Children.Add(toolbar);
         editor.Children.Add(input);
         return editor;
+    }
+
+    private async void InsertDescriptionRoll(TextBox input, bool attack, bool recharge = false)
+    {
+        var start = Math.Min(input.SelectionStart, input.SelectionEnd);
+        var end = Math.Max(input.SelectionStart, input.SelectionEnd);
+        var dialog = new AppDialog
+        {
+            Title = recharge ? "Перезарядка" : attack ? "Бросок атаки" : "Бросок урона", Width = 440,
+            Background = ThemeBrush("CardBrush"), Foreground = ThemeBrush("TextBrush"), FontFamily = FontFamily
+        };
+        var example = attack ? "+4" : "1к4+2";
+        var field = Input(example, text: start == end ? example : input.SelectedText);
+        var preview = EditorNote();
+        DescriptionRoll? current = null;
+        var insert = ActionButton("Вставить", () =>
+        {
+            if (current == null) return;
+            input.SelectionStart = start;
+            input.SelectionEnd = end;
+            var markup = current.Markup();
+            input.SelectedText = markup;
+            input.CaretIndex = start + markup.Length;
+            dialog.Close();
+        }, true);
+        void Refresh()
+        {
+            current = DescriptionRoll.FromInput(attack, field.Text ?? "");
+            insert.IsEnabled = current != null;
+            preview.Text = current?.Markup().Replace("**", "") ?? (attack
+                ? "Введите целое число, например +4 или -2."
+                : $"От 1 до {SpellRoll.MaxDice} костей. Виды костей — {string.Join(", ", SpellRoll.Sides)}.");
+        }
+        Control settings;
+        if (recharge)
+        {
+            var die = Select(SpellRoll.Sides.Select(n => $"к{n}"), "Кость");
+            var threshold = Select([], "От");
+            void UpdateChance()
+            {
+                if (die.SelectedIndex < 0) return;
+                current = DescriptionRoll.Recharge(SpellRoll.Sides[die.SelectedIndex], threshold.SelectedIndex + 1);
+                insert.IsEnabled = current != null;
+                preview.Text = current == null ? "" : $"{current.Markup().Trim('*')} · шанс {current.Chance * 100:0.#}%";
+            }
+            die.SelectionChanged += (_, _) =>
+            {
+                if (die.SelectedIndex < 0) return;
+                var sides = SpellRoll.Sides[die.SelectedIndex];
+                threshold.ItemsSource = Enumerable.Range(1, sides).Select(n => n == sides ? $"{n}" : $"{n}–{sides}").ToArray();
+                threshold.SelectedIndex = sides - 2;
+                UpdateChance();
+            };
+            threshold.SelectionChanged += (_, _) => UpdateChance();
+            die.SelectedIndex = Array.IndexOf(SpellRoll.Sides, 6);
+            settings = FieldRow("*,*", Field("Кость", die), Field("Успех при выпадении", threshold));
+        }
+        else
+        {
+            field.TextChanged += (_, _) => Refresh();
+            Refresh();
+            settings = Field(attack ? "Модификатор попадания (+4 или -2)" : "Урон (1к4+2, 2к6-1 или 3к8)", field);
+            dialog.Opened += (_, _) => { field.Focus(); field.SelectAll(); };
+        }
+        dialog.Content = new StackPanel
+        {
+            Margin = new Thickness(18), Spacing = 12,
+            Children =
+            {
+                settings,
+                preview, new WrapPanel { ItemSpacing = 8, Children = { insert, ActionButton("Отмена", () => dialog.Close()) } }
+            }
+        };
+        await dialog.ShowDialog(this);
+        input.Focus();
     }
 
     private static void WrapTextSelection(TextBox input, string prefix, string suffix)
@@ -157,7 +236,7 @@ public partial class MainWindow
         }
     }
 
-    private static TextBlock FormattedLines(string text, TextBlock? destination = null)
+    private TextBlock FormattedLines(string text, TextBlock? destination = null)
     {
         var block = destination ?? new SelectableTextBlock
         {
@@ -169,6 +248,7 @@ public partial class MainWindow
         
         var lines = (text ?? "").Replace("\r\n", "\n").Split('\n');
 
+        Dictionary<Run, DescriptionRoll>? rolls = null;
         void AddRun(
             string value,
             FontWeight weight,
@@ -184,6 +264,11 @@ public partial class MainWindow
             run.FontWeight = weight;
             run.FontStyle = style;
 
+            if (weight == FontWeight.Bold && DescriptionRoll.Parse(value) is { } roll)
+            {
+                (rolls ??= new())[run] = roll;
+                underline = true;
+            }
             if (underline)
                 run.TextDecorations = TextDecorations.Underline;
 
@@ -376,6 +461,53 @@ public partial class MainWindow
                 null);
         }
 
+        if (rolls != null) EnableDescriptionRolls(block, rolls);
         return block;
+    }
+
+    private void EnableDescriptionRolls(TextBlock block, Dictionary<Run, DescriptionRoll> rolls)
+    {
+        block.Background ??= Brushes.Transparent;
+        Run? hovered = null;
+        var normalCursor = block.Cursor;
+        var hand = new Cursor(StandardCursorType.Hand);
+        Run? At(Point point)
+        {
+            int start = 0;
+            foreach (var inline in block.Inlines!)
+            {
+                if (inline is Run run)
+                {
+                    var length = run.Text?.Length ?? 0;
+                    if (rolls.ContainsKey(run) && block.TextLayout.HitTestTextRange(start, length).Any(r => r.Contains(point)))
+                        return run;
+                    start += length;
+                }
+                else start += inline is LineBreak ? Environment.NewLine.Length : 1;
+            }
+            return null;
+        }
+
+        void Highlight(Run? run)
+        {
+            if (hovered == run) return;
+            hovered?.ClearValue(TextElement.BackgroundProperty);
+            hovered = run;
+            if (run != null) run.Background = Brush.Parse("#66D7A54E");
+            block.Cursor = run == null ? normalCursor : hand;
+        }
+
+        block.AddHandler(PointerMovedEvent, (_, e) => Highlight(At(e.GetPosition(block))),
+            Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+        block.PointerExited += (_, _) => Highlight(null);
+        block.AddHandler(TappedEvent, (_, e) =>
+        {
+            if (block is SelectableTextBlock selected && selected.SelectionStart != selected.SelectionEnd) return;
+            if (At(e.GetPosition(block)) is not { } run) return;
+            var roll = rolls[run];
+            var title = roll.Threshold != null ? run.Text : roll.Attack ? "Бросок атаки" : "Урон";
+            ShowRoll(roll.Roll, $"{title} · {SelfEffects.AmountText(roll.Roll.Amount)}", null, roll);
+            e.Handled = true;
+        }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
     }
 }

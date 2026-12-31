@@ -1,0 +1,27 @@
+{
+  "Id": "a0d61eb8-8808-5ae9-88b9-da900b531da5",
+  "BookId": 334,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/334-create-undead/",
+  "EnglishName": "Create undead",
+  "Name": "Сотворение нежити",
+  "Level": 6,
+  "School": "Некромантия",
+  "Classes": "Волшебник, Жрец, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Мгновенная",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "глиняный горшок с могильной землёй, глиняный горшок с солоноватой водой и по одному чёрному ониксу стоимостью 150 зм на каждый труп",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Поднимает нежить из тел гуманоидов ночью.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Упырей": 3
+  }
+}

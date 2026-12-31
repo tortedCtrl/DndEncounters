@@ -1,0 +1,31 @@
+{
+  "Id": "7f14b8bf-6474-54f1-b02a-51faf1f04787",
+  "Name": "Сверкающий доспех",
+  "EnglishName": "Armor of Gleaming",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/425-armor-of-gleaming/",
+  "Edition": 2014,
+  "Number": 425,
+  "Header": "Доспех (средний, тяжёлый), обычный",
+  "Price": "50-100 зм",
+  "Description": "Этот доспех никогда не покрывается грязью.",
+  "Category": "Доспех",
+  "Rarity": "Обычный",
+  "Bases": [
+    "Шкурный",
+    "Кольчужная рубаха",
+    "Чешуйчатый",
+    "Кираса",
+    "Полулаты",
+    "Колечный",
+    "Кольчуга",
+    "Наборный",
+    "Латы"
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

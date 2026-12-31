@@ -1,0 +1,31 @@
+{
+  "Id": "6cf0a423-026e-50f7-aaaf-06284603f8a0",
+  "Name": "Дроу споровый слуга",
+  "EnglishName": "Drow Spore Servant",
+  "Source": "Out of the Abyss",
+  "SourceUrl": "https://dnd.su/bestiary/5840-drow-spore-servant/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Растение",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 14,
+    "Телосложение": 10,
+    "Интеллект": 2,
+    "Мудрость": 6,
+    "Харизма": 1
+  },
+  "Speed": "20 футов",
+  "ConditionImmunities": "паралич, очарование, отравление, ослепление, испуг",
+  "ChallengeRating": "1/8",
+  "ArmorClass": 15,
+  "ArmorType": "кольчужная рубаха",
+  "AverageHitPoints": 13,
+  "HitDiceCount": 3,
+  "HitDie": "d8",
+  "HitPointModifier": 0,
+  "PassivePerception": 8,
+  "Senses": "слепое зрение 30 футов (слеп за пределами этого радиуса)",
+  "Actions": "***Короткий меч.*** *Рукопашная атака оружием:* **+4 к попаданию**, досягаемость 5 фт., одна цель. *Попадание*: Колющий урон 5 (**1к6 + 2**).\n******"
+}

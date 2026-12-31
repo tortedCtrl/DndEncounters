@@ -1,0 +1,27 @@
+{
+  "Id": "49204b2f-f850-5106-8787-8582e376aa49",
+  "BookId": 73,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/73-shillelagh/",
+  "EnglishName": "Shillelagh",
+  "Name": "Дубинка",
+  "Level": 0,
+  "School": "Преобразование",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "1 минута",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "омела, лист клевера и дубинка или боевой посох",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Усиливает дубинку или посох и позволяет атаковать магической характеристикой.",
+  "Growth": [],
+  "Measures": {
+    "Граней кости оружия": 8
+  },
+  "AttackOrSave": "Рукопашная атака оружием"
+}

@@ -1,0 +1,26 @@
+{
+  "Id": "1d8d41af-b74f-502d-9867-7ca450404893",
+  "BookId": 494,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/494-skill-empowerment/",
+  "EnglishName": "Skill empowerment",
+  "Name": "Усиление навыка",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Бард, Волшебник, Изобретатель, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Удваивает бонус мастерства для освоенного навыка.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Множитель бонуса мастерства": 2
+  }
+}

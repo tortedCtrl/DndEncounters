@@ -1,0 +1,48 @@
+{
+  "Id": "f6ef9489-d1eb-555c-bd22-be3769800043",
+  "BookId": 3022,
+  "Source": "Icewind Dale: Rime of the Frostmaiden",
+  "SourceUrl": "https://dnd.su/spells/3022-frost-fingers/",
+  "EnglishName": "Frost fingers",
+  "Name": "Ледяные пальцы",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (15-футовый конус)",
+  "Area": "15-футовый конус",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Конус ледяного холода поражает ближайшие цели.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 8
+    },
+    "DamageType": 4
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Конус, футы": 15
+  }
+}

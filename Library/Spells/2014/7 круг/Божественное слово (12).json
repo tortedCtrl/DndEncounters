@@ -1,0 +1,27 @@
+{
+  "Id": "ca946bab-b09a-53f6-8ec3-66d4d55408ad",
+  "BookId": 12,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/12-divine-word/",
+  "EnglishName": "Divine word",
+  "Name": "Божественное слово",
+  "Level": 7,
+  "School": "Воплощение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Ослабляет врагов в зависимости от оставшихся хитов и изгоняет пришельцев.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Порог смерти, хиты": 20
+  }
+}

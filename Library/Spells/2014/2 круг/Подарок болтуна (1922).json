@@ -1,0 +1,27 @@
+{
+  "Id": "9b151220-58c4-56e7-87eb-421137d5f5f2",
+  "BookId": 1922,
+  "Source": "Acquisition Incorporated",
+  "SourceUrl": "https://dnd.su/spells/1922-gift-of-gab/",
+  "EnglishName": "Gift of gab",
+  "Name": "Подарок болтуна",
+  "Level": 2,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 реакция, совершаемая вами, когда вы говорите с другим существом",
+  "Duration": "Мгновенная",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "А 2 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Заменяет память слушателей о только что сказанных словах.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Заменяемый промежуток, секунды": 6
+  }
+}

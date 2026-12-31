@@ -1,0 +1,36 @@
+{
+  "Id": "47855cde-224e-57b6-afed-247c2bed2d80",
+  "BookId": 500,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/500-tensers-transformation/",
+  "EnglishName": "Tenser's transformation",
+  "Name": "Трансформация Тензера",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "несколько волосков быка",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Даёт временные хиты и боевые преимущества ценой возможности колдовать.",
+  "AttackOrSave": "Спасбросок — Сила, Телосложение",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "TemporaryHitPoints",
+        "Amount": {
+          "Constant": 50
+        }
+      }
+    ]
+  }
+}

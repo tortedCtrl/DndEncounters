@@ -1,0 +1,37 @@
+{
+  "Id": "c97ae9fa-93b0-5fef-9de9-a81a5513c43f",
+  "BookId": 392,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/392-investiture-of-wind/",
+  "EnglishName": "Investiture of wind",
+  "Name": "Облачение ветра",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Даёт полёт и позволяет создавать порывы ветра.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "Operation": "Set",
+        "Choice": "Полёт",
+        "Amount": {
+          "Constant": 60
+        }
+      }
+    ]
+  }
+}

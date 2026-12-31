@@ -44,6 +44,9 @@ public sealed class Gear
     public bool Paired { get; set; }
     public bool Attuned { get; set; }
     public int Used { get; set; }
+    public string? RingPlane { get; set; }
+    public bool RingUnlocked { get; set; }
+    public HashSet<Guid> SpentItemSpells { get; set; } = [];
     public List<int> ChargeSeconds { get; set; } = [];
     public Dictionary<Guid, ArtifactResult> ArtifactResults { get; set; } = [];
     public string? OriginChoice { get; set; }
@@ -109,7 +112,7 @@ public sealed class CharacterSheet : SaveRecord
         Feats != null && Feats.All(f => f != null && f.ValidationError() == null) &&
         Spells != null && Spells.All(s => s != null && s.ValidationError() == null) &&
         Gear != null && Gear.All(g => g?.Item != null && g.Item.ValidationError() == null && g.Quantity > 0 &&
-            ArtifactRules.ValidState(g) && g.Spells != null && g.Spells.All(s => s != null && s.ValidationError() == null)) &&
+            g.SpentItemSpells != null && ArtifactRules.ValidState(g) && g.Spells != null && g.Spells.All(s => s != null && s.ValidationError() == null)) &&
         Skills != null && Expertise != null && Saves != null && Prepared != null && Checks != null &&
         Rolls != null && Conditions != null && Used != null && ExtraPools != null && ExtraPools.All(p => p?.Max > 0 && !string.IsNullOrWhiteSpace(p.Name)) &&
         Active != null && Active.All(a => a?.Effects != null && SelfEffects.ValidationError(a.Effects) == null);

@@ -4,11 +4,11 @@
   "Source": "Player's Handbook",
   "SourceUrl": "https://dnd.su/spells/206-fire-shield/",
   "EnglishName": "Fire shield",
-  "OptionalClasses": "Чародей",
+  "OptionalClasses": "Друид, Чародей",
   "Name": "Огненный щит",
   "Level": 4,
   "School": "Воплощение",
-  "Classes": "Чародей",
+  "Classes": "Волшебник, Друид, Чародей, Друид — Круг дикого огня, Изобретатель — Боевой кузнец, Изобретатель — Бронник, Колдун — Исчадие, Колдун — Гений",
   "Edition": 2014,
   "CastingTime": "1 действие",
   "Duration": "10 минут",
@@ -21,5 +21,8 @@
   "Concentration": false,
   "Description": "Выберите защиту от холода или огня и наносите ответный урон в ближнем бою.",
   "Target": "На себя",
-  "Growth": []
+  "Growth": [],
+  "Measures": {
+    "Костей ответного урона к8": 2
+  }
 }

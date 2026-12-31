@@ -1,0 +1,33 @@
+{
+  "Id": "64add685-c492-5595-910c-cc823b367508",
+  "Name": "Концертина гуляки",
+  "EnglishName": "Reveler’s concertina",
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/items/2207-revelers-concertina/",
+  "Edition": 2014,
+  "Number": 2207,
+  "Header": "Чудесный предмет, редкий (требуется настройка бардом)",
+  "Price": "501-5 000 зм",
+  "Description": "Держа эту концертину, вы получаете бонус +2 к Сл спасбросков против ваших заклинаний барда.\nДействием вы можете использовать концертину, чтобы наложить заклинание неудержимая пляска Отто [Otto’s irresistible dance] с помощью этого предмета. Это свойство концертины не может быть использовано вновь до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "AttunementCondition": "бардом",
+  "References": [
+    187
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "RequiredClasses": [
+    "Бард"
+  ]
+}

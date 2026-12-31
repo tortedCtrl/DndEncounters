@@ -1,0 +1,58 @@
+{
+  "Id": "46b91fd5-9f34-514e-b41a-f8884833653c",
+  "BookId": 3069,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3069-summon-shadowspawn/",
+  "EnglishName": "Summon Shadowspawn",
+  "Name": "Призыв духа тени",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "слезы внутри драгоценного камня стоимостью не менее 300 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает воплощение мрачной эмоции.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 8,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 1
+    }
+  ],
+  "Measures": {
+    "Призванных духов": 1
+  }
+}

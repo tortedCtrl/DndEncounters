@@ -1,0 +1,28 @@
+{
+  "Id": "c89c94fd-6656-5a24-a7d9-693883cbf445",
+  "BookId": 30,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/30-magic-jar/",
+  "EnglishName": "Magic jar",
+  "Name": "Волшебный сосуд",
+  "Level": 6,
+  "School": "Некромантия",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Пока не рассеяно",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "драгоценный камень, кристалл, реликварий или другой украшенный контейнер, стоящий как минимум 500 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Душа переходит в сосуд и может захватывать тела гуманоидов.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Дальность захвата, футы": 100
+  }
+}

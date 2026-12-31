@@ -1,0 +1,35 @@
+{
+  "Id": "f812b33a-8faf-5151-96f9-a2b1bd0ee6f3",
+  "BookId": 462,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/462-cause-fear/",
+  "EnglishName": "Cause fear",
+  "Name": "Вызов страха",
+  "Level": 1,
+  "School": "Некромантия",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Внушает страх перед заклинателем.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ]
+}

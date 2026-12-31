@@ -1,0 +1,21 @@
+{
+  "Id": "9ec2990b-3f4d-5be7-bf96-736ddfdb49f6",
+  "Name": "Противоядие пыли мумии",
+  "EnglishName": "Mummy Rot Antidote",
+  "Source": "Infernal Machine Rebuild",
+  "SourceUrl": "https://dnd.su/items/3793-mummy-rot-antidote/",
+  "Edition": 2014,
+  "Number": 3793,
+  "Header": "Зелье, необычное",
+  "Price": "101-500 зм",
+  "Description": "Белая пыль постоянно кружится внутри этого бледно-серого зелья. Когда вы выпиваете зелье, оно излечит вас от гнили мумии.",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    }
+  ]
+}

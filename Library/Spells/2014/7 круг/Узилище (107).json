@@ -1,0 +1,28 @@
+{
+  "Id": "1d3f66cb-db4a-5161-9b21-93da4b5852dd",
+  "BookId": 107,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/107-forcecage/",
+  "EnglishName": "Forcecage",
+  "Name": "Узилище",
+  "Level": 7,
+  "School": "Воплощение",
+  "Classes": "Бард, Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "100 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "порошок рубина, стоящий 1 500 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Силовая клетка ограничивает движение и телепортацию.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимальная сторона клетки, футы": 20
+  }
+}

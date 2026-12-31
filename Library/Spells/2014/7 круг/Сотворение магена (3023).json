@@ -1,0 +1,26 @@
+{
+  "Id": "7ebacc91-1cd3-54fa-97d7-ec1546d3f522",
+  "BookId": 3023,
+  "Source": "Icewind Dale: Rime of the Frostmaiden",
+  "SourceUrl": "https://dnd.su/spells/3023-create-magen/",
+  "EnglishName": "Create magen",
+  "Name": "Сотворение магена",
+  "Level": 7,
+  "School": "Преобразование",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 час",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "флакон ртути стоимостью 500 зм и человеческая кукла в натуральную величину, расходуемые заклинанием, и замысловатый хрустальный жезл стоимостью не менее 1500 зм, который не расходуется",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создаёт магического слугу ценой части максимума хитов.",
+  "Growth": [],
+  "Measures": {
+    "Создаваемых магенов": 1
+  }
+}

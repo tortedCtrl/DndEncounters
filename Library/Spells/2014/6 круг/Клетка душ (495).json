@@ -1,0 +1,27 @@
+{
+  "Id": "9ce101e1-f482-520c-9a6f-aa5d871b4aa1",
+  "BookId": 495,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/495-soul-cage/",
+  "EnglishName": "Soul cage",
+  "Name": "Клетка душ",
+  "Level": 6,
+  "School": "Некромантия",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 реакция, совершаемая вами, когда вы видите, как в пределах 60 футов от вас умирает Гуманоид",
+  "Duration": "8 часов",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "крошечная серебряная клетка стоимостью 100 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Удерживает душу погибшего гуманоида для нескольких услуг.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Число применений": 6
+  }
+}

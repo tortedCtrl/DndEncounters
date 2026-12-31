@@ -1,0 +1,46 @@
+{
+  "Id": "17b374b6-b46a-5f80-9a7b-a037732f7b18",
+  "Name": "Зелье неуязвимости",
+  "EnglishName": "Potion of invulnerability",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/63-potion-of-invulnerability/",
+  "Edition": 2014,
+  "Number": 63,
+  "Header": "Зелье, редкое",
+  "Price": "251-2 500 зм",
+  "Description": "В течение 1 минуты после того, как вы выпили это зелье, вы обладаете сопротивлением урону всех видов. Это густое как сироп зелье выглядит как расплавленное железо.",
+  "Category": "Зелье",
+  "Rarity": "Редкий",
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "When": "Activated",
+        "DamageTypes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    ]
+  },
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink",
+      "Seconds": 60
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "Id": "d4cf4989-1b1c-5bd7-bdd5-bb1df62dd752",
+  "BookId": 32,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/32-phantasmal-killer/",
+  "EnglishName": "Phantasmal killer",
+  "OptionalClasses": "Бард",
+  "Name": "Воображаемый убийца",
+  "Level": 4,
+  "School": "Иллюзия",
+  "Classes": "Бард, Волшебник, Колдун — Ведьмовской клинок, Колдун — Гений",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Личный кошмар пугает цель и наносит психический урон.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 10
+    },
+    "DamageType": 10
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

@@ -15,7 +15,8 @@ internal static class Loadout2014
         Base(g)?.Properties.Replace('ё','е').Contains(property,StringComparison.OrdinalIgnoreCase) == true;
     private static bool Held(Gear g) => Weapon(g) || !Armor(g) && !Shield(g) &&
         (g.Item.Category is "Посох" or "Жезл" or "Волшебная палочка" || g.Item.Effects?.Effects.Any(e => e.When == ItemTrigger.Held) == true);
-    internal static bool Wearable(Gear g) => Large(g) || g.Item.Effects?.Effects.Any(e => e.When is ItemTrigger.Worn or ItemTrigger.Held) == true;
+    internal static bool Wearable(Gear g) => g.Magic?.Consumable != true &&
+        (Large(g) || g.Item.Effects?.Effects.Any(e => e.When is ItemTrigger.Worn or ItemTrigger.Held) == true);
     private static bool Two(Gear g) => Weapon(g) && Has(g,"двуручное");
     internal static bool Left(Gear g) => Equipped(g) && (Shield(g) || g.Held && (g.LeftHand || g.Paired || Two(g)));
     private static bool Right(Gear g) => g.Held && !Shield(g) && !g.LeftHand;
@@ -149,8 +150,10 @@ internal static class Loadout2014
         bool agile = monk > 0 && dex > str && dex + sides/2 >= str + fighter/2;
         int mod = agile ? dex : str;
         int die = agile ? sides : Math.Max(sides,fighter);
-        var roll = new SpellRoll(SpellRollKind.Damage,new(stats.Value(SelfParameter.DamageBonus,mod),null,1,die),DamageType.Bludgeoning);
-        return new(agile ? "Ловкость" : "Сила",stats.Value(SelfParameter.Attack,mod+stats.Mastery),roll,false,0,
+        int wraps = s.Gear.Where(g=>g.Magic?.Number==7161 && MagicItems2014.Active(g))
+            .Select(g=>g.Magic!.WeaponBonus).DefaultIfEmpty().Max();
+        var roll = new SpellRoll(SpellRollKind.Damage,new(stats.Value(SelfParameter.DamageBonus,mod)+wraps,null,1,die),DamageType.Bludgeoning);
+        return new(agile ? "Ловкость" : "Сила",stats.Value(SelfParameter.Attack,mod+stats.Mastery)+wraps,roll,false,0,
             CriticalThreshold(s),false);
     }
 
@@ -178,6 +181,9 @@ internal static class Loadout2014
         bool both = !thrown && Both(s,g);
         if ((g.LeftHand || g.Paired && off) && !Progression2014.Style(s,"Сражение двумя оружиями")) mod = Math.Min(0,mod);
         int bonus = stats.Value(SelfParameter.DamageBonus,mod) + (power ? 10 : 0);
+        if (g.Magic is { WeaponBonus: > 0 } weapon) { hit += weapon.WeaponBonus; bonus += weapon.WeaponBonus; }
+        if (Base(g)?.Name is "Длинный лук" or "Короткий лук")
+            bonus += s.Gear.Where(MagicItems2014.Active).Select(x=>x.Magic!.BowDamage).DefaultIfEmpty().Max();
         if (thrown && Progression2014.Style(s,"Сражение метательным оружием")) bonus += 2;
         if (!ranged && !both && !g.Paired && Progression2014.Style(s,"Дуэлянт") && !s.Gear.Any(o => o != g && Weapon(o) && o.Held)) bonus += 2;
         SpellRoll? damage = null;

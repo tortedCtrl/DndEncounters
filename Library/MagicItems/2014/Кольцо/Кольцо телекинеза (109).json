@@ -1,0 +1,35 @@
+{
+  "Id": "7c9f99d8-6718-5ec9-aec7-a6bef5c885b2",
+  "Name": "Кольцо телекинеза",
+  "EnglishName": "Ring of telekinesis",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/109-ring-of-telekinesis/",
+  "Edition": 2014,
+  "Number": 109,
+  "Header": "Кольцо, очень редкое (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Нося это кольцо, вы можете неограниченно накладывать заклинание телекинез [telekinesis], но нацеливаясь только на предметы, которые никто не несёт и не носит.",
+  "Category": "Кольцо",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "References": [
+    344
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ],
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "25955552-9c8e-5074-b7e1-8119da5817a4",
+        "Name": "Телекинез",
+        "Level": 5
+      },
+      "Cost": 0
+    }
+  ]
+}

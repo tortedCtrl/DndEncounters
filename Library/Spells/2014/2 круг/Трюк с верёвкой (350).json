@@ -1,0 +1,27 @@
+{
+  "Id": "b0036a2b-075d-5c66-9c4b-09fcca4d53ef",
+  "BookId": 350,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/350-rope-trick/",
+  "EnglishName": "Rope trick",
+  "Name": "Трюк с верёвкой",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Изобретатель, Следопыт — Сумрачный охотник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "экстракт зерна и петля из пергамента",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Открывает укрытие на верхнем конце верёвки.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Средних существ в укрытии": 8
+  }
+}

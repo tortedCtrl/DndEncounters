@@ -1,0 +1,48 @@
+{
+  "Id": "b3c1938c-ab21-510d-9564-87fbffeaea02",
+  "BookId": 180,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/180-insect-plague/",
+  "EnglishName": "Insect plague",
+  "Name": "Нашествие насекомых",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Друид, Жрец, Чародей, Друид — Круг земли, Жрец — Домен бури, Жрец — Домен природы, Следопыт — Хранитель роя",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "300 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "несколько крупинок сахара, немного зёрнышек и капля жира",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Рой кусает существ и затрудняет движение.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 10
+    },
+    "DamageType": 1
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Радиус, футы": 20
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "Id": "617d6062-8bd8-504a-90ae-155b288658fc",
+  "Name": "Космический хомяк",
+  "EnglishName": "Space Hamster",
+  "Source": "Waterdeep: Dungeon of the Mad Mage",
+  "SourceUrl": "https://dnd.su/bestiary/6159-space-hamster/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 2,
+    "Ловкость": 11,
+    "Телосложение": 9,
+    "Интеллект": 2,
+    "Мудрость": 10,
+    "Харизма": 4
+  },
+  "Speed": "20 футов",
+  "Habitat": "болото, город",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d4",
+  "HitPointModifier": -1,
+  "PassivePerception": 10,
+  "Senses": "тёмное зрение 30 футов",
+  "Traits": "***Тонкий нюх.*** Космический хомяк совершает с преимуществом проверки Мудрости (Восприятие), полагающиеся на обоняние."
+}

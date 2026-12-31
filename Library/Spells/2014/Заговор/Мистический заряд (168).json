@@ -1,0 +1,64 @@
+{
+  "Id": "1260e9ab-53d0-520d-9a5b-7cb4e8f03673",
+  "BookId": 168,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/168-eldritch-blast/",
+  "EnglishName": "Eldritch blast",
+  "Name": "Мистический заряд",
+  "Level": 0,
+  "School": "Воплощение",
+  "Classes": "Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Выпускает отдельные силовые лучи с независимыми атаками.",
+  "AttackOrSave": "Дальнобойная атака заклинанием",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 10
+    },
+    "DamageType": 6
+  },
+  "Growth": [
+    {
+      "BySlot": false,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Лучи",
+      "Base": 1
+    },
+    {
+      "BySlot": false,
+      "Start": 11,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Лучи",
+      "Base": 1
+    },
+    {
+      "BySlot": false,
+      "Start": 17,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Лучи",
+      "Base": 1
+    }
+  ]
+}

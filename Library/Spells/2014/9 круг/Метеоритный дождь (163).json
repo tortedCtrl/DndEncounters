@@ -1,0 +1,27 @@
+{
+  "Id": "1ee59eb4-4a22-55d5-85ce-f517dd3c10b0",
+  "BookId": 163,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/163-meteor-swarm/",
+  "EnglishName": "Meteor swarm",
+  "Name": "Метеоритный дождь",
+  "Level": 9,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "1 миля",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Четыре взрыва наносят огненный и дробящий урон без повторов в пересечениях.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Область",
+  "Growth": [],
+  "Measures": {
+    "Точек удара": 4
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "Id": "fd55fe0b-e5f6-5c17-9354-dc0c23ce46fb",
+  "Name": "Гроза свежевателей",
+  "EnglishName": "Flayer Slayer",
+  "Source": "Phandelver and Below: The Shattered Obelisk",
+  "SourceUrl": "https://dnd.su/items/6695-flayer-slayer/",
+  "Edition": 2014,
+  "Number": 6695,
+  "Header": "Оружие (секира), редкое (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Металлическое лезвие этой секиры украшено резными изображениями обезглавленных свежевателей разума. Вы получаете бонус +1 к броскам атаки и урона, совершённых этой секирой.\nАберрация, по которой попали этой секирой получает дополнительный **1к12** рубящего урона. Если Аберрация в данный момент схватила существо, она должна преуспеть в спасброске Силы Сл 15 или отпустит каждое существо, которое она схватила.",
+  "Category": "Оружие",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "BaseItem": "Секира",
+  "WeaponBonus": 1,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property",
+      "Difficulty": 15,
+      "Save": "Сила",
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 1,
+          "DieSides": 12
+        }
+      ]
+    }
+  ]
+}

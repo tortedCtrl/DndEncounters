@@ -86,7 +86,7 @@ internal static class SpellScaling
         }
     }
 
-    internal static SpellResult ForCaster(this HomebrewSpell spell,CharacterSheet s,int rank,bool automatic = true,bool other = false,bool zero = false,DamageType? replacement = null)
+    internal static SpellResult ForCaster(this HomebrewSpell spell,CharacterSheet s,int rank,bool automatic = true,bool other = false,bool zero = false,DamageType? replacement = null,int? fixedDc = null)
     {
         var result = spell.At(rank,s.Level);
         HeroStats? stats = null;
@@ -98,9 +98,9 @@ internal static class SpellScaling
         if (spell.BookId > 0)
         {
             stats ??= new HeroStats(s);
-            var metrics = SpellBook2014.Preview(s, spell, stats, rank);
+            var metrics = SpellBook2014.Preview(s, spell, stats, rank, fixedDc);
             result = result with { Metrics = string.Join("\n", new[] { metrics, result.Metrics }.Where(x => x.Length > 0)) };
-            if (spell.BookId is 11 or 144 or 145 or 170 or 173 && result.Roll is { } baseRoll)
+            if (spell.BookId is 11 or 144 or 145 or 170 or 171 or 173 && result.Roll is { } baseRoll)
                 result = result with { Roll = baseRoll with { Amount = baseRoll.Amount with
                     { Constant = baseRoll.Amount.Constant + SpellBook2014.Modifier(s, spell, stats) } } };
         }
@@ -131,9 +131,20 @@ internal static class SpellScaling
     }
 
     internal static SpellResult Cast(CharacterSheet s, HomebrewSpell spell, int rank, bool pact, SheetAutomation? options = null,
-        bool other = false,bool zero = false,string metamagic = "",DamageType? element = null,bool free = false,bool discount = false, CharacterSheet? recipient = null, string? condition = null)
+        bool other = false,bool zero = false,string metamagic = "",DamageType? element = null,bool free = false,bool discount = false, CharacterSheet? recipient = null, string? condition = null,
+        IReadOnlyList<CharacterSheet>? group = null)
     {
         options ??= new();
+        if (group != null)
+        {
+            int limit = SpellBook2014.GroupLimit(spell);
+            if (!options.Effects || group.Count == 0 || group.Count > limit ||
+                group.Distinct().Count() != group.Count || group.Any(Life2014.Dead))
+                throw new ArgumentException($"Выберите от 1 до {limit} разных живых целей.");
+            other = true;
+            zero = false;
+            recipient = null;
+        }
         if (!SpellRules2014.Ready(s, spell)) throw new ArgumentException("Сначала подготовьте заклинание.");
         string? pool = null;
         if (free)
@@ -163,6 +174,8 @@ internal static class SpellScaling
             if (result.Roll is { Kind:SpellRollKind.Damage, Maximum:true })
                 s.Active.RemoveAll(p=>p.Name==WildMagic2014.MaxDamage);
             ClassAbilities2014.Abjure(s,stats,spell.School,rank);
+            if (group != null && spell.BookId == 236)
+                foreach (var member in group) SpellBook2014.Apply(member,spell,result);
             var applied = target == null ? [] : SpellBook2014.Apply(target, spell, result);
             if (spell.BookId == 155 && condition is "Ослепление" or "Глухота" or "Паралич" or "Отравление")
                 target?.Conditions.Remove(condition);
@@ -179,8 +192,18 @@ internal static class SpellScaling
             if (result.Roll?.Kind == SpellRollKind.Healing && result.Effects.All(e => e.Parameter != SelfParameter.Healing))
             {
                 var healing = result.Roll.Roll().Total;
+                if (group != null)
+                {
+                    foreach (var member in group)
+                    {
+                        bool maximize = member.Active.Any(p => p.BookId == 158) ||
+                            member.Current == 0 && ClassAbilities2014.Level(s,"Домен упокоения") >= 1;
+                        long amount = maximize ? (result.Roll with { Maximum = true }).Roll().Total : healing;
+                        new HeroStats(member).ChangeHealth((int)Math.Clamp(amount,0,int.MaxValue),false);
+                    }
+                }
                 if (!other) stats.ChangeHealth((int)Math.Clamp(healing,0,int.MaxValue),false);
-                else if (rank > 0 && ClassAbilities2014.Level(s,"Домен жизни") >= 6) stats.ChangeHealth(2+rank,false);
+                else if ((group == null || group.Any(member => member != s)) && rank > 0 && ClassAbilities2014.Level(s,"Домен жизни") >= 6) stats.ChangeHealth(2+rank,false);
                 result = result with { RolledHealing = healing };
             }
         }

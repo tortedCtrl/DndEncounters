@@ -1,0 +1,28 @@
+{
+  "Id": "a51fb015-23b2-51a5-b9ea-3ea0d6345db0",
+  "Name": "Нэт",
+  "EnglishName": "Nat",
+  "Source": "Waterdeep: Dragon Heist",
+  "SourceUrl": "https://dnd.su/bestiary/5361-nat/",
+  "Edition": 2014,
+  "Size": "Маленький",
+  "Type": "Гуманоид (девчонка иллюсканка)",
+  "Alignment": "нейтральный, именной НИП",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 10,
+    "Телосложение": 10,
+    "Интеллект": 10,
+    "Мудрость": 10,
+    "Харизма": 10
+  },
+  "Speed": "30 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": -3,
+  "PassivePerception": 10,
+  "Description": "Долговязая глухая десятилетняя девчонка- иллюсканка с деревянным мечом. Она вожак группы и общается с помощью языка жестов, который придумала сама и научила ему товарищей."
+}

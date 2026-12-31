@@ -1,0 +1,21 @@
+{
+  "Id": "3d0aa1f9-c148-5ab2-88dc-c4e247242660",
+  "Name": "Щит часового",
+  "EnglishName": "Sentinel shield",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/257-sentinel-shield/",
+  "Edition": 2014,
+  "Number": 257,
+  "Header": "Доспех (щит), необычный",
+  "Price": "101-500 зм",
+  "Description": "Пока вы держите этот щит, вы совершаете с преимуществом проверки инициативы и проверки Мудрости (Восприятие). Сам щит украшен символом глаза.",
+  "Category": "Доспех",
+  "Rarity": "Необычный",
+  "BaseItem": "Щит",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Held"
+    }
+  ]
+}

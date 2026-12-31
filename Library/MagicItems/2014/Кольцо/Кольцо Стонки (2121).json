@@ -1,0 +1,39 @@
+{
+  "Id": "97f97c1c-3be1-5aea-b72c-55128431029e",
+  "Name": "Кольцо Стонки",
+  "EnglishName": "Stonky's ring",
+  "Source": "Candlekeep Mysteries",
+  "SourceUrl": "https://dnd.su/items/2121-stonkys-ring/",
+  "Edition": 2014,
+  "Number": 2121,
+  "Header": "Кольцо (требуется настройка)",
+  "Description": "Пока вы носите это кольцо, вы можете по своему желанию накладывать заклинание *телекинез [telekinesis]*, но целью могут быть только предметы, которые не несут и не носят.\nЛюбой персонаж, настроенный на кольцо, получает контроль над творением Стонки, хотя шустроштуки [skitterwidgets] игнорируют команды, произносимые более чем в 30 футах от них.",
+  "Category": "Кольцо",
+  "Rarity": "Не указана",
+  "RequiresAttunement": true,
+  "References": [
+    344
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property",
+      "Distance": 30
+    }
+  ],
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "25955552-9c8e-5074-b7e1-8119da5817a4",
+        "Name": "Телекинез",
+        "Level": 5
+      },
+      "Cost": 0
+    }
+  ]
+}

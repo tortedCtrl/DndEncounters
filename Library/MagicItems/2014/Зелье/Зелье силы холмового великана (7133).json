@@ -1,0 +1,28 @@
+{
+  "Id": "b3994a63-2cf0-52cf-894a-9688cf609c3a",
+  "Name": "Зелье силы холмового великана",
+  "EnglishName": "Potion of hill giant strength",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/7133-potion-of-hill-giant-strength/",
+  "Edition": 2014,
+  "Number": 7133,
+  "Header": "Зелье, необычное",
+  "Price": "51-250 зм",
+  "Description": "Когда вы выпиваете это зелье, значение вашей Силы изменяется на один час. Это новое значение равно 21. Зелье не оказывает на вас никакого эффекта в том случае, если значение вашей Силы уже равно этому значению или превосходит его.\nВ прозрачной жидкости этого зелья плавают обрезки ногтей холмового великана.",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "Minimum": {
+    "Сила": 21
+  },
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Drink"
+    }
+  ]
+}

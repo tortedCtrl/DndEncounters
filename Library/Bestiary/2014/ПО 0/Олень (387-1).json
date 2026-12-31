@@ -1,0 +1,29 @@
+{
+  "Id": "e2c41194-4c24-5164-8db3-50b3f8f67664",
+  "Name": "Олень",
+  "EnglishName": "Deer",
+  "Source": "Monster Manual",
+  "SourceUrl": "https://dnd.su/bestiary/387-deer/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 11,
+    "Ловкость": 16,
+    "Телосложение": 11,
+    "Интеллект": 2,
+    "Мудрость": 14,
+    "Харизма": 5
+  },
+  "Speed": "50 футов",
+  "Habitat": "лес, луг",
+  "ChallengeRating": "0",
+  "ArmorClass": 13,
+  "AverageHitPoints": 4,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": 0,
+  "PassivePerception": 12,
+  "Actions": "***Укус.*** *Рукопашная атака оружием:* **+2 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: Колющий урон 2 (**1к4**)."
+}

@@ -1,0 +1,35 @@
+{
+  "Id": "bf357f65-0abc-57fb-95d3-5453361eac7f",
+  "Name": "Кольцо плавания",
+  "EnglishName": "Ring of swimming",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/101-ring-of-swimming/",
+  "Edition": 2014,
+  "Number": 101,
+  "Header": "Кольцо, необычное",
+  "Price": "101-500 зм",
+  "Description": "Вы получаете скорость плавания 40 футов, пока носите это кольцо.",
+  "Category": "Кольцо",
+  "Rarity": "Необычный",
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "When": "Worn",
+        "Operation": "Set",
+        "Amount": {
+          "Constant": 40
+        },
+        "Choice": "Плавание"
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn",
+      "Distance": 40
+    }
+  ]
+}

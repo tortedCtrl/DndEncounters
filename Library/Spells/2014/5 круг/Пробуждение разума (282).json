@@ -1,0 +1,27 @@
+{
+  "Id": "2a522027-828f-5c96-9d83-6e3cd9e01de7",
+  "BookId": 282,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/282-awaken/",
+  "EnglishName": "Awaken",
+  "Name": "Пробуждение разума",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Бард, Друид",
+  "Edition": 2014,
+  "CastingTime": "8 часов",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "агат, стоящий как минимум 1 000 зм, расходуемый заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Наделяет животное или растение разумом и речью.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимум Интеллекта цели": 3
+  }
+}

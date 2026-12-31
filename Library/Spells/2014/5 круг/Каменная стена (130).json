@@ -1,0 +1,28 @@
+{
+  "Id": "d554dac3-880e-529e-a99d-fc9fae3084f4",
+  "BookId": 130,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/130-wall-of-stone/",
+  "EnglishName": "Wall of stone",
+  "Name": "Каменная стена",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Друид, Изобретатель, Чародей, Друид — Круг земли, Колдун — Гений, Монах — Путь четырёх стихий",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "небольшой кусочек гранита",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создаёт каменные панели, способные остаться навсегда.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Панелей": 10
+  }
+}

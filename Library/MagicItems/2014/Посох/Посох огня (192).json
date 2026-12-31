@@ -1,0 +1,89 @@
+{
+  "Id": "9a0ba1c4-7d9a-5f70-9cde-8e911f85cc9a",
+  "Name": "Посох огня",
+  "EnglishName": "Staff of fire",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/192-staff-of-fire/",
+  "Edition": 2014,
+  "Number": 192,
+  "Header": "Посох, очень редкий (требуется настройка волшебником, друидом, колдуном или чародеем)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Вы получаете сопротивление урону огнём, пока держите этот посох.\nУ этого посоха есть 10 зарядов. Держа его, вы можете действием потратить часть зарядов и наложить им одно из следующих заклинаний, используя свою Сл спасброска от заклинания: огненная стена [wall of fire] (4 заряда), огненные ладони [burning hands] (1 заряд) или огненный шар [fireball] (3 заряда).\nПосох ежедневно восстанавливает **1к6 + 4** заряда на рассвете. Если вы истратили последний заряд, бросьте к20. Если выпадет «1», посох чернеет, разваливается на угли и уничтожается.",
+  "Category": "Посох",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "AttunementCondition": "волшебником, друидом, колдуном или чародеем",
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "When": "Held",
+        "DamageTypes": [
+          5
+        ]
+      }
+    ]
+  },
+  "MaxCharges": 10,
+  "Recharge": "Посох ежедневно восстанавливает **1к6 + 4** заряда на рассвете.",
+  "Recovery": {
+    "Constant": 4,
+    "DiceCount": 1,
+    "DieSides": 6
+  },
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "11ce48ee-a492-5e2e-b1e0-965a42d5f097",
+        "Name": "Огненная стена",
+        "Level": 4
+      },
+      "Cost": 4
+    },
+    {
+      "Spell": {
+        "Id": "9fb0782d-7478-560e-a93e-4698dac55c47",
+        "Name": "Огненные ладони",
+        "Level": 1
+      },
+      "Cost": 1
+    },
+    {
+      "Spell": {
+        "Id": "ad947f7f-e424-58d8-9ab3-1ca66489e053",
+        "Name": "Огненный шар",
+        "Level": 3
+      },
+      "Cost": 3
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Held"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Action"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Dawn",
+      "Rolls": [
+        {
+          "Constant": 4,
+          "DiceCount": 1,
+          "DieSides": 6
+        }
+      ]
+    }
+  ],
+  "Activation": "Действие",
+  "RequiredClasses": [
+    "Волшебник",
+    "Друид",
+    "Колдун",
+    "Чародей"
+  ]
+}

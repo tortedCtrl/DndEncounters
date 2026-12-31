@@ -36,7 +36,7 @@ public partial class MainWindow
                 if (start is >= 0 and < 250) preview = preview[..start] + "Таблица в описании";
                 if (preview.Length > 250) preview = preview[..250] + "…";
                 return FieldRow("Auto,*", button, new TextBlock { Text = preview, TextWrapping = TextWrapping.Wrap, MaxHeight = 75 });
-            }, () => w.Card("Нет вариантов", "Проверьте фильтры или создайте компонент выше."), maxListHeight: 295);
+            }, () => w.Card("Нет вариантов", "Проверьте фильтры или создайте компонент выше."), maxListHeight: 295, batchSize: typeof(T) == typeof(HomebrewMagicItem) ? 50 : null);
             if (typeof(HomebrewItem).IsAssignableFrom(typeof(T)))
             {
                 if (gearPickers.TryGetValue(title,out var previous)) expanded = previous.IsVisible;
@@ -344,7 +344,7 @@ public partial class MainWindow
         {
             Pick("Снаряжение", EquipmentFields(Lib.Equipment.Concat(Equipment2014.Items)), g => g.Name, g => AddGear(g), g =>
                 $"{g.Category} · {(Equipment2014.Requirement(g) is { Length: > 0 } need ? "Владение · " + need : "Без владения")} · {g.Price} {g.Properties} {g.DisplayDescription()}", true);
-            Pick("Магические предметы", MagicItemFields(Lib.MagicItems), g => g.Name, g => AddGear(g), g => g.DisplayDescription(), true);
+            Pick("Магические предметы", MagicItemFields(Lib.MagicItems.Concat(MagicItems2014.Options)), g => g.Name, g => AddGear(g), g => g.DisplayDescription(), true);
         }
 
     }

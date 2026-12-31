@@ -1,0 +1,26 @@
+{
+  "Id": "5254ba29-00ab-5076-9c08-bdf5a9a641e9",
+  "BookId": 319,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/319-word-of-recall/",
+  "EnglishName": "Word of recall",
+  "Name": "Слово возврата",
+  "Level": 6,
+  "School": "Вызов",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "5 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Возвращает группу в заранее отмеченное убежище.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Спутников до": 5
+  }
+}

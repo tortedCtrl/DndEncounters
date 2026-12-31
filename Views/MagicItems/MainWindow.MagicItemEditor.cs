@@ -22,8 +22,13 @@ public partial class MainWindow
         "Транспорт", "Торговый товар", "Другое"
     ];
 
-    internal static CollectionFields<HomebrewMagicItem> MagicItemFields(IEnumerable<HomebrewMagicItem> items) =>
-        ItemFields(items, ItemCategories);
+    internal static CollectionFields<HomebrewMagicItem> MagicItemFields(IEnumerable<HomebrewMagicItem> items)
+    {
+        var fields = ItemFields(items, ItemCategories);
+        fields.Search(m => m.EnglishName);
+        fields.Search(m => m.Source);
+        return fields;
+    }
 
     internal static CollectionFields<HomebrewEquipment> EquipmentFields(IEnumerable<HomebrewEquipment> items)
     {

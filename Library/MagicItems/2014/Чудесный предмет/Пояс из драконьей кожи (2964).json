@@ -1,0 +1,56 @@
+{
+  "Id": "2a957fa5-a76d-58fb-bb2e-ecf92385dde5",
+  "Name": "Пояс из драконьей кожи",
+  "EnglishName": "Dragonhide Belt",
+  "Source": "Fizban's Treasury of Dragons",
+  "SourceUrl": "https://dnd.su/items/2964-dragonhide-belt/",
+  "Edition": 2014,
+  "Number": 2964,
+  "Header": "Чудесный предмет, редкость варьируется (+1 необычный, +2 редкий, +3 очень редкий, требуется настройка монахом)",
+  "Description": "Этот изящный пояс с мелкими деталями изготовлен из драконьей кожи.\nПока вы носите этот пояс, вы получаете бонус к Сл спасброска ци. Бонус определяется редкостью пояса.\nКроме того, вы можете действием восстановить очки ци, равные результату броска вашей кости Боевых искусств. Вы не можете повторно использовать это свойство пояса до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Варьируется",
+  "RequiresAttunement": true,
+  "AttunementCondition": "монахом",
+  "Forms": [
+    {
+      "Title": "+1",
+      "Rarity": "Необычный",
+      "Effects": [],
+      "WeaponBonus": 0,
+      "Id": "efd7712f-89ee-55ab-9fc1-e29bfe501904"
+    },
+    {
+      "Title": "+2",
+      "Rarity": "Редкий",
+      "Effects": [],
+      "WeaponBonus": 0,
+      "Id": "7273d3b4-1fa0-5e05-a2cc-8cac30df9f9e"
+    },
+    {
+      "Title": "+3",
+      "Rarity": "Очень редкий",
+      "Effects": [],
+      "WeaponBonus": 0,
+      "Id": "21b519d6-2fcf-5693-8d38-fc649cace851"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "RequiredClasses": [
+    "Монах"
+  ]
+}

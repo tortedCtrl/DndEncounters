@@ -1,0 +1,45 @@
+{
+  "Id": "1cff3ef9-78ab-528b-bcd2-f67f35528936",
+  "BookId": 2341,
+  "Source": "Acquisition Incorporated",
+  "SourceUrl": "https://dnd.su/spells/2341-jims-magic-missile/",
+  "EnglishName": "Jims Magic Missile",
+  "Name": "Волшебная стрела Джима",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "1 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Выпускает несколько рискованных силовых снарядов.",
+  "AttackOrSave": "Дальнобойная атака заклинанием",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 4
+    },
+    "DamageType": 6
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Снаряды",
+      "Base": 3
+    }
+  ]
+}

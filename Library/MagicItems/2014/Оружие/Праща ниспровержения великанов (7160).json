@@ -1,0 +1,23 @@
+{
+  "Id": "353eac33-189b-5b26-98cf-a7cb701bf3b0",
+  "Name": "Праща ниспровержения великанов",
+  "EnglishName": "Sling of Giant Felling",
+  "Source": "The Book of Many Things",
+  "SourceUrl": "https://dnd.su/items/7160-sling-of-giant-felling/",
+  "Edition": 2014,
+  "Number": 7160,
+  "Header": "Оружие (праща), необычное",
+  "Price": "101-500 зм",
+  "Description": "Когда вы попадаете по существу с видом Великан броском дальнобойной атаки с помощью этой магической пращи, существо должно преуспеть в спасброске Телосложения Сл 18, иначе оно упадёт ничком.",
+  "Category": "Оружие",
+  "Rarity": "Необычный",
+  "BaseItem": "Праща",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Hit",
+      "Difficulty": 18,
+      "Save": "Телосложение"
+    }
+  ]
+}

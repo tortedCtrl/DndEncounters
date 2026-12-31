@@ -1,0 +1,21 @@
+{
+  "Id": "9b7f71df-4b0d-5265-95b4-b9cee3ec5c28",
+  "Name": "Ощущающий драконов длинный меч",
+  "EnglishName": "Dragon Sensing Longsword",
+  "Source": "Princes of the Apocalypse",
+  "SourceUrl": "https://dnd.su/items/2392-dragon-sensing-longsword/",
+  "Edition": 2014,
+  "Number": 2392,
+  "Header": "Оружие (длинный меч)",
+  "Description": "Этот длинный меч +1, с клинком из драконьей кости и рукоятью, обтянутый кожей дракона. Навершие и рукоять инкрустированы рубинами. Меч излучает тепло, а рубины светятся, если меч находится на расстоянии 120 футов или меньше от дракона.",
+  "Category": "Оружие",
+  "Rarity": "Не указана",
+  "BaseItem": "Длинный меч",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 120
+    }
+  ]
+}

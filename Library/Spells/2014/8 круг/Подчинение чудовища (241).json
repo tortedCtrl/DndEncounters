@@ -1,0 +1,27 @@
+{
+  "Id": "b8f3a695-df43-5064-8008-9989dfe199f3",
+  "BookId": 241,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/241-dominate-monster/",
+  "EnglishName": "Dominate monster",
+  "Name": "Подчинение чудовища",
+  "Level": 8,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Подчиняет существо и позволяет управлять его действиями.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Подчинённых существ": 1
+  }
+}

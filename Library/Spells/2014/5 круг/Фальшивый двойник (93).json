@@ -1,0 +1,27 @@
+{
+  "Id": "a25518ba-5093-5d35-862d-459fb9887f3b",
+  "BookId": 93,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/93-mislead/",
+  "EnglishName": "Mislead",
+  "OptionalClasses": "Колдун",
+  "Name": "Фальшивый двойник",
+  "Level": 5,
+  "School": "Иллюзия",
+  "Classes": "Бард, Волшебник, Колдун, Жрец — Домен сумерек, Следопыт — Странник фей, Чародей — Лунное чародейство",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "На себя",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создаёт дистанционно управляемую проекцию заклинателя.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Множитель скорости двойника": 2
+  }
+}

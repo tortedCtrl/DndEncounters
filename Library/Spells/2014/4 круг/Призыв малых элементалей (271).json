@@ -1,0 +1,26 @@
+{
+  "Id": "dd72a8bb-024a-58ea-9682-dbca5a3ffe37",
+  "BookId": 271,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/271-conjure-minor-elementals/",
+  "EnglishName": "Conjure minor elementals",
+  "Name": "Призыв малых элементалей",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Волшебник, Друид",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает группу слабых стихийных существ.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимум элементалей при ПО 1/4": 8
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "Id": "5d88e4e8-1afd-5e20-be39-6f4992ee6af4",
+  "BookId": 237,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/237-simulacrum/",
+  "EnglishName": "Simulacrum",
+  "Name": "Подобие",
+  "Level": 7,
+  "School": "Иллюзия",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "12 часов",
+  "Duration": "Пока не рассеяно",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "снег или лёд в количестве, достаточном для создания точной копии существа, немного волос, обрезков ногтей или других частей тела этого существа, помещаемые в снег или лёд и толчёный рубин стоимостью 1500 зм, которым посыпается копия, и который расходуется заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создаёт послушную копию с половиной максимума хитов.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Делитель максимума хитов": 2
+  }
+}

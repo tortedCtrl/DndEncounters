@@ -1,0 +1,27 @@
+{
+  "Id": "b2ef3592-0abc-5def-b7dd-53047674e97c",
+  "BookId": 497,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/497-scatter/",
+  "EnglishName": "Scatter",
+  "Name": "Раскидывание",
+  "Level": 6,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Переставляет существ в выбранные свободные места.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Целей до": 5
+  }
+}

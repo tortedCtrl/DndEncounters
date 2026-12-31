@@ -1,0 +1,21 @@
+{
+  "Id": "7e8f3036-e943-5e4d-b99e-073f47bb644c",
+  "Name": "Кольцо свободных действий",
+  "EnglishName": "Ring of free action",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/106-ring-of-free-action/",
+  "Edition": 2014,
+  "Number": 106,
+  "Header": "Кольцо, редкое (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Если вы носите это кольцо, труднопроходимая местность не заставляет вас тратить дополнительное перемещение. Кроме того, магия не может ни уменьшить вашу скорость, ни сделать вас парализованным или опутанным.",
+  "Category": "Кольцо",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

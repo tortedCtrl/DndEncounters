@@ -1,0 +1,24 @@
+{
+  "Id": "94fef693-236a-56a0-962b-52f064429244",
+  "Name": "Противоядие фессалтоксин",
+  "EnglishName": "Thessaltoxin Antidote",
+  "Source": "Infernal Machine Rebuild",
+  "SourceUrl": "https://dnd.su/items/3795-thessaltoxin-antidote/",
+  "Edition": 2014,
+  "Number": 3795,
+  "Header": "Зелье, необычное",
+  "Price": "101-500 зм",
+  "Description": "Кажется, что это зелье меняет цвет и текстуру каждый раз, когда вы смотрите на него. Когда вы выпиваете зелье, оно прекратит эффект превращения [polymorph], наложенный фессалтоксином.",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "References": [
+    260
+  ],
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    }
+  ]
+}

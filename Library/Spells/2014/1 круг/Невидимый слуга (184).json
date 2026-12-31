@@ -1,0 +1,26 @@
+{
+  "Id": "b588ed6a-eedf-518d-bff0-02352d33b8ff",
+  "BookId": 184,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/184-unseen-servant/",
+  "EnglishName": "Unseen servant",
+  "Name": "Невидимый слуга",
+  "Level": 1,
+  "School": "Вызов",
+  "Classes": "Бард, Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "часть тетивы и кусочек дерева",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Создаёт невидимого исполнителя бытовых поручений.",
+  "Growth": [],
+  "Measures": {
+    "Перемещение слуги, футы": 15
+  }
+}

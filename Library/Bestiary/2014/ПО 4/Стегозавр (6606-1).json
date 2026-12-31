@@ -1,0 +1,31 @@
+{
+  "Id": "ef4d6427-9d0c-5ede-8281-10271e2894fa",
+  "Name": "Стегозавр",
+  "EnglishName": "Stegosaurus",
+  "Source": "Mordenkainen Presents: Monsters of the Multiverse",
+  "SourceUrl": "https://dnd.su/bestiary/6606-stegosaurus/",
+  "Edition": 2014,
+  "Size": "Огромный",
+  "Type": "Зверь (динозавр)",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 20,
+    "Ловкость": 9,
+    "Телосложение": 17,
+    "Интеллект": 2,
+    "Мудрость": 11,
+    "Харизма": 5
+  },
+  "Speed": "40 футов",
+  "Habitat": "лес, луг",
+  "ChallengeRating": "4",
+  "ArmorClass": 13,
+  "ArmorType": "природный доспех",
+  "AverageHitPoints": 76,
+  "HitDiceCount": 8,
+  "HitDie": "d12",
+  "HitPointModifier": 24,
+  "PassivePerception": 10,
+  "Actions": "***Хвост**. Рукопашная атака оружием:* **+7 к попаданию**, досягаемость 10 футов, одна цель. *Попадание*: 26 (**6к6 + 5**) колющего урона.",
+  "Description": "Этот крепко сложенный динозавр имеет ряды пластин на спине и гибкий шипованый хвост, который он держит наготове, чтобы бить хищников. Они обычно путешествуют стадами с членами всех возрастов."
+}

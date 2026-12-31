@@ -1,0 +1,136 @@
+{
+  "Id": "5605ad6a-6a15-53d1-8fd4-abedafff8371",
+  "Name": "Фонарь отслеживания",
+  "EnglishName": "Lantern of Tracking",
+  "Source": "Icewind Dale: Rime of the Frostmaiden",
+  "SourceUrl": "https://dnd.su/items/2330-lantern-of-tracking/",
+  "Edition": 2014,
+  "Number": 2330,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Этот закрытый фонарь способен гореть в течение 6 часов на 1 пинте масла, распространяя яркий свет в радиусе 30 футов и тусклый свет в радиусе ещё 30 футов.\nКаждый фонарь отслеживания предназначен для отслеживания определенного типа существ, которое определяется броском по таблице «Фонарь отслеживания». После определения вида существа, он не может быть изменен. В то время как фонарь находится в пределах 300 футов от любого существа данного вида, его пламя становится ярко-зеленым. Однако фонарь не указывает точное местоположение существа.\n**Фонарь отслеживания**\nк10 | Вид существа\n1 | Аберрация\n2 | Небожитель\n3 | Конструкт\n4 | Дракон\n5 | Элементаль\n6 | Фея\n7 | Исчадие\n8 | Великан\n9 | Монстр\n10 | Нежить",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 30,
+      "Seconds": 21600
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property",
+      "Distance": 300
+    },
+    {
+      "Line": 2,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 4,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 5,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 6,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 7,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 8,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 9,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 10,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 11,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 12,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 13,
+      "Trigger": "Table"
+    }
+  ],
+  "Powers": [
+    {
+      "Id": "a30225e2-430b-558f-8930-d0ca87b46895",
+      "Name": "Бросить к10 · Вид существа",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Аберрация",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Небожитель",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Конструкт",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Дракон",
+          "Effects": []
+        },
+        {
+          "Through": 5,
+          "Text": "Элементаль",
+          "Effects": []
+        },
+        {
+          "Through": 6,
+          "Text": "Фея",
+          "Effects": []
+        },
+        {
+          "Through": 7,
+          "Text": "Исчадие",
+          "Effects": []
+        },
+        {
+          "Through": 8,
+          "Text": "Великан",
+          "Effects": []
+        },
+        {
+          "Through": 9,
+          "Text": "Монстр",
+          "Effects": []
+        },
+        {
+          "Through": 10,
+          "Text": "Нежить",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    }
+  ]
+}

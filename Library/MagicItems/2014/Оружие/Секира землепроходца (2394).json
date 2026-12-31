@@ -1,0 +1,20 @@
+{
+  "Id": "9e94cb09-0882-5cfa-9c8c-fa1f32f719a1",
+  "Name": "Секира землепроходца",
+  "EnglishName": "Pathfinder’s Greataxe",
+  "Source": "Princes of the Apocalypse",
+  "SourceUrl": "https://dnd.su/items/2394-pathfinders-greataxe/",
+  "Edition": 2014,
+  "Number": 2394,
+  "Header": "Оружие (секира)",
+  "Description": "Вы получаете +1 к броскам атаки и урона этим оружием. Владелец секиры всегда знает путь к ближайшему выходу из подземелья на поверхность, а также примерную глубину, на которой он находится.",
+  "Category": "Оружие",
+  "Rarity": "Не указана",
+  "BaseItem": "Секира",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

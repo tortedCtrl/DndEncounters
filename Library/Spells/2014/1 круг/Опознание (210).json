@@ -1,0 +1,27 @@
+{
+  "Id": "c9b0233e-d3ff-5d87-acad-712d3b65d55c",
+  "BookId": 210,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/210-identify/",
+  "EnglishName": "Identify",
+  "Name": "Опознание",
+  "Level": 1,
+  "School": "Прорицание",
+  "Classes": "Бард, Волшебник, Изобретатель, Жрец — Домен знаний, Жрец — Домен кузни",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "жемчужина, стоящая как минимум 100 зм, и перо совы",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Раскрывает свойства магии предмета или действующие чары.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Предметов за применение": 1
+  }
+}

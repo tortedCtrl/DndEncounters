@@ -1,0 +1,26 @@
+{
+  "Id": "52f7b410-ddea-5d5a-93b8-1afb9f28ed60",
+  "BookId": 65,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/65-tree-stride/",
+  "EnglishName": "Tree stride",
+  "Name": "Древесный путь",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Друид, Следопыт, Друид — Круг земли, Жрец — Домен природы, Паладин — Клятва древних",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Позволяет переходить между деревьями одного вида.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Перемещение между деревьями, футы": 500
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "Id": "c491a533-2b17-5ce4-92ae-942a0476a128",
+  "Name": "Доспех сопротивления",
+  "EnglishName": "Armor of resistance",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/37-armor-of-resistance/",
+  "Edition": 2014,
+  "Number": 37,
+  "Header": "Доспех (легкий, средний, тяжелый), редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Вы получаете сопротивление одному из видов урона, пока носите этот доспех. Мастер выбирает вид урона сам или случайным образом.",
+  "Category": "Доспех",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Bases": [
+    "Стёганый",
+    "Кожаный",
+    "Проклёпанный кожаный",
+    "Шкурный",
+    "Кольчужная рубаха",
+    "Чешуйчатый",
+    "Кираса",
+    "Полулаты",
+    "Колечный",
+    "Кольчуга",
+    "Наборный",
+    "Латы"
+  ],
+  "Forms": [
+    {
+      "Title": "Кислота",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            3
+          ]
+        }
+      ],
+      "Id": "c65b0a5f-0751-5d06-b951-2e1e4011286d"
+    },
+    {
+      "Title": "Холод",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            4
+          ]
+        }
+      ],
+      "Id": "1f80b839-31d6-5ea3-a1fd-b1a45c9376a3"
+    },
+    {
+      "Title": "Огонь",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            5
+          ]
+        }
+      ],
+      "Id": "943de36c-5168-5d06-92f4-bbe84251ac89"
+    },
+    {
+      "Title": "Силовое поле",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            6
+          ]
+        }
+      ],
+      "Id": "11baab71-cc63-5de2-8f0b-16406eb7c5f3"
+    },
+    {
+      "Title": "Электричество",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            7
+          ]
+        }
+      ],
+      "Id": "4d860ab1-e3a2-56c2-9ac4-ad96cada8ade"
+    },
+    {
+      "Title": "Некротическая энергия",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            8
+          ]
+        }
+      ],
+      "Id": "7a1d3eef-eaa8-5bb9-8d16-da467e09bbee"
+    },
+    {
+      "Title": "Яд",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            9
+          ]
+        }
+      ],
+      "Id": "a4fe6f64-0ff1-5c58-af54-5bdf5ba92b9b"
+    },
+    {
+      "Title": "Психическая энергия",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            10
+          ]
+        }
+      ],
+      "Id": "9f25b6ab-1fb7-5ee4-a7ba-ef8adba04739"
+    },
+    {
+      "Title": "Излучение",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            11
+          ]
+        }
+      ],
+      "Id": "d894ec34-ba40-5304-8d32-62fa911b6834"
+    },
+    {
+      "Title": "Звук",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Worn",
+          "DamageTypes": [
+            12
+          ]
+        }
+      ],
+      "Id": "6ccaab9f-59b5-530a-a822-1170e93fc95f"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

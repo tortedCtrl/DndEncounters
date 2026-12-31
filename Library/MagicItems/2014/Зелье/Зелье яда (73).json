@@ -1,0 +1,64 @@
+{
+  "Id": "127c1def-9d78-594b-843f-1fad7178e8d7",
+  "Name": "Зелье яда",
+  "EnglishName": "Potion of poison",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/73-potion-of-poison/",
+  "Edition": 2014,
+  "Number": 73,
+  "Header": "Зелье, необычное",
+  "Price": "51-250 зм",
+  "Description": "Эта смесь выглядит, пахнет и обладает таким же вкусом, что и зелье лечения или другое полезное зелье. Однако, это самый настоящий яд, чья истинная природа скрыта магией иллюзий. Заклинание опознание [identify] раскрывает этот обман.\nЕсли вы всё же выпьете это зелье, вы получаете урон ядом **3к6** и должны преуспеть в спасброске Телосложения Сл 13, иначе станете отравленным. В начале каждого вашего хода, пока вы отравлены этим зельем, вы получаете урон ядом **3к6**. В конце каждого своего хода вы можете повторять спасбросок. В случае успеха каждый урон ядом в последующих раундах будет уменьшен на **1к6**. Яд прекращает действие, когда его урон станет равным нулю.",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "References": [
+    210
+  ],
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Drink",
+      "Difficulty": 13,
+      "Save": "Телосложение",
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 3,
+          "DieSides": 6
+        },
+        {
+          "Constant": 0,
+          "DiceCount": 3,
+          "DieSides": 6
+        },
+        {
+          "Constant": 0,
+          "DiceCount": 1,
+          "DieSides": 6
+        }
+      ]
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Damage",
+        "When": "Activated",
+        "DamageTypes": [
+          9
+        ],
+        "Amount": {
+          "Constant": 0,
+          "DiceCount": 3,
+          "DieSides": 6
+        }
+      }
+    ]
+  }
+}

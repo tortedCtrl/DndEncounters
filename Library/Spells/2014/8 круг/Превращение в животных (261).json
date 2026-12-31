@@ -1,0 +1,26 @@
+{
+  "Id": "f3221430-283a-528f-9381-12eee8c861c4",
+  "BookId": 261,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/261-animal-shapes/",
+  "EnglishName": "Animal shapes",
+  "Name": "Превращение в животных",
+  "Level": 8,
+  "School": "Преобразование",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 24 часов",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Превращает согласных существ в зверей.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимальный ПО": 4
+  }
+}

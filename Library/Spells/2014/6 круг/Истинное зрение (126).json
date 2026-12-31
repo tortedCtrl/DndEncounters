@@ -1,0 +1,27 @@
+{
+  "Id": "3181d600-318a-52fc-83d7-84e50a11b810",
+  "BookId": 126,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/126-true-seeing/",
+  "EnglishName": "True seeing",
+  "Name": "Истинное зрение",
+  "Level": 6,
+  "School": "Прорицание",
+  "Classes": "Бард, Волшебник, Жрец, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "мазь для глаз, стоящая 25 зм изготавливается из грибного порошка, шафрана и жира, расходуется заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Даёт истинное зрение и позволяет видеть Эфирный план.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Истинное зрение, футы": 120
+  }
+}

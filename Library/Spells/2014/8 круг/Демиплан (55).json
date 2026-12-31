@@ -1,0 +1,27 @@
+{
+  "Id": "62e419c3-1dd5-56c4-aedc-e127148913be",
+  "BookId": 55,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/55-demiplane/",
+  "EnglishName": "Demiplane",
+  "OptionalClasses": "Чародей",
+  "Name": "Демиплан",
+  "Level": 8,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "60 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Дверь ведёт в отдельное карманное пространство.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Сторона комнаты, футы": 30
+  }
+}

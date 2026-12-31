@@ -1,0 +1,27 @@
+{
+  "Id": "5639e838-58c4-57c5-a578-4a7d14b49160",
+  "BookId": 245,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/245-find-the-path/",
+  "EnglishName": "Find the path",
+  "Name": "Поиск пути",
+  "Level": 6,
+  "School": "Прорицание",
+  "Classes": "Бард, Друид, Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Концентрация, вплоть до 1 дня",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "набор инструментов для ворожбы — такой, как кости, палочки из слоновой кости, карты, зубы или резные руны — стоящий 100 зм, а также предмет из места, которое вы хотите найти",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Указывает кратчайший физический путь к знакомому месту.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Пункт назначения": 1
+  }
+}

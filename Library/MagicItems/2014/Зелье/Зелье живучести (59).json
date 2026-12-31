@@ -1,0 +1,34 @@
+{
+  "Id": "7e70ace7-c737-579a-831e-d91be862c8f2",
+  "Name": "Зелье живучести",
+  "EnglishName": "Potion of vitality",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/59-potion-of-vitality/",
+  "Edition": 2014,
+  "Number": 59,
+  "Header": "Зелье, очень редкое",
+  "Price": "2 501-25 000 зм",
+  "Description": "Если вы выпьете это зелье, оно устранит всё имеющееся у вас истощение, а также все болезни и яды, действующие на вас. В течение следующих 24 часов вы восстанавливаете максимум хитов за каждую использованную Кость Хитов. Алая жидкость этого зелья периодически пульсирует, напоминая биение сердца.",
+  "Category": "Зелье",
+  "Rarity": "Очень редкий",
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink",
+      "Seconds": 86400
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "RemoveCondition",
+        "When": "Activated",
+        "Conditions": [
+          "Отравление"
+        ]
+      }
+    ]
+  }
+}

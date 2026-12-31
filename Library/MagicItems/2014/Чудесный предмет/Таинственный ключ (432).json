@@ -1,0 +1,20 @@
+{
+  "Id": "2c8b7f2f-a837-5ee0-ac32-f855326231f0",
+  "Name": "Таинственный ключ",
+  "EnglishName": "Mystery Key",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/432-mystery-key/",
+  "Edition": 2014,
+  "Number": 432,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Головка этого ключа выполнена в виде вопросительного знака. Существует шанс 5%, что ключ откроет любой замок, в который был вставлен. Однажды открыв что либо, ключ пропадает.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

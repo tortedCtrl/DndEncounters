@@ -1,0 +1,27 @@
+{
+  "Id": "1035fbeb-e502-5179-b8f9-6d969f09f72f",
+  "BookId": 265,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/265-contingency/",
+  "EnglishName": "Contingency",
+  "Name": "Предосторожность",
+  "Level": 6,
+  "School": "Воплощение",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "10 дней",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "ваша статуэтка, вырезанная из слоновой кости, украшенная драгоценными камнями и стоящая как минимум 1500 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Сохраняет чары до наступления указанного условия.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Максимальный круг отложенных чар": 5
+  }
+}

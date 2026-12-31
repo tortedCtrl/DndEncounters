@@ -1,0 +1,70 @@
+{
+  "Id": "c2532e89-e403-53cc-9ec9-de02f864ec7e",
+  "BookId": 181,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/181-flame-strike/",
+  "EnglishName": "Flame strike",
+  "Name": "Небесный огонь",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Жрец, Друид — Круг дикого огня, Жрец — Домен войны, Жрец — Домен света, Колдун — Исчадие, Колдун — Небожитель, Колдун — Гений, Паладин — Клятва преданности, Паладин — Клятва славы",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка серы",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Столб пламени наносит урон огнём и излучением.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Область",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Дополнительные к6 выбранного типа",
+      "Base": 0
+    },
+    {
+      "BySlot": true,
+      "Start": 7,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Дополнительные к6 выбранного типа",
+      "Base": 0
+    },
+    {
+      "BySlot": true,
+      "Start": 8,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Дополнительные к6 выбранного типа",
+      "Base": 0
+    },
+    {
+      "BySlot": true,
+      "Start": 9,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Дополнительные к6 выбранного типа",
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Радиус, футы": 10,
+    "Высота, футы": 40
+  }
+}

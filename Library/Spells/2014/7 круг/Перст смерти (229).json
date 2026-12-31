@@ -1,0 +1,33 @@
+{
+  "Id": "e893d3c9-a6c8-54d9-8f09-f791a1ca09fa",
+  "BookId": 229,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/229-finger-of-death/",
+  "EnglishName": "Finger of death",
+  "Name": "Перст смерти",
+  "Level": 7,
+  "School": "Некромантия",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Наносит некротический урон и может поднять убитого гуманоида зомби.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 30,
+      "DiceCount": 7,
+      "DieSides": 8
+    },
+    "DamageType": 8
+  },
+  "Growth": []
+}

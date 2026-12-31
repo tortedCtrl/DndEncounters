@@ -1,0 +1,27 @@
+{
+  "Id": "1d8c1c36-a9ad-5060-8781-8deb449ae8b0",
+  "BookId": 284,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/284-astral-projection/",
+  "EnglishName": "Astral projection",
+  "Name": "Проекция в астрал",
+  "Level": 9,
+  "School": "Некромантия",
+  "Classes": "Волшебник, Жрец, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 час",
+  "Duration": "Особая",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "для каждого существа требуется по одному гиацинту, стоящему как минимум 1 000 зм, и по одному бруску серебра с орнаментом, стоящему как минимум 100 зм; все компоненты расходуются заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Отделяет астральные тела группы для путешествия.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Спутников до": 8
+  }
+}

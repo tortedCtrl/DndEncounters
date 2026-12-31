@@ -1,0 +1,28 @@
+{
+  "Id": "f77782c3-08fe-5572-b14a-87e3190d1b84",
+  "Name": "Морской конёк",
+  "EnglishName": "Sea horse",
+  "Source": "Monster Manual",
+  "SourceUrl": "https://dnd.su/bestiary/384-sea-horse/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 1,
+    "Ловкость": 12,
+    "Телосложение": 8,
+    "Интеллект": 1,
+    "Мудрость": 10,
+    "Харизма": 2
+  },
+  "Speed": "0 футов, плавая 20 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 11,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d4",
+  "HitPointModifier": -1,
+  "PassivePerception": 10,
+  "Traits": "***Подводное дыхание.*** Морской конёк может дышать только под водой."
+}

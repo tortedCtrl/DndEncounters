@@ -1,0 +1,27 @@
+{
+  "Id": "4e407038-c670-5802-a4f4-25e29b56ef0a",
+  "BookId": 53,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/53-move-earth/",
+  "EnglishName": "Move earth",
+  "Name": "Движение почвы",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 2 часов",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "железный клинок и небольшая сумка со смесью из глины, перегноя и песка",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Постепенно меняет рельеф земли.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Сторона участка, футы": 40
+  }
+}

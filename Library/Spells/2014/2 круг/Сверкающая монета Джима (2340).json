@@ -1,0 +1,28 @@
+{
+  "Id": "4873d16c-63d2-5f74-8854-ab4e0939e74e",
+  "BookId": 2340,
+  "Source": "Acquisition Incorporated",
+  "SourceUrl": "https://dnd.su/spells/2340-jims-glowing-coin/",
+  "EnglishName": "Jims Glowing Coin",
+  "Name": "Сверкающая монета Джима",
+  "Level": 2,
+  "School": "Очарование",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 минута",
+  "Range": "60 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "Materials": "монетка), А (2 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Монета завораживает наблюдателей.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Длительность отвлечения, минуты": 1
+  }
+}

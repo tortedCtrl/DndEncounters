@@ -1,0 +1,35 @@
+{
+  "Id": "8ba90e2e-94dd-58e6-b9e1-db2b1dd04740",
+  "Name": "Сокол",
+  "EnglishName": "Falcon",
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/bestiary/5120-falcon/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 5,
+    "Ловкость": 16,
+    "Телосложение": 8,
+    "Интеллект": 2,
+    "Мудрость": 14,
+    "Харизма": 6
+  },
+  "Speed": "10 футов, летая 60 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 13,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d4",
+  "HitPointModifier": -1,
+  "PassivePerception": 14,
+  "Skills": [
+    "Восприятие"
+  ],
+  "PrintedBonuses": {
+    "Восприятие": 4
+  },
+  "Traits": "***Острое зрение.*** Сокол совершает с преимуществом проверки Мудрости (Восприятие), полагающиеся на зрение.",
+  "Actions": "***Когти.*** *Рукопашная атака оружием:* **+5 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 1 рубящего урона."
+}

@@ -1,0 +1,35 @@
+{
+  "Id": "a641f332-81ca-5a4e-aad7-ddb8a9977c54",
+  "BookId": 274,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/274-conjure-fey/",
+  "EnglishName": "Conjure fey",
+  "Name": "Призыв феи",
+  "Level": 6,
+  "School": "Вызов",
+  "Classes": "Друид, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Вызывает фею, которая может стать враждебной при потере концентрации.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 7,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Максимальный ПО",
+      "Base": 6
+    }
+  ],
+  "Measures": {}
+}

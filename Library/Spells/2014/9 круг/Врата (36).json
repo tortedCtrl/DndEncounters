@@ -1,0 +1,28 @@
+{
+  "Id": "0a1df98b-0751-58f4-8964-3a9071376b79",
+  "BookId": 36,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/36-gate/",
+  "EnglishName": "Gate",
+  "OptionalClasses": "Колдун",
+  "Name": "Врата",
+  "Level": 9,
+  "School": "Вызов",
+  "Classes": "Волшебник, Жрец, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "бриллиант, стоящий как минимум 5 000 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создаёт портал на другой план и позволяет призвать существо по имени.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Диаметр портала до, футы": 20
+  }
+}

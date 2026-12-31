@@ -1,0 +1,28 @@
+{
+  "Id": "4edeb5c2-98ac-5aee-955a-bd5717f3d083",
+  "Name": "Медоносная пчела Полленелла",
+  "EnglishName": "Pollenella the Honeybee",
+  "Source": "The Wild Beyond The Witchlight: A Feywild Adventure",
+  "SourceUrl": "https://dnd.su/bestiary/8440-pollenella-the-honeybee/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения, именной НИП",
+  "Abilities": {
+    "Сила": 1,
+    "Ловкость": 16,
+    "Телосложение": 8,
+    "Интеллект": 1,
+    "Мудрость": 10,
+    "Харизма": 1
+  },
+  "Speed": "5 футов, летая 30 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 13,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d4",
+  "HitPointModifier": -1,
+  "PassivePerception": 10,
+  "Actions": "***Жало**. Рукопашная атака оружием*: **+5 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 3 колющего урона."
+}

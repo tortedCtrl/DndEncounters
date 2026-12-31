@@ -1,0 +1,28 @@
+{
+  "Id": "d48aad1d-bd4b-5810-aafa-6b7914b3533e",
+  "Name": "Овца",
+  "EnglishName": "Sheep",
+  "Source": "Storm King's Thunder",
+  "SourceUrl": "https://dnd.su/bestiary/7740-sheep/",
+  "Edition": 2014,
+  "Size": "Маленький",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 12,
+    "Ловкость": 10,
+    "Телосложение": 11,
+    "Интеллект": 2,
+    "Мудрость": 10,
+    "Харизма": 5
+  },
+  "Speed": "30 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 3,
+  "HitDiceCount": 1,
+  "HitDie": "d6",
+  "HitPointModifier": 0,
+  "PassivePerception": 10,
+  "Traits": "***Устойчивый.*** Овца совершает с преимуществом спасброски Силы и Ловкости против эффектов, сбивающих её с ног."
+}

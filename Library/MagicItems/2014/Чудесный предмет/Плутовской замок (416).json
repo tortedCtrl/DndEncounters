@@ -1,0 +1,20 @@
+{
+  "Id": "034d01ca-32bd-557a-a9bf-cd01a281dabc",
+  "Name": "Плутовской замок",
+  "EnglishName": "Lock of Trickery",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/416-lock-of-trickery/",
+  "Edition": 2014,
+  "Number": 416,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Этот замок выглядит как обычный замок, и к нему прилагается один ключ. Внутренний механизм замка магическим образом двигается, чтобы предотвратить попытки взлома. Проверки Ловкости с целью вскрыть этот замок совершаются с помехой.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

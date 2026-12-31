@@ -1,0 +1,32 @@
+{
+  "Id": "2796995d-7d06-58eb-a81c-ae908bc706a0",
+  "Name": "Рог Иггвилв",
+  "EnglishName": "Iggwilv’s Horn",
+  "Source": "Descent into the Lost Caverns of Tsojcanth",
+  "SourceUrl": "https://dnd.su/items/8727-iggwilvs-horn/",
+  "Edition": 2014,
+  "Number": 8727,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Действием вы можете подуть в рог и наложить одно из следующих заклинаний: руки Хадара [arms of Hadar], туманное облако [fog cloud], порыв ветра [gust of wind], паутина [web] (Сл спасброска 13).\nПосле того, как рог был использован для наложения заклинания, его нельзя использовать для наложения этого же заклинания до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "References": [
+    305,
+    351,
+    255,
+    227
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn"
+    }
+  ],
+  "Activation": "Действие"
+}

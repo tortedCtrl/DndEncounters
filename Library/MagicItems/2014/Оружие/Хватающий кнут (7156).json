@@ -1,0 +1,27 @@
+{
+  "Id": "ae24d203-a820-5d2b-95ef-cea27512b031",
+  "Name": "Хватающий кнут",
+  "EnglishName": "Grasping Whip",
+  "Source": "The Book of Many Things",
+  "SourceUrl": "https://dnd.su/items/7156-grasping-whip/",
+  "Edition": 2014,
+  "Number": 7156,
+  "Header": "Оружие (кнут), редкое",
+  "Price": "501-5 000 зм",
+  "Description": "Вы получаете бонус +1 к броскам атаки и урона, совершённым этим магическим оружием.\nКогда вы попадаете этим кнутом по существу или объекту Большого размера или меньше, вы можете притянуть это существо или объект на 5 футов к себе вместо нанесения урона.",
+  "Category": "Оружие",
+  "Rarity": "Редкий",
+  "BaseItem": "Кнут",
+  "WeaponBonus": 1,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Hit",
+      "Distance": 5
+    }
+  ]
+}

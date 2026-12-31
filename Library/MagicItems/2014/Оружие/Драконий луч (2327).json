@@ -1,0 +1,24 @@
+{
+  "Id": "a2e00e39-58bd-578b-810a-4adb7b0acebf",
+  "Name": "Драконий луч",
+  "EnglishName": "Dragongleam",
+  "Source": "Hoard of the Dragon Queen",
+  "SourceUrl": "https://dnd.su/items/2327-dragongleam/",
+  "Edition": 2014,
+  "Number": 2327,
+  "Header": "Оружие (копье)",
+  "Description": "Это копье имеет 10 зарядов заклинания дневной свет [daylight] для использования в сумерках или темных лесных зарослях. Командная фраза - «глаза Тиамат сияют», написанная драконьими рунами на древке копья.",
+  "Category": "Оружие",
+  "Rarity": "Не указана",
+  "BaseItem": "Копьё",
+  "MaxCharges": 10,
+  "References": [
+    58
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

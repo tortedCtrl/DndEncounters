@@ -1,0 +1,27 @@
+{
+  "Id": "dd40823a-7b2b-50ed-b795-f5af7694524b",
+  "BookId": 188,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/188-nystuls-magic-aura/",
+  "EnglishName": "Nystul's magic aura",
+  "Name": "Нистулова ложная аура",
+  "Level": 2,
+  "School": "Иллюзия",
+  "Classes": "Волшебник, Жрец — Домен магии",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "24 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "небольшой лоскут шелка",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Подменяет магическую ауру объекта для обнаружения.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Дней до постоянного эффекта": 30
+  }
+}

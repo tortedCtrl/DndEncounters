@@ -1,0 +1,26 @@
+{
+  "Id": "f702d3c5-3173-5b3d-b8a8-bb97e480092c",
+  "Name": "Чаша командования водяными элементалями",
+  "EnglishName": "Bowl of commanding water elementals",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/246-bowl-of-commanding-water-elementals/",
+  "Edition": 2014,
+  "Number": 246,
+  "Header": "Чудесный предмет, редкий",
+  "Price": "501-5 000 зм",
+  "Description": "Если эта чаша наполнена водой, вы можете действием произнести командное слово и призвать водяного элементаля [water elemental], как если бы наложили заклинание призыв элементаля [conjure elemental]. Чашу нельзя использовать повторно, пока не наступит следующий рассвет. Чаша диаметром примерно 1 фут, а в высоту она в два раза меньше. Она весит 3 фунта и вмещает 3 галлона.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "References": [
+    275
+  ],
+  "Weight": "3 фунта",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Distance": 1
+    }
+  ],
+  "Activation": "Действие"
+}

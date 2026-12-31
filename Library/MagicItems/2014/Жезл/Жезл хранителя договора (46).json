@@ -1,0 +1,103 @@
+{
+  "Id": "12fdf74f-38d7-5e92-9660-0554d6b4c0f0",
+  "Name": "Жезл хранителя договора",
+  "EnglishName": "Rod of the pact keeper",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/46-rod-of-the-pact-keeper/",
+  "Edition": 2014,
+  "Number": 46,
+  "Header": "Жезл, редкость варьируется (+1 необычный, +2 редкий, +3 очень редкий, требуется настройка колдуном)",
+  "Description": "Держа этот жезл, вы получаете бонус к броскам атаки заклинаниями колдуна и Сл спасбросков от ваших заклинаний колдуна. Размер бонуса определяется редкостью жезла.\nКроме того, вы можете действием восстановить одну ячейку заклинания колдуна, если держите этот жезл. Вы не можете использовать это свойство повторно, пока не окончите продолжительный отдых.",
+  "Category": "Жезл",
+  "Rarity": "Варьируется",
+  "RequiresAttunement": true,
+  "AttunementCondition": "колдуном",
+  "Forms": [
+    {
+      "Title": "+1",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Held",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Held",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "9b5e01cf-997e-5c8c-865a-a18557ea8876"
+    },
+    {
+      "Title": "+2",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Held",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Held",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "a1e3c1df-3949-55c8-9f24-064028abee47"
+    },
+    {
+      "Title": "+3",
+      "Rarity": "Очень редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Held",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Held",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "26a694a3-3b0e-5017-9e62-2fa37ca0515a"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "RequiredClasses": [
+    "Колдун"
+  ]
+}

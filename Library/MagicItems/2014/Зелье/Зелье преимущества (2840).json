@@ -1,0 +1,25 @@
+{
+  "Id": "3ae9dec1-307e-591e-953c-2dea6c078673",
+  "Name": "Зелье преимущества",
+  "EnglishName": "Potion of Advantage",
+  "Source": "The Wild Beyond The Witchlight: A Feywild Adventure",
+  "SourceUrl": "https://dnd.su/items/2840-potion-of-advantage/",
+  "Edition": 2014,
+  "Number": 2840,
+  "Header": "Зелье, необычное",
+  "Price": "101-500 зм",
+  "Description": "Когда вы выпиваете это зелье, вы получаете преимущество на одну проверку характеристики, бросок атаки или спасбросок по вашему выбору, которые вы совершаете в течение следующего часа.\nЭто зелье имеет вид мерцающего золотистого тумана, который движется и струится, как вода.",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Drink"
+    }
+  ]
+}

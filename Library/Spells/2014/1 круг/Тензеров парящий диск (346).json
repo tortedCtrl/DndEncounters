@@ -1,0 +1,27 @@
+{
+  "Id": "ec3ad56f-cf36-5879-8d48-0241408333ad",
+  "BookId": 346,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/346-tensers-floating-disk/",
+  "EnglishName": "Tenser’s floating disk",
+  "Name": "Тензеров парящий диск",
+  "Level": 1,
+  "School": "Вызов",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля ртути",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Парящая платформа следует за заклинателем и перевозит груз.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Грузоподъёмность, фунты": 500
+  }
+}

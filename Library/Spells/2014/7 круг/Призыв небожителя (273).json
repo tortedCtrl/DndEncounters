@@ -1,0 +1,34 @@
+{
+  "Id": "8d22dd1e-9866-5bba-972b-0abc973bf01a",
+  "BookId": 273,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/273-conjure-celestial/",
+  "EnglishName": "Conjure celestial",
+  "Name": "Призыв небожителя",
+  "Level": 7,
+  "School": "Вызов",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает небожителя для помощи.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 9,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Максимальный ПО",
+      "Base": 4
+    }
+  ]
+}

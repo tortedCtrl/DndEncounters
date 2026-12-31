@@ -1,0 +1,27 @@
+{
+  "Id": "b998224f-b354-5b84-a481-6fdc540c126b",
+  "BookId": 278,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/278-compulsion/",
+  "EnglishName": "Compulsion",
+  "Name": "Принуждение",
+  "Level": 4,
+  "School": "Очарование",
+  "Classes": "Бард, Жрец — Домен порядка, Паладин — Клятва славы",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Заставляет существ двигаться в выбранном направлении.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Направлений движения за раз": 1
+  }
+}

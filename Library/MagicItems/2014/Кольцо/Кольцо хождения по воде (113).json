@@ -1,0 +1,20 @@
+{
+  "Id": "0629c81e-63a0-5296-a52c-af9c9fc5e955",
+  "Name": "Кольцо хождения по воде",
+  "EnglishName": "Ring of water walking",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/113-ring-of-water-walking/",
+  "Edition": 2014,
+  "Number": 113,
+  "Header": "Кольцо, необычное",
+  "Price": "101-500 зм",
+  "Description": "Нося это кольцо, вы можете стоять на жидких поверхностях и ходить по ним, как если бы они были твёрдыми.",
+  "Category": "Кольцо",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

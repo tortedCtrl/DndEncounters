@@ -1,0 +1,27 @@
+{
+  "Id": "61d77665-7539-55fd-8dda-72278f50cbf0",
+  "BookId": 320,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/320-power-word-heal/",
+  "EnglishName": "Power word heal",
+  "OptionalClasses": "Жрец",
+  "Name": "Слово силы: исцеление",
+  "Level": 9,
+  "School": "Воплощение",
+  "Classes": "Бард, Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Полностью восстанавливает хиты и снимает тяжёлые состояния.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Восстановление хитов, %": 100
+  }
+}

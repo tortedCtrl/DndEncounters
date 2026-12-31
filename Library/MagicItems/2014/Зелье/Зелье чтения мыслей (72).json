@@ -1,0 +1,25 @@
+{
+  "Id": "b1050045-2fa1-506d-a3d3-f84d68362c4c",
+  "Name": "Зелье чтения мыслей",
+  "EnglishName": "Potion of mind reading",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/72-potion-of-mind-reading/",
+  "Edition": 2014,
+  "Number": 72,
+  "Header": "Зелье, редкое",
+  "Price": "251-2 500 зм",
+  "Description": "Когда вы выпиваете это зелье, вы получаете эффект заклинания обнаружение мыслей [detect thoughts] (Сл спасброска 13). На вид это густое, фиолетовое зелье, с плавающим в нём небольшим овальным облачком.",
+  "Category": "Зелье",
+  "Rarity": "Редкий",
+  "References": [
+    196
+  ],
+  "Consumable": true,
+  "GrantedSpell": 196,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    }
+  ]
+}

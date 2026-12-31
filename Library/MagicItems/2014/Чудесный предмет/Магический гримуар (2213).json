@@ -1,0 +1,102 @@
+{
+  "Id": "e32827a0-5f83-59e6-acee-46cf953c1e17",
+  "Name": "Магический гримуар",
+  "EnglishName": "Arcane grimoire",
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/items/2213-arcane-grimoire/",
+  "Edition": 2014,
+  "Number": 2213,
+  "Header": "Чудесный предмет, редкость варьируется (+1 необычный, +2 редкий, +3 очень редкий, требуется настройка волшебником)",
+  "Description": "Держа в руках эту книгу в кожаном переплёте, вы можете использовать её в качестве заклинательной фокусировки для ваших заклинаний волшебника, а также получаете бонус к броскам атаки и Сл спасбросков ваших заклинаний волшебника. Бонус определяется редкостью книги.\nВы можете использовать эту книгу как книгу заклинаний. Кроме того, когда вы используете умение «Магическое восстановление», вы можете увеличить суммарный уровень ячеек заклинаний, которые вы восстанавливаете, на 1.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Варьируется",
+  "RequiresAttunement": true,
+  "AttunementCondition": "волшебником",
+  "Forms": [
+    {
+      "Title": "+1",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "5c8d38bd-ba2c-5a84-9691-ea15e244465e"
+    },
+    {
+      "Title": "+2",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "fed2a79a-98c1-57ab-9fc5-00eff90af21f"
+    },
+    {
+      "Title": "+3",
+      "Rarity": "Очень редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "22bb0cba-30ee-5046-927f-94e3b70d0b56"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property"
+    }
+  ],
+  "RequiredClasses": [
+    "Волшебник"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "Id": "f8190975-5c69-569d-bceb-c28ebe6b2fdf",
+  "BookId": 2445,
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/spells/2445-fortunes-favor/",
+  "EnglishName": "Fortune's favor",
+  "Name": "Благословение удачи",
+  "Level": 2,
+  "School": "Прорицание",
+  "Classes": "Волшебник — Магия хронургии, Волшебник — Магия гравитургии",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "1 час",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "жемчужина, стоящая как минимум 100 зм, расходуемая заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Даёт запас перебросов для изменения исхода бросков.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Measures": {}
+}

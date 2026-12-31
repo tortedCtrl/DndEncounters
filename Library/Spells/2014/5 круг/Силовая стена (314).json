@@ -1,0 +1,27 @@
+{
+  "Id": "4a8f5e8a-3179-5507-a337-ff1a9d040234",
+  "BookId": 314,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/314-wall-of-force/",
+  "EnglishName": "Wall of force",
+  "Name": "Силовая стена",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Изобретатель — Артиллерист, Изобретатель — Бронник, Паладин — Клятва искупления, Чародей — Заводная душа",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка порошка толчёного прозрачного драгоценного камня",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создаёт невидимую непроходимую преграду.",
+  "Target": "Область",
+  "Growth": [],
+  "Measures": {
+    "Панелей": 10
+  }
+}

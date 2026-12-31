@@ -1,0 +1,27 @@
+{
+  "Id": "6e188aaf-4550-5b54-a6e3-a6c0022826cd",
+  "BookId": 478,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/478-shadow-of-moil/",
+  "EnglishName": "Shadow of Moil",
+  "Name": "Облачение тени",
+  "Level": 4,
+  "School": "Некромантия",
+  "Classes": "Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "глазное яблоко Нежити, заключенное в драгоценный камень стоимостью не менее 150 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Скрывает заклинателя во тьме и карает нападающих.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Костей ответного урона к8": 2
+  }
+}

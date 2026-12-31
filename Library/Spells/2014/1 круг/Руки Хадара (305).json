@@ -1,0 +1,45 @@
+{
+  "Id": "f8b34c08-f9f3-5621-a4b1-a15c084c02e7",
+  "BookId": 305,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/305-arms-of-hadar/",
+  "EnglishName": "Arms of Hadar",
+  "Name": "Руки Хадара",
+  "Level": 1,
+  "School": "Вызов",
+  "Classes": "Колдун, Чародей — Аберрантный разум",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (10-футовый радиус)",
+  "Area": "10-футовый радиус",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Щупальца бьют ближайших врагов и лишают реакций.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 6
+    },
+    "DamageType": 12
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

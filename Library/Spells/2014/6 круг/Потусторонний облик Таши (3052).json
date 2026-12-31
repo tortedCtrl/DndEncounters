@@ -1,0 +1,44 @@
+{
+  "Id": "eaa67365-4553-5305-b992-8de3fadc3bef",
+  "BookId": 3052,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3052-tashas-otherworldly-guise/",
+  "EnglishName": "Tasha's Otherworldly Guise",
+  "Name": "Потусторонний облик Таши",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "предмет с выгравированным символом Внешних планов стоимостью не менее 500 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Придаёт крылья, защиту и свойства выбранного плана.",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "Operation": "Set",
+        "Choice": "Полёт",
+        "Amount": {
+          "Constant": 40
+        }
+      },
+      {
+        "Parameter": "ArmorClass",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 2
+        }
+      }
+    ]
+  }
+}

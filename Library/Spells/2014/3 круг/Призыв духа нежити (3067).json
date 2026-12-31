@@ -1,0 +1,58 @@
+{
+  "Id": "6225e0de-e806-51bd-b206-692ab4bcfd59",
+  "BookId": 3067,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3067-summon-undead/",
+  "EnglishName": "Summon Undead",
+  "Name": "Призыв духа нежити",
+  "Level": 3,
+  "School": "Некромантия",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "позолоченный череп стоимостью не менее 300 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает дух мертвеца.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 8,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 1
+    }
+  ],
+  "Measures": {
+    "Призванных духов": 1
+  }
+}

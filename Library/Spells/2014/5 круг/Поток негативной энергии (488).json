@@ -1,0 +1,34 @@
+{
+  "Id": "fe1f1786-8d70-50f5-b7d4-41e69140d7d5",
+  "BookId": 488,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/488-negative-energy-flood/",
+  "EnglishName": "Negative energy flood",
+  "Name": "Поток негативной энергии",
+  "Level": 5,
+  "School": "Некромантия",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "сломанная кость и квадрат черного шелка",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Обжигает живую цель некротической энергией либо укрепляет нежить.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 5,
+      "DieSides": 12
+    },
+    "DamageType": 8
+  },
+  "Growth": []
+}

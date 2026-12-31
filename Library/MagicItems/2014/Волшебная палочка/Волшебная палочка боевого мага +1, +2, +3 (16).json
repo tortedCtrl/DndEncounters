@@ -1,0 +1,71 @@
+{
+  "Id": "f06195c1-dd74-56a2-92e3-7851e7cf6c78",
+  "Name": "Волшебная палочка боевого мага +1, +2, +3",
+  "EnglishName": "Wand of the war mage +1, +2, +3",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/16-wand-of-the-war-mage-1-2-3/",
+  "Edition": 2014,
+  "Number": 16,
+  "Header": "Волшебная палочка, редкость варьируется (+1 необычный, +2 редкий, +3 очень редкий, требуется настройка заклинателем)",
+  "Description": "Держа эту палочку в руке, вы получаете бонус к броскам атаки заклинаний, определяемый редкостью волшебной палочки. Кроме того, вы игнорируете укрытие на половину, когда совершаете атаки заклинаниями.",
+  "Category": "Волшебная палочка",
+  "Rarity": "Варьируется",
+  "RequiresAttunement": true,
+  "AttunementCondition": "заклинателем",
+  "Forms": [
+    {
+      "Title": "+1",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Held",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "450bc50d-efe2-5ffd-9d34-913660319834"
+    },
+    {
+      "Title": "+2",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Held",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "1a437cae-7d3b-575b-ac49-7d32c127150d"
+    },
+    {
+      "Title": "+3",
+      "Rarity": "Очень редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Held",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "89f3d5e0-fae3-5641-a7f6-cf84fa60c7d6"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

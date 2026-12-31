@@ -1,0 +1,64 @@
+{
+  "Id": "3a0b9273-7a69-5b74-9e7d-32de46363ef8",
+  "BookId": 336,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/336-produce-flame/",
+  "EnglishName": "Produce flame",
+  "Name": "Сотворение пламени",
+  "Level": 0,
+  "School": "Вызов",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создаёт светящееся пламя, которое можно бросить.",
+  "AttackOrSave": "Дальнобойная атака заклинанием",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 1,
+      "DieSides": 8
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": false,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 11,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 17,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

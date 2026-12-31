@@ -1,0 +1,27 @@
+{
+  "Id": "436532ed-106d-50d8-a58a-875eeafefbdf",
+  "BookId": 187,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/187-ottos-irresistible-dance/",
+  "EnglishName": "Otto's irresistible dance",
+  "Name": "Неудержимая пляска Отто",
+  "Level": 6,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Заставляет цель танцевать и затрудняет её защиту.",
+  "AttackOrSave": "Спасбросок — Ловкость, Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Цели": 1
+  }
+}

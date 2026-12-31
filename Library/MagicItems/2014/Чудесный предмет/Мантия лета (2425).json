@@ -1,0 +1,33 @@
+{
+  "Id": "b2b89ea2-a61f-5940-8940-ec2cf30fc6ed",
+  "Name": "Мантия лета",
+  "EnglishName": "Robe of Summer",
+  "Source": "Tales from the Yawning Portal",
+  "SourceUrl": "https://dnd.su/items/2425-robe-of-summer/",
+  "Edition": 2014,
+  "Number": 2425,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Это красивое облачение сшито из прекрасной ткани в красных, оранжевых и золотых оттенках. Пока вы облачены в эту мантию, вы получаете сопротивление урону холодом. Кроме того, вы чувствуете себя так, будто стоит прекрасный летний день, и не получаете негативных эффектов от природных экстремально высоких и низких температур. (Глава 5 «*Руководства мастера*»)",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "When": "Worn",
+        "DamageTypes": [
+          4
+        ]
+      }
+    ]
+  }
+}

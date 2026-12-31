@@ -1,0 +1,27 @@
+{
+  "Id": "0e2e4f23-0927-5ae0-b81c-1c19b85732c3",
+  "BookId": 2202,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/2202-summon-lesser-demons/",
+  "EnglishName": "Summon lesser demons",
+  "Name": "Призыв низших демонов",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "сосуд с кровью Гуманоида, убитого за последние 24 часа",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Выпускает неуправляемых демонов.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимум демонов": 8
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "Id": "99364e93-72e6-5404-bbb8-baa20b0bf2b9",
+  "Name": "Воитель племени споровый слуга",
+  "EnglishName": "Tribal Warrior Spore Servant",
+  "Source": "Icewind Dale: Rime of the Frostmaiden",
+  "SourceUrl": "https://dnd.su/bestiary/5794-tribal-warrior-spore-servant/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Растение",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 13,
+    "Ловкость": 11,
+    "Телосложение": 12,
+    "Интеллект": 2,
+    "Мудрость": 6,
+    "Харизма": 1
+  },
+  "Speed": "20 футов",
+  "ConditionImmunities": "испуг, ослепление, очарование, паралич",
+  "ChallengeRating": "1/8",
+  "ArmorClass": 12,
+  "ArmorType": "шкурный доспех",
+  "AverageHitPoints": 11,
+  "HitDiceCount": 2,
+  "HitDie": "d8",
+  "HitPointModifier": 2,
+  "PassivePerception": 10,
+  "Senses": "слепое зрение 30 футов (слеп за его пределами)",
+  "Actions": "***Копье.** Рукопашная или дальнобойная атака оружием*: **+3 к попаданию**, досягаемость 5 футов или дистанция 20/60 футов, одна цель. *Попадание*: Колющий урон 4 (**1к6 + 1**), или колющий урон 5 (**1к8 + 1**), если используется двумя руками для совершения рукопашной атаки."
+}

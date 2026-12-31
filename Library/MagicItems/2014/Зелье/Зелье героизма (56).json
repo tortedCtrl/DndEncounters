@@ -1,0 +1,38 @@
+{
+  "Id": "58310b1f-d554-5e5d-9ac5-0432bc2cac7e",
+  "Name": "Зелье героизма",
+  "EnglishName": "Potion of heroism",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/56-potion-of-heroism/",
+  "Edition": 2014,
+  "Number": 56,
+  "Header": "Зелье, редкое",
+  "Price": "251-2 500 зм",
+  "Description": "После того, как вы выпили это зелье, вы на 1 час получаете 10 временных хитов. Кроме того, в течение этого часа вы находитесь под эффектом заклинания благословение [bless] (концентрация не требуется). Это синее зелье пузырится и парит, словно оно находится в состоянии закипания.",
+  "Category": "Зелье",
+  "Rarity": "Редкий",
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "TemporaryHitPoints",
+        "When": "Activated",
+        "Amount": {
+          "Constant": 10
+        }
+      }
+    ]
+  },
+  "References": [
+    9
+  ],
+  "Consumable": true,
+  "GrantedSpell": 9,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink",
+      "Seconds": 3600
+    }
+  ]
+}

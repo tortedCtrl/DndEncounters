@@ -1,0 +1,26 @@
+{
+  "Id": "25955552-9c8e-5074-b7e1-8119da5817a4",
+  "BookId": 344,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/344-telekinesis/",
+  "EnglishName": "Telekinesis",
+  "Name": "Телекинез",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Чародей, Воин — Пси-воин, Колдун — Великий Древний, Чародей — Аберрантный разум",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Перемещает предметы и удерживает существ силой мысли.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Вес предмета до, фунты": 1000
+  }
+}

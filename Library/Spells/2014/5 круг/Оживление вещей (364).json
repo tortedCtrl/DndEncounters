@@ -1,0 +1,34 @@
+{
+  "Id": "3929d100-f698-5375-a76f-f9c4f6bd09a8",
+  "BookId": 364,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/364-animate-objects/",
+  "EnglishName": "Animate objects",
+  "Name": "Оживление вещей",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Бард, Волшебник, Изобретатель, Чародей, Жрец — Домен кузни",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Превращает предметы в управляемых бойцов.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 2,
+      "Metric": "Бюджет оживления в крошечных предметах",
+      "Base": 10
+    }
+  ]
+}

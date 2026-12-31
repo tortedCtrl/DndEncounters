@@ -81,8 +81,9 @@ internal static class SpellRules2014
             {
                 if (row.Length < 2 || !(int.TryParse(row[0].Split('-')[0], out int level) ? level <= c.Level :
                     c.Subclass == "Божественная душа" && row[0] == s.Get("Склонность"))) continue;
-                foreach (Match m in Regex.Matches(string.Join(" ",row.Skip(1)), @"⟦\d+\|([^\[⟧]+)"))
-                    yield return m.Groups[1].Value.Trim();
+                foreach (Match m in Regex.Matches(string.Join(" ",row.Skip(1)), @"⟦(\d+)\|([^\[⟧]+)"))
+                    yield return int.TryParse(m.Groups[1].Value, out var number) && SpellBook2014.ByNumber.TryGetValue(number, out var card)
+                        ? card.Name : m.Groups[2].Value.Trim();
             }
         }
     }

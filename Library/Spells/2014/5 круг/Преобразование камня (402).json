@@ -1,0 +1,28 @@
+{
+  "Id": "1151ac5c-183c-55d9-b05f-4a67cfe2dca8",
+  "BookId": 402,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/402-transmute-rock/",
+  "EnglishName": "Transmute rock",
+  "Name": "Преобразование камня",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Изобретатель",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Пока не рассеяно",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "глина и вода",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Меняет камень на грязь или затвердевает грязь.",
+  "AttackOrSave": "Спасбросок — Сила, Ловкость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Сторона куба, футы": 40
+  }
+}

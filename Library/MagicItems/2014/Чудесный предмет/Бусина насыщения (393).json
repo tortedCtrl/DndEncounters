@@ -1,0 +1,21 @@
+{
+  "Id": "5d6fee69-a308-5954-9b9d-2869cafe54dd",
+  "Name": "Бусина насыщения",
+  "EnglishName": "Bead of Nourishment",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/393-bead-of-nourishment/",
+  "Edition": 2014,
+  "Number": 393,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "25-50 зм",
+  "Description": "Эта пористая безвкусная студенистая бусина растворяется у вас на языке и насыщает вас на 1 день.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Seconds": 86400
+    }
+  ]
+}

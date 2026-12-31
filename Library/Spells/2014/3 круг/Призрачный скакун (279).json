@@ -1,0 +1,26 @@
+{
+  "Id": "373f5d51-6c71-5a04-b039-877374316641",
+  "BookId": 279,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/279-phantom-steed/",
+  "EnglishName": "Phantom steed",
+  "Name": "Призрачный скакун",
+  "Level": 3,
+  "School": "Иллюзия",
+  "Classes": "Волшебник, Колдун — Нежить, Чародей — Лунное чародейство",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "1 час",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Создаёт быстрого призрачного ездового зверя.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Скорость, футы": 100
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "Id": "6e60baf2-d888-5ae0-9df3-3937f6e5140f",
+  "BookId": 3064,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3064-summon-fiend/",
+  "EnglishName": "Summon fiend",
+  "Name": "Призыв духа исчадия",
+  "Level": 6,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кровь Гуманоида внутри рубинового флакона стоимостью не менее 600 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает исчадие выбранного вида.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 8,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 3
+    }
+  ],
+  "Measures": {
+    "Призванных духов": 1
+  }
+}

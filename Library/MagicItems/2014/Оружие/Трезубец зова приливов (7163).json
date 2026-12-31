@@ -1,0 +1,59 @@
+{
+  "Id": "aed9ffbb-9114-5678-89a6-b0c6e9bd4ff9",
+  "Name": "Трезубец зова приливов",
+  "EnglishName": "Tidecaller Trident",
+  "Source": "The Book of Many Things",
+  "SourceUrl": "https://dnd.su/items/7163-tidecaller-trident/",
+  "Edition": 2014,
+  "Number": 7163,
+  "Header": "Оружие (трезубец), очень редкое (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Вы получаете бонус +2 к броскам атаки и урона, совершённым этим магическим оружием. Вы также совершаете с преимуществом броски атаки этим оружием, находясь под водой.\nЭтот магический трезубец имеет 3 заряда. Вы можете потратить 1 заряд чтобы наложить власть над водами [control water] (Сл 15) из этого трезубца, или 3 заряда, чтобы наложить заклинание цунами [tsunami] (Сл 15) из этого трезубца. Трезубец восстанавливает 1к3 израсходованных зарядов ежедневно на рассвете.",
+  "Category": "Оружие",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "BaseItem": "Трезубец",
+  "WeaponBonus": 2,
+  "MaxCharges": 3,
+  "Recharge": "На рассвете",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 3
+  },
+  "References": [
+    21,
+    84
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn",
+      "Difficulty": 15,
+      "Cost": 1
+    }
+  ],
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "af655673-d60e-5420-9d8d-9b9c02063030",
+        "Name": "Власть над водами",
+        "Level": 4
+      },
+      "Cost": 1
+    },
+    {
+      "Spell": {
+        "Id": "bc042297-a2d9-5c85-a447-814f715727d9",
+        "Name": "Цунами",
+        "Level": 8
+      },
+      "Cost": 3
+    }
+  ],
+  "ItemDc": 15
+}

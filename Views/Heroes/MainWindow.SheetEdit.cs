@@ -122,6 +122,14 @@ public partial class MainWindow
             }
         };
 
+        internal Control EditTraits()
+        {
+            page = new StackPanel { Spacing = 9 };
+            page.Children.Add(w.Field("Тёмное зрение, фт.", Value("Тёмное зрение",stats.Darkvision.ToString())));
+            Proficiencies();
+            return page;
+        }
+
         internal Control Editor(int section, bool expanded = false)
         {
             page = new StackPanel { Spacing = 9, HorizontalAlignment = HorizontalAlignment.Stretch };

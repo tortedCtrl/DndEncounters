@@ -1,0 +1,50 @@
+{
+  "Id": "7a416928-0fdb-5a29-a47a-27c6d7cb7bc3",
+  "BookId": 133,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/133-cone-of-cold/",
+  "EnglishName": "Cone of cold",
+  "OptionalClasses": "Друид",
+  "Name": "Конус холода",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Друид, Чародей, Друид — Круг земли, Изобретатель — Артиллерист, Колдун — Ведьмовской клинок, Колдун — Бездонный, Колдун — Гений, Монах — Путь четырёх стихий",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (60-футовый конус)",
+  "Area": "60-футовый конус",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "небольшой кристаллический или стеклянный конус",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Замораживает существ в конусе.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 8,
+      "DieSides": 8
+    },
+    "DamageType": 4
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Конус, футы": 60
+  }
+}

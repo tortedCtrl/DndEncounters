@@ -1,0 +1,20 @@
+{
+  "Id": "2794765f-f443-5cd0-9380-d3294c098828",
+  "Name": "Ножной браслет хождения",
+  "EnglishName": "Anklet of walking",
+  "Source": "Saltmarsh Encounters",
+  "SourceUrl": "https://dnd.su/items/4642-anklet-of-walking/",
+  "Edition": 2014,
+  "Number": 4642,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Пока вы носите этот браслет, вы можете стоять на любой жидкости и ходить по ней, как будто это твёрдая поверхность.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

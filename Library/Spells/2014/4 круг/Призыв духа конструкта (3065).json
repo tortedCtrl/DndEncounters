@@ -1,0 +1,48 @@
+{
+  "Id": "269840ee-aaa3-5804-911e-344a4e355965",
+  "BookId": 3065,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3065-summon-construct/",
+  "EnglishName": "Summon Construct",
+  "Name": "Призыв духа конструкта",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Волшебник, Изобретатель, Чародей — Заводная душа",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "затейливая шкатулка с замком, сделанная из камня и металла, стоимостью не менее 400 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает оживлённого конструкта.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 2
+    },
+    {
+      "BySlot": true,
+      "Start": 8,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 2
+    }
+  ],
+  "Measures": {
+    "Призванных духов": 1
+  }
+}

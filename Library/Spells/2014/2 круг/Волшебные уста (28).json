@@ -1,0 +1,27 @@
+{
+  "Id": "63bb4935-3465-5923-a96a-1a99263944a6",
+  "BookId": 28,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/28-magic-mouth/",
+  "EnglishName": "Magic mouth",
+  "Name": "Волшебные уста",
+  "Level": 2,
+  "School": "Иллюзия",
+  "Classes": "Бард, Волшебник, Изобретатель",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Пока не рассеяно",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек медовых сот и порошок нефрита, стоящий как минимум 10 зм, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Предмет произносит записанную фразу при заданном событии.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Слов до": 25
+  }
+}

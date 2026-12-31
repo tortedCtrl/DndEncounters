@@ -1,0 +1,46 @@
+{
+  "Id": "6931837f-cae3-5306-9df5-67e394cbe562",
+  "Name": "Сияющий клевец",
+  "EnglishName": "Luminous War Pick",
+  "Source": "Phandelver and Below: The Shattered Obelisk",
+  "SourceUrl": "https://dnd.su/items/6696-luminous-war-pick/",
+  "Edition": 2014,
+  "Number": 6696,
+  "Header": "Оружие (боевая кирка), редкое (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Рукоять этого клевца инкрустирована измельченными перламутровыми камнями, которые придают оружию слабое свечение. Вы получаете бонус +1 к броскам атаки и урона, совершённых с помощью этого клевца.\nУдерживая клевец, вы можете бонусным действием наложить заклинание дневной свет [daylight], выбрав точкой на клевце. Использовав это бонусное действие, его нельзя будет использовать снова до следующего рассвета.",
+  "Category": "Оружие",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "BaseItem": "Боевая кирка",
+  "WeaponBonus": 1,
+  "References": [
+    58
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "BonusAction"
+    }
+  ],
+  "Activation": "Бонусное действие",
+  "MaxCharges": 1,
+  "Recharge": "До следующего рассвета",
+  "Recovery": {
+    "Constant": 1
+  },
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "30ebc063-4b6d-500b-9b4d-401aa1fba5da",
+        "Name": "Дневной свет",
+        "Level": 3
+      },
+      "Cost": 1
+    }
+  ]
+}

@@ -19,6 +19,8 @@
     <EmbeddedResource Include="Library/Origins/Layout2014.json" LogicalName="OriginLayout2014.json" />
     <EmbeddedResource Include="Library/Origins/2014.json" LogicalName="Origins2014.json" />
     <EmbeddedResource Include="Library/Spells/2014.json" LogicalName="Spells2014.json" />
+    <EmbeddedResource Include="Library/MagicItems/2014/*/*.json" LogicalName="MagicItems2014.%(Filename).json" />
+    <EmbeddedResource Include="Library/Bestiary/2014/*/*.json" LogicalName="Bestiary2014.%(Filename).json" />
     <EmbeddedResource Include="Library/Spells/2014/*/*.json" LogicalName="SpellCards2014.%(Filename).json" />
     <InternalsVisibleTo Include="DndEncounters.Tests" />
     <AvaloniaResource Include="icon.ico" Condition="Exists('icon.ico')" />

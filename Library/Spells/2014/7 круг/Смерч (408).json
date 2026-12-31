@@ -1,0 +1,38 @@
+{
+  "Id": "1a10bafc-3607-53f9-9ffe-a684d51d155d",
+  "BookId": 408,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/408-whirlwind/",
+  "EnglishName": "Whirlwind",
+  "Name": "Смерч",
+  "Level": 7,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Друид, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "300 футов",
+  "Verbal": false,
+  "Somatic": true,
+  "Materials": "соломинка",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Вихрь захватывает и поднимает существ.",
+  "AttackOrSave": "Спасбросок — Сила, Ловкость",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 10,
+      "DieSides": 6
+    },
+    "DamageType": 0
+  },
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 10,
+    "Высота, футы": 30
+  }
+}

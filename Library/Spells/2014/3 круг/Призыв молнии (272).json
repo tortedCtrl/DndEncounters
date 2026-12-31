@@ -1,0 +1,47 @@
+{
+  "Id": "7fe67571-6146-5d86-b656-2cbabbb2bcbe",
+  "BookId": 272,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/272-call-lightning/",
+  "EnglishName": "Call lightning",
+  "Name": "Призыв молнии",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Друид, Друид — Круг земли, Жрец — Домен бури",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Вызывает грозу и позволяет повторно направлять молнии.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 3,
+      "DieSides": 10
+    },
+    "DamageType": 7
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Радиус, футы": 60
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "Id": "c94ac362-e2cc-5820-a104-4d9edfb33131",
+  "Name": "Порошок реинкарнации",
+  "EnglishName": "Reincarnation Dust",
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/items/2305-reincarnation-dust/",
+  "Edition": 2014,
+  "Number": 2305,
+  "Header": "Чудесный предмет, очень редкий",
+  "Price": "5 001-50 000 зм",
+  "Description": "Когда этот маленький мешочек пурпурного порошка высыпают на мёртвого гуманоида или часть мёртвого гуманоида, прах поглощается останками. При желании мертвое существо возвращается к жизни в новом теле, будто на останки было наложено заклинание реинкарнация [reincarnate].",
+  "Category": "Чудесный предмет",
+  "Rarity": "Очень редкий",
+  "References": [
+    365
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

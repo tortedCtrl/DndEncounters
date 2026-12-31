@@ -1,0 +1,38 @@
+{
+  "Id": "c82a1715-b791-5bf7-8034-fbc016011bba",
+  "BookId": 398,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/398-primordial-ward/",
+  "EnglishName": "Primordial ward",
+  "Name": "Первородный страж",
+  "Level": 6,
+  "School": "Ограждение",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Даёт сопротивление пяти стихиям. Реакцией можно заменить защиту кратким иммунитетом к одной из них.",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "DamageTypes": [
+          3,
+          4,
+          5,
+          7,
+          12
+        ]
+      }
+    ]
+  }
+}

@@ -3,10 +3,52 @@ using System.Text.Json.Serialization;
 namespace DndEncounters;
 
 public enum ItemTrigger { Worn, Held, Carried, Attuned, Activated }
-public sealed record ChargedSpell(MonsterSpell Spell, int Cost);
+public sealed record ChargedSpell(MonsterSpell Spell, int Cost)
+{
+    public string? RequiredPlane { get; init; }
+    public bool OncePerDawn { get; init; }
+    public int RequiresSpell { get; init; }
+    public bool NoConcentration { get; init; }
+    public int? Rank { get; init; }
+}
+
+public sealed record MagicForm(Guid Id, string Title, string Rarity, List<SelfEffect> Effects,
+    Dictionary<string,int>? Minimum = null, int WeaponBonus = 0, string? CappedAbility = null);
+
+public sealed record MagicRule(int Line, string Trigger, int? Difficulty = null, string? Save = null,
+    int? Distance = null, int? Seconds = null, int? Cost = null, int? Uses = null, EffectAmount[]? Rolls = null);
 
 public sealed class HomebrewMagicItem : HomebrewItem
 {
+    public int? Edition { get; init; }
+    public string? Source { get; init; }
+    public string? SourceUrl { get; init; }
+    public string? EnglishName { get; init; }
+    public string? Header { get; init; }
+    public string[] RequiredClasses { get; init; } = [];
+    public int? ItemDc { get; init; }
+    public int Number { get; init; }
+    public MagicRule[] Rules { get; init; } = [];
+    public MagicForm[] Forms { get; init; } = [];
+    public string[] Bases { get; init; } = [];
+    public int[] References { get; init; } = [];
+    public int GrantedSpell { get; init; }
+    public bool Consumable { get; init; }
+    public bool WearToCast { get; init; }
+    public int WornHitPoints { get; init; }
+    public int HitPointsPerLevel { get; init; }
+    public bool HitPointsWhileAttuned { get; init; }
+    public bool FullDexterity { get; init; }
+    public bool NegateCritical { get; init; }
+    public int BowDamage { get; init; }
+    public int WeaponBonus { get; init; }
+    public int UnarmoredBase { get; init; }
+    public bool UnarmoredOnly { get; init; }
+    public string? MatchSpeed { get; init; }
+    public string? CappedAbility { get; init; }
+    public Dictionary<string,int> Minimum { get; init; } = [];
+    public EffectAmount? Recovery { get; init; }
+
     public List<ArtifactPower> Powers { get; set; } = [];
     public int ChargeLifetimeSeconds { get; set; }
 }
@@ -79,9 +121,9 @@ public abstract class HomebrewItem : SaveRecord
             s.Spell.Level is < 0 or > 9 || string.IsNullOrWhiteSpace(s.Spell.Name)) ||
             Spells.DistinctBy(s => s.Spell.Id).Count() != Spells.Count)
             return "Проверьте список заклинаний предмета.";
-        if (Spells.Count > 0 && MaxCharges == null) return "Для заклинаний укажите максимум зарядов предмета.";
+        if (Spells.Any(e => e.Cost > 0) && MaxCharges == null) return "Для заклинаний укажите максимум зарядов предмета.";
         foreach (var entry in Spells)
-            if (entry.Cost <= 0 || entry.Cost > MaxCharges)
+            if (entry.Cost < 0 || entry.Cost == 0 && this is not HomebrewMagicItem { Edition:2014 } || entry.Cost > MaxCharges)
                 return $"«{entry.Spell.Name}» · укажите расход от 1 до {MaxCharges} зарядов.";
         if (Effects != null)
         {

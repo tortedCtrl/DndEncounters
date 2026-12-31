@@ -1,0 +1,41 @@
+{
+  "Id": "d96407e7-f642-5e6f-b8f9-340b34fa3a55",
+  "Name": "Скипетр взрыва",
+  "EnglishName": "Blast Scepter",
+  "Source": "Waterdeep: Dungeon of the Mad Mage",
+  "SourceUrl": "https://dnd.su/items/2465-blast-scepter/",
+  "Edition": 2014,
+  "Number": 2465,
+  "Header": "Жезл, очень редкий (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Скипетр взрыва можно использовать в качестве заклинательной фокусировки.\nСущество настроенное на скипетр взрыва получает сопротивление урону огнём и электричеством и действием может наложить с его помощью заклинание волна грома [thunderwave] как заклинание 4-го уровня (Сл спасброска 16) без использования ячейки заклинания.",
+  "Category": "Жезл",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "References": [
+    25
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "ItemDc": 16,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "a33144ff-f6b5-5074-b48f-14154d445586",
+        "Name": "Волна грома",
+        "Level": 1
+      },
+      "Cost": 0,
+      "Rank": 4
+    }
+  ]
+}

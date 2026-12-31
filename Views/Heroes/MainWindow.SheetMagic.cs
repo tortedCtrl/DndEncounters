@@ -9,11 +9,60 @@ public partial class MainWindow
 {
     private sealed partial class SheetView
     {
+        private void AddItemSpells(StackPanel panel, Gear g)
+        {
+            var item = g.Item;
+            if (item.Spells.Count == 0) return;
+            string? blocked = !Equipment2014.CanUse(S,item) ? "Требуется владение" :
+                item.RequiresAttunement && !g.Attuned ? "Требуется настройка" :
+                !MagicItems2014.CanCast(g) ? "Экипируйте предмет" : null;
+            if (blocked != null) panel.Children.Add(Text(blocked));
+            if (g.SpentItemSpells.Count > 0)
+                panel.Children.Add(Button("Наступил рассвет · восстановить заклинания", () => Commit(g.SpentItemSpells.Clear)));
+            if (MagicItems2014.IsRing(g))
+                panel.Children.Add(Text(g.RingPlane == null ? "Выберите стихию в снаряжении" :
+                    $"Стихия · {g.RingPlane}. Подчинение чудовища действует только на соответствующего элементаля."));
+            foreach (var entry in item.Spells.Where(e => MagicItems2014.Granted(g,e)))
+            {
+                var spell = MagicItems2014.Spell(g,entry);
+                var effect = spell?.ForCaster(S,entry.Rank ?? spell.Level,Auto.Effects,fixedDc:g.Magic?.ItemDc);
+                panel.Children.Add(w.SpellLink(entry.Spell,""));
+                if (effect != null) panel.Children.Add(Text(effect.Preview()));
+                if (entry.NoConcentration) panel.Children.Add(Text("Без концентрации"));
+                if (entry.RequiresSpell > 0 && SpellBook2014.ByNumber.TryGetValue(entry.RequiresSpell,out var required))
+                    panel.Children.Add(Text($"Требуется активное заклинание «{required.Name}»"));
+                var cost = entry.OncePerDawn ? (!Auto.ItemCharges ? "расход вручную" :
+                    g.SpentItemSpells.Contains(entry.Spell.Id) ? "до рассвета" : "раз до рассвета") : entry.Cost == 0 ? "без зарядов" : Auto.ItemCharges ? $"−{entry.Cost} зар." : "заряды вручную";
+                panel.Children.Add(Button($"Применить · {entry.Spell.Name} · {cost}", () =>
+                    Commit(() => HeroRules2014.UseItemSpell(S, g, entry, Auto), effect?.Roll is { } r ? $"{r.Label()} = {r.Roll().Total}" : entry.Spell.Name),
+                    true, blocked == null && spell != null && MagicItems2014.Ready(S,g,entry,Auto.ItemCharges)));
+            }
+        }
+
         private void Spells()
         {
+            var sources = S.Gear.Where(g => g.Magic?.Spells.Count > 0 || MagicItems2014.DirectPowers(g).Any()).ToArray();
+            if (sources.Length > 0)
+            {
+                var list = new StackPanel { Spacing = 10 };
+                foreach (var gear in sources)
+                {
+                    list.Children.Add(Text(gear.Item.Name,18,true));
+                    if (gear.Item.MaxCharges is int max)
+                        list.Children.Add(Text($"Заряды {max-gear.Used}/{max}   {gear.Item.Recharge}"));
+                    AddItemSpells(list,gear);
+                    foreach (var power in MagicItems2014.DirectPowers(gear))
+                    {
+                        list.Children.Add(w.ArtifactSpellLink(power.Rows[0].Spell!));
+                        list.Children.Add(PowerButton(gear,power));
+                    }
+                }
+                body.Children.Add(Box("Заклинания от артефактов",list));
+            }
             if (!S.Classes.Any(SpellRules2014.CanCast) &&
                 S.Spells.Count == 0 && !OriginRules2014.Magic(S).Any())
             {
+                if (sources.Length > 0) return;
                 body.Children.Add(Box("✧  Магия",Text("Ваш класс пока не позволяет накладывать заклинания.",19,true),
                     Text("Когда герой освоит магию, здесь появятся его заклинания и доступные ячейки.")));
                 return;
@@ -106,11 +155,11 @@ public partial class MainWindow
                 if (Auto.Effects && spell.Concentration && S.Concentrating) panel.Children.Add(Text("Новое заклинание заменит текущую концентрацию.", 14, true));
                 bool support = SpellBook2014.SupportsAlly(spell);
                 var other = new CheckBox { Content = support ? "Применить к союзнику" : "Лечить союзника · результат для другой цели",
-                    IsChecked = support ? spell.BookId is 24 or 94 : spell.Target != SelfCast.TargetName };
+                    IsChecked = support ? spell.BookId is 24 or 33 or 125 or 208 or 94 : spell.Target != SelfCast.TargetName };
                 var zero = new CheckBox { Content = "У цели 0 хитов" };
                 bool healing = spell.Roll?.Kind == SpellRollKind.Healing && spell.Target != SelfCast.TargetName;
                 var allies = (support || healing) && Auto.Effects ? w._heroes.Where(h => h.Id != hero.Id &&
-                    h.Sheet?.Edition == 2014 && Life2014.Dead(h.Sheet) == (spell.BookId == 24)).ToArray() : [];
+                    h.Sheet?.Edition == 2014 && Life2014.Dead(h.Sheet) == (spell.BookId is 24 or 33 or 125 or 208)).ToArray() : [];
                 var target = w.Select(allies.Select((h,i) => $"{i+1}. {h.Name} · {h.Sheet!.Current}/{h.MaxHitPoints} хитов")
                     .Prepend("Только показать результат"),"Применить к листу союзника");
                 target.SelectedIndex = 0;
@@ -124,10 +173,31 @@ public partial class MainWindow
                     if (choices.Length > 0) condition.SelectedIndex = 0;
                     panel.Children.Add(w.Field(spell.BookId switch
                     {
-                        3938 => "Навык", 155 => "Что устранить", 457 => "Состояние цели", _ => "Сопротивление урону"
+                        3052 => "Источник силы", 3938 => "Навык", 155 => "Что устранить", 457 => "Состояние цели", _ => "Сопротивление урону"
                     },condition));
                 }
-                if (healing || support)
+                int limit = SpellBook2014.GroupLimit(spell);
+                bool group = limit > 0 && allies.Length > 0 && editor == null;
+                var selectedHeroes = new HashSet<Guid>();
+                if (group)
+                {
+                    var count = Text($"Выберите до {limit} целей · без выбора только результат");
+                    panel.Children.Add(count);
+                    w.AddCollection(panel, HeroFields(allies.Prepend(hero).ToList()),new(), (h,_) =>
+                    {
+                        var check = new CheckBox { Content = $"{h.Name}{(h.Id == hero.Id ? " (вы)" : "")} · {h.Sheet!.Current}/{h.MaxHitPoints} хитов",
+                            IsChecked = selectedHeroes.Contains(h.Id) };
+                        check.IsCheckedChanged += (_,_) =>
+                        {
+                            if (check.IsChecked == true) selectedHeroes.Add(h.Id);
+                            else selectedHeroes.Remove(h.Id);
+                            count.Text = $"Выбрано целей · {selectedHeroes.Count} из {limit}";
+                        };
+                        return check;
+                    }, () => Text("Герои не найдены"),maxListHeight:210);
+                    other.IsChecked = true;
+                }
+                else if (healing || support)
                 {
                     target.IsEnabled = other.IsChecked == true;
                     panel.Children.Add(other);
@@ -180,17 +250,24 @@ public partial class MainWindow
                     if (condition != null) condition.SelectionChanged += (_,_) => Update();
                     var action = Button(withoutSlot ? $"{freePool} · {freeLeft}" : o.Rank == 0 ? "Заговор" : $"{(o.Pact ? "Договор" : "Ячейка")} {o.Rank} · {o.Remaining}", () =>
                     {
-                        var ally = Recipient()?.CopyForEditing();
+                        var recipients = group
+                            ? allies.Where(h => selectedHeroes.Contains(h.Id)).Select(h => h.CopyForEditing()).ToArray()
+                            : Recipient() is {} one ? [one.CopyForEditing()] : Array.Empty<Hero>();
+                        var members = recipients.Select(h=>h.Sheet!).ToList();
+                        if (selectedHeroes.Contains(hero.Id)) members.Add(S);
+                        var ally = group ? null : recipients.FirstOrDefault();
                         Commit(() =>
                         {
-                            effect = SpellScaling.Cast(S,spell,o.Rank,o.Pact,Auto,other.IsChecked == true,AtZero(),Choice(),Element(),withoutSlot,discount.IsChecked == true, ally?.Sheet, condition?.SelectedItem as string);
+                            effect = SpellScaling.Cast(S,spell,o.Rank,o.Pact,Auto,other.IsChecked == true,AtZero(),Choice(),Element(),withoutSlot,discount.IsChecked == true, ally?.Sheet, condition?.SelectedItem as string,
+                                group && members.Count > 0 ? members : null);
                             if (ally?.Sheet is {} sheet && effect.RolledHealing is {} amount)
                                 new HeroStats(sheet).ChangeHealth((int)Math.Clamp(amount,0,int.MaxValue),false);
                         },report: () => spell.Name + (Choice().Length > 0 ? " · " + Choice() : "") + (Auto.Effects ? "" : " · Эффекты вручную") +
                             (o.Rank > 0 && !Auto.SpellSlots ? " · Ячейка не списана" : "") +
                             (effect.Roll == null ? "" : $" · {effect.Roll.Label()} = {effect.RolledHealing ?? effect.Roll.Roll().Total}") +
                             SpellBook2014.Report(spell, o.Rank) +
-                            (ally == null ? "" : $" · {ally.Name} · {ally.Sheet!.Current}/{ally.MaxHitPoints} хитов"),recipient:ally);
+                            string.Concat(recipients.Select(h => $" · {h.Name} · {h.Sheet!.Current}/{h.MaxHitPoints} хитов")) +
+                            (selectedHeroes.Contains(hero.Id) ? $" · Вы · {S.Current}/{hero.MaxHitPoints} хитов" : ""),recipients:recipients);
                     },true);
                     panel.Children.Add(FieldRow("160,*", action, preview));
                 }
@@ -411,23 +488,37 @@ public partial class MainWindow
                     }), enabled: g.Used < max),
                     Button("+ заряд", () => Commit(() => ArtifactRules.Gain(g)), enabled: g.Used > 0)));
             }
-            if (g.Magic is {} magic) AddArtifactActions(panel,g,magic);
-            if (item.Effects?.Effects.Any(x => x.When == ItemTrigger.Activated) == true)
+            if (g.Magic is {} magic)
+            {
+                AddArtifactActions(panel,g,magic);
+                if (MagicItems2014.IsRing(g))
+                {
+                    var plane = w.Select(MagicItems2014.Planes,"Выберите стихию");
+                    plane.SelectedItem = g.RingPlane;
+                    plane.SelectionChanged += (_,_) =>
+                    {
+                        if (plane.SelectedItem is string value && value != g.RingPlane)
+                            Commit(() => { g.RingPlane = value; g.RingUnlocked = false; });
+                    };
+                    panel.Children.Add(plane);
+                    var unlock = new CheckBox
+                    {
+                        Content = "Помог убить элементаля этой стихии, будучи настроенным на кольцо",
+                        IsChecked = g.RingUnlocked, IsEnabled = g.RingPlane != null && g.Attuned
+                    };
+                    unlock.Click += (_,_) => Commit(() => g.RingUnlocked = unlock.IsChecked == true);
+                    panel.Children.Add(unlock);
+                }
+                if (magic.Edition == 2014) AddLibraryActions(panel,g,magic,available);
+            }
+            if (g.Magic?.Consumable != true && item.Effects?.Effects.Any(x => x.When == ItemTrigger.Activated) == true)
                 panel.Children.Add(Button("Активировать", () =>
                 {
                     var effects = item.ActivationEffects(g.Attuned);
                     if (Auto.Effects) Commit(() => stats.Activate(item.Id, item.Name, false, effects), item.Name);
                     else Notice(SelfEffects.Describe(effects, "Примените вручную"));
                 }, true, available));
-            foreach (var entry in item.Spells)
-            {
-                var spell = g.Spells.Find(x => x.Id == entry.Spell.Id);
-                var effect = spell?.ForCaster(S,spell.Level,Auto.Effects);
-                if (effect != null) panel.Children.Add(Text(effect.Preview()));
-                panel.Children.Add(Button($"{entry.Spell.Name}  ·  {(Auto.ItemCharges ? $"−{entry.Cost} зар." : "заряды вручную")} " + (spell == null ? "· нет карточки 2014" : ""), () =>
-                    Commit(() => HeroRules2014.UseItemSpell(S, g, entry, Auto), effect?.Roll is { } r ? $"{r.Label()} = {r.Roll().Total}" : entry.Spell.Name),
-                    true, available && spell != null && (!Auto.ItemCharges || item.MaxCharges - g.Used >= entry.Cost)));
-            }
+            AddItemSpells(panel,g);
             if (!primary) return Box(item.Name,panel);
             var card = Box(item.Name,panel);
             card.MinHeight = 124;

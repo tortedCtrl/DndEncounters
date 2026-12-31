@@ -1,0 +1,27 @@
+{
+  "Id": "551eee67-def6-5642-9830-f9f4dfb08f52",
+  "BookId": 264,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/264-foresight/",
+  "EnglishName": "Foresight",
+  "Name": "Предвидение",
+  "Level": 9,
+  "School": "Прорицание",
+  "Classes": "Бард, Волшебник, Друид, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "8 часов",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "перо колибри",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Даёт преимущество на атаки, проверки и спасброски, мешает атакам врагов.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Длительность предвидения, часы": 8
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "Id": "e2437a58-49c6-5c50-8cbb-0231e6ed74bc",
+  "Name": "Раздутый труп",
+  "EnglishName": "Distended Corpse",
+  "Source": "Curse of Strahd",
+  "SourceUrl": "https://dnd.su/bestiary/4694-distended-corpse/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Гуманоид (любая раса)",
+  "Alignment": "любое мировоззрение",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 10,
+    "Телосложение": 10,
+    "Интеллект": 10,
+    "Мудрость": 10,
+    "Харизма": 10
+  },
+  "Speed": "20 футов",
+  "ConditionImmunities": "очарование, испуг",
+  "Languages": "Общий",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 4,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": 0,
+  "PassivePerception": 10,
+  "Traits": "***Наполненный змеями.*** Когда хиты трупа опустятся до 0, он развалится, выпуская наружу стаю ядовитых змей [swarm of poisonous snakes]. Змеи голодны и дерутся насмерть.",
+  "Actions": "**Дубина.** Рукопашная атака оружием: **+2 к попаданию**, досягаемость 5 футов, одна цель. Попадание: Дробящий урон 2 (**1к4**)."
+}

@@ -1,0 +1,103 @@
+{
+  "Id": "70c7e56b-4a21-5897-a91d-db7b0f121d10",
+  "Name": "Амулет благочестия",
+  "EnglishName": "Amulet of the devout",
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/items/2126-amulet-of-the-devout/",
+  "Edition": 2014,
+  "Number": 2126,
+  "Header": "Чудесный предмет, редкость варьируется (+1 необычный, +2 редкий, +3 очень редкий, требуется настройка жрецом или паладином)",
+  "Description": "На этом амулете изображен символ божества в виде инкрустированных драгоценных камней или металлов. Пока вы носите этот священный символ, вы получаете бонус к броскам атаки заклинаниями и Сл спасбросков ваших заклинаний. Бонус определяется редкостью амулета.\nПока вы носите этот амулет, вы можете использовать умение «Божественный канал» без затрат использований. Это свойство не может быть использовано вновь до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Варьируется",
+  "RequiresAttunement": true,
+  "AttunementCondition": "жрецом или паладином",
+  "Forms": [
+    {
+      "Title": "+1",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "56da45a2-3341-5d38-bcb1-7ae24e0134f1"
+    },
+    {
+      "Title": "+2",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "4efe4a44-b1c0-5109-91e9-1c48367a11dc"
+    },
+    {
+      "Title": "+3",
+      "Rarity": "Очень редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "1fd4e876-08e7-58cf-8c87-9f4a73324bf2"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn"
+    }
+  ],
+  "RequiredClasses": [
+    "Жрец",
+    "Паладин"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "Id": "c538d7b9-32ab-5299-a6fa-badab82ee20e",
+  "BookId": 215,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/215-otilukes-freezing-sphere/",
+  "EnglishName": "Otiluke's Freezing Sphere",
+  "OptionalClasses": "Чародей",
+  "Name": "Отилюков ледяной шар",
+  "Level": 6,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "300 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "маленький хрустальный шар",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Взрывается холодом и замораживает воду.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 10,
+      "DieSides": 6
+    },
+    "DamageType": 4
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 7,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Радиус, футы": 60
+  }
+}

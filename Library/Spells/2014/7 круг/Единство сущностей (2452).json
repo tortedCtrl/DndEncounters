@@ -1,0 +1,28 @@
+{
+  "Id": "1b5bdde9-8988-5496-8601-0c8d4d476eb0",
+  "BookId": 2452,
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/spells/2452-tether-essence/",
+  "EnglishName": "Tether essence",
+  "Name": "Единство сущностей",
+  "Level": 7,
+  "School": "Некромантия",
+  "Classes": "Волшебник — Магия хронургии, Волшебник — Магия гравитургии",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "катушка с платиновым шнуром стоимостью не менее 250 зм, расходуемая заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Связывает две цели общими последствиями ранений и лечения.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Связанных существ": 2
+  }
+}

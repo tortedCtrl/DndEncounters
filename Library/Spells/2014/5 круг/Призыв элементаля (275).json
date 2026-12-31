@@ -1,0 +1,36 @@
+{
+  "Id": "afba74bb-6b69-5852-aad8-ca3ea18fa350",
+  "BookId": 275,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/275-conjure-elemental/",
+  "EnglishName": "Conjure elemental",
+  "Name": "Призыв элементаля",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Волшебник, Друид, Друид — Круг земли",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "вода и песок для водяного, горящее благовоние для воздушного, мягкая глина для земляного или сера и фосфор для огненного",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создаёт стихийного союзника из подходящей среды.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Максимальный ПО",
+      "Base": 5
+    }
+  ],
+  "Measures": {}
+}

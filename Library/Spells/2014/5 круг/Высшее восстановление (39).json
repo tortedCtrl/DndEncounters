@@ -1,0 +1,28 @@
+{
+  "Id": "090b9777-eb25-52fc-b95b-ea02ab42a013",
+  "BookId": 39,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/39-greater-restoration/",
+  "EnglishName": "Greater restoration",
+  "OptionalClasses": "Следопыт",
+  "Name": "Высшее восстановление",
+  "Level": 5,
+  "School": "Ограждение",
+  "Classes": "Бард, Друид, Жрец, Изобретатель, Следопыт, Жрец — Домен мира, Колдун — Небожитель, Чародей — Заводная душа",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "бриллиантовая пыль, стоящая как минимум 100 зм, расходуемая заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Снимает одно тяжёлое состояние, проклятие или снижение характеристики.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Устраняемых эффектов": 1
+  }
+}

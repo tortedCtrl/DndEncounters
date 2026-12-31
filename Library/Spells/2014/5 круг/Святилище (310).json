@@ -1,0 +1,28 @@
+{
+  "Id": "083b4fb0-e53d-5571-b087-3efb337b531c",
+  "BookId": 310,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/310-hallow/",
+  "EnglishName": "Hallow",
+  "Name": "Святилище",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Жрец, Колдун — Исчадие",
+  "Edition": 2014,
+  "CastingTime": "24 часа",
+  "Duration": "Пока не рассеяно",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "травы, масла и благовония, стоящие как минимум 1 000 зм, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Освящает территорию и накладывает дополнительный эффект.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимальный радиус, футы": 60
+  }
+}

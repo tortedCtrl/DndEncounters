@@ -1,0 +1,27 @@
+{
+  "Id": "2b44b9a3-a901-58fc-a0ba-9bbb46747816",
+  "Name": "Амулет пьяницы",
+  "EnglishName": "Amulet of the Drunkard",
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/items/2283-amulet-of-the-drunkard/",
+  "Edition": 2014,
+  "Number": 2283,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Этот амулет пахнет старым, пропитанным элем деревом. Пока вы его носите, вы можете восстановить себе **4к4 + 4** хита, после того как выпьете пинту пива, эля, медовухи или вина. Как только амулет восстановит хиты, он не может сделать это снова до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Dawn",
+      "Rolls": [
+        {
+          "Constant": 4,
+          "DiceCount": 4,
+          "DieSides": 4
+        }
+      ]
+    }
+  ]
+}

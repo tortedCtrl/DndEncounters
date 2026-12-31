@@ -1,0 +1,21 @@
+{
+  "Id": "cc107d24-0354-5b79-af9c-c9e352293d31",
+  "Name": "Подковы скорости",
+  "EnglishName": "Horseshoes of speed",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/180-horseshoes-of-speed/",
+  "Edition": 2014,
+  "Number": 180,
+  "Header": "Чудесный предмет, редкий",
+  "Price": "501-5 000 зм",
+  "Description": "Эти железные подковы изготавливаются комплектом по четыре штуки. Если все четыре прикрепить к копытам лошади или подобного существа, они увеличивают скорость ходьбы этого существа на 30 футов.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 30
+    }
+  ]
+}

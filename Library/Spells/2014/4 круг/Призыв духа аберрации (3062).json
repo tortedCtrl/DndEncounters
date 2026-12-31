@@ -1,0 +1,48 @@
+{
+  "Id": "244a8f12-fa21-5a6d-bcb4-6d9352847e7b",
+  "BookId": 3062,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3062-summon-aberration/",
+  "EnglishName": "Summon aberration",
+  "Name": "Призыв духа аберрации",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун, Чародей — Аберрантный разум",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "заспиртованные щупальце и глазное яблоко в сосуде с платиновой инкрустацией стоимостью не менее 400 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает аберрацию выбранной разновидности.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 2
+    },
+    {
+      "BySlot": true,
+      "Start": 8,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 2
+    }
+  ],
+  "Measures": {
+    "Призванных духов": 1
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "Id": "eac5bab1-4e47-576f-a837-805264f0896e",
+  "BookId": 3066,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3066-summon-celestial/",
+  "EnglishName": "Summon Celestial",
+  "Name": "Призыв духа небожителя",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "золотой реликварий стоимостью не менее 500 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает небесного защитника или воина.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 2
+    },
+    {
+      "BySlot": true,
+      "Start": 8,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 2
+    }
+  ],
+  "Measures": {
+    "Призванных духов": 1
+  }
+}

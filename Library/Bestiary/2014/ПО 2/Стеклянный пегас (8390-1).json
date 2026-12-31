@@ -1,0 +1,47 @@
+{
+  "Id": "40f9ec7e-f202-5391-aa74-fe79b227e95f",
+  "Name": "Стеклянный пегас",
+  "EnglishName": "Glass Pegasus",
+  "Source": "The Wild Beyond The Witchlight: A Feywild Adventure",
+  "SourceUrl": "https://dnd.su/bestiary/8390-glass-pegasus/",
+  "Edition": 2014,
+  "Size": "Большой",
+  "Type": "Конструкт",
+  "Alignment": "хаотично-добрый",
+  "Abilities": {
+    "Сила": 18,
+    "Ловкость": 15,
+    "Телосложение": 16,
+    "Интеллект": 10,
+    "Мудрость": 15,
+    "Харизма": 13
+  },
+  "Speed": "60 футов, летая 90 футов",
+  "ConditionImmunities": "испуг, истощение, окаменение, очарование, паралич",
+  "Languages": "Общий, Небесный, Сильван, Эльфийский",
+  "Habitat": "лес, луг, холмы",
+  "ChallengeRating": "2",
+  "ArmorClass": 15,
+  "ArmorType": "при оживлении, иначе 13",
+  "AverageHitPoints": 59,
+  "HitDiceCount": 7,
+  "HitDie": "d10",
+  "HitPointModifier": 21,
+  "PassivePerception": 16,
+  "Skills": [
+    "Восприятие"
+  ],
+  "SavingThrows": [
+    "Ловкость",
+    "Мудрость",
+    "Харизма"
+  ],
+  "PrintedBonuses": {
+    "Восприятие": 6,
+    "Ловкость": 4,
+    "Мудрость": 4,
+    "Харизма": 3
+  },
+  "Traits": "***Языки*** - понимает Небесный, Общий, Сильван и Эльфийский, но не говорит.",
+  "Actions": "***Копыта.*** *Рукопашная атака оружием:* **+6 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 11 (**2к6 + 4**) дробящего урона."
+}

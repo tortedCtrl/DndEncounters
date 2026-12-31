@@ -1,0 +1,22 @@
+{
+  "Id": "c8fe4d52-8b18-5c6a-8f84-d5ae11194421",
+  "Name": "Шлем подводных действий",
+  "EnglishName": "Helm of Underwater Action",
+  "Source": "Ghosts of Saltmarsh",
+  "SourceUrl": "https://dnd.su/items/2369-helm-of-underwater-action/",
+  "Edition": 2014,
+  "Number": 2369,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Надев этот латунный шлем, вы можете дышать под водой, получаете тёмное зрение с дальностью 60 футов, и получаете скорость плавания 30 футов.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 60
+    }
+  ]
+}

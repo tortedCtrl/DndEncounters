@@ -1,0 +1,25 @@
+{
+  "Id": "a5c0598e-92a6-5840-8450-a0dd1c9a1a4c",
+  "Name": "Плащ множества стилей",
+  "EnglishName": "Cloak of Many Fashions",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/415-cloak-of-many-fashions/",
+  "Edition": 2014,
+  "Number": 415,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Когда вы носите этот плащ, вы можете бонусным действием заставить его изменить стиль, цвет и видимое качество. Вес плаща не меняется. Независимо от внешнего вида, он может быть только плащом.\nХотя он может принимать вид других магических плащей, их свойств он не получает.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "BonusAction"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property"
+    }
+  ],
+  "Activation": "Бонусное действие"
+}

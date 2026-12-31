@@ -1,0 +1,103 @@
+{
+  "Id": "b51ecafe-9973-59dc-8e6d-896da3430b30",
+  "Name": "Барабан задающего ритм",
+  "EnglishName": "Rhythm-maker’s drum",
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/items/2133-rhythm-makers-drum/",
+  "Edition": 2014,
+  "Number": 2133,
+  "Header": "Чудесный предмет, редкость варьируется (+1 необычный, +2 редкий, +3 очень редкий, требуется настройка бардом)",
+  "Description": "Держа этот барабан, вы получаете бонус к броскам атаки заклинанием и Сл спасбросков против ваших заклинаний барда. Бонус определяется редкостью барабана.\nДействием вы можете сыграть на барабане, чтобы восстановить одну кость бардовского вдохновения. Это свойство барабана не может быть использовано вновь до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Варьируется",
+  "RequiresAttunement": true,
+  "AttunementCondition": "бардом",
+  "Forms": [
+    {
+      "Title": "+1",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "c6a96ad5-f5d0-5288-b64f-459444bc300a"
+    },
+    {
+      "Title": "+2",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "6289aca9-9969-54c3-9451-9bd059442c43"
+    },
+    {
+      "Title": "+3",
+      "Rarity": "Очень редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "dcdc7e45-3dbd-559e-b815-98cff64cdb02"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "RequiredClasses": [
+    "Бард"
+  ]
+}

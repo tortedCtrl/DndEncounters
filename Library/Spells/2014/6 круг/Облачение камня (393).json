@@ -1,0 +1,27 @@
+{
+  "Id": "fd1eb64f-9709-5c21-b895-1761267dfe11",
+  "BookId": 393,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/393-investiture-of-stone/",
+  "EnglishName": "Investiture of stone",
+  "Name": "Облачение камня",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Укрепляет тело и позволяет сотрясать землю.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус сотрясения, футы": 15
+  }
+}

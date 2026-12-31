@@ -1,0 +1,44 @@
+{
+  "Id": "70dc3f38-b2fb-58aa-8670-83b50bc68f96",
+  "BookId": 486,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/486-enervation/",
+  "EnglishName": "Enervation",
+  "Name": "Обессиливание",
+  "Level": 5,
+  "School": "Некромантия",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Вытягивает жизненную силу и лечит заклинателя.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 8
+    },
+    "DamageType": 8
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

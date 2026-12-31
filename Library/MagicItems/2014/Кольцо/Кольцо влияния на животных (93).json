@@ -1,0 +1,69 @@
+{
+  "Id": "d0cd92dd-80e0-508e-9b2f-eb9a7cc3cd8e",
+  "Name": "Кольцо влияния на животных",
+  "EnglishName": "Ring of animal influence",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/93-ring-of-animal-influence/",
+  "Edition": 2014,
+  "Number": 93,
+  "Header": "Кольцо, редкое",
+  "Price": "501-5 000 зм",
+  "Description": "У этого кольца есть 3 заряда, и оно ежедневно восстанавливает 1к3 заряда на рассвете. Нося это кольцо, вы можете действием потратить 1 заряд, чтобы наложить одно из следующих заклинаний:\n- Дружба с животными [animal friendship] (Сл спасброска 13).\n- *Ужас [fear] (*Сл спасброска 13), нацеливается только на зверей с Интеллектом 3 или ниже.\n- *Разговор с животными [speak with animals].*",
+  "Category": "Кольцо",
+  "Rarity": "Редкий",
+  "MaxCharges": 3,
+  "Recharge": "У этого кольца есть 3 заряда, и оно ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 3
+  },
+  "References": [],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Cost": 1
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Property"
+    }
+  ],
+  "Activation": "Действие",
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "1a8fd971-0834-5b43-919a-b97e08501e47",
+        "Name": "Дружба с животными",
+        "Level": 1
+      },
+      "Cost": 1
+    },
+    {
+      "Spell": {
+        "Id": "1015b2ca-a91b-5cf7-abb5-059f05cb2a7a",
+        "Name": "Ужас",
+        "Level": 3
+      },
+      "Cost": 1
+    },
+    {
+      "Spell": {
+        "Id": "00a99964-6d49-594e-bae8-88dc3dce0b85",
+        "Name": "Разговор с животными",
+        "Level": 1
+      },
+      "Cost": 1
+    }
+  ],
+  "ItemDc": 13
+}

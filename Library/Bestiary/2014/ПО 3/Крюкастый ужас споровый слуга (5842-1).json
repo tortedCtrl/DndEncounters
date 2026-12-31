@@ -1,0 +1,32 @@
+{
+  "Id": "bdd7adec-7bfb-54c2-8c10-f3ec5ca1121f",
+  "Name": "Крюкастый ужас споровый слуга",
+  "EnglishName": "Hook Horror Spore Servant",
+  "Source": "Out of the Abyss",
+  "SourceUrl": "https://dnd.su/bestiary/5842-hook-horror-spore-servant/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Растение",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 18,
+    "Ловкость": 10,
+    "Телосложение": 15,
+    "Интеллект": 2,
+    "Мудрость": 6,
+    "Харизма": 1
+  },
+  "Speed": "20 футов, лазая 20 футов",
+  "DamageImmunities": "яд",
+  "ConditionImmunities": "паралич, очарование, отравление, ослепление, испуг",
+  "ChallengeRating": "3",
+  "ArmorClass": 15,
+  "ArmorType": "природный доспех",
+  "AverageHitPoints": 75,
+  "HitDiceCount": 10,
+  "HitDie": "d10",
+  "HitPointModifier": 10,
+  "PassivePerception": 8,
+  "Senses": "слепое зрение 30 футов (слеп за пределами этого радиуса)",
+  "Actions": "***Мультиатака***. Споровый слуга совершает две атаки крюком.\n******\n***Крюк.*** *Рукопашная атака оружием:* **+6 к попаданию**, досягаемость 10 фт., одна цель. *Попадание*: Колющий урон 11 (**2к6 + 4**)."
+}

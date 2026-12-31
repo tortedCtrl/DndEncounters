@@ -1,0 +1,27 @@
+{
+  "Id": "09b53460-4092-5200-befe-d21fe2df0daa",
+  "BookId": 198,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/198-commune/",
+  "EnglishName": "Commune",
+  "Name": "Общение",
+  "Level": 5,
+  "School": "Прорицание",
+  "Classes": "Жрец, Жрец — Домен порядка, Паладин — Клятва преданности, Паладин — Клятва славы",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "1 минута",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "благовоние и флакон святой или нечестивой воды",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Позволяет задать божеству три закрытых вопроса.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Вопросов до": 3
+  }
+}

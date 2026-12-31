@@ -1,0 +1,70 @@
+{
+  "Id": "b05c9d74-4ed9-590a-9412-68ada16dce2a",
+  "Name": "Щит +1, +2, +3",
+  "EnglishName": "Shield +1, +2 ,+3",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/254-shield-1-2-3/",
+  "Edition": 2014,
+  "Number": 254,
+  "Header": "Доспех (щит), редкость варьируется (+1 необычный, +2 редкий, +3 очень редкий)",
+  "Description": "Пока вы держите этот щит, вы получаете бонус к КД, зависящий от редкости щита. Этот бонус идёт в дополнение к обычному бонусу щита к КД.",
+  "Category": "Доспех",
+  "Rarity": "Варьируется",
+  "BaseItem": "Щит",
+  "Forms": [
+    {
+      "Title": "+1",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "ArmorClass",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "e7989775-18f3-5dd0-b5a5-745a05d32ade"
+    },
+    {
+      "Title": "+2",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "ArmorClass",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "ff2ba9c0-647e-5542-9f1c-e471c064b5ec"
+    },
+    {
+      "Title": "+3",
+      "Rarity": "Очень редкий",
+      "Effects": [
+        {
+          "Parameter": "ArmorClass",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "7d865b75-15b4-5036-af8e-c9dfff646a94"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Held"
+    }
+  ]
+}

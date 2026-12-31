@@ -1,0 +1,27 @@
+{
+  "Id": "9abe9354-fce4-5e03-a4e5-63aa50c4af16",
+  "BookId": 29,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/29-arcane-lock/",
+  "EnglishName": "Arcane lock",
+  "Name": "Волшебный замок",
+  "Level": 2,
+  "School": "Ограждение",
+  "Classes": "Волшебник, Изобретатель",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Пока не рассеяно",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "золотая пыль, стоящая как минимум 25 зм, расходуемая заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Магически запирает проход и повышает сложность взлома.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Прибавка к СЛ взлома": 10
+  }
+}

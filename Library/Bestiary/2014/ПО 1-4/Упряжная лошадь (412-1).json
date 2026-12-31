@@ -1,0 +1,29 @@
+{
+  "Id": "2b1e70b5-cea1-5e97-ba99-22ada2efac43",
+  "Name": "Упряжная лошадь",
+  "EnglishName": "Draft horse",
+  "Source": "Monster Manual",
+  "SourceUrl": "https://dnd.su/bestiary/412-draft-horse/",
+  "Edition": 2014,
+  "Size": "Большой",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 18,
+    "Ловкость": 10,
+    "Телосложение": 12,
+    "Интеллект": 2,
+    "Мудрость": 11,
+    "Харизма": 7
+  },
+  "Speed": "40 футов",
+  "Habitat": "город",
+  "ChallengeRating": "1/4",
+  "ArmorClass": 10,
+  "AverageHitPoints": 19,
+  "HitDiceCount": 3,
+  "HitDie": "d10",
+  "HitPointModifier": 3,
+  "PassivePerception": 10,
+  "Actions": "***Копыта.*** *Рукопашная атака оружием:* **+6 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 9 (**2к4 + 4**) дробящего урона."
+}

@@ -1,0 +1,34 @@
+{
+  "Id": "cbb6dd36-1c07-5e98-b6ed-11d480884673",
+  "Name": "Эльфийская кольчуга",
+  "EnglishName": "Elven chain",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/259-elven-chain/",
+  "Edition": 2014,
+  "Number": 259,
+  "Header": "Доспех (кольчужная рубаха), редкий",
+  "Price": "501-5 000 зм",
+  "Description": "Вы получаете бонус +1 к КД, когда носите этот доспех. Считается, что вы владеете навыком ношения этого доспеха, даже если не владеете навыком ношения средних доспехов.",
+  "Category": "Доспех",
+  "Rarity": "Редкий",
+  "BaseItem": "Кольчужная рубаха",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "ArmorClass",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 1
+        }
+      }
+    ]
+  }
+}

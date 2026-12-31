@@ -1,0 +1,35 @@
+{
+  "Id": "6e4fbbd7-3d2d-5f94-8cf5-ed9a0c470fc0",
+  "BookId": 366,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/366-creation/",
+  "EnglishName": "Creation",
+  "Name": "Сотворение",
+  "Level": 5,
+  "School": "Иллюзия",
+  "Classes": "Волшебник, Изобретатель, Чародей, Жрец — Домен кузни, Колдун — Гений",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Особая",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "крошечный кусочек материи того же вида, из которого вы планируете создать предмет",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создаёт временную вещь из выбранного материала.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 5,
+      "Metric": "Сторона куба, футы",
+      "Base": 5
+    }
+  ],
+  "Measures": {}
+}

@@ -1,0 +1,33 @@
+{
+  "Id": "3ef43d79-65f3-5f55-989a-42616f19ee76",
+  "BookId": 3048,
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/spells/3048-blade-of-disaster/",
+  "EnglishName": "Blade of Disaster",
+  "Name": "Клинок разрушения",
+  "Level": 9,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создаёт парящий силовой клинок.",
+  "AttackOrSave": "Рукопашная атака заклинанием",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 12
+    },
+    "DamageType": 6
+  },
+  "Growth": []
+}

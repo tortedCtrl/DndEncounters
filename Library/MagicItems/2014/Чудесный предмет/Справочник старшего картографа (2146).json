@@ -1,0 +1,20 @@
+{
+  "Id": "947d33b9-c696-50e6-9ae6-095fbd1be243",
+  "Name": "Справочник старшего картографа",
+  "EnglishName": "Elder Cartographers Glossography",
+  "Source": "Acquisition Incorporated",
+  "SourceUrl": "https://dnd.su/items/2146-elder-cartographers-glossography/",
+  "Edition": 2014,
+  "Number": 2146,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "При достижении 4-го ранга, вы получите небольшой том, который является необычным магическим предметом. Справочник старшего картографа даёт преимущество на проверки Интеллекта или Мудрости, связанных с географическими объектами или местоположениями.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

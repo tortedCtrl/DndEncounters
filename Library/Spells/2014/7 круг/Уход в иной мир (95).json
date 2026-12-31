@@ -1,0 +1,28 @@
+{
+  "Id": "9e7f6785-6c5b-56e1-82c5-4b5e8c840be3",
+  "BookId": 95,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/95-plane-shift/",
+  "EnglishName": "Plane shift",
+  "Name": "Уход в иной мир",
+  "Level": 7,
+  "School": "Вызов",
+  "Classes": "Волшебник, Друид, Жрец, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "раздвоенный металлический прут, стоящий как минимум 250 зм, настроенный на конкретный план существования",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Переносит группу в другой план либо изгоняет коснувшегося врага.",
+  "AttackOrSave": "Рукопашная атака заклинанием · Спасбросок — Харизма",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Спутников до": 8
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "Id": "6b6708c2-eb4d-5346-8b9c-2e83e53fcf9c",
+  "BookId": 297,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/297-eyebite/",
+  "EnglishName": "Eyebite",
+  "Name": "Разящее око",
+  "Level": 6,
+  "School": "Некромантия",
+  "Classes": "Бард, Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Взгляд вызывает сон, страх или слабость.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Целей за действие": 1
+  }
+}

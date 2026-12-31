@@ -1,0 +1,44 @@
+{
+  "Id": "f00be180-7b82-5329-9aa9-d7b235bd77ba",
+  "BookId": 1,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/1-hellish-rebuke/",
+  "EnglishName": "Hellish rebuke",
+  "Name": "Адское возмездие",
+  "Level": 1,
+  "School": "Воплощение",
+  "Classes": "Колдун, Паладин — Клятвопреступник",
+  "Edition": 2014,
+  "CastingTime": "1 реакция, совершаемая вами, когда вы получаете урон от существа, находящегося в пределах 60 футов от вас и видимого вами",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Ответное пламя обжигает обидчика.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 10
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

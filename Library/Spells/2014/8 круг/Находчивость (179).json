@@ -1,0 +1,26 @@
+{
+  "Id": "32ce6b1e-1224-5ffc-9986-bb4820f07393",
+  "BookId": 179,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/179-glibness/",
+  "EnglishName": "Glibness",
+  "Name": "Находчивость",
+  "Level": 8,
+  "School": "Преобразование",
+  "Classes": "Бард, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Заменяет низкие результаты проверок Харизмы и скрывает ложь.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Минимальный результат к20": 15
+  }
+}

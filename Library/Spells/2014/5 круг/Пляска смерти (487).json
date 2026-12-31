@@ -1,0 +1,34 @@
+{
+  "Id": "37715713-4565-502e-9e96-c08bd6a79929",
+  "BookId": 487,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/487-danse-macabre/",
+  "EnglishName": "Danse macabre",
+  "Name": "Пляска смерти",
+  "Level": 5,
+  "School": "Некромантия",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Поднимает группу временных слуг из тел.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 2,
+      "Metric": "Тела",
+      "Base": 5
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "Id": "d0450fad-fe16-50d1-a5cd-72615cc163a8",
+  "Name": "Свиток призыва тараска",
+  "EnglishName": "Scroll of Tarrasque Summoning",
+  "Source": "Icewind Dale: Rime of the Frostmaiden",
+  "SourceUrl": "https://dnd.su/items/2340-scroll-of-tarrasque-summoning/",
+  "Edition": 2014,
+  "Number": 2340,
+  "Header": "Свиток, легендарный",
+  "Price": "от 50 001 зм",
+  "Description": "Действием вы можете прочесть свиток, после чего тараск [tarrasque] появляется в свободном пространстве, которое вы можете видеть в пределах 1 мили от вас. Тараск исчезает, когда его хиты опускаются до 0, он так же враждебен ко всем существам, кроме себя.",
+  "Category": "Свиток",
+  "Rarity": "Легендарный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие"
+}

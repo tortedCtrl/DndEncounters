@@ -1,0 +1,29 @@
+{
+  "Id": "a2d42024-0f54-503a-ad9e-d271a67350e7",
+  "Name": "Свинья",
+  "EnglishName": "Pig",
+  "Source": "Storm King's Thunder",
+  "SourceUrl": "https://dnd.su/bestiary/7741-pig/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 13,
+    "Ловкость": 11,
+    "Телосложение": 12,
+    "Интеллект": 2,
+    "Мудрость": 9,
+    "Харизма": 5
+  },
+  "Speed": "30 футов",
+  "Habitat": "лес, луг, холмы",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "ArmorType": "природный доспех",
+  "AverageHitPoints": 5,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": 1,
+  "PassivePerception": 9
+}

@@ -1,0 +1,45 @@
+{
+  "Id": "953a7494-00fe-5832-8dec-7f87ceaaf43b",
+  "BookId": 492,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/492-wall-of-light/",
+  "EnglishName": "Wall of light",
+  "Name": "Стена света",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "ручное зеркальце",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Световая стена ослепляет и выпускает лучи.",
+  "AttackOrSave": "Дальнобойная атака заклинанием · Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 8
+    },
+    "DamageType": 11
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

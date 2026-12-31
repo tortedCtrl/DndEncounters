@@ -1,0 +1,29 @@
+{
+  "Id": "0686e11e-c711-527f-9474-604e98522bfd",
+  "BookId": 114,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/114-symbol/",
+  "EnglishName": "Symbol",
+  "OptionalClasses": "Друид",
+  "Name": "Знак",
+  "Level": 7,
+  "School": "Ограждение",
+  "Classes": "Бард, Волшебник, Друид, Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Пока не рассеяно или не сработает",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "ртуть, фосфор и толчёные алмаз с опалом, общей стоимостью как минимум 1 000 зм, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Магическая ловушка запускает один из выбранных эффектов.",
+  "AttackOrSave": "Спасбросок — Телосложение, Интеллект, Мудрость, Харизма",
+  "Target": "Область",
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 60
+  }
+}

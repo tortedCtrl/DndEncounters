@@ -1,0 +1,28 @@
+{
+  "Id": "5f3ef24e-e12a-55cb-82e9-38e3f43c47c6",
+  "BookId": 342,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/342-globe-of-invulnerability/",
+  "EnglishName": "Globe of invulnerability",
+  "Name": "Сфера неуязвимости",
+  "Level": 6,
+  "School": "Ограждение",
+  "Classes": "Волшебник, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя (10-футовый радиус)",
+  "Area": "10-футовый радиус",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "стеклянная или кристаллическая бусина, рассыпающаяся, когда заклинание заканчивается",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Блокирует заклинания низких кругов извне.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 10
+  }
+}

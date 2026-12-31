@@ -1,0 +1,28 @@
+{
+  "Id": "54ccaec3-e3ec-569f-8cd0-74a3a2c26d6e",
+  "BookId": 507,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/507-mass-polymorph/",
+  "EnglishName": "Mass polymorph",
+  "Name": "Множественное превращение",
+  "Level": 9,
+  "School": "Преобразование",
+  "Classes": "Бард, Волшебник, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кокон гусеницы",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Обращает группу существ в зверей.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Целей до": 10
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "Id": "770b4bab-1ad6-571c-b2a0-ae150f5619c8",
+  "BookId": 201,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/201-fire-storm/",
+  "EnglishName": "Fire storm",
+  "Name": "Огненная буря",
+  "Level": 7,
+  "School": "Воплощение",
+  "Classes": "Друид, Жрец, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Огонь заполняет связанные секции пространства.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 7,
+      "DieSides": 10
+    },
+    "DamageType": 5
+  },
+  "Growth": []
+}

@@ -1,0 +1,93 @@
+{
+  "Id": "948e450f-1a80-5066-8b51-c86903eec79b",
+  "Name": "Посох мороза",
+  "EnglishName": "Staff of frost",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/191-staff-of-frost/",
+  "Edition": 2014,
+  "Number": 191,
+  "Header": "Посох, очень редкий (требуется настройка волшебником, друидом, колдуном или чародеем)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Вы получаете сопротивление урону холодом, пока держите этот посох. У этого посоха есть 10 зарядов. Держа его, вы можете действием потратить часть зарядов и наложить им одно из следующих заклинаний, используя свою Сл спасброска от заклинания: град [ice storm] (4 заряда), конус холода [cone of cold] (5 зарядов), ледяная стена [wall of ice] (4 заряда) или туманное облако [fog cloud] (1 заряд).\nПосох ежедневно восстанавливает **1к6 + 4** заряда на рассвете. Если вы истратили последний заряд, бросьте к20. Если выпадет «1», посох превращается в воду и уничтожается.",
+  "Category": "Посох",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "AttunementCondition": "волшебником, друидом, колдуном или чародеем",
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Resistance",
+        "When": "Held",
+        "DamageTypes": [
+          4
+        ]
+      }
+    ]
+  },
+  "MaxCharges": 10,
+  "Recharge": "Посох ежедневно восстанавливает **1к6 + 4** заряда на рассвете.",
+  "Recovery": {
+    "Constant": 4,
+    "DiceCount": 1,
+    "DieSides": 6
+  },
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "5d28e293-7138-5adb-8ef5-aa6e039695e5",
+        "Name": "Град",
+        "Level": 4
+      },
+      "Cost": 4
+    },
+    {
+      "Spell": {
+        "Id": "7a416928-0fdb-5a29-a47a-27c6d7cb7bc3",
+        "Name": "Конус холода",
+        "Level": 5
+      },
+      "Cost": 5
+    },
+    {
+      "Spell": {
+        "Id": "15be4d4a-0d1b-5e33-b2b2-4edae6cf75cf",
+        "Name": "Ледяная стена",
+        "Level": 6
+      },
+      "Cost": 4
+    },
+    {
+      "Spell": {
+        "Id": "7e824abd-f11f-5a83-873f-9ca5a436c544",
+        "Name": "Туманное облако",
+        "Level": 1
+      },
+      "Cost": 1
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn",
+      "Rolls": [
+        {
+          "Constant": 4,
+          "DiceCount": 1,
+          "DieSides": 6
+        }
+      ]
+    }
+  ],
+  "Activation": "Действие",
+  "RequiredClasses": [
+    "Волшебник",
+    "Друид",
+    "Колдун",
+    "Чародей"
+  ]
+}

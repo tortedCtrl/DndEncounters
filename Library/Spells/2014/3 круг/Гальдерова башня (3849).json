@@ -1,0 +1,35 @@
+{
+  "Id": "776eb497-d920-5888-bcef-f4780394fc6a",
+  "BookId": 3849,
+  "Source": "Lost Laboratory of Kwalish",
+  "SourceUrl": "https://dnd.su/spells/3849-galders-tower/",
+  "EnglishName": "Galder's Tower",
+  "Name": "Гальдерова башня",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "24 часа",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусочек камня, дерева или иного строительного материала",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создаёт временную башню с выбранными комнатами.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Этажи",
+      "Base": 2
+    }
+  ]
+}

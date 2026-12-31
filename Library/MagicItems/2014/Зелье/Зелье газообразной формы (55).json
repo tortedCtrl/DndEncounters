@@ -1,0 +1,27 @@
+{
+  "Id": "52a6ec3b-a06c-55ec-9d64-d511b8e9614d",
+  "Name": "Зелье газообразной формы",
+  "EnglishName": "Potion of gaseous form",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/55-potion-of-gaseous-form/",
+  "Edition": 2014,
+  "Number": 55,
+  "Header": "Зелье, редкое",
+  "Price": "251-2 500 зм",
+  "Description": "Когда вы выпиваете это зелье, вы получаете эффект заклинания газообразная форма [gaseous form] (концентрация не требуется) на 1 час, или пока вы бонусным действием не прервёте его. Пузырёк с этим зельем как будто содержит туман, перетекающий, словно вода.",
+  "Category": "Зелье",
+  "Rarity": "Редкий",
+  "References": [
+    41
+  ],
+  "Consumable": true,
+  "GrantedSpell": 41,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "BonusAction",
+      "Seconds": 3600
+    }
+  ],
+  "Activation": "Бонусное действие"
+}

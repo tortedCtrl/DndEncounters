@@ -1,0 +1,23 @@
+{
+  "Id": "24e2fcdb-db63-5561-9071-a86c91184a0c",
+  "Name": "Несломимая стрела",
+  "EnglishName": "Unbreakable Arrow",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/407-unbreakable-arrow/",
+  "Edition": 2014,
+  "Number": 407,
+  "Header": "Оружие (стрела), обычное",
+  "Price": "50-100 зм",
+  "Description": "Эта стрела не может быть сломана, кроме как в области действия преграды магии [antimagic field].",
+  "Category": "Оружие",
+  "Rarity": "Обычный",
+  "References": [
+    263
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

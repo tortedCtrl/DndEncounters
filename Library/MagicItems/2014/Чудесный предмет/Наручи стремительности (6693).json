@@ -1,0 +1,26 @@
+{
+  "Id": "e1ad0fa6-0801-567e-8e3b-6fd93dfad23f",
+  "Name": "Наручи стремительности",
+  "EnglishName": "Bracers of Celerity",
+  "Source": "Phandelver and Below: The Shattered Obelisk",
+  "SourceUrl": "https://dnd.su/items/6693-bracers-of-celerity/",
+  "Edition": 2014,
+  "Number": 6693,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Эта пара лёгких бронзовых наручей отделана мягким пурпурным бархатом и украшена выгравированными закрученными узорами.\nПока вы носите эти наручи, все ваши скорости увеличиваются на 10 футов, и вы совершаете с преимуществом спасброски, совершаемые для того чтобы избежать или прекратить состояние паралича или состояние опутанности на себе.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Worn",
+      "Distance": 10
+    }
+  ]
+}

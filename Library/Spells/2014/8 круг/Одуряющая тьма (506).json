@@ -1,0 +1,37 @@
+{
+  "Id": "0437a529-d298-5aa2-b2c3-f883e959a276",
+  "BookId": 506,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/506-maddening-darkness/",
+  "EnglishName": "Maddening darkness",
+  "Name": "Одуряющая тьма",
+  "Level": 8,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля смолы, смешанная с каплей ртути",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Магическая тьма ранит разум.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 8,
+      "DieSides": 8
+    },
+    "DamageType": 10
+  },
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 60
+  }
+}

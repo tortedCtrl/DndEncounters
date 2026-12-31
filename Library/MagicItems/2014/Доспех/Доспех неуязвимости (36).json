@@ -1,0 +1,24 @@
+{
+  "Id": "7ddde688-4016-5be7-a4f2-dfa21225ac6c",
+  "Name": "Доспех неуязвимости",
+  "EnglishName": "Armor of invulnerability",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/36-armor-of-invulnerability/",
+  "Edition": 2014,
+  "Number": 36,
+  "Header": "Доспех (латы), легендарный (требуется настройка)",
+  "Price": "от 50 001 зм",
+  "Description": "Вы получаете сопротивление немагическому урону, пока носите этот доспех. Кроме того, вы можете действием получить иммунитет к немагическому урону на 10 минут или пока вы не снимете этот доспех. Вы не можете повторно использовать это особое действие до следующего рассвета.",
+  "Category": "Доспех",
+  "Rarity": "Легендарный",
+  "RequiresAttunement": true,
+  "BaseItem": "Латы",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Seconds": 600
+    }
+  ],
+  "Activation": "Действие"
+}

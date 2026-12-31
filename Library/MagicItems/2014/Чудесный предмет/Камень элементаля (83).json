@@ -1,0 +1,44 @@
+{
+  "Id": "3669c469-379b-5d47-be0f-a20873b56466",
+  "Name": "Камень элементаля",
+  "EnglishName": "Elemental gem",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/83-elemental-gem/",
+  "Edition": 2014,
+  "Number": 83,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "51-250 зм",
+  "Description": "Этот камень содержит частичку стихийной энергии. Если вы действием разбиваете камень, призывается элементаль, как если бы вы наложили заклинание призыв элементаля [conjure elemental], и магия, заключённая в камне, исчезает. Вид камня определяет вид призываемого элементаля.\nКамень | Призываемый элементаль\nИзумруд | водяной элементаль [water elemental]\nСиний сапфир | воздушный элементаль [air elemental]\nЖёлтый бриллиант | земляной элементаль [earth elemental]\nКрасный корунд | огненный элементаль [fire elemental]",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "References": [
+    275
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 4,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 5,
+      "Trigger": "Table"
+    }
+  ],
+  "Activation": "Действие"
+}

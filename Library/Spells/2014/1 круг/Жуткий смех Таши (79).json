@@ -1,0 +1,28 @@
+{
+  "Id": "83975a56-a69f-59cc-a9d0-708152115fa4",
+  "BookId": 79,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/79-tashas-hideous-laughter/",
+  "EnglishName": "Tasha's hideous laughter",
+  "Name": "Жуткий смех Таши",
+  "Level": 1,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Колдун — Великий Древний",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "маленькие пирожные и перо, которым нужно махать в воздухе",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Смех сбивает цель с ног и лишает действий.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимальный Интеллект невосприимчивой цели": 4
+  }
+}

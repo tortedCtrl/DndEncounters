@@ -1,0 +1,33 @@
+{
+  "Id": "89acf75a-76d7-5a03-b63e-0a47598f3446",
+  "Name": "Студент консерватории",
+  "EnglishName": "Conservatory Student",
+  "Source": "Keys from the Golden Vault",
+  "SourceUrl": "https://dnd.su/bestiary/12703-conservatory-student/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Гуманоид (любая раса)",
+  "Abilities": {
+    "Сила": 11,
+    "Ловкость": 12,
+    "Телосложение": 11,
+    "Интеллект": 12,
+    "Мудрость": 14,
+    "Харизма": 16
+  },
+  "Speed": "30 футов",
+  "Languages": "Любой 2",
+  "ChallengeRating": "1/8",
+  "ArmorClass": 11,
+  "AverageHitPoints": 4,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": 0,
+  "PassivePerception": 12,
+  "Skills": [
+    "Выступление"
+  ],
+  "PrintedBonuses": {
+    "Выступление": 7
+  }
+}

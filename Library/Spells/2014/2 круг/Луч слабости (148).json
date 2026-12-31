@@ -1,0 +1,27 @@
+{
+  "Id": "c6926e96-0bb8-509e-b0e7-a08ea05a4af9",
+  "BookId": 148,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/148-ray-of-enfeeblement/",
+  "EnglishName": "Ray of enfeeblement",
+  "Name": "Луч слабости",
+  "Level": 2,
+  "School": "Некромантия",
+  "Classes": "Волшебник, Колдун, Жрец — Домен смерти, Жрец — Домен упокоения",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Ослабляет силовые удары оружием.",
+  "AttackOrSave": "Дальнобойная атака заклинанием · Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Делитель урона силовых атак оружием": 2
+  }
+}

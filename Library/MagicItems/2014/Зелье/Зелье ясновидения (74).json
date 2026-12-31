@@ -1,0 +1,25 @@
+{
+  "Id": "c618fece-a5dd-5246-955f-baf5fe1f2a0f",
+  "Name": "Зелье ясновидения",
+  "EnglishName": "Potion of clairvoyance",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/74-potion-of-clairvoyance/",
+  "Edition": 2014,
+  "Number": 74,
+  "Header": "Зелье, редкое",
+  "Price": "251-2 500 зм",
+  "Description": "Выпив это зелье, вы получаете эффект заклинания подсматривание [clairvoyance]. В желтоватой жидкости зелья плавают глазные яблоки, но они исчезают, когда пузырёк открывают.",
+  "Category": "Зелье",
+  "Rarity": "Редкий",
+  "References": [
+    238
+  ],
+  "Consumable": true,
+  "GrantedSpell": 238,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    }
+  ]
+}

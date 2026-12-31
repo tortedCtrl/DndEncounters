@@ -1,0 +1,28 @@
+{
+  "Id": "4dbc39ad-2a07-55ea-9aaa-ad8fb49ab09a",
+  "BookId": 97,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/97-imprisonment/",
+  "EnglishName": "Imprisonment",
+  "Name": "Заточение",
+  "Level": 9,
+  "School": "Ограждение",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Пока не рассеяно",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "рисунок или резная статуэтка, изображающая цель, и особый компонент, зависящий от выбранной версии заклинания, стоящий как минимум 500 зм за каждую Кость Хитов цели",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Запечатывает существо до выполнения условия освобождения.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Узников": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "Id": "52d4346c-8638-5aea-8718-a1932f683ae1",
+  "Name": "Скимитар скорости",
+  "EnglishName": "Scimitar of speed",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/215-scimitar-of-speed/",
+  "Edition": 2014,
+  "Number": 215,
+  "Header": "Оружие (скимитар), очень редкое (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Вы получаете бонус +2 к броскам атаки и урона, совершённым этим магическим оружием. Кроме того, в каждом своём ходу вы можете совершить бонусным действием одну атаку им.",
+  "Category": "Оружие",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "BaseItem": "Скимитар",
+  "WeaponBonus": 2,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "BonusAction"
+    }
+  ],
+  "Activation": "Бонусное действие"
+}

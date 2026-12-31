@@ -30,115 +30,201 @@ public partial class MainWindow
         ["Бестиарий", "Снаряжение", "Список заклинаний", "Магические предметы", "Черты", "Расы", "Предыстории", "Классы"]
     ];
 
-    private void BuildNavigation()
+    private Grid? _drawer;
+    private Action? _dismissDrawer;
+    private readonly List<Border> _sections = new();
+    private readonly List<Button> _sectionButtons = new();
+
+    private Button MenuToggle()
     {
-        NavigationPanel.Children.Clear();
-        var settingsButton = new Button { Content = "⚙", Classes = { "quiet" }, Width = 54, MinWidth = 40, Height = 44 };
-        ToolTip.SetTip(settingsButton, "Настройки");
-        settingsButton.Click += async (_, _) => { if (!BlockSheetExit()) await ShowSettingsAsync(); };
-        NavigationPanel.Children.Add(settingsButton);
-        var homeButton = new Button { Content = "Главная", Classes = { "nav", "home" } };
-        homeButton.Click += (_, _) =>
+        var lines = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Spacing = 5 };
+        for (int i = 0; i < 3; i++)
+            lines.Children.Add(new Border { Width = 23, Height = 2, Background = ThemeBrush("TextBrush") });
+        var button = new Button { Content = lines, Classes = { "quiet" }, Width = 46, Height = 44,
+            Padding = new Thickness(0), HorizontalContentAlignment = HorizontalAlignment.Center };
+        Avalonia.Automation.AutomationProperties.SetName(button, "Меню");
+        button.Click += (_, _) =>
         {
-            if (BlockSheetExit()) return;
-            _openMenu = -1;
-            BuildMenu();
-            ShowHome();
+            if (_drawer != null) _dismissDrawer?.Invoke();
+            else if (!BlockSheetExit()) OpenNavigation();
         };
-        NavigationPanel.Children.Add(homeButton);
-        for (var index = 0; index < MenuNames.Length; index++)
-        {
-            var menuIndex = index;
-            var button = new Button
-            {
-                Content = MenuNames[index],
-                Classes = { "nav" }
-            };
-            button.Click += (_, _) =>
-            {
-                if (BlockSheetExit()) return;
-                var previousMenu = _openMenu;
-                _openMenu = _openMenu == menuIndex ? -1 : menuIndex;
-                if (_openMenu >= 0)
-                    _lastMenuIndex = menuIndex;
-                // При повторном нажатии на тот же раздел закрываем/оставляем меню
-                // без повторного запуска анимации. Плавный переход нужен при смене раздела.
-                BuildMenu(animate: _openMenu >= 0 && previousMenu != menuIndex);
-            };
-            NavigationPanel.Children.Add(button);
-        }
-        BuildMenu();
+        return button;
     }
 
-    private void BuildMenu(bool animate = false)
-    {
-#if MOBILE
-        UpdateArrows();
-#endif
-        MenuPanel.Children.Clear();
-        MenuPanel.IsVisible = _openMenu >= 0;
-        if (_openMenu < 0)
-            return;
-        if (animate)
-        {
-            MenuPanel.Opacity = 0;
-            MenuPanel.Transitions = new Transitions
-            {
-                new DoubleTransition
-                {
-                    Property = OpacityProperty,
-                    Duration = TimeSpan.FromMilliseconds(220),
-                    Easing = new CubicEaseOut()
-                }
-            };
-            Avalonia.Threading.Dispatcher.UIThread.Post(() => MenuPanel.Opacity = 1,
-                Avalonia.Threading.DispatcherPriority.Render);
-        }
-        else
-        {
-            MenuPanel.Transitions = null;
-            MenuPanel.Opacity = 1;
-        }
+    private void BuildNavigation() => NavigationPanel.Children.Add(MenuToggle());
 
-        foreach (var item in MenuItems[_openMenu])
+    private Button MenuEntry(string title, bool nested = false)
+    {
+        return new Button { Content = title, Classes = { "quiet" }, FontSize = nested ? 15 : 18,
+            HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left,
+            Background = nested ? Brushes.Transparent : ThemeBrush("RaisedBrush"),
+            BorderThickness = new Thickness(0), VerticalContentAlignment = VerticalAlignment.Center,
+            MinHeight = nested ? 40 : 48, Padding = new Thickness(14, 6) };
+    }
+
+    private void OpenNavigation()
+    {
+        var toggle = MenuToggle();
+        var home = MenuEntry("Главная");
+        home.Click += (_, _) => { CloseNavigation(); ShowHome(); };
+        var menu = new StackPanel { Spacing = 3, Children = { home } };
+        for (int i = 0; i < MenuNames.Length; i++)
         {
-            var available = _openMenu switch
+            int index = i;
+            var button = MenuEntry(MenuNames[i] + "   ▸");
+            button.Click += (_, _) => ExpandSection(_openMenu == index ? -1 : index);
+            var section = new Border { Margin = new Thickness(21,0,0,0), Padding = new Thickness(9,0,0,0),
+                BorderBrush = ThemeBrush("AccentBrush"), BorderThickness = new Thickness(1,0,0,0),
+                ClipToBounds = true, Height = 0, IsVisible = false };
+            _sections.Add(section);
+            _sectionButtons.Add(button);
+            menu.Children.Add(button);
+            menu.Children.Add(section);
+        }
+        var settings = MenuEntry("Настройки");
+        settings.Click += async (_, _) => { CloseNavigation(); await ShowSettingsAsync(); };
+        menu.Children.Add(settings);
+        var scroll = new ScrollViewer { Content = menu, Margin = new Thickness(0,10,0,0) };
+        Grid.SetRow(scroll, 1);
+        var panel = new Border { Background = ThemeBrush("HeaderBrush"),
+#if MOBILE
+            Padding = new Thickness(6,4),
+#else
+            Padding = new Thickness(24,12), Width = 350, HorizontalAlignment = HorizontalAlignment.Left,
+#endif
+            Child = new Grid { RowDefinitions = new("Auto,*"), Children = { toggle, scroll } } };
+        var dim = new Border { Background = Brush.Parse("#85000000") };
+        dim.PointerPressed += (_, _) => _dismissDrawer?.Invoke();
+        var overlay = new Grid { Children = { dim, panel } };
+        Grid.SetRowSpan(overlay, 2);
+        _drawer = overlay;
+        RootGrid.Children.Add(overlay);
+        ContentHost.IsEnabled = Header.IsEnabled = false;
+        var blur = new BlurEffect();
+        ContentHost.Effect = blur;
+        toggle.Focus();
+        UpdateArrows();
+        var slide = new TranslateTransform();
+#if !MOBILE
+        panel.RenderTransform = slide;
+#endif
+        void Frame(double t)
+        {
+            overlay.Opacity = t;
+            blur.Radius = 6 * t;
+#if !MOBILE
+            slide.X = -panel.Width * (1-t);
+#endif
+        }
+        void Animate(bool closing)
+        {
+            double from = overlay.Opacity;
+            long start = Environment.TickCount64;
+            DispatcherTimer.Run(() =>
+            {
+                if (_drawer != overlay || (!closing && _dismissDrawer == null)) return false;
+                double t = Math.Min(1, (Environment.TickCount64 - start) / (closing ? 160d : 240d));
+                Frame(closing ? from * (1 - t * t) : 1 - Math.Pow(1-t,3));
+                if (closing && t >= 1) CloseNavigation();
+                return t < 1;
+            }, TimeSpan.FromMilliseconds(16));
+        }
+        _dismissDrawer = () =>
+        {
+            _dismissDrawer = null;
+            overlay.IsHitTestVisible = false;
+            Animate(true);
+        };
+        overlay.KeyDown += (_, e) =>
+        {
+            if (e.Key != Key.Escape || e.KeyModifiers != KeyModifiers.None) return;
+            e.Handled = true;
+            _dismissDrawer?.Invoke();
+        };
+        Frame(0);
+        Animate(false);
+    }
+
+    private void CloseNavigation()
+    {
+        if (_drawer == null) return;
+        RootGrid.Children.Remove(_drawer);
+        _drawer = null;
+        _dismissDrawer = null;
+        _openMenu = -1;
+        _sections.Clear();
+        _sectionButtons.Clear();
+        ContentHost.Effect = null;
+        ContentHost.IsEnabled = Header.IsEnabled = true;
+        NavigationPanel.Children[0].Focus();
+        UpdateArrows();
+    }
+
+    private void ExpandSection(int index)
+    {
+        _openMenu = index;
+        for (int i = 0; i < _sections.Count; i++)
+        {
+            var section = _sections[i];
+            bool open = i == index;
+            _sectionButtons[i].Content = MenuNames[i] + (open ? "   ▾" : "   ▸");
+            if (!open && !section.IsVisible) continue;
+            section.Child ??= SectionItems(i);
+            section.IsVisible = true;
+            section.IsEnabled = open;
+            section.Child.Measure(new Size(280, double.PositiveInfinity));
+            double target = open ? section.Child.DesiredSize.Height : 0;
+            double from = section.Height;
+            var start = Environment.TickCount64;
+            DispatcherTimer.Run(() =>
+            {
+                if (index != _openMenu || !_sections.Contains(section)) return false;
+                double t = Math.Min(1, (Environment.TickCount64-start)/210d);
+                section.Height = target + (from-target)*Math.Pow(1-t,3);
+                if (t >= 1) section.IsVisible = open;
+                return t < 1;
+            }, TimeSpan.FromMilliseconds(16));
+        }
+    }
+
+    private StackPanel SectionItems(int group)
+    {
+        var items = new StackPanel();
+        foreach (var item in MenuItems[group])
+        {
+            var available = group switch
             {
                 0 or 1 => item is "Монстр" or "Персонаж" or "Энкаунтер" or "Заклинание" or "Снаряжение" or "Магический предмет"
                     or "Предыстория" or "Черта" or "Раса" or "Класс" or "Подкласс",
-                2 => item is "Список заклинаний" or "Снаряжение" or "Классы" or "Черты" or "Расы" or "Предыстории",
+                2 => item is "Магические предметы" or "Бестиарий" or "Список заклинаний" or "Снаряжение" or "Классы" or "Черты" or "Расы" or "Предыстории",
                 _ => false
             };
-            var button = new Button
-            {
-                Content = item,
-                Classes = { available ? "quiet" : "nav" },
-                IsEnabled = available,
-                Opacity = available ? 1 : 0.45
-            };
+            var button = MenuEntry(item, true);
+            button.IsEnabled = available;
             if (available)
             {
                 button.Click += (_, _) =>
                 {
                     if (BlockSheetExit()) return;
-                    _openMenu = -1;
-                    BuildMenu();
+                    CloseNavigation();
                     // Создание из главного меню не наследует открытый ранее лист.
-                    if (_lastMenuIndex == 0)
+                    if (group == 0)
                     {
                         _screens.Remove(ScreenLevel.Sheet);
                         _screens.Remove(ScreenLevel.Catalog);
                     }
-                    if (_lastMenuIndex == 2)
+                    if (group == 2)
                     {
-                        if (item == "Список заклинаний") ShowSpellLibrary();
+                        if (item == "Бестиарий") ShowBestiary();
+                        else if (item == "Магические предметы") ShowMagicItemLibrary();
+                        else if (item == "Список заклинаний") ShowSpellLibrary();
                         else if (item == "Снаряжение") ShowEquipmentLibrary();
                         else if (item == "Классы") ShowClassLibrary();
                         else if (item == "Расы") ShowRaceLibrary();
                         else if (item == "Черты") ShowOriginLibrary(item, FeatFields(OriginCatalog.Books.Feats));
                         else ShowOriginLibrary(item, BackgroundFields(OriginCatalog.Books.Backgrounds));
                     }
-                    else if (_lastMenuIndex == 0)
+                    else if (group == 0)
                     {
                         if (item == "Монстр") ShowMonsterCreationChoice();
                         else if (item == "Персонаж") ShowHeroEditor(null);
@@ -165,11 +251,12 @@ public partial class MainWindow
                     else ShowEncounterCollection();
                 };
             }
-            MenuPanel.Children.Add(button);
+            items.Children.Add(button);
         }
+        return items;
     }
 
-    private int _lastMenuIndex;
+
 
     private SolidColorBrush ThemeBrush(string key) => (SolidColorBrush)Resources[key]!;
 
@@ -261,21 +348,7 @@ public partial class MainWindow
     {
         var page = NewPage();
         page.Children.Add(Heading("Ваши приключения", "Создавайте монстров и собирайте боевые сцены."));
-#if MOBILE
-        var buttons = new WrapPanel { ItemSpacing = 6, LineSpacing = 6 };
-#else
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
-#endif
-        buttons.Children.Add(ActionButton("Создать монстра", ShowMonsterCreationChoice, primary: true));
-        buttons.Children.Add(ActionButton("Создать энкаунтер", () => ShowEncounterEditor(null)));
-        buttons.Children.Add(ActionButton("Коллекция монстров", () => ShowMonsterCollection()));
-        buttons.Children.Add(ActionButton("Создать героя", () => ShowHeroEditor(null)));
-        buttons.Children.Add(ActionButton("Коллекция героев", ShowHeroCollection));
-        buttons.Children.Add(ActionButton("Энкаунтеры", () => ShowEncounterCollection()));
-        page.Children.Add(buttons);
-        page.Children.Add(Card(
-            $"В коллекции: {_monsters.Count} монстров · {_encounters.Count} энкаунтеров · {_heroes.Count} героев · {_library.Spells.Count} заклинаний · {_library.MagicItems.Count} магических предметов\nСнаряжение · {_library.Equipment.Count} · {_library.Backgrounds.Count} предысторий · {_library.Feats.Count} черт · {_library.Races.Count} рас · {_library.Classes.Count} классов",
-            "Все изменения сохраняются локально в папке данных приложения."));
+        AddHomeCards(page);
         if (_store.LoadWarnings.Count > 0)
             page.Children.Add(new TextBlock { Text = string.Join(Environment.NewLine, _store.LoadWarnings), Foreground = Brush.Parse("#E58C7A"), TextWrapping = TextWrapping.Wrap });
         var missingImages = _store.MissingImages;
@@ -301,14 +374,14 @@ public partial class MainWindow
             button.HorizontalAlignment = HorizontalAlignment.Stretch;
             button.HorizontalContentAlignment = HorizontalAlignment.Left;
             return button;
-        }, () => Card("Нет подходящих записей", "Измените фильтры или начните с нуля."));
+        }, () => Card("Нет подходящих записей", "Измените фильтры или начните с нуля."), batchSize: typeof(T) == typeof(Monster) ? 80 : null);
     }
 
     private void ShowMonsterCreationChoice()
     {
         var page = NewPage();
-        AddTemplateList(page, "Создание монстра", MonsterFields(_monsters),
-            monster => $"{monster.Name} · Опасность {monster.ChallengeRating}",
+        AddTemplateList(page, "Создание монстра", BestiaryFields(_monsters.Concat(Bestiary2014.Cards)),
+            monster => $"{monster.Name} · Опасность {monster.ChallengeRating} · {(_monsters.Contains(monster) ? "Мои монстры" : monster.Source)}",
             monster => ShowMonsterEditor(monster == null ? null : CloneMonster(monster)));
         SetPage(page);
     }

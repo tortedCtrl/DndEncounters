@@ -1,0 +1,33 @@
+{
+  "Id": "a075e4d7-ead7-55ff-a35b-f4b09c279d64",
+  "BookId": 490,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/490-holy-weapon/",
+  "EnglishName": "Holy weapon",
+  "Name": "Священное оружие",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Усиливает оружие излучением и позволяет вызвать ослепительную вспышку.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 8
+    },
+    "DamageType": 11
+  },
+  "Growth": []
+}

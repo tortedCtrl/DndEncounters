@@ -1,0 +1,32 @@
+{
+  "Id": "30dda53f-2395-508f-bed0-b088b19065fa",
+  "Name": "Кольцо трёх желаний",
+  "EnglishName": "Ring of three wishes",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/111-ring-of-three-wishes/",
+  "Edition": 2014,
+  "Number": 111,
+  "Header": "Кольцо, легендарное",
+  "Price": "от 50 001 зм",
+  "Description": "Нося это кольцо, вы можете действием использовать 1 из 3 его зарядов, чтобы наложить им заклинание исполнение желаний [wish]. Кольцо перестаёт быть магическим, когда тратится последний заряд.",
+  "Category": "Кольцо",
+  "Rarity": "Легендарный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "MaxCharges": 3,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "840ce82c-da2e-50de-ae77-d48758d7a6ec",
+        "Name": "Исполнение желаний",
+        "Level": 9
+      },
+      "Cost": 1
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "Id": "bc042297-a2d9-5c85-a447-814f715727d9",
+  "BookId": 84,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/84-tsunami/",
+  "EnglishName": "Tsunami",
+  "Name": "Цунами",
+  "Level": 8,
+  "School": "Вызов",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Концентрация, вплоть до 6 раундов",
+  "Range": "В пределах видимости",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Движущаяся стена воды захватывает и уносит существ.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 6,
+      "DieSides": 10
+    },
+    "DamageType": 0
+  },
+  "Growth": [],
+  "Measures": {
+    "Высота, футы": 300
+  }
+}

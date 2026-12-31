@@ -1,0 +1,27 @@
+{
+  "Id": "4697bf60-f7da-59c1-bdea-ef259ade5f82",
+  "BookId": 283,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/283-project-image/",
+  "EnglishName": "Project image",
+  "Name": "Проекция",
+  "Level": 7,
+  "School": "Иллюзия",
+  "Classes": "Бард, Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 дня",
+  "Range": "500 миль",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "ваша небольшая копия, изготовленная из материала, стоящего не менее 5 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Создаёт управляемый образ в удалённом месте.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Дальность проекции, мили": 500
+  }
+}

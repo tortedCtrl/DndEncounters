@@ -1,0 +1,30 @@
+{
+  "Id": "5fb964c2-c24c-54d1-a6fb-0b40a331436d",
+  "Name": "Кольцо уклонения",
+  "EnglishName": "Ring of evasion",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/112-ring-of-evasion/",
+  "Edition": 2014,
+  "Number": 112,
+  "Header": "Кольцо, редкое (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "У этого кольца 3 заряда, и оно ежедневно восстанавливает 1к3 заряда на рассвете. Если вы проваливаете спасбросок Ловкости, когда носите его, вы можете реакцией потратить 1 заряд, чтобы спасбросок стал успешным.",
+  "Category": "Кольцо",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "MaxCharges": 3,
+  "Recharge": "У этого кольца 3 заряда, и оно ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 3
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Reaction",
+      "Cost": 1,
+      "Save": "Ловкость"
+    }
+  ]
+}

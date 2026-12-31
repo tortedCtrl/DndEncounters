@@ -16,7 +16,8 @@ public partial class MainWindow
 
     private static Button NavigationArrow(string text, string name)
     {
-        var button = new Button { Content = text, Classes = { "quiet" }, Width = 44, Height = 44, Padding = new Thickness(0) };
+        var button = new Button { Content = text, Classes = { "quiet" }, Width = 44, Height = 44, HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+            VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center, Padding = new Thickness(0) };
         Avalonia.Automation.AutomationProperties.SetName(button, name);
         return button;
     }
@@ -53,7 +54,7 @@ public partial class MainWindow
     private void UpdateArrows()
     {
 #if MOBILE
-        _back.IsEnabled = _screens.Keys.Any(k => k < _level) || _openMenu >= 0;
+        _back.IsEnabled = _screens.Keys.Any(k => k < _level) || _drawer != null;
         _forward.IsEnabled = _screens.Keys.Any(k => k > _level);
 #endif
     }
@@ -68,10 +69,10 @@ public partial class MainWindow
         }
 #endif
         if (_sideOpen != null) { SetSidePanel(null); return true; }
-        if (_openMenu >= 0)
+        if (_drawer != null)
         {
-            _openMenu = -1;
-            BuildMenu();
+            if (_openMenu >= 0) ExpandSection(-1);
+            else _dismissDrawer?.Invoke();
             return true;
         }
         if (!forward && ContentHost.Content is TabControl { SelectedIndex: > 0 } tabs)
@@ -100,8 +101,8 @@ public partial class MainWindow
 #if MOBILE
     private void SetupMobileNavigation()
     {
-        NavigationPanel.Children.Insert(0, _back);
-        NavigationPanel.Children.Insert(1, _forward);
+        NavigationPanel.Children.Add(_back);
+        NavigationPanel.Children.Add(_forward);
         _back.Click += (_, _) => NavigateHistory(false);
         _forward.Click += (_, _) => NavigateHistory(true);
         TopLevel? host = null;

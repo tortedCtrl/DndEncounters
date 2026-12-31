@@ -1,0 +1,42 @@
+{
+  "Id": "00c73fc7-a1df-5a23-bb1d-b565c0c886ff",
+  "Name": "Гигантская белая мурена",
+  "EnglishName": "Giant White Moray Eel",
+  "Source": "Ghosts of Saltmarsh",
+  "SourceUrl": "https://dnd.su/bestiary/7511-giant-white-moray-eel/",
+  "Edition": 2014,
+  "Size": "Огромный",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 19,
+    "Ловкость": 14,
+    "Телосложение": 12,
+    "Интеллект": 1,
+    "Мудрость": 10,
+    "Харизма": 3
+  },
+  "Speed": "0 футов, плавая 40 футов",
+  "ChallengeRating": "2",
+  "ArmorClass": 12,
+  "AverageHitPoints": 60,
+  "HitDiceCount": 8,
+  "HitDie": "d12",
+  "HitPointModifier": 8,
+  "PassivePerception": 12,
+  "Senses": "слепое зрение 10 футов",
+  "Skills": [
+    "Восприятие",
+    "Скрытность"
+  ],
+  "SavingThrows": [
+    "Ловкость"
+  ],
+  "PrintedBonuses": {
+    "Восприятие": 2,
+    "Скрытность": 4,
+    "Ловкость": 4
+  },
+  "Traits": "***Подводное дыхание.*** Мурена может дышать только под водой.",
+  "Actions": "***Укус.*** *Рукопашная атака оружием:* **+6 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 11 (**2к6 + 4**) колющего урона."
+}

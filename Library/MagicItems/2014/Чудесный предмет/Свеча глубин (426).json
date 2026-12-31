@@ -1,0 +1,20 @@
+{
+  "Id": "60332b7e-4a4b-515b-b0a1-b07449071796",
+  "Name": "Свеча глубин",
+  "EnglishName": "Candle of The Deep",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/426-candle-of-the-deep/",
+  "Edition": 2014,
+  "Number": 426,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Пламя этой свечи не гаснет при погружении в воду. Она излучает свет и тепло как обычная свеча.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

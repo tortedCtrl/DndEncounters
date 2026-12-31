@@ -1,0 +1,43 @@
+{
+  "Id": "b1f928af-d483-59f0-83c7-ddc1a86ec63f",
+  "Name": "Кольцо защиты",
+  "EnglishName": "Ring of protection",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/94-ring-of-protection/",
+  "Edition": 2014,
+  "Number": 94,
+  "Header": "Кольцо, редкое (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Вы получаете бонус +1 к КД и спасброскам, пока носите это кольцо.",
+  "Category": "Кольцо",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Save",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 1
+        },
+        "Choice": "Все"
+      },
+      {
+        "Parameter": "ArmorClass",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 1
+        }
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

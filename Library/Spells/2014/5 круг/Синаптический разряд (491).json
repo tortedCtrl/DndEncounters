@@ -1,0 +1,36 @@
+{
+  "Id": "1f340e28-4fe1-58ae-a78e-0aae5c61b19c",
+  "BookId": 491,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/491-synaptic-static/",
+  "EnglishName": "Synaptic static",
+  "Name": "Синаптический разряд",
+  "Level": 5,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Психический взрыв мешает атакам и проверкам.",
+  "AttackOrSave": "Спасбросок — Телосложение, Интеллект",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 8,
+      "DieSides": 6
+    },
+    "DamageType": 10
+  },
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 20
+  }
+}

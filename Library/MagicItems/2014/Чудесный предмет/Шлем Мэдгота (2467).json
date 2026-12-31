@@ -1,0 +1,22 @@
+{
+  "Id": "55a30991-e2bc-5dee-a6b2-cb93cc0d0731",
+  "Name": "Шлем Мэдгота",
+  "EnglishName": "Maddgoth’s Helm",
+  "Source": "Waterdeep: Dungeon of the Mad Mage",
+  "SourceUrl": "https://dnd.su/items/2467-maddgoths-helm/",
+  "Edition": 2014,
+  "Number": 2467,
+  "Header": "Чудесный предмет, очень редкий (требуется настройка Гуманоидом)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Существо настроенное на шлем и носящее его, обладает иммунитетом к любому урону, пока находится внутри замка Мэдгота, на его крыше или во дворе. Если шлем вынести из замка, он разрушается, превращаясь в пыль.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "AttunementCondition": "Гуманоидом",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "Id": "dcb3d4b4-6625-54ad-84d8-615a16dbf0b5",
+  "Name": "Миззиевый аппарат",
+  "EnglishName": "Mizzium Apparatus",
+  "Source": "Guildmasters' guide to Ravnica",
+  "SourceUrl": "https://dnd.su/items/2167-mizzium-apparatus/",
+  "Edition": 2014,
+  "Number": 2167,
+  "Header": "Чудесный предмет, необычный (требуется настройка Волшебником, Колдуном или Чародеем)",
+  "Price": "101-500 зм",
+  "Description": "Новаторство — опасное занятие, по крайней мере, в том смысле, в каком им занимаются маги из Лиги Иззетов. В качестве защиты от рисков провала эксперимента они разработали устройство, помогающее направлять и контролировать их магию. Это устройство представляет собой набор кожаных ремней, гибких трубок, стеклянных цилиндров и пластин, наручей и приспособлений, изготовленных из магического сплава металлов под названием миззий, собранных в единый комплект. Предмет весит 8 фунтов.\nПока вы носите *миззиевый аппарат*, вы можете использовать его как заклинательную фокусировку. Кроме того, вы можете попытаться наложить заклинание, которое вы не знаете или не подготовили. Заклинание, которое вы выбираете, должно быть в списке заклинаний вашего класса и уровня, для которого у вас есть ячейка заклинаний, и вы должны иметь материальные компоненты для этого заклинания.\nВы расходуете ячейку заклинаний, чтобы наложить заклинание как обычно, но прежде чем сделать это, вы должны совершить проверку Интеллекта (Магия). Сл составляет 10 + удвоенный уровень ячейки заклинаний, которую вы расходуете на накладывание заклинания.\nПри успешной проверке вы накладываете заклинание как обычно, используя свою Сл заклинаний и базовую характеристику. При провале вы накладываете заклинание, отличное от того, которое намеревались. Случайным образом определите заклинание, которое вы накладываете, совершите бросок по таблицу уровня ячейки заклинаний, которую вы израсходовали. Если ячейка 6-го уровня и выше, совершите бросок по таблице заклинаний 5-го уровня.\nЕсли вы попытаетесь наложить заговор, которого не знаете, Сл для проверки Интеллекта (Магия) равна 10, и при провале никакой эффект не активируется.\n**Заклинания 1-го уровня**\nк6 | Заклинания\n1 | Огненные ладони [burning hands]\n2 | Снаряд хаоса [chaos bolt]\n3 | Сверкающие брызги [color spray]\n4 | Огонь фей [faerie fire]\n5 | Туманное облако [fog cloud]\n6 | Волна грома [thunderwave]\n**Заклинания 2-го уровня**\nк6 | Заклинания\n1 | Размытый образ [blur]\n2 | Порыв ветра [gust of wind]\n3 | Раскаленный металл [heat metal]\n4 | Мельфова кислотная стрела [Melf’s acid arrow]\n5 | Палящий луч [scorching ray]\n6 | Дребезги [shatter]\n**Заклинания 3-го уровня**\nк6 | Заклинания\n1 | Ужас [fear]\n2 | Притворная смерть [feign death]\n3 | Огненный шар [fireball]\n4 | Газообразная форма [gaseous form]\n5 | Метель [sleet storm]\n6 | Зловонное облако [stinking cloud]\n**Заклинания 4-го уровня**\nк4 | Заклинания\n1 | Смятение [confusion]\n2 | Призыв малых элементалей [conjure minor elementals]\n3 | Эвардовы чёрные щупальца [Evard’s black tentackles]\n4 | Град [ice storm]\n**Заклинания 5-го уровня**\nк4 | Заклинания\n1 | Оживление вещей [animate objects]\n2 | Облако смерти [cloudkill]\n3 | Конус холода [cone of cold]\n4 | Небесный огонь [flame strike]",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "AttunementCondition": "Волшебником, Колдуном или Чародеем",
+  "References": [
+    203,
+    464,
+    306,
+    207,
+    351,
+    25,
+    295,
+    255,
+    298,
+    159,
+    225,
+    62,
+    109,
+    280,
+    205,
+    41,
+    162,
+    113,
+    325,
+    271,
+    67,
+    49,
+    364,
+    191,
+    133,
+    181
+  ],
+  "Weight": "8 фунтов",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 4,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 5,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 6,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 7,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 8,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 9,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 10,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 11,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 12,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 13,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 14,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 15,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 16,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 17,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 18,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 19,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 20,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 21,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 22,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 23,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 24,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 25,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 26,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 27,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 28,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 29,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 30,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 31,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 32,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 33,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 34,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 35,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 36,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 37,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 38,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 39,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 40,
+      "Trigger": "Table"
+    }
+  ],
+  "Powers": [
+    {
+      "Id": "a80c2f3e-91ba-5a94-b4a2-16a8e514d91f",
+      "Name": "Бросить к6 · Заклинания",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Огненные ладони [burning hands]",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Снаряд хаоса [chaos bolt]",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Сверкающие брызги [color spray]",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Огонь фей [faerie fire]",
+          "Effects": []
+        },
+        {
+          "Through": 5,
+          "Text": "Туманное облако [fog cloud]",
+          "Effects": []
+        },
+        {
+          "Through": 6,
+          "Text": "Волна грома [thunderwave]",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    },
+    {
+      "Id": "40d93de8-a2be-5d19-82da-437db4acb719",
+      "Name": "Бросить к6 · Заклинания",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Размытый образ [blur]",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Порыв ветра [gust of wind]",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Раскаленный металл [heat metal]",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Мельфова кислотная стрела [Melf’s acid arrow]",
+          "Effects": []
+        },
+        {
+          "Through": 5,
+          "Text": "Палящий луч [scorching ray]",
+          "Effects": []
+        },
+        {
+          "Through": 6,
+          "Text": "Дребезги [shatter]",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    },
+    {
+      "Id": "62bfe30d-eb9b-5177-a176-38031ff735b7",
+      "Name": "Бросить к6 · Заклинания",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Ужас [fear]",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Притворная смерть [feign death]",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Огненный шар [fireball]",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Газообразная форма [gaseous form]",
+          "Effects": []
+        },
+        {
+          "Through": 5,
+          "Text": "Метель [sleet storm]",
+          "Effects": []
+        },
+        {
+          "Through": 6,
+          "Text": "Зловонное облако [stinking cloud]",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    },
+    {
+      "Id": "437b7b73-ce93-5953-ad36-e912819effb2",
+      "Name": "Бросить к4 · Заклинания",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Смятение [confusion]",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Призыв малых элементалей [conjure minor elementals]",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Эвардовы чёрные щупальца [Evard’s black tentackles]",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Град [ice storm]",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    },
+    {
+      "Id": "80badbdf-d8b2-53fa-9a3a-4d1663d307c3",
+      "Name": "Бросить к4 · Заклинания",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Оживление вещей [animate objects]",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Облако смерти [cloudkill]",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Конус холода [cone of cold]",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Небесный огонь [flame strike]",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    }
+  ],
+  "RequiredClasses": [
+    "Волшебник",
+    "Колдун",
+    "Чародей"
+  ]
+}

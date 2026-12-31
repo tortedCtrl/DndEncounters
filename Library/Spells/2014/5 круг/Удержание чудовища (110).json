@@ -1,0 +1,36 @@
+{
+  "Id": "283cba60-1c74-5e11-bf38-fee4ec8545e5",
+  "BookId": 110,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/110-hold-monster/",
+  "EnglishName": "Hold monster",
+  "Name": "Удержание чудовища",
+  "Level": 5,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Колдун, Чародей, Жрец — Домен войны, Паладин — Клятва мести, Паладин — Клятва искупления, Паладин — Клятва смотрителей, Следопыт — Убийца монстров, Чародей — Лунное чародейство",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "90 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "небольшой прямой кусочек железа",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Парализует существо, кроме нежити.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ]
+}

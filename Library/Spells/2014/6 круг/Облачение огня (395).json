@@ -1,0 +1,41 @@
+{
+  "Id": "3d1c9feb-7616-5ed1-ab46-a6d52b767fe0",
+  "BookId": 395,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/395-investiture-of-flame/",
+  "EnglishName": "Investiture of flame",
+  "Name": "Облачение огня",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Защищает от огня и обжигает окружающих.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "На себя",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Immunity",
+        "DamageTypes": [
+          5
+        ]
+      },
+      {
+        "Parameter": "Resistance",
+        "DamageTypes": [
+          4
+        ]
+      }
+    ]
+  }
+}

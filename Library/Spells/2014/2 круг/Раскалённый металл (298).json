@@ -1,0 +1,45 @@
+{
+  "Id": "14dbf534-1039-594a-afa2-8353cca0b2c2",
+  "BookId": 298,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/298-heat-metal/",
+  "EnglishName": "Heat metal",
+  "Name": "Раскалённый металл",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Бард, Друид, Изобретатель, Жрец — Домен кузни",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусок железа и пламя",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Нагревает металл и обжигает соприкасающихся с ним.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 2,
+      "DieSides": 8
+    },
+    "DamageType": 5
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

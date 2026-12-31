@@ -1,0 +1,35 @@
+{
+  "Id": "c8a91596-7321-55a6-bb3f-f5c216728a2e",
+  "BookId": 302,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/302-regenerate/",
+  "EnglishName": "Regenerate",
+  "Name": "Регенерация",
+  "Level": 7,
+  "School": "Преобразование",
+  "Classes": "Бард, Друид, Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "1 час",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "молитвенный барабан и святая вода",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Восстанавливает хиты каждый ход и отращивает конечности.",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 1,
+    "Amount": {
+      "Constant": 15,
+      "DiceCount": 4,
+      "DieSides": 8
+    }
+  },
+  "Growth": [],
+  "Measures": {
+    "Хитов за ход": 1
+  }
+}

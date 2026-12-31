@@ -1,0 +1,27 @@
+{
+  "Id": "ac91225b-21f0-5a1d-8df2-e23ea2664231",
+  "BookId": 115,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/115-legend-lore/",
+  "EnglishName": "Legend lore",
+  "Name": "Знание легенд",
+  "Level": 5,
+  "School": "Прорицание",
+  "Classes": "Бард, Волшебник, Жрец, Жрец — Домен знаний, Колдун — Бессмертный",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "Мгновенная",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "благовония, стоящие как минимум 250 зм, расходуемые заклинанием, и четыре пластинки из слоновой кости, стоящие как минимум 50 зм каждая",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Открывает сведения о легендарной личности, месте или предмете.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Предмет, место или личность": 1
+  }
+}

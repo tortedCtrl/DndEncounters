@@ -1,0 +1,38 @@
+{
+  "Id": "f8a0e51b-1d63-509d-9f5c-fd7b5ae242f1",
+  "Name": "Кошка химера",
+  "EnglishName": "Chimeric Cat",
+  "Source": "Icewind Dale: Rime of the Frostmaiden",
+  "SourceUrl": "https://dnd.su/bestiary/5804-chimeric-cat/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 3,
+    "Ловкость": 15,
+    "Телосложение": 10,
+    "Интеллект": 3,
+    "Мудрость": 12,
+    "Харизма": 7
+  },
+  "Speed": "40 футов, лазая 30 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 12,
+  "AverageHitPoints": 2,
+  "HitDiceCount": 1,
+  "HitDie": "d4",
+  "HitPointModifier": 0,
+  "PassivePerception": 13,
+  "Senses": "слепое зрение 60 футов, , чувство вибрации 60 футов",
+  "Skills": [
+    "Восприятие",
+    "Скрытность"
+  ],
+  "PrintedBonuses": {
+    "Восприятие": 3,
+    "Скрытность": 4
+  },
+  "Traits": "***Тонкий нюх.*** Кошка совершает с преимуществом проверки Мудрости (Восприятие), полагающиеся на обоняние.",
+  "Actions": "***Когти.*** *Рукопашная атака оружием:* **+0 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: Рубящий урон 1."
+}

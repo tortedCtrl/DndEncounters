@@ -1,0 +1,39 @@
+{
+  "Id": "cc5c9e9b-3b01-5e9a-b638-af096831ec27",
+  "Name": "Страж Альянса Лордов",
+  "EnglishName": "Lords' Alliance Guard",
+  "Source": "Out of the Abyss",
+  "SourceUrl": "https://dnd.su/bestiary/5899-lords-alliance-guard/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Гуманоид (дварф)",
+  "Alignment": "хаотично-добрый",
+  "Abilities": {
+    "Сила": 14,
+    "Ловкость": 12,
+    "Телосложение": 12,
+    "Интеллект": 10,
+    "Мудрость": 11,
+    "Харизма": 10
+  },
+  "Speed": "30 футов",
+  "Resistances": "яд",
+  "Languages": "Общий, Дварфийский",
+  "ChallengeRating": "1/4",
+  "ArmorClass": 16,
+  "ArmorType": "кольчужная рубаха, щит",
+  "AverageHitPoints": 11,
+  "HitDiceCount": 2,
+  "HitDie": "d8",
+  "HitPointModifier": 2,
+  "PassivePerception": 12,
+  "Senses": "тёмное зрение 60 футов",
+  "Skills": [
+    "Восприятие"
+  ],
+  "PrintedBonuses": {
+    "Восприятие": 2
+  },
+  "Traits": "***Дварфийская устойчивость.*** Страж обладает преимуществом на спасброски против яда.",
+  "Actions": "***Алебарда**. Рукопашная атака оружием:* **+4 к попаданию**, досягаемость 10 фт., одна цель. *Попадание*: 7 (**1к10 + 2**) рубящего урона.\n******"
+}

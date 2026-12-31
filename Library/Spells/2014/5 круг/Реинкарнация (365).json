@@ -1,0 +1,27 @@
+{
+  "Id": "9d255d0d-90e9-5d61-a285-2e3937f54793",
+  "BookId": 365,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/365-reincarnate/",
+  "EnglishName": "Reincarnate",
+  "Name": "Реинкарнация",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 час",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "редкие масла и мази, стоящие как минимум 1 000 зм, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Возвращает душу умершего гуманоида в новое тело.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Давность смерти, дни": 10
+  }
+}

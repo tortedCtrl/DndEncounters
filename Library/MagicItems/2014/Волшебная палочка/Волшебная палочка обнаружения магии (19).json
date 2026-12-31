@@ -1,0 +1,39 @@
+{
+  "Id": "2a49edb1-2585-5fee-b1be-2bfd7a802266",
+  "Name": "Волшебная палочка обнаружения магии",
+  "EnglishName": "Wand of magic detection",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/19-wand-of-magic-detection/",
+  "Edition": 2014,
+  "Number": 19,
+  "Header": "Волшебная палочка, необычная",
+  "Price": "101-500 зм",
+  "Description": "У этой волшебной палочки 3 заряда. Если вы её держите, вы можете действием потратить 1 заряд, чтобы наложить ей заклинание обнаружение магии [detect magic]. Палочка ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Category": "Волшебная палочка",
+  "Rarity": "Необычный",
+  "MaxCharges": 3,
+  "Recharge": "Палочка ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 3
+  },
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "acab11dc-7412-5332-b146-8a29d0cf6d8f",
+        "Name": "Обнаружение магии",
+        "Level": 1
+      },
+      "Cost": 1
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Cost": 1
+    }
+  ],
+  "Activation": "Действие"
+}

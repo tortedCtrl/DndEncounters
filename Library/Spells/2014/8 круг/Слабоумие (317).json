@@ -1,0 +1,34 @@
+{
+  "Id": "dd9dbe3a-278a-5ad2-898b-c876544e587b",
+  "BookId": 317,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/317-feeblemind/",
+  "EnglishName": "Feeblemind",
+  "Name": "Слабоумие",
+  "Level": 8,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Друид, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "пригоршня глиняных, хрустальных, стеклянных или минеральных шариков",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Наносит психический урон и может лишить разума и речи.",
+  "AttackOrSave": "Спасбросок — Интеллект",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 4,
+      "DieSides": 6
+    },
+    "DamageType": 10
+  },
+  "Growth": []
+}

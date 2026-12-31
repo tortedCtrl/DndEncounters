@@ -1,0 +1,83 @@
+{
+  "Id": "bfc41de2-fd9e-5984-b144-65c64dd05469",
+  "Name": "Доспех +1, +2, +3",
+  "EnglishName": "Armor +1, +2, +3",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/33-armor-1-2-3/",
+  "Edition": 2014,
+  "Number": 33,
+  "Header": "Доспех (лёгкий, средний, тяжёлый), редкость варьируется (+1 редкий, +2 очень редкий, +3 легендарный)",
+  "Description": "Вы получаете бонус к КД, пока носите этот доспех. Бонус определяется редкостью доспеха.",
+  "Category": "Доспех",
+  "Rarity": "Варьируется",
+  "Bases": [
+    "Стёганый",
+    "Кожаный",
+    "Проклёпанный кожаный",
+    "Шкурный",
+    "Кольчужная рубаха",
+    "Чешуйчатый",
+    "Кираса",
+    "Полулаты",
+    "Колечный",
+    "Кольчуга",
+    "Наборный",
+    "Латы"
+  ],
+  "Forms": [
+    {
+      "Title": "+1",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "ArmorClass",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "b4a7f46d-62e9-5d28-b555-7b93696990b9"
+    },
+    {
+      "Title": "+2",
+      "Rarity": "Очень редкий",
+      "Effects": [
+        {
+          "Parameter": "ArmorClass",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "352ff6c4-6f1f-5ae4-941c-323e01a4a6df"
+    },
+    {
+      "Title": "+3",
+      "Rarity": "Легендарный",
+      "Effects": [
+        {
+          "Parameter": "ArmorClass",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "5bc7cdd6-99d0-50f7-8ab3-cd9664bc3e30"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

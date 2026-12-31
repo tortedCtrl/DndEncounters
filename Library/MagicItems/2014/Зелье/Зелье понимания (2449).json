@@ -1,0 +1,25 @@
+{
+  "Id": "4307c1f2-9d80-5fc5-8ec6-6e73db520c4f",
+  "Name": "Зелье понимания",
+  "EnglishName": "Potion of Comprehension",
+  "Source": "Waterdeep: Dungeon of the Mad Mage",
+  "SourceUrl": "https://dnd.su/items/2449-potion-of-comprehension/",
+  "Edition": 2014,
+  "Number": 2449,
+  "Header": "Зелье, обычное",
+  "Price": "25-50 зм",
+  "Description": "Когда вы выпиваете это зелье, вы на 1 час получаете эффект заклинания понимание языков [comprehend languages]. Данная жидкость представляет собой прозрачную смесь с вращающимися в ней частичками соли и сажи.",
+  "Category": "Зелье",
+  "Rarity": "Обычный",
+  "References": [
+    252
+  ],
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink",
+      "Seconds": 3600
+    }
+  ]
+}

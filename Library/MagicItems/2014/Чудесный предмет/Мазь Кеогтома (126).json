@@ -1,0 +1,39 @@
+{
+  "Id": "a0a7dc24-e9ab-58b1-abf8-705f81c31e5a",
+  "Name": "Мазь Кеогтома",
+  "EnglishName": "Keoghtom’s ointment",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/126-keoghtoms-ointment/",
+  "Edition": 2014,
+  "Number": 126,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "51-250 зм",
+  "Description": "Это стеклянная банка, три дюйма в диаметре, содержит **1к4 + 1** доз густой мази, которая слабо пахнет алоэ. Банка и её содержимое весят 0,5 фунта.\nДействием можно проглотить или нанести на кожу одну дозу мази. Существо, которое делает так, восстанавливает **2к8 + 2** хита, перестаёт быть отравленным и излечивается от всех болезней.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Rolls": [
+        {
+          "Constant": 1,
+          "DiceCount": 1,
+          "DieSides": 4
+        }
+      ]
+    },
+    {
+      "Line": 1,
+      "Trigger": "Action",
+      "Rolls": [
+        {
+          "Constant": 2,
+          "DiceCount": 2,
+          "DieSides": 8
+        }
+      ]
+    }
+  ],
+  "Activation": "Действие"
+}

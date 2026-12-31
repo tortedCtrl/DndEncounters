@@ -1,0 +1,20 @@
+{
+  "Id": "80541ea0-5fbc-5a26-a29a-5d215c8282bd",
+  "Name": "Кинжал гитарного соло",
+  "EnglishName": "Dagger of Guitar Solos",
+  "Source": "Waterdeep: Dungeon of the Mad Mage",
+  "SourceUrl": "https://dnd.su/items/2472-dagger-of-guitar-solos/",
+  "Edition": 2014,
+  "Number": 2472,
+  "Header": "Оружие (кинжал)",
+  "Description": "Сделанный дроу кинжал стоимостью 750 зм с серебряной филигранью в виде паутины. Кинжал магическим образом проигрывает фрагменты гитарного соло, когда вы попадаете атакой.",
+  "Category": "Оружие",
+  "Rarity": "Не указана",
+  "BaseItem": "Кинжал",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Hit"
+    }
+  ]
+}

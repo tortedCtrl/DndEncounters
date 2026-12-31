@@ -80,19 +80,20 @@ internal static class HeroRules2014
     }
 
     internal static bool CanAttune(CharacterSheet s, Gear g) =>
-        g.Item.RequiresAttunement && (g.Attuned || Equipment2014.CanUse(s, g.Item) && s.Gear.Count(x => x.Attuned) < (ClassAbilities2014.Level(s,"Изобретатель") switch
+        g.Item.RequiresAttunement && (g.Attuned || MagicItems2014.MayAttune(s,g.Item) && Equipment2014.CanUse(s, g.Item) && s.Gear.Count(x => x.Attuned) < (ClassAbilities2014.Level(s,"Изобретатель") switch
         { >= 18 => 6, >= 14 => 5, >= 10 => 4, _ => 3 }));
 
     internal static void UseItemSpell(CharacterSheet s, Gear gear, ChargedSpell entry, SheetAutomation? options = null)
     {
         options ??= new();
         var item = gear.Item;
-        if (!Equipment2014.CanUse(s, item) || !s.Gear.Contains(gear) || !item.Spells.Contains(entry) || item.RequiresAttunement && !gear.Attuned ||
-            item.MaxCharges == null || options.ItemCharges && item.MaxCharges - gear.Used < entry.Cost ||
-            gear.Spells.Find(x => x.Id == entry.Spell.Id) is not { } spell)
+        if (!Equipment2014.CanUse(s, item) || !s.Gear.Contains(gear) || !MagicItems2014.CanCast(gear) || !item.Spells.Contains(entry) || item.RequiresAttunement && !gear.Attuned ||
+            !MagicItems2014.Ready(s,gear,entry,options.ItemCharges) ||
+            MagicItems2014.Spell(gear,entry) is not { } spell)
             throw new ArgumentException("Проверьте настройку, заряды и наличие заклинания.");
-        if (options.Effects) SpellBook2014.Apply(s, spell, spell.ForCaster(s,spell.Level));
-        if (options.ItemCharges) ArtifactRules.Spend(gear,entry.Cost);
+        if (options.Effects) SpellBook2014.Apply(s, spell, spell.ForCaster(s,entry.Rank ?? spell.Level,fixedDc:gear.Magic?.ItemDc),entry.NoConcentration);
+        if (options.ItemCharges && entry.OncePerDawn) gear.SpentItemSpells.Add(entry.Spell.Id);
+        if (options.ItemCharges && entry.Cost > 0) ArtifactRules.Spend(gear,entry.Cost);
     }
 
     internal static int[] Slots(CharacterSheet s, bool pact)

@@ -1,0 +1,27 @@
+{
+  "Id": "d2b97708-3565-5ddb-9865-40931f32f4f8",
+  "BookId": 251,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/251-shapechange/",
+  "EnglishName": "Shapechange",
+  "Name": "Полное превращение",
+  "Level": 9,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "нефритовый обруч, стоящий как минимум 1 500 зм, который вы должны надеть на голову перед накладыванием заклинания",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Позволяет менять формы существ и использовать их способности.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Смен формы за действие": 1
+  }
+}

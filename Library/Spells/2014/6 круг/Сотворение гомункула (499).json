@@ -1,0 +1,27 @@
+{
+  "Id": "0f7fcb23-cd01-5fce-9751-1bd64937a8ca",
+  "BookId": 499,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/499-create-homunculus/",
+  "EnglishName": "Create homunculus",
+  "Name": "Сотворение гомункула",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 час",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "Глина, пепел и корень мандрагоры, расходуемые заклинанием, и кинжал с инкрустированными драгоценными камнями стоимостью не менее 1000 зм",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Создаёт связанного с хозяином магического помощника.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Гомункулов одновременно": 1
+  }
+}

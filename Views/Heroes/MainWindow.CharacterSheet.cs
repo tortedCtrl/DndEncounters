@@ -61,7 +61,7 @@ public partial class MainWindow
         }
         private void Notice(string message) => w.ShowToast(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, FontSize = 16 });
 
-        private void Commit(Action change, string? message = null, Func<string>? report = null, Hero? recipient = null)
+        private void Commit(Action change, string? message = null, Func<string>? report = null, Hero[]? recipients = null)
         {
             if (editor != null)
             {
@@ -81,7 +81,7 @@ public partial class MainWindow
                     wild = WildMagic2014.Spend(S,Auto);
                 new HeroStats(S).Sync(hero);
                 var saved = hero.CopyForEditing();
-                string? error = recipient != null ? w.SaveHealing([saved,recipient]) :
+                string? error = recipients is { Length: > 0 } ? w.SaveHealing([saved,..recipients]) :
                     w.SaveSheet(saved) ? null : w._status?.Text ?? "Ошибка сохранения";
                 if (error != null)
                 {
@@ -162,6 +162,7 @@ public partial class MainWindow
         public void Render(bool celebrate, StackPanel? reuse = null, CharacterSheet? previous = null)
         {
             Loadout2014.Normalize(S);
+            foreach (var gear in S.Gear) MagicItems2014.Refresh(gear);
             SpellRules2014.Sync(S, w._library.AllSpells);
             stats = new(S);
             page = reuse ?? w.NewPage();

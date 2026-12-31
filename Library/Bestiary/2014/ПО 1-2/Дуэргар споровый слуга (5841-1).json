@@ -1,0 +1,32 @@
+{
+  "Id": "a1a1b080-2e63-5618-a7e2-b14f2a86c067",
+  "Name": "Дуэргар споровый слуга",
+  "EnglishName": "Duergar Spore Servant",
+  "Source": "Out of the Abyss",
+  "SourceUrl": "https://dnd.su/bestiary/5841-duergar-spore-servant/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Растение",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 14,
+    "Ловкость": 11,
+    "Телосложение": 14,
+    "Интеллект": 2,
+    "Мудрость": 6,
+    "Харизма": 1
+  },
+  "Speed": "15 футов",
+  "Resistances": "яд",
+  "ConditionImmunities": "паралич, очарование, отравление, ослепление, испуг",
+  "ChallengeRating": "1/2",
+  "ArmorClass": 16,
+  "ArmorType": "чешуйчатая броня, щит",
+  "AverageHitPoints": 26,
+  "HitDiceCount": 4,
+  "HitDie": "d8",
+  "HitPointModifier": 8,
+  "PassivePerception": 8,
+  "Senses": "слепое зрение 30 футов (слеп за пределами этого радиуса)",
+  "Actions": "***Боевая кирка.*** *Рукопашная атака оружием:* **+4 к попаданию**, досягаемость 5 фт., одна цель. *Попадание*: 6 (**1к8 + 2**) колющего урона."
+}

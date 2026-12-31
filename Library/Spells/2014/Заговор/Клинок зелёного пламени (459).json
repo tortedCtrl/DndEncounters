@@ -7,7 +7,7 @@
   "Name": "Клинок зелёного пламени",
   "Level": 0,
   "School": "Воплощение",
-  "Classes": "Чародей",
+  "Classes": "Волшебник, Изобретатель, Колдун, Чародей",
   "Edition": 2014,
   "CastingTime": "1 действие",
   "Duration": "Мгновенная",
@@ -21,5 +21,39 @@
   "Concentration": false,
   "Description": "Пламя от удара оружием перекидывается на другую цель.",
   "Target": "На себя",
-  "Growth": []
+  "Growth": [
+    {
+      "BySlot": false,
+      "Start": 5,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Дополнительные к8 на каждую цель",
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 11,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Дополнительные к8 на каждую цель",
+      "Base": 0
+    },
+    {
+      "BySlot": false,
+      "Start": 17,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Дополнительные к8 на каждую цель",
+      "Base": 0
+    }
+  ],
+  "Measures": {
+    "Расстояние до второй цели, футы": 5
+  }
 }

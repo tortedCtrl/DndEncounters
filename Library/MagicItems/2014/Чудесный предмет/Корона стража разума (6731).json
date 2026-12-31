@@ -1,0 +1,22 @@
+{
+  "Id": "3a145fe4-4b72-5da1-925c-edf251c30fc1",
+  "Name": "Корона стража разума",
+  "EnglishName": "Mindguard Crown",
+  "Source": "Phandelver and Below: The Shattered Obelisk",
+  "SourceUrl": "https://dnd.su/items/6731-mindguard-crown/",
+  "Edition": 2014,
+  "Number": 6731,
+  "Header": "Чудесный предмет, очень редкий (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Пока вы носите эту адамантиновую корону, вы совершаете спасброски Интеллекта, Мудрости и Харизмы с преимуществом, а также вы получаете сопротивление урону психической энергией.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn",
+      "Save": "Интеллект"
+    }
+  ]
+}

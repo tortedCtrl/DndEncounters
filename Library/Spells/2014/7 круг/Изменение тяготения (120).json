@@ -1,0 +1,29 @@
+{
+  "Id": "bc1b5ec8-8915-5e97-be70-1c5eeaaa9b9c",
+  "BookId": 120,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/120-reverse-gravity/",
+  "EnglishName": "Reverse gravity",
+  "Name": "Изменение тяготения",
+  "Level": 7,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "100 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "магнетит и железные опилки",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Обращает направление падения внутри цилиндра.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Область",
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 50,
+    "Высота, футы": 100
+  }
+}

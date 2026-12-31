@@ -1,0 +1,37 @@
+{
+  "Id": "7347cfcf-0dc6-5450-a585-e1c699e97a8d",
+  "BookId": 481,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/481-summon-greater-demon/",
+  "EnglishName": "Summon greater demon",
+  "Name": "Призыв высшего демона",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "сосуд с кровью Гуманоида, убитого за последние 24 часа",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает демона с риском утраты контроля.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 5,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Максимальный ПО",
+      "Base": 5
+    }
+  ],
+  "Measures": {}
+}

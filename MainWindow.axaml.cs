@@ -39,21 +39,7 @@ public partial class MainWindow : UserControl
 #if MOBILE
         Brand.IsVisible = false;
         Header.Padding = new Thickness(6, 4);
-        MenuPanel.Margin = new Thickness(0, 4, 0, 0);
-        MenuPanel.ItemSpacing = 4;
-        MenuPanel.LineSpacing = 4;
         NavigationPanel.Spacing = 2;
-        NavigationPanel.HorizontalAlignment = HorizontalAlignment.Left;
-        var navigation = (Grid)NavigationPanel.Parent!;
-        navigation.Children.Remove(NavigationPanel);
-        var scroll = new ScrollViewer
-        {
-            Content = NavigationPanel,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
-            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled
-        };
-        Grid.SetColumn(scroll, 1);
-        navigation.Children.Add(scroll);
 #endif
 
         // Запоминаем момент последнего ввода с клавиатуры: только в этот момент

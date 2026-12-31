@@ -1,0 +1,27 @@
+{
+  "Id": "eb5d5863-2dd4-5ca5-b6a1-f52f2f8ffadf",
+  "BookId": 151,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/151-arcane-eye/",
+  "EnglishName": "Arcane eye",
+  "Name": "Магический глаз",
+  "Level": 4,
+  "School": "Прорицание",
+  "Classes": "Волшебник, Изобретатель, Жрец — Домен знаний, Жрец — Домен магии, Следопыт — Хранитель роя",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "мех летучей мыши",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Позволяет наблюдать за местностью через подвижный сенсор.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Перемещение глаза, футы": 30
+  }
+}

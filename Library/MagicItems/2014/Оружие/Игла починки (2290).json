@@ -1,0 +1,41 @@
+{
+  "Id": "4bcb260d-4958-51fd-9fd3-0c9cea69749c",
+  "Name": "Игла починки",
+  "EnglishName": "Needle of Mending",
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/items/2290-needle-of-mending/",
+  "Edition": 2014,
+  "Number": 2290,
+  "Header": "Оружие (кинжал), редкое (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Это оружие является магическим кинжалом, замаскированным под швейную иглу. Пока вы его держите, вы можете бонусным действием произнести командное слово, превращая его в кинжал или обратно в иглу.\nВы получаете бонус +1 к броскам атаки и урона, совершённым этим кинжалом. Держа его, вы можете с его помощью действием наложить заговор починка [mending].",
+  "Category": "Оружие",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "BaseItem": "Кинжал",
+  "WeaponBonus": 1,
+  "References": [
+    258
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "BonusAction"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Бонусное действие",
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "c3bf064a-a0a9-5a37-ba7a-3a86cfa0770e",
+        "Name": "Починка",
+        "Level": 0
+      },
+      "Cost": 0
+    }
+  ]
+}

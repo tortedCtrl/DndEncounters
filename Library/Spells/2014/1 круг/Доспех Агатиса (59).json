@@ -1,0 +1,46 @@
+{
+  "Id": "138a5e85-f05f-5808-9c54-3bda14af7576",
+  "BookId": 59,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/59-armor-of-agathys/",
+  "EnglishName": "Armor of Agathys",
+  "Name": "Доспех Агатиса",
+  "Level": 1,
+  "School": "Ограждение",
+  "Classes": "Колдун, Паладин — Клятва покорения",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "чашка воды",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Даёт временные хиты и наказывает ближних нападающих холодом.",
+  "Target": "На себя",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 1,
+      "Dice": 0,
+      "Bonus": 5,
+      "Metric": null,
+      "Base": 0
+    }
+  ],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "TemporaryHitPoints",
+        "Amount": {
+          "Constant": 5
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "Id": "92c54163-27a2-5101-be92-82e67e930035",
+  "Name": "Волшебная палочка паутины",
+  "EnglishName": "Wand of web",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/22-wand-of-web/",
+  "Edition": 2014,
+  "Number": 22,
+  "Header": "Волшебная палочка, необычная (требуется настройка заклинателем)",
+  "Price": "101-500 зм",
+  "Description": "У этой волшебной палочки 7 зарядов. Если вы её держите, вы можете действием потратить 1 заряд, чтобы наложить ей заклинание паутина [web] (Сл спасброска 15).\nПалочка ежедневно восстанавливает **1к6 + 1** заряд на рассвете. Если вы истратили последний заряд в палочке, бросьте к20. Если выпадет «1», палочка рассыплется в пыль и уничтожится.",
+  "Category": "Волшебная палочка",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "AttunementCondition": "заклинателем",
+  "MaxCharges": 7,
+  "Recharge": "Палочка ежедневно восстанавливает **1к6 + 1** заряд на рассвете.",
+  "Recovery": {
+    "Constant": 1,
+    "DiceCount": 1,
+    "DieSides": 6
+  },
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "7d86bf23-bc99-53be-b163-0cb4c91fa422",
+        "Name": "Паутина",
+        "Level": 2
+      },
+      "Cost": 1
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Cost": 1
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn",
+      "Rolls": [
+        {
+          "Constant": 1,
+          "DiceCount": 1,
+          "DieSides": 6
+        }
+      ]
+    }
+  ],
+  "Activation": "Действие",
+  "ItemDc": 15
+}

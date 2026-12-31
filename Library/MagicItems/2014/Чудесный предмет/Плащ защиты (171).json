@@ -1,0 +1,43 @@
+{
+  "Id": "1893c281-4178-583a-bd74-856972720f85",
+  "Name": "Плащ защиты",
+  "EnglishName": "Cloak of protection",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/171-cloak-of-protection/",
+  "Edition": 2014,
+  "Number": 171,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Вы получаете бонус +1 к КД и к спасброскам, пока носите этот плащ.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Save",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 1
+        },
+        "Choice": "Все"
+      },
+      {
+        "Parameter": "ArmorClass",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 1
+        }
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "Id": "45ec2079-b65d-5f4e-b24a-64450a633287",
+  "Name": "Универсальный инструмент",
+  "EnglishName": "All-purpose tool",
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/items/2488-all-purpose-tool/",
+  "Edition": 2014,
+  "Number": 2488,
+  "Header": "Чудесный предмет, редкость варьируется (+1 необычный, +2 редкий, +3 очень редкий, требуется настройка изобретателем)",
+  "Description": "Эта простая отвёртка может трансформироваться в различные инструменты: действием вы можете коснуться её и превратить в любой тип инструментов ремесленника по вашему выбору (список инструментов находится в главе «Снаряжение» в *«Книге игрока»*). В какие бы инструменты отвёртка ни превращалась, вы имеете владение этим инструментом.\nДержа этот инструмент, вы получаете бонус к броскам атаки и Сл спасбросков ваших заклинаний изобретателя. Бонус определяется редкостью инструмента.\nДействием вы можете сосредоточиться на инструменте, чтобы пропустить через него свои творческие силы. Выберите заговор, который вы не знаете, из списка заклинаний любого класса. В течение 8 часов вы можете использовать этот заговор, и он является для вас заговором изобретателя. Это свойство не может быть использовано вновь до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Варьируется",
+  "RequiresAttunement": true,
+  "AttunementCondition": "изобретателем",
+  "Forms": [
+    {
+      "Title": "+1",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 1
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "b65927a0-9367-5780-8381-cb8469b8a952"
+    },
+    {
+      "Title": "+2",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 2
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "ec3186ea-b1fb-50fc-aa32-4700a79629bf"
+    },
+    {
+      "Title": "+3",
+      "Rarity": "Очень редкий",
+      "Effects": [
+        {
+          "Parameter": "SpellAttack",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        },
+        {
+          "Parameter": "SpellSaveDc",
+          "When": "Worn",
+          "Operation": "Increase",
+          "Amount": {
+            "Constant": 3
+          }
+        }
+      ],
+      "WeaponBonus": 0,
+      "Id": "e3bd63e7-7872-593d-ae2d-b64d78e0d177"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Action",
+      "Seconds": 28800
+    }
+  ],
+  "Activation": "Действие",
+  "RequiredClasses": [
+    "Изобретатель"
+  ]
+}

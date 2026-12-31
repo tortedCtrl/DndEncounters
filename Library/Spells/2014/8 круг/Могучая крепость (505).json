@@ -1,0 +1,28 @@
+{
+  "Id": "f0233945-a968-597e-ad66-a6c79b25aa43",
+  "BookId": 505,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/505-mighty-fortress/",
+  "EnglishName": "Mighty fortress",
+  "Name": "Могучая крепость",
+  "Level": 8,
+  "School": "Вызов",
+  "Classes": "Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Мгновенная",
+  "Range": "1 миля",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "бриллиант стоимостью не менее 500 зм, расходуемый заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Возводит каменную крепость.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Высота, футы": 30,
+    "Ребро, футы": 50
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "Id": "6c9c5634-3df3-56dc-9b70-d0aefc600c76",
+  "BookId": 14,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/14-swift-quiver/",
+  "EnglishName": "Swift quiver",
+  "Name": "Быстрый колчан",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Следопыт",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "колчан, содержащий как минимум один боеприпас",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Даёт две дополнительные атаки боеприпасами бонусным действием.",
+  "Growth": [],
+  "Measures": {
+    "Атак бонусным действием": 2
+  }
+}

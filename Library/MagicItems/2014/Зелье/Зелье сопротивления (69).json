@@ -1,0 +1,269 @@
+{
+  "Id": "3dcf1402-0faf-5f8a-8a9e-98d598d54819",
+  "Name": "Зелье сопротивления",
+  "EnglishName": "Potion of resistance",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/69-potion-of-resistance/",
+  "Edition": 2014,
+  "Number": 69,
+  "Header": "Зелье, необычное",
+  "Price": "51-250 зм",
+  "Description": "Когда вы выпиваете это зелье, вы на 1 час получаете сопротивление урону одного вида. Мастер сам выбирает вид урона или определяет его случайным образом из приведённых ниже вариантов.\nк10 | Вид урона\n1 | Звук\n2 | Излучение\n3 | Кислота\n4 | Некротическая энергия\n5 | Огонь\n6 | Психическая энергия\n7 | Силовое поле\n8 | Холод\n9 | Электричество\n10 | Яд",
+  "Category": "Зелье",
+  "Rarity": "Необычный",
+  "Forms": [
+    {
+      "Title": "Кислота",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Activated",
+          "DamageTypes": [
+            3
+          ]
+        }
+      ],
+      "Id": "6fbe15d7-43bc-518b-b3c5-0cf1bdd40f91"
+    },
+    {
+      "Title": "Холод",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Activated",
+          "DamageTypes": [
+            4
+          ]
+        }
+      ],
+      "Id": "a73c2f7d-cef6-595b-a0cc-9774626d25b5"
+    },
+    {
+      "Title": "Огонь",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Activated",
+          "DamageTypes": [
+            5
+          ]
+        }
+      ],
+      "Id": "a3676d86-824a-5c18-b979-743fe9ae2bd6"
+    },
+    {
+      "Title": "Силовое поле",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Activated",
+          "DamageTypes": [
+            6
+          ]
+        }
+      ],
+      "Id": "c1a9b079-72bc-58de-9ee4-bef43b1a745d"
+    },
+    {
+      "Title": "Электричество",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Activated",
+          "DamageTypes": [
+            7
+          ]
+        }
+      ],
+      "Id": "1a7f4292-5c15-5cf7-a1a6-69283501ed85"
+    },
+    {
+      "Title": "Некротическая энергия",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Activated",
+          "DamageTypes": [
+            8
+          ]
+        }
+      ],
+      "Id": "fa3d065f-dd05-59e1-aa45-173f4f4c022b"
+    },
+    {
+      "Title": "Яд",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Activated",
+          "DamageTypes": [
+            9
+          ]
+        }
+      ],
+      "Id": "0659b50a-130c-5d8a-8ed4-e8e7c9b70154"
+    },
+    {
+      "Title": "Психическая энергия",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Activated",
+          "DamageTypes": [
+            10
+          ]
+        }
+      ],
+      "Id": "56bb2f9e-e9ea-5fad-976b-2bb0c54681a8"
+    },
+    {
+      "Title": "Излучение",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Activated",
+          "DamageTypes": [
+            11
+          ]
+        }
+      ],
+      "Id": "1178c6d1-c0ac-5c57-b303-53265943a38a"
+    },
+    {
+      "Title": "Звук",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Resistance",
+          "When": "Activated",
+          "DamageTypes": [
+            12
+          ]
+        }
+      ],
+      "Id": "ba17a090-d755-5480-aabf-12f695524f79"
+    }
+  ],
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink",
+      "Seconds": 3600
+    },
+    {
+      "Line": 1,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 4,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 5,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 6,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 7,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 8,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 9,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 10,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 11,
+      "Trigger": "Table"
+    }
+  ],
+  "Powers": [
+    {
+      "Id": "b5fb278f-1bff-5377-acbe-e56dc9ebb48a",
+      "Name": "Бросить к10 · Вид урона",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "Звук",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "Излучение",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "Кислота",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "Некротическая энергия",
+          "Effects": []
+        },
+        {
+          "Through": 5,
+          "Text": "Огонь",
+          "Effects": []
+        },
+        {
+          "Through": 6,
+          "Text": "Психическая энергия",
+          "Effects": []
+        },
+        {
+          "Through": 7,
+          "Text": "Силовое поле",
+          "Effects": []
+        },
+        {
+          "Through": 8,
+          "Text": "Холод",
+          "Effects": []
+        },
+        {
+          "Through": 9,
+          "Text": "Электричество",
+          "Effects": []
+        },
+        {
+          "Through": 10,
+          "Text": "Яд",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    }
+  ]
+}

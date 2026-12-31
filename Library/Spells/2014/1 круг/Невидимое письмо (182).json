@@ -1,0 +1,27 @@
+{
+  "Id": "142ab510-f471-54e9-b196-fde73de8f6b5",
+  "BookId": 182,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/182-illusory-script/",
+  "EnglishName": "Illusory script",
+  "Name": "Невидимое письмо",
+  "Level": 1,
+  "School": "Иллюзия",
+  "Classes": "Бард, Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "10 дней",
+  "Range": "Касание",
+  "Verbal": false,
+  "Somatic": true,
+  "Materials": "свинцовые чернила, стоящие как минимум 10 зм, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Скрывает настоящее содержание письма от посторонних.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Срок сокрытия, дни": 10
+  }
+}

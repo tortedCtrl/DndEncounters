@@ -1,0 +1,37 @@
+{
+  "Id": "418519bd-5536-519c-a611-ae6d784f6e25",
+  "Name": "Дварфийский метатель",
+  "EnglishName": "Dwarven thrower",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/31-dwarven-thrower/",
+  "Edition": 2014,
+  "Number": 31,
+  "Header": "Оружие (боевой молот), очень редкое (требуется настройка дварфом)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Вы получаете бонус +3 к броскам атаки и урона, совершённым этим магическим оружием. Оно обладает свойством «метательное» с нормальной дистанцией 20 футов и максимальной дистанцией 60 футов. Если вы попадёте дальнобойной атакой этим оружием, оно причиняет дополнительный урон **1к8** или, если цель — Великан, то **2к8**. Сразу же после атаки оружие возвращается в вашу руку.",
+  "Category": "Оружие",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "AttunementCondition": "дварфом",
+  "BaseItem": "Боевой молот",
+  "WeaponBonus": 3,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 20,
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 1,
+          "DieSides": 8
+        },
+        {
+          "Constant": 0,
+          "DiceCount": 2,
+          "DieSides": 8
+        }
+      ]
+    }
+  ]
+}

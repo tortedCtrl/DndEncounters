@@ -137,7 +137,7 @@ public partial class MainWindow
                     };
                     panel.Children.Add(check);
                 }
-                page.Children.Add(w.Collapsible(key, panel, false));
+                page.Children.Add(w.Collapsible(key, panel, editHost != null && editTab == 3 && key != "Инструменты"));
             }
             foreach (var item in items.Where(e => S.Get(Equipment2014.TrainingKey(e)).Length > 0))
                 Row(Btn($"{item.Name} · {S.Get(Equipment2014.TrainingKey(item))} ×", () => { S.Fields.Remove(Equipment2014.TrainingKey(item)); Refresh(); }));

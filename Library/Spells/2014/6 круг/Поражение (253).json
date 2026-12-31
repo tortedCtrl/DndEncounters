@@ -1,0 +1,33 @@
+{
+  "Id": "fdac7ddc-7a30-56b4-8862-afa556d1ef44",
+  "BookId": 253,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/253-harm/",
+  "EnglishName": "Harm",
+  "Name": "Поражение",
+  "Level": 6,
+  "School": "Некромантия",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Снижает здоровье некротическим ударом и ограничивает максимум хитов.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 14,
+      "DieSides": 6
+    },
+    "DamageType": 8
+  },
+  "Growth": []
+}

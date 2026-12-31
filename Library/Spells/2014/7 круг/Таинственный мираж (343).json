@@ -1,0 +1,26 @@
+{
+  "Id": "79c99020-8022-5a4a-9999-1b6e10b54a26",
+  "BookId": 343,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/343-mirage-arcane/",
+  "EnglishName": "Mirage arcane",
+  "Name": "Таинственный мираж",
+  "Level": 7,
+  "School": "Иллюзия",
+  "Classes": "Бард, Волшебник, Друид",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "10 дней",
+  "Range": "В пределах видимости",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Меняет облик и осязаемые свойства местности.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Площадь, кв. мили": 1
+  }
+}

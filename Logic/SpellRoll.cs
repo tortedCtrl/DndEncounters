@@ -12,6 +12,8 @@ public sealed record SpellRoll(SpellRollKind Kind, EffectAmount Amount, DamageTy
     internal string? ValidationError()
     {
         if (!Enum.IsDefined(Kind)) return "Выберите урон или лечение.";
+        if (Kind == SpellRollKind.Healing && DamageType == null &&
+            Amount is { DiceCount: 0, DieSides: 0, Constant: > 0, Modifier: null }) return null;
         if (Amount == null || Amount.DiceCount is < 1 or > MaxDice)
             return $"Количество костей должно быть от 1 до {MaxDice}.";
         if (!Sides.Contains(Amount.DieSides)) return "Выберите вид кости.";

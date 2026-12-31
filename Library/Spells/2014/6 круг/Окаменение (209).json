@@ -1,0 +1,29 @@
+{
+  "Id": "1be7cd49-867d-5df0-a6f0-19f81ad8a2dc",
+  "BookId": 209,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/209-flesh-to-stone/",
+  "EnglishName": "Flesh to stone",
+  "OptionalClasses": "Друид, Чародей",
+  "Name": "Окаменение",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "щепотка извести, воды и земли",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Постепенно обращает плоть в камень.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Провалов до окаменения": 3
+  }
+}

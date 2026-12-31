@@ -1,0 +1,27 @@
+{
+  "Id": "e4235e1d-45d6-5d08-96a7-a125751f50d0",
+  "BookId": 135,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/135-circle-of-power/",
+  "EnglishName": "Circle of power",
+  "Name": "Круг силы",
+  "Level": 5,
+  "School": "Ограждение",
+  "Classes": "Паладин, Жрец — Домен сумерек, Паладин — Клятва короны",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "На себя (30-футовый радиус)",
+  "Area": "30-футовый радиус",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Защищает союзников от магии и позволяет избежать урона при успешном спасброске.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус ауры, футы": 30
+  }
+}

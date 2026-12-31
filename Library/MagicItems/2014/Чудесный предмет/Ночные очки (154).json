@@ -1,0 +1,35 @@
+{
+  "Id": "f4653e50-b977-57bc-b2cb-22de6c03f16a",
+  "Name": "Ночные очки",
+  "EnglishName": "Goggles of night",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/154-goggles-of-night/",
+  "Edition": 2014,
+  "Number": 154,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Пока вы носите эти тёмные очки, вы получаете тёмное зрение в радиусе 60 футов. Если у вас уже было тёмное зрение, очки увеличивают его радиус на 60 футов.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Sense",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 60
+        },
+        "Choice": "Тёмное зрение"
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn",
+      "Distance": 60
+    }
+  ]
+}

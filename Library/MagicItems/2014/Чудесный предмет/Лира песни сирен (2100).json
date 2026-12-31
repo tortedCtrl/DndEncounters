@@ -1,0 +1,32 @@
+{
+  "Id": "ef8fcec7-8fa7-5659-a7e2-e5e0573a30d7",
+  "Name": "Лира песни сирен",
+  "EnglishName": "Siren Song Lyre",
+  "Source": "Mythic Odysseys of Theros",
+  "SourceUrl": "https://dnd.su/items/2100-siren-song-lyre/",
+  "Edition": 2014,
+  "Number": 2100,
+  "Header": "Чудесный предмет (инструмент), редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Действием вы можете начать играть на этой лире и с её помощью наложить одно из следующих заклинаний: *внушение [suggestion], дружба с животными [animal friendship], очарование личности [charm person], речь златоуста [enthrall]*. Сл спасброска для заклинаний 13.\nПосле того, как вы наложите с помощью инструмента одно из этих заклинаний, вы не можете наложить его повторно с помощью инструмента до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "References": [
+    23,
+    72,
+    221,
+    303
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn"
+    }
+  ],
+  "Activation": "Действие"
+}

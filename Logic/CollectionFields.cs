@@ -40,6 +40,8 @@ internal sealed class CollectionFields<T>
             ? source.OrderByDescending(key, comparer)
             : source.OrderBy(key, comparer)));
 
+    public void Search(Func<T,string?> read) => searchFields.Add(read);
+
     public void Text(string title, Func<T, string> value, IEnumerable<string>? choices = null,
         string? sort = null, bool search = false, string? pickerLabel = null, char? separator = null)
     {

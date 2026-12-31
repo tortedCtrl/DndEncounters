@@ -1,0 +1,46 @@
+{
+  "Id": "cb740626-299a-51c4-9796-59fc4e1510ff",
+  "BookId": 2451,
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/spells/2451-gravity-fissure/",
+  "EnglishName": "Gravity fissure",
+  "Name": "Гравитационный разлом",
+  "Level": 6,
+  "School": "Воплощение",
+  "Classes": "Волшебник — Магия хронургии, Волшебник — Магия гравитургии",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (100-футовая линия)",
+  "Area": "100-футовая линия",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "горсть железных опилок",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Разрывает пространство вдоль линии и притягивает к ней.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 8,
+      "DieSides": 8
+    },
+    "DamageType": 6
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 7,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 1,
+      "Bonus": 0,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

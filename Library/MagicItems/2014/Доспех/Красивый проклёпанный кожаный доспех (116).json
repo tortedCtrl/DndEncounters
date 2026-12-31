@@ -1,0 +1,35 @@
+{
+  "Id": "36f4ea87-d66a-54a6-899d-39040af6367b",
+  "Name": "Красивый проклёпанный кожаный доспех",
+  "EnglishName": "Glamoured studded leather",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/116-glamoured-studded-leather/",
+  "Edition": 2014,
+  "Number": 116,
+  "Header": "Доспех (проклёпанный кожаный), редкий",
+  "Price": "501-5 000 зм",
+  "Description": "Пока вы носите этот доспех, вы получаете бонус +1 к КД. Вы также можете бонусным действием произнести его командное слово и заставить доспех принять облик обычной одежды или любого другого доспеха. Вы сами решаете, как он будет выглядеть, включая цвет, стиль и аксессуары, но доспех при этом сохраняет свой объём и вес. Иллюзорный облик длится до тех пор, пока вы не используете это свойство повторно или не снимете доспех.",
+  "Category": "Доспех",
+  "Rarity": "Редкий",
+  "BaseItem": "Проклёпанный кожаный",
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "ArmorClass",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 1
+        }
+      }
+    ]
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "BonusAction"
+    }
+  ],
+  "Activation": "Бонусное действие"
+}

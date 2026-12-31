@@ -126,7 +126,7 @@ public partial class MainWindow
         private void Traits()
         {
             var lines = new List<string> { $"Размер · {stats.SizeName}    {S.Race?.CreatureType}    {S.Race?.OtherMovement}",
-                $"Языки · {S.Race?.Languages}  {S.Background?.Languages}  {S.Get("Языки")}  {S.Get("Знание языков")}",
+                $"Языки · {S.Race?.Languages}  {S.Background?.Languages}  {S.Get("Языки")}  {S.Get("Знание языков")}  {string.Join(", ", S.Gear.Where(MagicItems2014.RingActive).Select(g => g.RingPlane switch { "Вода" => "Акван", "Воздух" => "Ауран", "Земля" => "Терран", _ => "Игнан" }).Distinct())}",
                 $"Инструменты · {S.Background?.Tools}  {S.Get("Инструменты")}" };
             foreach (string k in new[] { "Оружие", "Доспехи", "Другие владения", "Особые чувства", "Особенности происхождения" })
                 if (S.Get(k).Length > 0) lines.Add($"{k} · {S.Get(k)}");
@@ -146,11 +146,15 @@ public partial class MainWindow
             if (ClassAbilities2014.Level(S,"Плут") >= 14) lines.Add("Слепое чутьё · 10 фт. при наличии слуха");
             foreach (var key in stats.Effects.Where(e => e.Parameter == Custom).Select(e => e.Choice).Distinct())
                 lines.Add($"{key} · {stats.Value(Custom, 0, key)}");
-            body.Children.Add(Box("Чувства и владения", SheetDescription(string.Join("\n", lines))));
+            var summary = SheetDescription(string.Join("\n", lines));
             if (stats.Effects.Count > 0) body.Children.Add(Box("Эффекты", SheetDescription(SelfEffects.Describe(stats.Effects, "Действуют сейчас"))));
+            body.Children.Add(editor == null
+                ? Box("Чувства и владения", summary)
+                : Box("Чувства и владения", editor.EditTraits(),
+                    w.Collapsible("Сводка с учётом эффектов", summary, false)));
         }
 
-        private Control SheetDescription(string text) => TextTable.Find(text).Any()
+        private Control SheetDescription(string text) => text.Contains("**") || TextTable.Find(text).Any()
             ? new Border { Background = w.ThemeBrush("CardBrush"), Child = w.CreateFormattedTextBlock(text) }
             : new SelectableTextBlock
             {

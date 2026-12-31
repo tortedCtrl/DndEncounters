@@ -1,0 +1,28 @@
+{
+  "Id": "def27860-0c35-5172-9ad2-56b565c3c91e",
+  "BookId": 290,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/290-prismatic-wall/",
+  "EnglishName": "Prismatic wall",
+  "OptionalClasses": "Бард",
+  "Name": "Радужная стена",
+  "Level": 9,
+  "School": "Ограждение",
+  "Classes": "Бард, Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "10 минут",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Преграждает путь семью разноцветными слоями защиты.",
+  "AttackOrSave": "Спасбросок — Ловкость, Телосложение, Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Высота, футы": 30
+  }
+}

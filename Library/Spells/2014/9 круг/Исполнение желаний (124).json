@@ -1,0 +1,26 @@
+{
+  "Id": "840ce82c-da2e-50de-ae77-d48758d7a6ec",
+  "BookId": 124,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/124-wish/",
+  "EnglishName": "Wish",
+  "Name": "Исполнение желаний",
+  "Level": 9,
+  "School": "Вызов",
+  "Classes": "Волшебник, Чародей, Колдун — Гений",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Воспроизводит заклинание до восьмого круга либо исполняет особое желание с риском.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Максимальный круг воспроизведения": 8
+  }
+}

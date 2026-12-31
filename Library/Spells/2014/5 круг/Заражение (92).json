@@ -1,0 +1,27 @@
+{
+  "Id": "6f9c68d3-0a02-56e3-b7a5-ece5b0e06a71",
+  "BookId": 92,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/92-contagion/",
+  "EnglishName": "Contagion",
+  "Name": "Заражение",
+  "Level": 5,
+  "School": "Некромантия",
+  "Classes": "Друид, Жрец, Друид — Круг спор, Колдун — Бессмертный, Паладин — Клятвопреступник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "7 дней",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Отравляет цель с риском развития болезни.",
+  "AttackOrSave": "Рукопашная атака заклинанием · Спасбросок — Сила, Ловкость, Телосложение, Интеллект, Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Провалов до болезни": 3
+  }
+}

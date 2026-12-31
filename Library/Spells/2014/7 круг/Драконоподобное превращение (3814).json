@@ -1,0 +1,50 @@
+{
+  "Id": "fea80dc7-f79e-5787-91c1-c9a42320991b",
+  "BookId": 3814,
+  "Source": "Fizban's Treasury of Dragons",
+  "SourceUrl": "https://dnd.su/spells/3814-draconic-transformation/",
+  "EnglishName": "Draconic Transformation",
+  "Name": "Драконоподобное превращение",
+  "Level": 7,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Друид, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 бонусное действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "статуэтка дракона стоимостью не менее 500 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Даёт полёт, слепое зрение и дыхание силовой энергией.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 6,
+      "DieSides": 8
+    },
+    "DamageType": 6
+  },
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Speed",
+        "Operation": "Set",
+        "Choice": "Полёт",
+        "Amount": {
+          "Constant": 60
+        }
+      }
+    ]
+  },
+  "Measures": {
+    "Конус, футы": 60
+  }
+}

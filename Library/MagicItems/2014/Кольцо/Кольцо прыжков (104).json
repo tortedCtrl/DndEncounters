@@ -1,0 +1,36 @@
+{
+  "Id": "c8ccefce-5339-575e-9bf3-4ed2046c27b8",
+  "Name": "Кольцо прыжков",
+  "EnglishName": "Ring of jumping",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/104-ring-of-jumping/",
+  "Edition": 2014,
+  "Number": 104,
+  "Header": "Кольцо, необычное (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Нося это кольцо, вы можете бонусным действием накладывать заклинание прыжок [jump], но нацеливаясь при этом только на себя.",
+  "Category": "Кольцо",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "References": [
+    286
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "BonusAction"
+    }
+  ],
+  "Activation": "Бонусное действие",
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "618c2d90-d487-5032-8638-73877a703cda",
+        "Name": "Прыжок",
+        "Level": 1
+      },
+      "Cost": 0
+    }
+  ]
+}

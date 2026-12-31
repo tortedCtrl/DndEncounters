@@ -1,0 +1,21 @@
+{
+  "Id": "032536ee-1265-5669-9221-5945a1146e92",
+  "Name": "Перчатки плавания и лазания",
+  "EnglishName": "Gloves of swimming and climbing",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/170-gloves-of-swimming-and-climbing/",
+  "Edition": 2014,
+  "Number": 170,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Пока вы носите эти перчатки, лазание и плавание не требует от вас траты дополнительного перемещения, и вы получаете бонус +5 к проверкам Силы (Атлетика), совершённым, чтобы лазать или плавать.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "Id": "c545ae0e-2db7-5b14-a06d-904ceb38dd62",
+  "BookId": 142,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/142-leomunds-secret-chest/",
+  "EnglishName": "Leomund's secret chest",
+  "Name": "Леомундов потайной сундук",
+  "Level": 4,
+  "School": "Вызов",
+  "Classes": "Волшебник, Изобретатель, Жрец — Домен магии",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "изысканный сундук 3×2×2 фута, созданный из редких материалов, и стоящий как минимум 5 000 зм, и его копия Крошечного размера, изготовленная из того же материала, стоящая как минимум 50 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Прячет сундук на Эфирном плане.",
+  "Growth": [],
+  "Measures": {
+    "Дней до риска потери": 60
+  }
+}

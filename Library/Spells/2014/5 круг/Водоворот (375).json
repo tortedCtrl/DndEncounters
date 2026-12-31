@@ -1,0 +1,37 @@
+{
+  "Id": "d3b66e9f-7ba3-53f2-bad8-5017dfcd2087",
+  "BookId": 375,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/375-maelstrom/",
+  "EnglishName": "Maelstrom",
+  "Name": "Водоворот",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "лист дерева или бумаги, свёрнутый в трубочку",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Вода затягивает существ к центру и наносит урон.",
+  "AttackOrSave": "Спасбросок — Сила",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 6,
+      "DieSides": 6
+    },
+    "DamageType": 0
+  },
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 30
+  }
+}

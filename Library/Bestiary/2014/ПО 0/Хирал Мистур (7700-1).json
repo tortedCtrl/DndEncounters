@@ -1,0 +1,29 @@
+{
+  "Id": "b0f466ef-534f-5494-8f5f-112dde91d818",
+  "Name": "Хирал Мистур",
+  "EnglishName": "Hirai Mystrum",
+  "Source": "Storm King's Thunder",
+  "SourceUrl": "https://dnd.su/bestiary/7700-hirai-mystrum/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Гуманоид (человек)",
+  "Alignment": "законно-нейтральный, именной НИП",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 10,
+    "Телосложение": 10,
+    "Интеллект": 10,
+    "Мудрость": 10,
+    "Харизма": 10
+  },
+  "Speed": "30 футов",
+  "Languages": "Общий, Дварфийский",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 4,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": 0,
+  "PassivePerception": 10,
+  "Actions": "***Дубина.*** *Рукопашная атака оружием:* **+2 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: Дробящий урон 2 (**1к4**)."
+}

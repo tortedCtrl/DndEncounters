@@ -1,0 +1,30 @@
+{
+  "Id": "635aba3b-f571-5b1f-acbe-45f4f51d99e4",
+  "Name": "Тэлдин",
+  "EnglishName": "Theldin",
+  "Source": "Giants of the Star Forge",
+  "SourceUrl": "https://dnd.su/bestiary/11838-theldin/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Гуманоид (Человек)",
+  "Alignment": "нейтрально-добрый",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 10,
+    "Телосложение": 10,
+    "Интеллект": 10,
+    "Мудрость": 10,
+    "Харизма": 10
+  },
+  "Speed": "30 футов",
+  "Languages": "Общий",
+  "Habitat": "арктика, город, лес, луг, побережье, пустыня, холмы",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 4,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": 0,
+  "PassivePerception": 10,
+  "Actions": "***Дубина.*** *Рукопашная атака оружием:* **+2 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 2 (**1к4**) дробящего урона."
+}

@@ -1,0 +1,19 @@
+{
+  "Id": "f0c776c9-8525-5f72-bab7-b8ab8083fb21",
+  "Name": "Статуэтка святой Марковии",
+  "EnglishName": "Statuette of Saint Markovia",
+  "Source": "Curse of Strahd",
+  "SourceUrl": "https://dnd.su/items/2239-statuette-of-saint-markovia/",
+  "Edition": 2014,
+  "Number": 2239,
+  "Header": "Чудесный предмет",
+  "Description": "Золотая статуэтка изображает Святую Марковию и стоит 250 зм. Она даёт любому доброму персонажу бонус +1 к спасброскам.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Не указана",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

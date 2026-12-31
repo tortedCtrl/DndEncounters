@@ -1,0 +1,28 @@
+{
+  "Id": "aa20de6e-d0ae-54d8-8730-6d7a2add9345",
+  "BookId": 6,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/6-holy-aura/",
+  "EnglishName": "Holy aura",
+  "Name": "Аура святости",
+  "Level": 8,
+  "School": "Ограждение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "крошечный контейнер, стоящий как минимум 1 000 зм, хранящий священную реликвию, такую как лоскут ткани с мантии святого или кусочек пергамента с религиозным текстом",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Союзники получают преимущество на спасброски, враги атакуют их с помехой.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус ауры, футы": 30
+  }
+}

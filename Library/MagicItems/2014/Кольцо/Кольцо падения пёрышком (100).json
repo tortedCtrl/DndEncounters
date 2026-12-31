@@ -1,0 +1,22 @@
+{
+  "Id": "6a08f9f2-f87e-5600-b68e-d26e35d302f8",
+  "Name": "Кольцо падения пёрышком",
+  "EnglishName": "Ring of feather falling",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/100-ring-of-feather-falling/",
+  "Edition": 2014,
+  "Number": 100,
+  "Header": "Кольцо, редкое (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Если вы падаете, нося это кольцо, вы опускаетесь на 60 футов в раунд и не получаете урон от падения.",
+  "Category": "Кольцо",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 60
+    }
+  ]
+}

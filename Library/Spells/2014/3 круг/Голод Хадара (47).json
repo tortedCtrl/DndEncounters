@@ -1,0 +1,28 @@
+{
+  "Id": "168b64a7-69e2-54c3-b725-8d6f6d6aed6a",
+  "BookId": 47,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/47-hunger-of-hadar/",
+  "EnglishName": "Hunger of Hadar",
+  "Name": "Голод Хадара",
+  "Level": 3,
+  "School": "Вызов",
+  "Classes": "Колдун, Чародей — Аберрантный разум",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "150 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "маринованное щупальце осьминога",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Тёмная сфера замедляет движение, наносит урон холодом и кислотой.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Область",
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 20
+  }
+}

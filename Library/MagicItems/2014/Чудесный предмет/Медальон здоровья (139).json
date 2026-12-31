@@ -1,0 +1,20 @@
+{
+  "Id": "f6f482d6-a391-51a8-a2b2-01f47d636c69",
+  "Name": "Медальон здоровья",
+  "EnglishName": "Periapt of health",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/139-periapt-of-health/",
+  "Edition": 2014,
+  "Number": 139,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Вы обладаете иммунитетом ко всем болезням, пока носите этот медальон. Если вы уже болеете, эффект болезни подавляются на время, пока вы носите этот медальон.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

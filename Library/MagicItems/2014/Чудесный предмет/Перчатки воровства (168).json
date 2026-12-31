@@ -1,0 +1,34 @@
+{
+  "Id": "ee2da27e-8db2-5499-bd74-014bfc80c260",
+  "Name": "Перчатки воровства",
+  "EnglishName": "Gloves of thievery",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/168-gloves-of-thievery/",
+  "Edition": 2014,
+  "Number": 168,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Эти перчатки невидимы, пока вы носите их. Пока вы носите их, вы получаете бонус +5 к проверкам Ловкости (Ловкость рук) и проверкам Ловкости, совершённым для вскрывания замков.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Skill",
+        "Choice": "Ловкость рук",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 5
+        },
+        "When": "Worn"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "Id": "0e98eb53-6833-5063-a1ff-1c1c0625eb16",
+  "BookId": 82,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/82-programmed-illusion/",
+  "EnglishName": "Programmed illusion",
+  "Name": "Заданная иллюзия",
+  "Level": 6,
+  "School": "Иллюзия",
+  "Classes": "Бард, Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Пока не рассеяно",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кусок овечьей шерсти и порошок нефрита, стоящий как минимум 25 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Иллюзия запускается при выполнении заданного условия.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимум длительности сцены, минуты": 5
+  }
+}

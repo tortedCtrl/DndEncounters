@@ -1,0 +1,33 @@
+{
+  "Id": "70b864ca-1e7a-52b2-a207-2377904c7824",
+  "BookId": 3847,
+  "Source": "Lost Laboratory of Kwalish",
+  "SourceUrl": "https://dnd.su/spells/3847-flock-of-familiars/",
+  "EnglishName": "Flock of Familiars",
+  "Name": "Стая фамильяров",
+  "Level": 2,
+  "School": "Вызов",
+  "Classes": "Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает нескольких временных фамильяров.",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 3,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Фамильяры",
+      "Base": 3
+    }
+  ]
+}

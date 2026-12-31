@@ -1,0 +1,26 @@
+{
+  "Id": "a39a8039-9173-5347-a2c3-d7642ae3169a",
+  "BookId": 214,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/214-time-stop/",
+  "EnglishName": "Time stop",
+  "Name": "Остановка времени",
+  "Level": 9,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Даёт дополнительные ходы до вмешательства в чужое состояние.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Прибавка к к4 дополнительных ходов": 1
+  }
+}

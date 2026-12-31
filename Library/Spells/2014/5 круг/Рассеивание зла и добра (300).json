@@ -1,0 +1,28 @@
+{
+  "Id": "29227510-1866-5f08-b70e-e94a79a830b1",
+  "BookId": 300,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/300-dispel-evil-and-good/",
+  "EnglishName": "Dispel evil and good",
+  "Name": "Рассеивание зла и добра",
+  "Level": 5,
+  "School": "Ограждение",
+  "Classes": "Жрец, Паладин",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "святая вода или порошок серебра и железа",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Защищает от потусторонних существ и позволяет изгнать их.",
+  "AttackOrSave": "Спасбросок — Харизма",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Изгнаний до завершения чар": 1
+  }
+}

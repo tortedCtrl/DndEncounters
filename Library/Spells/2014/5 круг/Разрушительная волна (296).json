@@ -1,0 +1,28 @@
+{
+  "Id": "fe737710-f5c5-5083-91e1-934e934d0a6e",
+  "BookId": 296,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/296-destructive-wave/",
+  "EnglishName": "Destructive wave",
+  "Name": "Разрушительная волна",
+  "Level": 5,
+  "School": "Воплощение",
+  "Classes": "Паладин, Жрец — Домен бури",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "На себя (30-футовый радиус)",
+  "Area": "30-футовый радиус",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Волна грома и священной или тёмной энергии сбивает врагов с ног.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 30
+  }
+}

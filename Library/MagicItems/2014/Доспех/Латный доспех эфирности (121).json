@@ -1,0 +1,27 @@
+{
+  "Id": "86aaf604-7c49-59c4-923a-53cfea2d239b",
+  "Name": "Латный доспех эфирности",
+  "EnglishName": "Plate armor of etherealness",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/121-plate-armor-of-etherealness/",
+  "Edition": 2014,
+  "Number": 121,
+  "Header": "Доспех (латы), легендарный (требуется настройка)",
+  "Price": "от 50 001 зм",
+  "Description": "Если вы носите этот доспех, вы можете действием произнести его командное слово, чтобы получить эффект заклинания эфирность [etherealness], который длится 10 минут, либо пока вы не снимете доспех, либо пока вы не произнесёте командное слово ещё раз. Вы не можете использовать это свойство повторно до следующего рассвета.",
+  "Category": "Доспех",
+  "Rarity": "Легендарный",
+  "RequiresAttunement": true,
+  "BaseItem": "Латы",
+  "References": [
+    64
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Seconds": 600
+    }
+  ],
+  "Activation": "Действие"
+}

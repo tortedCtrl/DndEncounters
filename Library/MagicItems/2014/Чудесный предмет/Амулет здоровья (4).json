@@ -1,0 +1,24 @@
+{
+  "Id": "b3bad951-593e-58ec-a4b8-aecc1c73b25f",
+  "Name": "Амулет здоровья",
+  "EnglishName": "Amulet of health",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/4-amulet-of-health/",
+  "Edition": 2014,
+  "Number": 4,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Пока вы носите этот амулет, ваше значение Телосложения равно 19. Если ваше Телосложение без него уже 19 или выше, то амулет не оказывает на вас никакого действия.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Minimum": {
+    "Телосложение": 19
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ]
+}

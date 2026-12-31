@@ -1,0 +1,28 @@
+{
+  "Id": "3ff477ef-0aec-5bde-991f-900848a9bc22",
+  "BookId": 143,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/143-leomunds-tiny-hut/",
+  "EnglishName": "Leomund's tiny hut",
+  "Name": "Леомундова хижина",
+  "Level": 3,
+  "School": "Воплощение",
+  "Classes": "Бард, Волшебник, Жрец — Домен сумерек",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "8 часов",
+  "Range": "На себя (полусфера с радиусом 10 футов)",
+  "Area": "полусфера с радиусом 10 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "маленькая кристаллическая бусина",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Создаёт неподвижный защищённый купол для отдыха.",
+  "Target": "На себя",
+  "Growth": [],
+  "Measures": {
+    "Радиус, футы": 10
+  }
+}

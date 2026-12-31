@@ -1,0 +1,28 @@
+{
+  "Id": "90d4fb3e-ac2e-5ad2-8e1a-4cd33083834c",
+  "Name": "Макуауитль",
+  "EnglishName": "Macuahuitl",
+  "Source": "Tales from the Yawning Portal",
+  "SourceUrl": "https://dnd.su/items/2432-macuahuitl/",
+  "Edition": 2014,
+  "Number": 2432,
+  "Header": "Оружие (длинный меч)",
+  "Description": "У вас есть бонус +1 к броскам атаки и урона, совершённым этим магическим длинным мечом, который сделан из ламинированного дерева и в который вставлены заостренные зубья из обсидиана. Он дополнительно наносит **2к6** урона любому растению.",
+  "Category": "Оружие",
+  "Rarity": "Не указана",
+  "BaseItem": "Длинный меч",
+  "WeaponBonus": 1,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 2,
+          "DieSides": 6
+        }
+      ]
+    }
+  ]
+}

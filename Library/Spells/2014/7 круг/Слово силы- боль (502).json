@@ -1,0 +1,27 @@
+{
+  "Id": "cef0ac13-0916-58c8-9c7b-374792440358",
+  "BookId": 502,
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/502-power-word-pain/",
+  "EnglishName": "Power word pain",
+  "Name": "Слово силы: боль",
+  "Level": 7,
+  "School": "Очарование",
+  "Classes": "Волшебник, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Причиняет сильную боль цели с ограниченным запасом хитов.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Порог хитов": 100
+  }
+}

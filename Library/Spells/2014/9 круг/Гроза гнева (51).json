@@ -1,0 +1,27 @@
+{
+  "Id": "7a7408ec-972e-5538-96d4-fcbb8f8fac40",
+  "BookId": 51,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/51-storm-of-vengeance/",
+  "EnglishName": "Storm of vengeance",
+  "Name": "Гроза гнева",
+  "Level": 9,
+  "School": "Вызов",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "В пределах видимости",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Последовательные волны непогоды поражают большую область.",
+  "AttackOrSave": "Спасбросок — Ловкость, Телосложение",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Раундов бури": 10
+  }
+}

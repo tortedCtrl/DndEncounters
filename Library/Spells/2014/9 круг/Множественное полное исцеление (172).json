@@ -1,0 +1,26 @@
+{
+  "Id": "cdf2641a-cd53-5892-b98d-9ae28dc9cf3d",
+  "BookId": 172,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/172-mass-heal/",
+  "EnglishName": "Mass heal",
+  "Name": "Множественное полное исцеление",
+  "Level": 9,
+  "School": "Воплощение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Распределяет запас лечения между видимыми существами.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Запас лечения": 700
+  }
+}

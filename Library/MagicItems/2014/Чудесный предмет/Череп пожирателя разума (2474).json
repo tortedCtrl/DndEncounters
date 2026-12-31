@@ -1,0 +1,19 @@
+{
+  "Id": "175b232a-d5b2-5207-9b3e-a9c533b60126",
+  "Name": "Череп пожирателя разума",
+  "EnglishName": "Mind Flayer Skull",
+  "Source": "Waterdeep: Dungeon of the Mad Mage",
+  "SourceUrl": "https://dnd.su/items/2474-mind-flayer-skull/",
+  "Edition": 2014,
+  "Number": 2474,
+  "Header": "Чудесный предмет",
+  "Description": "Существо, владеющее черепом, становится невидимым для пожирателей разума [mind flayers], как и всё, что существо носит и несёт.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Не указана",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

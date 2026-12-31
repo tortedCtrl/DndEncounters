@@ -1,0 +1,21 @@
+{
+  "Id": "3b416132-4926-510e-863f-06c94e7413e5",
+  "Name": "Сфера времени",
+  "EnglishName": "Orb of Time",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/430-orb-of-time/",
+  "Edition": 2014,
+  "Number": 430,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Держа эту сферу, вы можете действием определить время суток на улице (утро, день, вечер или ночь). Это свойство работает только на Материальном плане.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие"
+}

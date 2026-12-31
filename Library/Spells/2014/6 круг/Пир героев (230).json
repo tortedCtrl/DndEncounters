@@ -1,0 +1,29 @@
+{
+  "Id": "fb00c745-7535-5b93-a3f2-19b032289bad",
+  "BookId": 230,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/230-heroes-feast/",
+  "EnglishName": "Heroes' feast",
+  "OptionalClasses": "Бард",
+  "Name": "Пир героев",
+  "Level": 6,
+  "School": "Вызов",
+  "Classes": "Бард, Друид, Жрец",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "Мгновенная",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "инкрустированная драгоценными камнями чаша, стоящая как минимум 1000 зм, расходуемая заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Пир повышает максимум хитов и защищает от яда и страха.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Участников до": 12
+  }
+}

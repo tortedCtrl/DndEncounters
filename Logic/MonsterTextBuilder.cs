@@ -42,9 +42,19 @@ public static class MonsterTextBuilder
         var introduction = $"{subject} — заклинатель {caster.Level}-го уровня. " +
             $"Базовая характеристика — {caster.Ability} (СЛ спасброска от заклинаний {dc}, " +
             $"{FormatModifier(attack)} к броскам атаки заклинанием).";
-        if (caster.Spells.Count > 0) introduction += " Подготовлены следующие заклинания:";
+        if (caster.SourceRules)
+        {
+            introduction = caster.Level == 0 ? "" : $"{subject} — заклинатель {caster.Level}-го уровня. ";
+            if (caster.Ability != "") introduction += $"Базовая характеристика — {caster.Ability}. ";
+            if (caster.SaveDc is int save) introduction += $"СЛ спасброска {save}. ";
+            if (caster.AttackBonus is int bonus) introduction += $"Атака заклинанием {FormatModifier(bonus)}. ";
+            introduction = introduction.TrimEnd();
+        }
+        else if (caster.Spells.Count > 0) introduction += " Подготовлены следующие заклинания:";
         var rows = new List<SpellRow>();
-        var spells = caster.Spells.OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).ToLookup(s => s.Level);
+        foreach (var group in caster.Spells.Where(s => s.Usage != "").GroupBy(s => s.Usage))
+            rows.Add(new SpellRow(group.Key + ":",group.ToArray(),";"));
+        var spells = caster.Spells.Where(s => s.Usage == "").OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).ToLookup(s => s.Level);
         for (var level = 0; level <= 9; level++)
         {
             var count = caster.Slots.GetValueOrDefault(level);
@@ -108,7 +118,7 @@ public static class MonsterTextBuilder
         AddGroup(
             $"*{monster.Size} {monster.Type}{(string.IsNullOrWhiteSpace(monster.Alignment) ? "" : $", {monster.Alignment}")}*",
             $"Класс доспеха {monster.ArmorClass}{(string.IsNullOrWhiteSpace(monster.ArmorType) ? "" : $" ({monster.ArmorType})")}",
-            $"Хиты {monster.EffectiveHitPoints} ({monster.HitDiceCount}{monster.HitDie}{FormatModifier(monster.HitPointModifier ?? 0)})",
+            monster.HitPointText != "" ? $"Хиты {monster.HitPointText}" : $"Хиты {monster.EffectiveHitPoints} ({monster.HitDiceCount}{monster.HitDie}{FormatModifier(monster.HitPointModifier ?? 0)})",
             $"Скорость {monster.Speed}"
         );
 
@@ -120,20 +130,20 @@ public static class MonsterTextBuilder
     // Спасброски
     var savingThrows = monster.SavingThrows
         .Select(name =>
-            $"{name} {FormatModifier(MonsterRules.GetSaveModifier(
+            $"{name} {FormatModifier(monster.PrintedBonuses.GetValueOrDefault(name,MonsterRules.GetSaveModifier(
                 name,
                 monster.Abilities,
-                monster.ProficiencyBonus))}");
+                monster.ProficiencyBonus)))}");
 
     var savingThrowsText = string.Join(", ", savingThrows);
 
     // Навыки
     var skills = monster.Skills
         .Select(name =>
-            $"{name} {FormatModifier(MonsterRules.GetSkillModifier(
+            $"{name} {FormatModifier(monster.PrintedBonuses.GetValueOrDefault(name,MonsterRules.GetSkillModifier(
                 name,
                 monster.Abilities,
-                monster.ProficiencyBonus))}");
+                monster.ProficiencyBonus)))}");
 
     var skillsText = string.Join(", ", skills);
 

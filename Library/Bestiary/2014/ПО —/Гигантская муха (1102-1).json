@@ -1,0 +1,29 @@
+{
+  "Id": "44398840-2612-5705-a6ca-73169240464e",
+  "Name": "Гигантская муха",
+  "EnglishName": "Giant Fly",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/bestiary/1102-giant-fly/",
+  "Edition": 2014,
+  "Size": "Большой",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 14,
+    "Ловкость": 13,
+    "Телосложение": 13,
+    "Интеллект": 2,
+    "Мудрость": 10,
+    "Харизма": 3
+  },
+  "Speed": "30 футов, летая 60 футов",
+  "ChallengeRating": "—",
+  "ArmorClass": 11,
+  "AverageHitPoints": 19,
+  "HitDiceCount": 3,
+  "HitDie": "d10",
+  "HitPointModifier": 3,
+  "PassivePerception": 10,
+  "Senses": "тёмное зрение 60 футов",
+  "Description": "Призывается статуэткой чудесной силы [figurine of wondrous power]. Может использоваться как ездовое животное."
+}

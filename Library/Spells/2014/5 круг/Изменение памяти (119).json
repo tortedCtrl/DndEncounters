@@ -1,0 +1,27 @@
+{
+  "Id": "e5cf6abd-c72a-549f-9ba4-68534bc49cb1",
+  "BookId": 119,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/119-modify-memory/",
+  "EnglishName": "Modify memory",
+  "Name": "Изменение памяти",
+  "Level": 5,
+  "School": "Очарование",
+  "Classes": "Бард, Волшебник, Жрец — Домен обмана",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Переписывает воспоминание о событии.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Длительность воспоминания, минуты": 10
+  }
+}

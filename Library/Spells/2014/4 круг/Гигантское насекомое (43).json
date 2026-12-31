@@ -1,0 +1,26 @@
+{
+  "Id": "801f5645-3d2e-5994-bc5b-d856622cf3f5",
+  "BookId": 43,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/43-giant-insect/",
+  "EnglishName": "Giant insect",
+  "Name": "Гигантское насекомое",
+  "Level": 4,
+  "School": "Преобразование",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 10 минут",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Превращает мелких членистоногих в гигантских помощников.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Сороконожек до": 10
+  }
+}

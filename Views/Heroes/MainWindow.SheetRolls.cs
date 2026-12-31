@@ -27,6 +27,7 @@ public partial class MainWindow
             if (saving && ability == "Ловкость" && S.Active.Any(p => p.BookId == 100)) advantage = true;
             if (saving && (death || ability == "Мудрость") && S.Active.Any(p => p.BookId == 158)) advantage = true;
             if (saving && (ability is "Интеллект" or "Мудрость" or "Харизма") && S.Active.Any(p => p.BookId == 3049)) advantage = true;
+            if (S.Active.Any(p => p.BookId == 264 || saving && p.BookId == 6)) advantage = true;
             int die = RollDie();
             string dice = die.ToString();
             if (advantage)
@@ -40,6 +41,12 @@ public partial class MainWindow
                 int bless = Random.Shared.Next(1, 5);
                 bonus += bless;
                 dice += $" (Благословение +{bless} учтено)";
+            }
+            if (initiative && S.Active.Any(p => p.BookId == 2442))
+            {
+                int extra = Random.Shared.Next(1,9);
+                bonus += extra;
+                dice += $" (Дар готовности +{extra} учтено)";
             }
             var damage = attack?.Roll(Critical(die));
             if (initiative && Auto.FeatUses && FeatActions2014.InitiativePool(S) is { } key && S.Used.GetValueOrDefault(key) > 0)

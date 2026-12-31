@@ -1,0 +1,33 @@
+{
+  "Id": "6b4e2eb5-dec7-589c-8cdc-8a9c40199fdd",
+  "BookId": 387,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/387-bones-of-the-earth/",
+  "EnglishName": "Bones of the earth",
+  "Name": "Кости земли",
+  "Level": 6,
+  "School": "Преобразование",
+  "Classes": "Друид",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "120 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Каменные колонны поднимают или придавливают существ.",
+  "AttackOrSave": "Спасбросок — Ловкость",
+  "Target": "Область",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 6,
+      "DieSides": 6
+    },
+    "DamageType": 0
+  },
+  "Growth": []
+}

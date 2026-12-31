@@ -1,0 +1,36 @@
+{
+  "Id": "88d45504-1e21-52d7-899f-9a048046e656",
+  "Name": "Камень зрения",
+  "EnglishName": "Gem of seeing",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/78-gem-of-seeing/",
+  "Edition": 2014,
+  "Number": 78,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "У этого драгоценного камня есть 3 заряда. Вы можете действием произнести командное слово и потратить 1 заряд. В течение следующих 10 минут вы обладаете истинным зрением в пределах 120 футов, если смотрите через этот драгоценный камень.\nКамень ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "MaxCharges": 3,
+  "Recharge": "Камень ежедневно восстанавливает 1к3 заряда на рассвете.",
+  "Recovery": {
+    "Constant": 0,
+    "DiceCount": 1,
+    "DieSides": 3
+  },
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Distance": 120,
+      "Cost": 1,
+      "Seconds": 600
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn"
+    }
+  ],
+  "Activation": "Действие"
+}

@@ -1,0 +1,28 @@
+{
+  "Id": "4e734f53-96ef-5b8c-8e31-1e9be4201cbd",
+  "BookId": 127,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/127-true-polymorph/",
+  "EnglishName": "True polymorph",
+  "Name": "Истинное превращение",
+  "Level": 9,
+  "School": "Преобразование",
+  "Classes": "Бард, Волшебник, Колдун",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "30 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "капля ртути, немного гуммиарабика и клуб дыма",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Превращает предмет или существо в другую форму.",
+  "AttackOrSave": "Спасбросок — Мудрость",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Максимальный ПО из предмета": 9
+  }
+}

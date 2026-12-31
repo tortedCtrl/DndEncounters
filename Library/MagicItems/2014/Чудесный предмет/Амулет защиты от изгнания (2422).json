@@ -1,0 +1,25 @@
+{
+  "Id": "f637365d-8fac-59d9-85ba-5d355b9251da",
+  "Name": "Амулет защиты от изгнания",
+  "EnglishName": "Amulet of Protection from Turning",
+  "Source": "Tales from the Yawning Portal",
+  "SourceUrl": "https://dnd.su/items/2422-amulet-of-protection-from-turning/",
+  "Edition": 2014,
+  "Number": 2422,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Пока вы носите этот амулет из серебра и бирюзы, вы получаете преимущество на спасброски против эффектов изгоняющих нежить.\nЕсли вы провалили спасбросок от этого эффекта, то вы можете мгновенно потратить один заряд и получить успех. Вы можете сделать так три раза, все израсходованные заряды восстанавливаются на рассвете.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn"
+    }
+  ]
+}

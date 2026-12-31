@@ -1,0 +1,29 @@
+{
+  "Id": "9feb8fdb-666f-5782-b043-720045388428",
+  "Name": "Оглушающая граната",
+  "EnglishName": "Concussion Grenade",
+  "Source": "Quest from the Infinite Staircase",
+  "SourceUrl": "https://dnd.su/items/10779-concussion-grenade/",
+  "Edition": 2014,
+  "Number": 10779,
+  "Header": "Оружие",
+  "Description": "Эта граната взрывается сотрясающей вспышкой и заполняет сферу радиусом 20 футов. Каждое существо в этой области должно совершить спасбросок Ловкости Сл 15, при провале получая **6к6** урона силовым полем и половину урона при успехе.",
+  "Category": "Оружие",
+  "Rarity": "Не указана",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Difficulty": 15,
+      "Distance": 20,
+      "Save": "Ловкость",
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 6,
+          "DieSides": 6
+        }
+      ]
+    }
+  ]
+}

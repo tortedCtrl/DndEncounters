@@ -1,0 +1,22 @@
+{
+  "Id": "31b92a8c-b235-5803-b2c1-29547282dd7d",
+  "Name": "Пивафви (Эльфийский плащ)",
+  "EnglishName": "Piwafwi (Cloak of Elvenkind)",
+  "Source": "Out of the Abyss",
+  "SourceUrl": "https://dnd.su/items/2377-piwafwi-cloak-of-elvenkind/",
+  "Edition": 2014,
+  "Number": 2377,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Это темный плащ из паучьего шелка изготовленный дроу. Это эльфийский плащ [cloak of elvenkind]. Он теряет свои магические свойства, если в течение 1 часа непрерывно находится на солнечном свете.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Seconds": 3600
+    }
+  ]
+}

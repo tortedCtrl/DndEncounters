@@ -1,0 +1,28 @@
+{
+  "Id": "3294d47b-faca-5aa5-bb18-ec7ec33a7df9",
+  "Name": "Змеиный клык",
+  "EnglishName": "Serpent’s Fang",
+  "Source": "Candlekeep Mysteries",
+  "SourceUrl": "https://dnd.su/items/2117-serpents-fang/",
+  "Edition": 2014,
+  "Number": 2117,
+  "Header": "Оружие (длинный меч), редкое",
+  "Price": "501-5 000 зм",
+  "Description": "Этот магический меч с одной режущей кромкой сделан из заточенного клыка гигантской змеи. Его рукоять меняет форму, чтобы приспособиться к хвату любого существа, которое использует его. Оружие наносит дополнительно **1к10** урона ядом любой цели, по которой попадёт.",
+  "Category": "Оружие",
+  "Rarity": "Редкий",
+  "BaseItem": "Длинный меч",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 1,
+          "DieSides": 10
+        }
+      ]
+    }
+  ]
+}

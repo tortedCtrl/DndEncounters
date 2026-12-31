@@ -1,0 +1,26 @@
+{
+  "Id": "a1a49e0f-d2ea-5ec2-8253-ab08844db182",
+  "BookId": 2442,
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/spells/2442-gift-of-alacrity/",
+  "EnglishName": "Gift of alacrity",
+  "Name": "Дар готовности",
+  "Level": 1,
+  "School": "Прорицание",
+  "Classes": "Волшебник — Магия хронургии, Волшебник — Магия гравитургии",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "8 часов",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Улучшает инициативу.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Граней дополнительной кости инициативы": 8
+  }
+}

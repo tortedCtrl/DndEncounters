@@ -1,0 +1,41 @@
+{
+  "Id": "a2f799dd-ff04-5c6b-b990-3ba4cb5b1562",
+  "Name": "Обсидианово-кремневые латы дракона",
+  "EnglishName": "Obsidian Flint Dragon Plate",
+  "Source": "Baldur's Gate: Descent Into Avernus",
+  "SourceUrl": "https://dnd.su/items/2250-obsidian-flint-dragon-plate/",
+  "Edition": 2014,
+  "Number": 2250,
+  "Header": "Доспех (латы), легендарный",
+  "Price": "от 50 001 зм",
+  "Description": "Вы получаете бонус +2 к КД и сопротивление урону ядом, пока носите эти латы. Кроме того, вы получаете преимущество для проверок характеристик и спасбросков, совершаемых для того, чтобы избежать или вырваться из захвата.",
+  "Category": "Доспех",
+  "Rarity": "Легендарный",
+  "BaseItem": "Латы",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "ArmorClass",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 2
+        }
+      },
+      {
+        "Parameter": "Resistance",
+        "When": "Worn",
+        "DamageTypes": [
+          9
+        ]
+      }
+    ]
+  }
+}

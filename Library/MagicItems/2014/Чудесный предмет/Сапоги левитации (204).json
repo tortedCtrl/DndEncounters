@@ -1,0 +1,36 @@
+{
+  "Id": "be722442-4466-5d40-84b9-a67722540fcb",
+  "Name": "Сапоги левитации",
+  "EnglishName": "Boots of levitation",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/204-boots-of-levitation/",
+  "Edition": 2014,
+  "Number": 204,
+  "Header": "Чудесный предмет, редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Если вы носите эти сапоги, вы можете неограниченно действием накладывать на себя заклинание левитация [levitate].",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "References": [
+    139
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "d8239b34-2ebf-5422-a91d-fc648cf9cc78",
+        "Name": "Левитация",
+        "Level": 2
+      },
+      "Cost": 0
+    }
+  ]
+}

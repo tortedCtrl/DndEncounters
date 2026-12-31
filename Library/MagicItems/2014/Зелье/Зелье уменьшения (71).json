@@ -1,0 +1,41 @@
+{
+  "Id": "5b6f179e-a642-593b-8123-64ad79651228",
+  "Name": "Зелье уменьшения",
+  "EnglishName": "Potion of diminution",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/71-potion-of-diminution/",
+  "Edition": 2014,
+  "Number": 71,
+  "Header": "Зелье, редкое",
+  "Price": "251-2 500 зм",
+  "Description": "Когда вы выпиваете это зелье, вы получаете на **1к4** часа эффект «уменьшение» заклинания увеличение/ уменьшение [enlarge/reduce](концентрация не требуется). Маленький красный шарик в этой жидкости непрерывно сжимается до размера бусины и тут же расширяется, окрашивая прозрачную жидкость вокруг, после чего сжимается вновь. Тряска пузырька не прерывает этот процесс.",
+  "Category": "Зелье",
+  "Rarity": "Редкий",
+  "References": [
+    355
+  ],
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink",
+      "Rolls": [
+        {
+          "Constant": 0,
+          "DiceCount": 1,
+          "DieSides": 4
+        }
+      ]
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Size",
+        "When": "Activated",
+        "Choice": "На одну категорию меньше"
+      }
+    ]
+  }
+}

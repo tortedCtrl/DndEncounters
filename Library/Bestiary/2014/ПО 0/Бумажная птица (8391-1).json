@@ -1,0 +1,38 @@
+{
+  "Id": "7e5d8a02-309b-59bd-b06d-fd5d18a8c4b9",
+  "Name": "Бумажная птица",
+  "EnglishName": "Paper Bird",
+  "Source": "The Wild Beyond The Witchlight: A Feywild Adventure",
+  "SourceUrl": "https://dnd.su/bestiary/8391-paper-bird/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Конструкт",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 5,
+    "Ловкость": 16,
+    "Телосложение": 8,
+    "Интеллект": 2,
+    "Мудрость": 14,
+    "Харизма": 6
+  },
+  "Speed": "10 футов, летая 60 футов",
+  "Vulnerabilities": "огонь",
+  "DamageImmunities": "психическая энергия, яд",
+  "ConditionImmunities": "испуг, истощение, отравление, очарование",
+  "ChallengeRating": "0",
+  "ArmorClass": 13,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d4",
+  "HitPointModifier": -1,
+  "PassivePerception": 14,
+  "Skills": [
+    "Восприятие"
+  ],
+  "PrintedBonuses": {
+    "Восприятие": 4
+  },
+  "Traits": "***Острое зрение.*** Бумажная птица совершает с преимуществом проверки Мудрости (Восприятие), полагающиеся на зрение.",
+  "Actions": "***Острые края.*** *Рукопашная атака оружием:* **+5 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 1 рубящего урона."
+}

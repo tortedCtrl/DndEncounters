@@ -1,0 +1,22 @@
+{
+  "Id": "8e0f0d1d-497a-57f9-be8b-60308b56017b",
+  "Name": "Медаль из ракушки",
+  "EnglishName": "Medal of the Conch",
+  "Source": "Critical Role: Call of the Netherdeep",
+  "SourceUrl": "https://dnd.su/items/3608-medal-of-the-conch/",
+  "Edition": 2014,
+  "Number": 3608,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Действием вы можете потереть эту медаль. На 1 час вы получаете скорость плавания, равную вашей скорости ходьбы. Как только это свойство было использовано, его нельзя использовать снова, и медаль становится немагической.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action",
+      "Seconds": 3600
+    }
+  ],
+  "Activation": "Действие"
+}

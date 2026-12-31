@@ -1,0 +1,44 @@
+{
+  "Id": "22c0bec6-aba4-5350-9bb3-a11dc538b151",
+  "Name": "Очки распознавания объектов",
+  "EnglishName": "Goggles of Object Reading",
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/items/2287-goggles-of-object-reading/",
+  "Edition": 2014,
+  "Number": 2287,
+  "Header": "Чудесный предмет, необычный (требуется настройка)",
+  "Price": "101-500 зм",
+  "Description": "Очки в кожаной оправе с фиолетовыми хрустальными линзами. Пока вы носите эти очки, вы получаете преимущество на проверки Интеллекта (Магия), чтобы считать информацию о существе или объекте, который вы можете видеть.\nКроме того, вы можете наложить заклинание опознание [Identify] с помощью этих очков. Это свойство не может быть использовано снова до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "RequiresAttunement": true,
+  "References": [
+    210
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Dawn"
+    }
+  ],
+  "MaxCharges": 1,
+  "Recharge": "До следующего рассвета",
+  "Recovery": {
+    "Constant": 1
+  },
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "c9b0233e-d3ff-5d87-acad-712d3b65d55c",
+        "Name": "Опознание",
+        "Level": 1
+      },
+      "Cost": 1
+    }
+  ]
+}

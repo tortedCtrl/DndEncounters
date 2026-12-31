@@ -1,0 +1,42 @@
+{
+  "Id": "7e9756af-a226-5b6d-bdd9-40ada4a74bfa",
+  "Name": "Боеприпас +1, +2, +3",
+  "EnglishName": "Ammunition +1, +2, +3",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/278-ammunition-1-2-3/",
+  "Edition": 2014,
+  "Number": 278,
+  "Header": "Оружие (любые боеприпасы), редкость варьируется (+1 необычный, +2 редкий, +3 очень редкий)",
+  "Description": "Вы получаете бонус к броскам атаки и урона, совершённым при использовании этого магического боеприпаса. Размер бонуса определяется показателем редкости боеприпаса. Попав в цель, боеприпас перестаёт быть магическим.",
+  "Category": "Оружие",
+  "Rarity": "Варьируется",
+  "Forms": [
+    {
+      "Title": "+1",
+      "Rarity": "Необычный",
+      "Effects": [],
+      "WeaponBonus": 1,
+      "Id": "84428b24-db27-5ad3-9adb-29a792a556cf"
+    },
+    {
+      "Title": "+2",
+      "Rarity": "Редкий",
+      "Effects": [],
+      "WeaponBonus": 2,
+      "Id": "b77f0f0e-0116-546d-9fc9-16bc43dce9bc"
+    },
+    {
+      "Title": "+3",
+      "Rarity": "Очень редкий",
+      "Effects": [],
+      "WeaponBonus": 3,
+      "Id": "7c44ded5-2a93-5f26-90ce-56e92fc1534f"
+    }
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "Id": "06a1f303-b73f-5e3f-b255-0461b78793d7",
+  "Name": "Арабэлль",
+  "EnglishName": "Arabelle",
+  "Source": "Curse of Strahd",
+  "SourceUrl": "https://dnd.su/bestiary/4679-arabelle/",
+  "Edition": 2014,
+  "Size": "Средний",
+  "Type": "Гуманоид (любая раса)",
+  "Alignment": "любое мировоззрение, именной НИП",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 10,
+    "Телосложение": 10,
+    "Интеллект": 10,
+    "Мудрость": 10,
+    "Харизма": 10
+  },
+  "Speed": "30 футов",
+  "Languages": "Общий",
+  "ChallengeRating": "0",
+  "ArmorClass": 10,
+  "AverageHitPoints": 2,
+  "HitDiceCount": 1,
+  "HitDie": "d8",
+  "HitPointModifier": -2,
+  "PassivePerception": 10,
+  "Description": "Арабэлль имеет алебастрово-белую кожу и волосы цвета воронова крыла.\nЕсли её спасти, она требует вернуть её в лагерь её семьи, расположенный за Валлаки (глава 5, область N9). Она убеждена, что её отец Луваш [luvash], вознаградит персонажей за это."
+}

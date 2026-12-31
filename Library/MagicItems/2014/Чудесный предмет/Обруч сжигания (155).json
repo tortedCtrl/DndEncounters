@@ -1,0 +1,40 @@
+{
+  "Id": "725ba653-ffe9-50e2-b48b-50f1309e8412",
+  "Name": "Обруч сжигания",
+  "EnglishName": "Circlet of blasting",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/155-circlet-of-blasting/",
+  "Edition": 2014,
+  "Number": 155,
+  "Header": "Чудесный предмет, необычный",
+  "Price": "101-500 зм",
+  "Description": "Пока вы носите этот обруч, вы можете действием наложить им заклинание палящий луч [scorching ray]. Вы совершаете бросок атаки этого заклинания с бонусом +5. Обруч не может использоваться повторно до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Необычный",
+  "References": [
+    225
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "MaxCharges": 1,
+  "Recharge": "До следующего рассвета",
+  "Recovery": {
+    "Constant": 1
+  },
+  "WearToCast": true,
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "20b538ec-3dd5-5e5b-87ba-e91ec76420a8",
+        "Name": "Палящий луч",
+        "Level": 2
+      },
+      "Cost": 1
+    }
+  ]
+}

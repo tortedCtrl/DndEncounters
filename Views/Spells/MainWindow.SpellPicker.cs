@@ -14,7 +14,7 @@ public partial class MainWindow
         var caption = new TextBlock { TextWrapping = TextWrapping.Wrap, LineHeight = 21 };
         caption.Inlines!.Add(new Run
         {
-            Text = spell.Name, FontStyle = FontStyle.Italic, TextDecorations = TextDecorations.Underline
+            Text = spell.Name + (spell.Marked ? "*" : ""), FontStyle = FontStyle.Italic, TextDecorations = TextDecorations.Underline
         });
         caption.Inlines.Add(new Run { Text = ending });
         var link = new Button

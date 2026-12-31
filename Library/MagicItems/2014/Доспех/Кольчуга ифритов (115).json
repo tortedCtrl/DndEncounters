@@ -1,0 +1,42 @@
+{
+  "Id": "8c318b18-4c95-5cc4-99c5-c307781a716d",
+  "Name": "Кольчуга ифритов",
+  "EnglishName": "Efreeti Chain",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/115-efreeti-chain/",
+  "Edition": 2014,
+  "Number": 115,
+  "Header": "Доспех (кольчуга), легендарный (требуется настройка)",
+  "Price": "от 50 001 зм",
+  "Description": "Пока вы носите этот доспех, вы получаете бонус +3 к КД и иммунитет к урону огнём, а также можете говорить на Первичном и понимаете его. Кроме того, вы можете стоять на расплавленном камне и ходить по нему, как если бы он был твёрдой поверхностью.",
+  "Category": "Доспех",
+  "Rarity": "Легендарный",
+  "RequiresAttunement": true,
+  "BaseItem": "Кольчуга",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Worn"
+    }
+  ],
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "ArmorClass",
+        "When": "Worn",
+        "Operation": "Increase",
+        "Amount": {
+          "Constant": 3
+        }
+      },
+      {
+        "Parameter": "Immunity",
+        "When": "Worn",
+        "DamageTypes": [
+          5
+        ]
+      }
+    ]
+  }
+}

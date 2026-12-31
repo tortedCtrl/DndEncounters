@@ -1,0 +1,48 @@
+{
+  "Id": "a0c2141e-37bf-5901-ae31-38c9afde6e02",
+  "BookId": 3819,
+  "Source": "Fizban's Treasury of Dragons",
+  "SourceUrl": "https://dnd.su/spells/3819-summon-draconic-spirit/",
+  "EnglishName": "Summon Draconic Spirit",
+  "Name": "Призыв духа дракона",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Волшебник, Друид, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "предмет с выгравированным на нём изображением дракона стоимостью не менее 500 зм",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Призывает драконьего духа.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 2
+    },
+    {
+      "BySlot": true,
+      "Start": 8,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Атак духа",
+      "Base": 2
+    }
+  ],
+  "Measures": {
+    "Призванных духов": 1
+  }
+}

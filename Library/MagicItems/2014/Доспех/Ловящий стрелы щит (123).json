@@ -1,0 +1,23 @@
+{
+  "Id": "24a954fa-e7c5-5493-8b14-81a2a2ba85b8",
+  "Name": "Ловящий стрелы щит",
+  "EnglishName": "Arrow-catching shield",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/123-arrow-catching-shield/",
+  "Edition": 2014,
+  "Number": 123,
+  "Header": "Доспех (щит), редкий (требуется настройка)",
+  "Price": "501-5 000 зм",
+  "Description": "Вы получаете бонус +2 к КД от дальнобойных атак, пока носите этот щит. Этот бонус идёт в дополнение к обычному бонусу щита к КД. Кроме того, каждый раз, когда кто-нибудь совершает дальнобойную атаку по цели, находящейся в пределах 5 футов от вас, вы можете реакцией вместо этого сделать целью атаки себя.",
+  "Category": "Доспех",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "BaseItem": "Щит",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Reaction",
+      "Distance": 5
+    }
+  ]
+}

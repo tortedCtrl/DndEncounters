@@ -1,0 +1,36 @@
+{
+  "Id": "696576ee-5734-5d2f-a330-f0745aedcc0d",
+  "BookId": 329,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/329-sunbeam/",
+  "EnglishName": "Sunbeam",
+  "OptionalClasses": "Жрец",
+  "Name": "Солнечный луч",
+  "Level": 6,
+  "School": "Воплощение",
+  "Classes": "Волшебник, Друид, Жрец, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 минуты",
+  "Range": "На себя (60-футовая линия)",
+  "Area": "60-футовая линия",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "увеличительное стекло",
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": true,
+  "Description": "Повторяющийся луч обжигает и ослепляет.",
+  "AttackOrSave": "Спасбросок — Телосложение",
+  "Target": "На себя",
+  "Roll": {
+    "Kind": 0,
+    "Amount": {
+      "Constant": 0,
+      "DiceCount": 6,
+      "DieSides": 8
+    },
+    "DamageType": 11
+  },
+  "Growth": []
+}

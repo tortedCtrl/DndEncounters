@@ -35,6 +35,7 @@ public partial class MainWindow
     private ComboBox AddComboField(Grid grid, string label, IEnumerable<string> values, string placeholder,
         string key, bool required, int column, int row, string? selected)
     {
+        if (!string.IsNullOrWhiteSpace(selected) && !values.Contains(selected)) values = values.Append(selected);
         var combo = Select(values, placeholder);
         if (!string.IsNullOrWhiteSpace(selected))
             combo.SelectedItem = selected;
@@ -91,7 +92,7 @@ public partial class MainWindow
     private void AddMultiSelect(Grid grid, string label, IEnumerable<string> values, string key,
         int column, int row, List<string>? selected, int columns = 1, int columnSpan = 1, int rowSpan = 1)
     {
-        var options = values.ToArray();
+        var options = values.Union(selected ?? [],StringComparer.OrdinalIgnoreCase).ToArray();
 
         var checkboxes = new List<CheckBox>();
 
@@ -121,7 +122,7 @@ public partial class MainWindow
             var checkBox = new CheckBox
             {
                 Content = option,
-                IsChecked = selected?.Contains(option) == true,
+                IsChecked = selected?.Contains(option,StringComparer.OrdinalIgnoreCase) == true,
                 Foreground = ThemeBrush("LabelBrush"),
                 Padding = new Thickness(2)
             };

@@ -1,0 +1,26 @@
+{
+  "Id": "4ad8f81a-50b1-57ee-b951-073b77e37d22",
+  "BookId": 4761,
+  "Source": "Spelljammer: Adventures in Space",
+  "SourceUrl": "https://dnd.su/spells/4761-creating-spelljamming-helm/",
+  "EnglishName": "Creating spelljamming helm",
+  "Name": "Сотворение магического руля",
+  "Level": 5,
+  "School": "Преобразование",
+  "Classes": "Волшебник, Изобретатель",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "кристаллический жезл стоимостью как минимум 5000 зм, расходуемый заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Превращает кресло в средство управления магическим кораблём.",
+  "Growth": [],
+  "Measures": {
+    "Создаваемых рулей": 1
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "Id": "f16e3cd9-9cb6-5ff1-80fc-a4928c0cf209",
+  "Name": "Клинок превращения",
+  "EnglishName": "Polymorph Blade",
+  "Source": "Lost Laboratory of Kwalish",
+  "SourceUrl": "https://dnd.su/items/10838-polymorph-blade/",
+  "Edition": 2014,
+  "Number": 10838,
+  "Header": "Оружие (любой меч), очень редкое (требуется настройка)",
+  "Price": "5 001-50 000 зм",
+  "Description": "Когда вы атакуете существо этим магическим оружием и выбрасываете \"20\" на к20 при броске атаки, существо должно совершить спасбросок Мудрости Сл 15 в дополнение к обычным эффектам атаки. При провале существо также подвергается эффекту заклинания превращение [polymorph].\nБросьте к20 и обратитесь к следующей таблице, чтобы определить форму, в которую трансформируется существо.\nк20 | Новая форма\n1 | тираннозавр рекс [tyrannosaurus rex]\n2 | гигантская человекообразная обезьяна [giant ape]\n3 | слон [elephant]\n4 | гигантский скорпион [giant scorpion]\n5 | носорог [rhinoceros]\n6 | белый медведь [polar bear]\n7 | гигантская жаба [giant toad]\n8 | гигантский орёл [giant eagle]\n9 | черный медведь [black bear]\n10 | крокодил [crocodile]\n11 | волк [wolf]\n12 | лошадь [horse]\n13 | вол [ox]\n14 | гигантская лягушка [giant frog]\n15 | ядовитая змея [poisonous snake]\n16 | ястреб [hawk]\n17 | осьминог [octopus]\n18 | кошка [cat]\n19 | крыса [rat]\n20 | заяц [hare]\nСущество невосприимчиво к этому эффекту, если оно обладает иммунитетом урону типа оружия, является перевёртышем или обладает легендарными действиями.\n***Проклятие***. Это оружие проклято, и настройка на него распространяет проклятие на вас. Пока проклятие не будет снято заклинанием снятие проклятия [remove curse] или подобной магией, вы не желаете расставаться с оружием. Всякий раз, когда вы атакуете существо этим оружием и выбрасываете \"1\" при броске атаки, вы подвергаетесь эффекту заклинания превращение [polymorph] в течение 1 часа, совершая бросок по таблице выше, чтобы определить вашу новую форму.",
+  "Category": "Оружие",
+  "Rarity": "Очень редкий",
+  "RequiresAttunement": true,
+  "Bases": [
+    "Двуручный меч",
+    "Длинный меч",
+    "Короткий меч",
+    "Рапира",
+    "Скимитар"
+  ],
+  "References": [
+    260,
+    326
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Difficulty": 15,
+      "Save": "Мудрость"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 4,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 5,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 6,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 7,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 8,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 9,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 10,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 11,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 12,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 13,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 14,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 15,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 16,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 17,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 18,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 19,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 20,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 21,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 22,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 23,
+      "Trigger": "Property"
+    },
+    {
+      "Line": 24,
+      "Trigger": "Curse",
+      "Seconds": 3600
+    }
+  ],
+  "Powers": [
+    {
+      "Id": "357c68af-241e-5a05-97e6-aa62fe789424",
+      "Name": "Бросить к20 · Новая форма",
+      "Mode": "Dice",
+      "Rows": [
+        {
+          "Through": 1,
+          "Text": "тираннозавр рекс [tyrannosaurus rex]",
+          "Effects": []
+        },
+        {
+          "Through": 2,
+          "Text": "гигантская человекообразная обезьяна [giant ape]",
+          "Effects": []
+        },
+        {
+          "Through": 3,
+          "Text": "слон [elephant]",
+          "Effects": []
+        },
+        {
+          "Through": 4,
+          "Text": "гигантский скорпион [giant scorpion]",
+          "Effects": []
+        },
+        {
+          "Through": 5,
+          "Text": "носорог [rhinoceros]",
+          "Effects": []
+        },
+        {
+          "Through": 6,
+          "Text": "белый медведь [polar bear]",
+          "Effects": []
+        },
+        {
+          "Through": 7,
+          "Text": "гигантская жаба [giant toad]",
+          "Effects": []
+        },
+        {
+          "Through": 8,
+          "Text": "гигантский орёл [giant eagle]",
+          "Effects": []
+        },
+        {
+          "Through": 9,
+          "Text": "черный медведь [black bear]",
+          "Effects": []
+        },
+        {
+          "Through": 10,
+          "Text": "крокодил [crocodile]",
+          "Effects": []
+        },
+        {
+          "Through": 11,
+          "Text": "волк [wolf]",
+          "Effects": []
+        },
+        {
+          "Through": 12,
+          "Text": "лошадь [horse]",
+          "Effects": []
+        },
+        {
+          "Through": 13,
+          "Text": "вол [ox]",
+          "Effects": []
+        },
+        {
+          "Through": 14,
+          "Text": "гигантская лягушка [giant frog]",
+          "Effects": []
+        },
+        {
+          "Through": 15,
+          "Text": "ядовитая змея [poisonous snake]",
+          "Effects": []
+        },
+        {
+          "Through": 16,
+          "Text": "ястреб [hawk]",
+          "Effects": []
+        },
+        {
+          "Through": 17,
+          "Text": "осьминог [octopus]",
+          "Effects": []
+        },
+        {
+          "Through": 18,
+          "Text": "кошка [cat]",
+          "Effects": []
+        },
+        {
+          "Through": 19,
+          "Text": "крыса [rat]",
+          "Effects": []
+        },
+        {
+          "Through": 20,
+          "Text": "заяц [hare]",
+          "Effects": []
+        }
+      ],
+      "Equipped": false,
+      "Cost": 0
+    }
+  ]
+}

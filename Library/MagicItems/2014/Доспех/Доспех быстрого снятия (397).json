@@ -1,0 +1,35 @@
+{
+  "Id": "f0eb715a-9cae-5f4b-928b-0d2efb6518a8",
+  "Name": "Доспех быстрого снятия",
+  "EnglishName": "Cast-Off Armor",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/397-cast-off-armor/",
+  "Edition": 2014,
+  "Number": 397,
+  "Header": "Доспех (лёгкий, средний, тяжёлый), обычный",
+  "Price": "50-100 зм",
+  "Description": "Вы можете снять этот доспех действием.",
+  "Category": "Доспех",
+  "Rarity": "Обычный",
+  "Bases": [
+    "Стёганый",
+    "Кожаный",
+    "Проклёпанный кожаный",
+    "Шкурный",
+    "Кольчужная рубаха",
+    "Чешуйчатый",
+    "Кираса",
+    "Полулаты",
+    "Колечный",
+    "Кольчуга",
+    "Наборный",
+    "Латы"
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие"
+}

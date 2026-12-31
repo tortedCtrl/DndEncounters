@@ -1,0 +1,20 @@
+{
+  "Id": "e72c7fdc-1b6d-5c11-9e90-c63702eae066",
+  "Name": "Жемчужина обнаружения нежити",
+  "EnglishName": "Pearl of Undead Detection",
+  "Source": "Waterdeep: Dungeon of the Mad Mage",
+  "SourceUrl": "https://dnd.su/items/2471-pearl-of-undead-detection/",
+  "Edition": 2014,
+  "Number": 2471,
+  "Header": "Чудесный предмет",
+  "Description": "Эта чёрная жемчужина стоимостью 500 зм слабо светится, когда в пределах 120 футов от неё находится нежить.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Не указана",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property",
+      "Distance": 120
+    }
+  ]
+}

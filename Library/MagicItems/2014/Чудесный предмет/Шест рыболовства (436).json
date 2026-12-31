@@ -1,0 +1,20 @@
+{
+  "Id": "35c2ef7b-2e37-55e7-80f0-20e3526a4e43",
+  "Name": "Шест рыболовства",
+  "EnglishName": "Pole of Angling",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/436-pole-of-angling/",
+  "Edition": 2014,
+  "Number": 436,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Держа этот 10-футовый шест, вы можете произнести командное слово и трансформировать его в рыболовную удочку с крючком, леской и поплавком. Повторное произнесение слова снова превращает его в 10-футовый шест.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Property"
+    }
+  ]
+}

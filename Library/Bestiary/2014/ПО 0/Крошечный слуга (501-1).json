@@ -1,0 +1,33 @@
+{
+  "Id": "c00f72ef-05bd-5725-83b9-34d522f42769",
+  "Name": "Крошечный слуга",
+  "EnglishName": "Tiny servant",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/bestiary/501-tiny-servant/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Конструкт",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 4,
+    "Ловкость": 16,
+    "Телосложение": 10,
+    "Интеллект": 2,
+    "Мудрость": 10,
+    "Харизма": 1
+  },
+  "Speed": "30 футов, лазая 30 футов",
+  "DamageImmunities": "психическая энергия, яд",
+  "ConditionImmunities": "окаменение, ослепление, отравление, паралич, очарование, глухота, испуг, истощение",
+  "ChallengeRating": "0",
+  "ArmorClass": 15,
+  "ArmorType": "природный доспех",
+  "AverageHitPoints": 10,
+  "HitDiceCount": 4,
+  "HitDie": "d4",
+  "HitPointModifier": 0,
+  "PassivePerception": 10,
+  "Senses": "слепое зрение 60 футов (слеп за этим радиусом)",
+  "Actions": "***Удар.** Рукопашная атака оружием*: **+5 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 5 (**1к4 + 3**) дробящего урона.",
+  "Description": "Это существо является результатом заклинания крошечный слуга [tiny servant]."
+}

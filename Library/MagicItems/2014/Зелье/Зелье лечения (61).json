@@ -1,0 +1,158 @@
+{
+  "Id": "e35cc4c0-e553-5c7a-8791-f0ddd001b1b1",
+  "Name": "Зелье лечения",
+  "EnglishName": "Potion of healing",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/61-potion-of-healing/",
+  "Edition": 2014,
+  "Number": 61,
+  "Header": "Зелье, редкость варьируется (обычный, необычный, редкий, очень редкий)",
+  "Description": "Вы восстанавливаете хиты, когда выпиваете это зелье. Количество восстанавливаемых хитов зависит от редкости зелья, как показано в таблице «зелья лечения». Вне зависимости от силы зелья оно представляет собой красную жидкость, сверкающую при встряхивании.\n**Зелья лечения**\nЗелье... | Редкость | Восстанавливаемые хиты | Цена из AL | Цена из DMG | Цена из XGE\nлечения | Обычное | **2к4 + 2** | 50 зм | 25-50 зм | (**1к6 + 1**) × 5 зм\nбольшого лечения | Необычное | **4к4 + 4** | 100 зм | 50,5-250 зм | **1к6** × 50 зм\nотличного лечения | Редкое | **8к4 + 8** | 500 зм | 250,5-2500 зм | **2к10** × 500 зм\nпревосходного лечения | Очень редкое | **10к4 + 20** | 5000 зм | 2500,5-25000 зм | (**1к4 + 1**) × 5000 зм",
+  "Category": "Зелье",
+  "Rarity": "Варьируется",
+  "Forms": [
+    {
+      "Title": "Лечение",
+      "Rarity": "Обычный",
+      "Effects": [
+        {
+          "Parameter": "Healing",
+          "When": "Activated",
+          "Amount": {
+            "Constant": 2,
+            "DiceCount": 2,
+            "DieSides": 4
+          }
+        }
+      ],
+      "Id": "c1f4cb8e-a0dc-509d-a567-30dd942ba507"
+    },
+    {
+      "Title": "Большое лечение",
+      "Rarity": "Необычный",
+      "Effects": [
+        {
+          "Parameter": "Healing",
+          "When": "Activated",
+          "Amount": {
+            "Constant": 4,
+            "DiceCount": 4,
+            "DieSides": 4
+          }
+        }
+      ],
+      "Id": "0429cef3-e020-586e-8f55-69f271c0cd59"
+    },
+    {
+      "Title": "Отличное лечение",
+      "Rarity": "Редкий",
+      "Effects": [
+        {
+          "Parameter": "Healing",
+          "When": "Activated",
+          "Amount": {
+            "Constant": 8,
+            "DiceCount": 8,
+            "DieSides": 4
+          }
+        }
+      ],
+      "Id": "209afc35-f1e9-5f70-8fa5-af2ffc1443bf"
+    },
+    {
+      "Title": "Превосходное лечение",
+      "Rarity": "Очень редкий",
+      "Effects": [
+        {
+          "Parameter": "Healing",
+          "When": "Activated",
+          "Amount": {
+            "Constant": 20,
+            "DiceCount": 10,
+            "DieSides": 4
+          }
+        }
+      ],
+      "Id": "b47e2b9f-232b-57fd-8961-d636cabde532"
+    }
+  ],
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    },
+    {
+      "Line": 1,
+      "Trigger": "Drink"
+    },
+    {
+      "Line": 2,
+      "Trigger": "Table"
+    },
+    {
+      "Line": 3,
+      "Trigger": "Table",
+      "Rolls": [
+        {
+          "Constant": 2,
+          "DiceCount": 2,
+          "DieSides": 4
+        },
+        {
+          "Constant": 1,
+          "DiceCount": 1,
+          "DieSides": 6
+        }
+      ]
+    },
+    {
+      "Line": 4,
+      "Trigger": "Table",
+      "Rolls": [
+        {
+          "Constant": 4,
+          "DiceCount": 4,
+          "DieSides": 4
+        },
+        {
+          "Constant": 0,
+          "DiceCount": 1,
+          "DieSides": 6
+        }
+      ]
+    },
+    {
+      "Line": 5,
+      "Trigger": "Table",
+      "Rolls": [
+        {
+          "Constant": 8,
+          "DiceCount": 8,
+          "DieSides": 4
+        },
+        {
+          "Constant": 0,
+          "DiceCount": 2,
+          "DieSides": 10
+        }
+      ]
+    },
+    {
+      "Line": 6,
+      "Trigger": "Table",
+      "Rolls": [
+        {
+          "Constant": 20,
+          "DiceCount": 10,
+          "DieSides": 4
+        },
+        {
+          "Constant": 1,
+          "DiceCount": 1,
+          "DieSides": 4
+        }
+      ]
+    }
+  ]
+}

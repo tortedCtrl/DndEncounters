@@ -37,6 +37,11 @@ internal sealed class HeroStats
         if (name == "Полёт" && race?.LightArmorFlight == true &&
             sheet.Gear.Any(g => Equipment2014.CanUse(sheet, g.Item) && g.Worn && g.Item.Category is "Средний доспех" or "Тяжёлый доспех")) distance = 0;
         if (distance == -1) distance = WalkingSpeed;
+        if (sheet.Gear.Any(g => MagicItems2014.RingActive(g) && g.RingUnlocked &&
+            (g.RingPlane, name) is ("Вода","Плавание") or ("Воздух","Полёт")))
+            distance = Math.Max(distance,WalkingSpeed);
+        if (sheet.Gear.Any(g => g.Magic?.MatchSpeed == name && MagicItems2014.Active(g) && Equipment2014.CanUse(sheet,g.Item)))
+            distance = Math.Max(distance,WalkingSpeed);
         if (name == "Полёт" && ClassAbilities2014.Level(sheet,"Штормовое колдовство") >= 18) distance = Math.Max(60,distance);
         if (name == "Плавание" && ClassAbilities2014.Level(sheet,"Бездонный") >= 1) distance = Math.Max(40,distance);
         return distance;
@@ -62,9 +67,25 @@ internal sealed class HeroStats
         foreach (var origin in new CharacterOrigin?[] { s.Race, s.Background }.Concat(s.Feats))
             if (origin != null) Add(origin.Id, origin.PermanentEffects?.Effects);
         var usableGear = s.Gear.Where(g => Equipment2014.CanUse(s, g.Item)).ToList();
+        foreach (var ring in usableGear.Where(MagicItems2014.RingActive))
+        {
+            DamageType? type = ring.RingPlane switch
+            {
+                "Огонь" => DamageType.Fire,
+                "Воздух" when ring.RingUnlocked => DamageType.Lightning,
+                "Земля" when ring.RingUnlocked => DamageType.Acid,
+                _ => null
+            };
+            if (type.HasValue)
+                Effects.Add(new() { Parameter = type == DamageType.Fire && ring.RingUnlocked ? Immunity : Resistance,
+                    DamageTypes = [type.Value] });
+        }
+        var relics = usableGear.Where(MagicItems2014.Active).Select(g=>g.Magic!).DistinctBy(m=>m.Id).ToArray();
         foreach (var group in usableGear.GroupBy(g => g.Item.Id))
         {
             var item = group.First().Item;
+            if (item is HomebrewMagicItem { UnarmoredOnly: true } &&
+                usableGear.Any(g => Loadout2014.Equipped(g) && (Loadout2014.Armor(g) || Loadout2014.Shield(g)))) continue;
             var usable = group.Where(g => !item.RequiresAttunement || g.Attuned).ToList();
             Add(item.Id, item.EquippedEffects(usable.Any(g => g.Worn), usable.Any(g => g.Held), usable.Any(g => g.Attuned)));
         }
@@ -132,6 +153,12 @@ internal sealed class HeroStats
                     DamageTypes = types.Select(DamageTypes.Parse).OfType<DamageType>().ToArray() });
         }
         var adjusted = Abilities.ToDictionary(p => p.Key, p => Value(Ability, p.Value, p.Key));
+        foreach (var relic in relics)
+            if (relic.CappedAbility is {} stat && adjusted.TryGetValue(stat,out var value) && value < 20)
+                adjusted[stat] = Math.Min(20,value+2);
+        foreach (var relic in relics)
+            foreach (var (stat,floor) in relic.Minimum)
+                if (adjusted.ContainsKey(stat)) adjusted[stat] = Math.Max(adjusted[stat],floor);
         Abilities = adjusted;
         Mastery = Value(Proficiency, s.Number("Мастерство", ClassRules2014.Proficiency(Math.Max(1, s.Level))));
         if (Level("Дуэлянт") >= 3) initiative += Mod("Харизма");
@@ -159,8 +186,20 @@ internal sealed class HeroStats
         if (ClassAbilities2014.Invocation(s,"Дьявольский взгляд")) Darkvision = Math.Max(120,Darkvision);
         if (Level("Теневая магия") >= 1) Darkvision = Math.Max(120,Darkvision);
         if (Level("Домен сумерек") >= 1) Darkvision = Math.Max(300,Darkvision);
+        if (relics.Any(r=>r.Number==198) && s.Race?.Name != "Дварф")
+        {
+            Darkvision = Math.Max(60,Darkvision);
+            Effects.Add(new() { Parameter=Resistance, DamageTypes=[DamageType.Poison] });
+        }
         var hp = (int)Math.Min(int.MaxValue, s.Classes.SelectMany(c => c.Dice).Sum(n => Math.Max(1L, n + (long)Mod("Телосложение"))));
         hp += s.Classes.Where(c => c.Custom == null && c.Subclass == "Наследие драконьей крови").Sum(c => c.Level);
+        foreach (var item in usableGear.Where(g => g.Magic is { Edition:2014 } m &&
+            (m.HitPointsWhileAttuned ? g.Attuned : g.Worn && (!m.RequiresAttunement || g.Attuned)))
+            .Select(g => g.Magic!).DistinctBy(m => m.Number))
+        {
+            int extraHp = item.WornHitPoints + item.HitPointsPerLevel * s.Level;
+            if (extraHp != 0) Effects.Add(new() { Parameter = MaxHitPoints, Operation = SelfOperation.Increase, Amount = new(extraHp) });
+        }
         Maximum = (int)Math.Clamp((long)Value(MaxHitPoints, s.Number("Максимум хитов", hp + hpPerLevel * s.Level)) +
             s.Number("Поправка хитов"), 1, int.MaxValue);
         var dex = Mod("Ловкость");
@@ -193,15 +232,18 @@ internal sealed class HeroStats
                 shieldCounted = true;
             }
             else if (armor.ArmorClass.TrimStart().StartsWith('+')) bonus += n;
-            else ac = n + (armor.Category switch { "Лёгкий доспех" => dex, "Средний доспех" => Math.Min(mediumLimit, dex), _ => 0 });
+            else ac = n + (armor.Category switch { "Лёгкий доспех" => dex, "Средний доспех" => g.Magic?.FullDexterity == true ? dex : Math.Min(mediumLimit, dex), _ => 0 });
         }
         foreach (var (_, rule) in OriginRules2014.Active(s))
             if (rule.NaturalArmor > 0 && (!armored || rule.AllowWornArmor))
                 ac = Math.Max(ac, rule.NaturalArmor + (rule.ArmorAbility == null ? 0 : Mod(rule.ArmorAbility)));
         if (!armored && s.Active.Any(p => p.BookId == 60)) ac = Math.Max(ac, 13 + dex);
+        if (!armored)
+            foreach (var relic in relics.Where(r=>r.UnarmoredBase>0)) ac = Math.Max(ac,relic.UnarmoredBase+dex);
         if (race?.FixedArmor == true) ac = race.NaturalArmor;
         Armor = Value(ArmorClass, s.Number("КД", ac) + bonus);
         if (s.Active.Any(p => p.BookId == 74)) Armor = Math.Max(16, Armor);
+        if (relics.Any(r=>r.Number==206)) WalkingSpeed = Math.Max(30,WalkingSpeed);
         if (s.Active.Any(p => p.BookId == 100)) WalkingSpeed *= 2;
         var sizes = s.Race?.Sizes.Split(',', StringSplitOptions.TrimEntries) ?? ["Средний"];
         var selectedSize = s.Get($"Размер/{s.Race?.Id}");
@@ -309,6 +351,8 @@ internal sealed class HeroStats
         if (!damage && Life2014.Dead(sheet)) throw new ArgumentException("Сначала верните героя к жизни.");
         if (damage)
         {
+            if (critical && sheet.Gear.Any(g => g.Magic?.NegateCritical == true && MagicItems2014.Active(g) &&
+                Equipment2014.CanUse(sheet,g.Item))) critical = false;
             if (automatic && ClassAbilities2014.WardLimit(sheet,this) is > 0 and var maxWard &&
                 sheet.Number(ClassAbilities2014.Ward) is > 0 and var ward)
             {

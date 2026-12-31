@@ -1,0 +1,28 @@
+{
+  "Id": "787f2b17-e21e-5832-8748-da9d367c7dcf",
+  "BookId": 137,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/137-teleportation-circle/",
+  "EnglishName": "Teleportation circle",
+  "OptionalClasses": "Колдун",
+  "Name": "Круг телепортации",
+  "Level": 5,
+  "School": "Вызов",
+  "Classes": "Бард, Волшебник, Колдун, Чародей, Жрец — Домен магии, Следопыт — Странник горизонта",
+  "Edition": 2014,
+  "CastingTime": "1 минута",
+  "Duration": "1 раунд",
+  "Range": "10 футов",
+  "Verbal": true,
+  "Somatic": false,
+  "Materials": "редкие мелки и чернила с основой из драгоценных камней стоимостью 50 зм, расходуемые заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Открывает краткий проход к известному кругу.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Лет ежедневных применений до постоянного круга": 1
+  }
+}

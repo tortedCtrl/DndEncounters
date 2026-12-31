@@ -1,0 +1,27 @@
+{
+  "Id": "21247d72-6bc1-5093-a226-340284388c12",
+  "BookId": 89,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/89-forbiddance/",
+  "EnglishName": "Forbiddance",
+  "Name": "Запрет",
+  "Level": 6,
+  "School": "Ограждение",
+  "Classes": "Жрец",
+  "Edition": 2014,
+  "CastingTime": "10 минут",
+  "Duration": "1 день",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "немного святой воды, редкие благовония и толчёный рубин, стоящий как минимум 1000 зм",
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": false,
+  "Description": "Блокирует планарное перемещение и вредит выбранным видам существ.",
+  "Target": "Существо",
+  "Growth": [],
+  "Measures": {
+    "Площадь до, кв. футы": 40000
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "Id": "a17f0e00-83cd-5341-8d4f-6b40fb461179",
+  "Name": "Силгар",
+  "EnglishName": "Sylgar",
+  "Source": "Waterdeep: Dragon Heist",
+  "SourceUrl": "https://dnd.su/bestiary/5362-sylgar/",
+  "Edition": 2014,
+  "Size": "Крошечный",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения, именной НИП",
+  "Abilities": {
+    "Сила": 2,
+    "Ловкость": 16,
+    "Телосложение": 9,
+    "Интеллект": 1,
+    "Мудрость": 7,
+    "Харизма": 2
+  },
+  "Speed": "0 футов, плавая 40 футов",
+  "ChallengeRating": "0",
+  "ArmorClass": 13,
+  "AverageHitPoints": 1,
+  "HitDiceCount": 1,
+  "HitDie": "d4",
+  "HitPointModifier": -1,
+  "PassivePerception": 8,
+  "Senses": "тёмное зрение 60 футов",
+  "Traits": "***Подводное дыхание.*** Силгар может дышать только под водой.",
+  "Actions": "***Укус.*** *Рукопашная атака оружием:* **+5 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: Колющий урон 1.",
+  "Description": "Любимая рыбка Занатара."
+}

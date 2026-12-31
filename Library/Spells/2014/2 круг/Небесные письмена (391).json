@@ -1,0 +1,25 @@
+{
+  "Id": "9211ba0b-423b-5fca-a920-bbf91badb8a7",
+  "BookId": 391,
+  "Source": "Princes of the Apocalypse, Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/spells/391-skywrite/",
+  "EnglishName": "Skywrite",
+  "Name": "Небесные письмена",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Бард, Волшебник, Друид, Изобретатель",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Концентрация, вплоть до 1 часа",
+  "Range": "В пределах видимости",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": true,
+  "Concentration": true,
+  "Description": "Выводит короткое послание в небе.",
+  "Growth": [],
+  "Measures": {
+    "Слов до": 10
+  }
+}

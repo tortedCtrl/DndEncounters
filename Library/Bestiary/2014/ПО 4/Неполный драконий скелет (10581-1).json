@@ -1,0 +1,33 @@
+{
+  "Id": "144298c6-3356-5259-9178-f6ab15a1050c",
+  "Name": "Неполный драконий скелет",
+  "EnglishName": "Incomplete Dragon Skeleton",
+  "Source": "Dragonlance: Shadow of the Dragon Queen",
+  "SourceUrl": "https://dnd.su/bestiary/10581-incomplete-dragon-skeleton/",
+  "Edition": 2014,
+  "Size": "Большой",
+  "Type": "Нежить",
+  "Alignment": "законно-злая",
+  "Abilities": {
+    "Сила": 15,
+    "Ловкость": 16,
+    "Телосложение": 12,
+    "Интеллект": 15,
+    "Мудрость": 15,
+    "Харизма": 16
+  },
+  "Speed": "30 футов",
+  "DamageImmunities": "яд",
+  "ConditionImmunities": "истощение, отравление, очарование, паралич",
+  "Languages": "Общий (плюс один другой язык)",
+  "ChallengeRating": "4",
+  "ArmorClass": 15,
+  "ArmorType": "природный доспех",
+  "AverageHitPoints": 58,
+  "HitDiceCount": 9,
+  "HitDie": "d10",
+  "HitPointModifier": 9,
+  "PassivePerception": 12,
+  "Senses": "тёмное зрение 60 футов",
+  "Actions": "***Укус.*** *Рукопашная атака оружием:* **+5 к попаданию**, досягаемость 10 фт., одно существо. *Попадание*: 10 (**2к6 + 3**) колющего урона плюс 10 (**3к6**) урона ядом."
+}

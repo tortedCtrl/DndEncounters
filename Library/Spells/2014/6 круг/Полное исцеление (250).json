@@ -1,0 +1,42 @@
+{
+  "Id": "6261bad0-00c1-5147-93b2-f094edfdaf79",
+  "BookId": 250,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/250-heal/",
+  "EnglishName": "Heal",
+  "Name": "Полное исцеление",
+  "Level": 6,
+  "School": "Воплощение",
+  "Classes": "Друид, Жрец",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Мгновенная",
+  "Range": "60 футов",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Восстанавливает хиты и устраняет слепоту, глухоту и болезни.",
+  "Target": "Существо",
+  "Roll": {
+    "Kind": 1,
+    "Amount": {
+      "Constant": 70,
+      "DiceCount": 0,
+      "DieSides": 0
+    }
+  },
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 7,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 10,
+      "Metric": null,
+      "Base": 0
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "Id": "664c6065-77b7-5454-b264-047cc4ce2588",
+  "BookId": 2446,
+  "Source": "Explorer's Guide to Wildemount",
+  "SourceUrl": "https://dnd.su/spells/2446-immovable-object/",
+  "EnglishName": "Immovable object",
+  "Name": "Неподвижный предмет",
+  "Level": 2,
+  "School": "Преобразование",
+  "Classes": "Волшебник — Магия хронургии, Волшебник — Магия гравитургии",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "1 час",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "Materials": "золотая пыль стоимостью не менее 25 зм, расходуемая заклинанием",
+  "ConsumesMaterials": true,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Фиксирует предмет в пространстве.",
+  "Target": "Существо",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 4,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 4000,
+      "Metric": "Удерживаемый вес, фунты",
+      "Base": 4000
+    },
+    {
+      "BySlot": true,
+      "Start": 6,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 12000,
+      "Metric": "Удерживаемый вес, фунты",
+      "Base": 4000
+    }
+  ],
+  "Measures": {
+    "Вес предмета до, фунты": 10
+  }
+}

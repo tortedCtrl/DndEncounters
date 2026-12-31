@@ -1,0 +1,21 @@
+{
+  "Id": "59d7509d-a6e6-525c-9760-c53c0731c29b",
+  "Name": "Сфера направления",
+  "EnglishName": "Orb of Direction",
+  "Source": "Xanathar's Guide to Everything",
+  "SourceUrl": "https://dnd.su/items/431-orb-of-direction/",
+  "Edition": 2014,
+  "Number": 431,
+  "Header": "Чудесный предмет, обычный",
+  "Price": "50-100 зм",
+  "Description": "Держа эту сферу, вы можете действием определить направление на север. Это свойство работает только на Материальном плане.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Обычный",
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие"
+}

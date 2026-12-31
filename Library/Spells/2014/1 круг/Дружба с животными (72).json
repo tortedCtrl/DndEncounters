@@ -7,7 +7,7 @@
   "Name": "Дружба с животными",
   "Level": 1,
   "School": "Очарование",
-  "Classes": "Следопыт",
+  "Classes": "Бард, Друид, Следопыт, Жрец — Домен природы",
   "Edition": 2014,
   "CastingTime": "1 действие",
   "Duration": "24 часа",
@@ -20,6 +20,20 @@
   "Concentration": false,
   "Description": "Попытайтесь очаровать зверя с Интеллектом ниже 4.",
   "AttackOrSave": "Спасбросок — Мудрость",
-  "Growth": [],
-  "Target": "Существо"
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 2,
+      "Every": 1,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 1,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Target": "Существо",
+  "Measures": {
+    "Максимальный Интеллект зверя": 3
+  }
 }

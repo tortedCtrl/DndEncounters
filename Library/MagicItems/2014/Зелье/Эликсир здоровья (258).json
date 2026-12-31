@@ -1,0 +1,36 @@
+{
+  "Id": "0f3a784d-b93f-559a-97b8-95654d02cf85",
+  "Name": "Эликсир здоровья",
+  "EnglishName": "Elixir of health",
+  "Source": "Dungeon Master's Guide",
+  "SourceUrl": "https://dnd.su/items/258-elixir-of-health/",
+  "Edition": 2014,
+  "Number": 258,
+  "Header": "Зелье, редкое",
+  "Price": "251-2 500 зм",
+  "Description": "Если вы выпьете это зелье, оно вылечит вас от всех болезней, а также устраняет состояния «оглохший», «ослеплён», «отравлен» и «парализован». Это прозрачная красная жидкость с пузырьками света в ней.",
+  "Category": "Зелье",
+  "Rarity": "Редкий",
+  "Effects": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "RemoveCondition",
+        "When": "Activated",
+        "Conditions": [
+          "Глухота",
+          "Ослепление",
+          "Паралич",
+          "Отравление"
+        ]
+      }
+    ]
+  },
+  "Consumable": true,
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Drink"
+    }
+  ]
+}

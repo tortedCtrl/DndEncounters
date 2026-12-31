@@ -1,0 +1,47 @@
+{
+  "Id": "6117f76b-ae5a-5962-9066-27ff1834fdf9",
+  "BookId": 64,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/64-etherealness/",
+  "EnglishName": "Etherealness",
+  "Name": "Эфирность",
+  "Level": 7,
+  "School": "Преобразование",
+  "Classes": "Бард, Волшебник, Жрец, Колдун, Чародей",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "Вплоть до 8 часов",
+  "Range": "На себя",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Позволяет перемещаться через Эфирный план.",
+  "Target": "На себя",
+  "Growth": [
+    {
+      "BySlot": true,
+      "Start": 8,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 3,
+      "Metric": "Цели",
+      "Base": 1
+    },
+    {
+      "BySlot": true,
+      "Start": 9,
+      "Every": 0,
+      "Effect": 0,
+      "Dice": 0,
+      "Bonus": 3,
+      "Metric": "Цели",
+      "Base": 1
+    }
+  ],
+  "Measures": {
+    "Дальность зрения на исходном плане, футы": 60
+  }
+}

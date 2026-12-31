@@ -1,0 +1,84 @@
+{
+  "Id": "10fd8af1-76fe-5eeb-85e4-16befff645d1",
+  "Name": "Лира строительства",
+  "EnglishName": "Lyre of building",
+  "Source": "Tasha's Cauldron of Everything",
+  "SourceUrl": "https://dnd.su/items/2210-lyre-of-building/",
+  "Edition": 2014,
+  "Number": 2210,
+  "Header": "Чудесный предмет, редкий (требуется настройка бардом)",
+  "Price": "501-5 000 зм",
+  "Description": "Держа эту лиру, вы можете накладывать заговор починка [mending] действием. Вы также можете сыграть на лире реакцией и, если объект или строение, которые вы можете видеть в пределах 300 футов должны получить урон, наделить цель иммунитетом к этому урону и любому последующему урону того же типа до начала вашего следующего хода.\nКроме того, вы можете сыграть на лире действием, чтобы наложить заклинание движение почвы [move earth], изготовление [fabricate], призыв духа конструкта [summon construct] или создание прохода [passwall]. Наложенное заклинание не может быть наложено при помощи лиры снова до следующего рассвета.",
+  "Category": "Чудесный предмет",
+  "Rarity": "Редкий",
+  "RequiresAttunement": true,
+  "AttunementCondition": "бардом",
+  "References": [
+    258,
+    53,
+    118,
+    3065,
+    327
+  ],
+  "Rules": [
+    {
+      "Line": 0,
+      "Trigger": "Reaction",
+      "Distance": 300
+    },
+    {
+      "Line": 1,
+      "Trigger": "Action"
+    }
+  ],
+  "Activation": "Действие",
+  "RequiredClasses": [
+    "Бард"
+  ],
+  "Spells": [
+    {
+      "Spell": {
+        "Id": "c3bf064a-a0a9-5a37-ba7a-3a86cfa0770e",
+        "Name": "Починка",
+        "Level": 0
+      },
+      "Cost": 0
+    },
+    {
+      "Spell": {
+        "Id": "4e407038-c670-5802-a4f4-25e29b56ef0a",
+        "Name": "Движение почвы",
+        "Level": 6
+      },
+      "Cost": 0,
+      "OncePerDawn": true
+    },
+    {
+      "Spell": {
+        "Id": "f7308722-ff0a-5890-8569-ec4786bdca97",
+        "Name": "Изготовление",
+        "Level": 4
+      },
+      "Cost": 0,
+      "OncePerDawn": true
+    },
+    {
+      "Spell": {
+        "Id": "269840ee-aaa3-5804-911e-344a4e355965",
+        "Name": "Призыв духа конструкта",
+        "Level": 4
+      },
+      "Cost": 0,
+      "OncePerDawn": true
+    },
+    {
+      "Spell": {
+        "Id": "419f4ed9-07c2-5452-8ed4-1bb8bb21321a",
+        "Name": "Создание прохода",
+        "Level": 5
+      },
+      "Cost": 0,
+      "OncePerDawn": true
+    }
+  ]
+}

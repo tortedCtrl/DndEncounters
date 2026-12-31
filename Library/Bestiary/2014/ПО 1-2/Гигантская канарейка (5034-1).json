@@ -1,0 +1,28 @@
+{
+  "Id": "14389e2a-288e-5f38-ab70-48f141af6f0b",
+  "Name": "Гигантская канарейка",
+  "EnglishName": "Giant Canary",
+  "Source": "Fizban's Treasury of Dragons",
+  "SourceUrl": "https://dnd.su/bestiary/5034-giant-canary/",
+  "Edition": 2014,
+  "Size": "Большой",
+  "Type": "Зверь",
+  "Alignment": "без мировоззрения",
+  "Abilities": {
+    "Сила": 10,
+    "Ловкость": 14,
+    "Телосложение": 12,
+    "Интеллект": 2,
+    "Мудрость": 10,
+    "Харизма": 6
+  },
+  "Speed": "30 футов, летая 60 футов",
+  "ChallengeRating": "1/2",
+  "ArmorClass": 12,
+  "AverageHitPoints": 26,
+  "HitDiceCount": 4,
+  "HitDie": "d10",
+  "HitPointModifier": 4,
+  "PassivePerception": 10,
+  "Actions": "***Клюв.*** *Рукопашная атака оружием:* **+4 к попаданию**, досягаемость 5 футов, одна цель. *Попадание*: 7 (**1к10+2**) колющего урона."
+}

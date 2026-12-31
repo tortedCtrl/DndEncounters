@@ -1,0 +1,34 @@
+{
+  "Id": "12379a04-680e-5114-8b2c-74e6a8792493",
+  "BookId": 328,
+  "Source": "Player's Handbook",
+  "SourceUrl": "https://dnd.su/spells/328-mind-blank/",
+  "EnglishName": "Mind blank",
+  "Name": "Сокрытие разума",
+  "Level": 8,
+  "School": "Ограждение",
+  "Classes": "Бард, Волшебник",
+  "Edition": 2014,
+  "CastingTime": "1 действие",
+  "Duration": "24 часа",
+  "Range": "Касание",
+  "Verbal": true,
+  "Somatic": true,
+  "ConsumesMaterials": false,
+  "Ritual": false,
+  "Concentration": false,
+  "Description": "Защищает сознание от чтения мыслей, очарования и психического урона.",
+  "Target": "Существо",
+  "Growth": [],
+  "SelfCast": {
+    "IncludeInDescription": false,
+    "Effects": [
+      {
+        "Parameter": "Immunity",
+        "DamageTypes": [
+          10
+        ]
+      }
+    ]
+  }
+}
