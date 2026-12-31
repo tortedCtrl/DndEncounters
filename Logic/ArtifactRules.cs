@@ -25,6 +25,8 @@ public sealed record ArtifactRow(int Through, string Text, List<SelfEffect> Effe
     string Save = "", int Difficulty = 0, bool Half = false, string OnTurn = "", string OnAttack = "",
     [property:JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] HomebrewSpell? Spell = null)
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Targeting? Targeting { get; init; }
     // У старой формулы кость была частью вычисления, а не самостоятельным лечением.
     [JsonPropertyName("LevelHealing"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool LegacyHealing
@@ -213,7 +215,7 @@ internal static class ArtifactRules
         (p.Mode == ArtifactMode.Charges ? m.MaxCharges > g.Used : !auto.ItemCharges || p.Cost <= (m.MaxCharges ?? 0)-g.Used);
 
     internal static string Use(CharacterSheet sheet, Gear gear, ArtifactPower p, SheetAutomation auto,
-        Func<int,int>? die = null)
+        Func<int,int>? die = null, Action<SelfEffect,Targeting?>? targetCondition = null)
     {
         if (!Available(sheet,gear,p,auto)) throw new ArgumentException("Действие недоступно. Проверьте экипировку, настройку и заряды.");
         die ??= sides => (int)Random.Shared.NextInt64(1,(long)sides+1);
@@ -239,7 +241,7 @@ internal static class ArtifactRules
         if (repeat) lines.Add("Повтор · эффект прекращён. Действие отключено до сброса.");
         else
         {
-            if (row.Target.Length > 0) lines.Add((row.Target == "Цель" ? "Цель" : "Цель · " + row.Target) + " · примените вручную");
+            if (row.Target.Length > 0 && targetCondition == null) lines.Add((row.Target == "Цель" ? "Цель" : "Цель · " + row.Target) + " · примените вручную");
             if (row.Save.Length > 0) lines.Add(SaveText(row));
             if (row.Text.Length > 0) lines.Add(row.Text);
             var variants = row.Secondary.Split(',',StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -271,6 +273,8 @@ internal static class ArtifactRules
             if (row.Spell is {} spell)
             {
                 lines.Add("Заклинание · " + spell.Name);
+                if (auto.Effects && spell.Edition != 2024 && spell.TargetConditions != null)
+                    effects.AddRange(spell.TargetConditions.Effects.Select(e => e with { Targeting = spell.Targeting }));
                 bool manual = spell.Edition == 2024 || row.Target.Length > 0 || !auto.Effects;
                 var cast = spell.Edition == 2024 ? spell.At(spell.Level,sheet.Level) :
                     spell.ForCaster(sheet,spell.Level,auto.Effects,row.Target.Length > 0);
@@ -280,6 +284,11 @@ internal static class ArtifactRules
                 var resolved = cast.Effects.Select(ResolveEffect).ToList();
                 if (manual)
                 {
+                    if (targetCondition != null && auto.Effects && spell.Edition != 2024)
+                    {
+                        effects.AddRange(resolved.Where(CombatConditions.IsCondition));
+                        resolved.RemoveAll(CombatConditions.IsCondition);
+                    }
                     if (spell.Edition == 2024) lines.Add("Редакция 2024 · примените вручную");
                     if (resolved.Count > 0) lines.Add(SelfEffects.Describe(resolved,"Примените вручную",true));
                 }
@@ -297,6 +306,14 @@ internal static class ArtifactRules
         {
             foreach (var group in effects.GroupBy(e => e.OnTarget ?? row.Target.Length > 0))
             {
+                if (group.Key && auto.Effects && targetCondition != null)
+                {
+                    foreach (var condition in group.Where(CombatConditions.IsCondition))
+                        targetCondition(condition,condition.Targeting ?? row.Targeting);
+                    var other = group.Where(e => !CombatConditions.IsCondition(e)).ToList();
+                    if (other.Count > 0) lines.Add(SelfEffects.Describe(other,"Цель · примените вручную",true));
+                    continue;
+                }
                 bool apply = !group.Key && auto.Effects;
                 if (apply) new HeroStats(sheet).Activate(result.EffectId,gear.Item.Name + " · " + p.Name,false,group);
                 var heading = group.Key ? "Цель · примените вручную" : apply ? "Применено" : "На себя · примените вручную";

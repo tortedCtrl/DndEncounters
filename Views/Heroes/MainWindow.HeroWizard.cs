@@ -59,6 +59,17 @@ public partial class MainWindow
 
     private bool SaveSheet(Hero h)
     {
+        if (_sheetBattle is {} battle)
+        {
+            var member = battle.ActiveCombat.Heroes.Find(m => m.HeroId == h.Id);
+            if (member?.BattleHero is not {} old || old.Sheet!.Revision != h.Sheet!.Revision) return false;
+            h.Sheet.Revision = Guid.NewGuid();
+            SetBattleHero(member,h.CopyForEditing());
+            if (SaveCombat(battle)) return true;
+            SetBattleHero(member,old);
+            h.Sheet.Revision = old.Sheet.Revision;
+            return false;
+        }
         var list = _heroes.ToList();
         int i = list.FindIndex(x => x.Id == h.Id);
         if (i >= 0 && list[i].Sheet?.Revision != h.Sheet!.Revision && list[i].Sheet != null)
@@ -129,7 +140,11 @@ public partial class MainWindow
         {
             var offset = w._pageScroll?.Offset ?? default;
             Show();
-            if (w._pageScroll is { } scroll) { scroll.UpdateLayout(); scroll.Offset = offset; }
+            if (w._pageScroll is { } scroll)
+                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                {
+                    if (w._pageScroll == scroll) scroll.Offset = offset;
+                }, Avalonia.Threading.DispatcherPriority.Loaded);
         }
         private void Go(int step) { S.Step = step; if (edit && step == 3) editTab = 0; Show(); w._pageScroll?.ScrollToHome(); }
         private TextBox Edit(string value, Action<string> changed, bool multi = false)
@@ -158,7 +173,7 @@ public partial class MainWindow
 
         private TabControl? tabs;
         private Action<object, string, Func<Action, StackPanel>> open = null!;
-        private Hero? Original => w._heroes.Find(h => h.Id == hero.Id);
+        private Hero? Original => w.SheetHeroes.Find(h => h.Id == hero.Id);
 
         private string? previousTraining;
         private string TrainingSources() => string.Join("/", S.Classes.Select(c => $"{c.Name}/{c.Level}/{c.Subclass}")) +
@@ -184,15 +199,29 @@ public partial class MainWindow
             page.Children.Add(w.Heading($"{S.Step + 1} / {HeroSteps.Length}   ·   {HeroSteps[S.Step]}",
                 $"D&D 2014   /   {hero.Name}   ·   Уровень {S.Level}   ·   КД {stats.Armor}   ·   Хиты {stats.Maximum}   ·   Инициатива {FormatModifier(stats.InitiativeBonus)}"));
             AddConstructors();
-            Row(HeroSteps.Select((label, i) => Btn(label, () => Go(i), i == S.Step)).ToArray());
+            var steps = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+            foreach (var (label, i) in HeroSteps.Select((label, i) => (label, i)))
+                steps.Children.Add(Btn(label, () => Go(i), i == S.Step));
+            page.Children.Add(new ScrollViewer { Content = steps,
+                HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+                VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled });
+            steps.AttachedToVisualTree += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() => steps.Children[S.Step].BringIntoView());
             w._status = w.EditorNote();
             page.Children.Add(w._status);
             Section(S.Step);
-            var back = Btn("Назад", () => Go(S.Step - 1));
+            var back = Btn("←", () => Go(S.Step - 1));
             back.IsEnabled = S.Step > 0;
-            Row(back, Btn("Продолжить позже", () => { if (Save()) w.ShowHeroCollection(); }),
-                S.Step < HeroSteps.Length - 1 ? Btn("Далее →", () => Go(S.Step + 1), true) :
-                    Btn("Сохранить и открыть лист", () => Finish(false), true));
+            var later = Btn("Продолжить позже", () => { if (Save()) w.ShowHeroCollection(); });
+            if (S.Step < HeroSteps.Length - 1)
+            {
+                var next = Btn("→", () => Go(S.Step + 1), true);
+                next.MinWidth = back.MinWidth = 40;
+                next.Padding = back.Padding = new Thickness(6);
+                ToolTip.SetTip(next, "Следующий шаг");
+                ToolTip.SetTip(back, "Предыдущий шаг");
+                page.Children.Add(FieldRow("Auto,*,Auto", back, later, next));
+            }
+            else Row(back, later, Btn("Сохранить и открыть лист", () => Finish(false), true));
             if (tabs != null) w.ShowScreen(tabs, ScreenLevel.Editor);
             else w.SetPage(page);
             if (S.Step != 0 || w._library.Drafts.Any(d => d.Id == hero.Id) || S.Classes.Count > 0 ||
@@ -247,7 +276,7 @@ public partial class MainWindow
             if (editHost != null) Fields("Досягаемость","Тёмное зрение","Пассивное восприятие","Бонус урона","Бонус атаки","Атака заклинанием");
             else Fields("Максимум хитов", "КД", "Инициатива", "Скорость", "Досягаемость", "Тёмное зрение",
                 "Мастерство", "Пассивное восприятие", "Бонус урона", "Бонус атаки", "Атака заклинанием", "СЛ заклинаний");
-            if (w._heroes.Find(h => h.Id == hero.Id)?.Sheet == null)
+            if (w.SheetHeroes.Find(h => h.Id == hero.Id)?.Sheet == null)
             {
                 Note("Начальное состояние · без изменений герой начинает с полными хитами.");
                 Fields("Текущие хиты", "Временные хиты");
@@ -257,7 +286,7 @@ public partial class MainWindow
                     w.Field("Провалы", Choice(["0", "1", "2", "3"], S.Failures.ToString(), v => S.Failures = int.Parse(v))));
             }
             if (HeroRules2014.Error(hero) is { } error) Note(error);
-            if (w._heroes.Find(h => h.Id == hero.Id)?.Sheet is { } saved && saved.Revision != S.Revision)
+            if (w.SheetHeroes.Find(h => h.Id == hero.Id)?.Sheet is { } saved && saved.Revision != S.Revision)
             {
                 Note("Готовый лист уже изменился. Черновик можно сохранить отдельно.");
                 Row(Btn("Сохранить копию", () => Finish(true)));
@@ -282,7 +311,7 @@ public partial class MainWindow
             if (SpellRules2014.Validate(S, Original?.Sheet) is { } problem) { Error(problem); return; }
             var result = hero.CopyForEditing();
             if (copy) result.Id = Guid.NewGuid();
-            var previous = w._heroes.Find(x => x.Id == hero.Id);
+            var previous = w.SheetHeroes.Find(x => x.Id == hero.Id);
             var sheet = result.Sheet!;
             var final = new HeroStats(sheet);
             bool levelUp = previous?.Sheet != null && sheet.Level > previous.Level;

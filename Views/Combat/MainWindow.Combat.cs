@@ -27,11 +27,34 @@ public partial class MainWindow
         // Перестраиваем ли мы уже открытый бой (тогда страница и прокрутка сохраняются).
         var wasCombatPage = _combatPageShown && ReferenceEquals(_combatPageEncounter, encounter);
 
+        _sheetBattle = null;
+        if (!ReferenceEquals(_tabState,encounter.Combat) || encounter.Combat == null)
+        {
+            _sheetTabs.Clear();
+            _battleTabs.Clear();
+            _expanded.Clear();
+            _targets.Clear();
+            _hits.Clear();
+        }
         var startChanged = PrepareCombat(encounter);
         var combat = encounter.ActiveCombat;
         var captured = _library.CaptureParticipants(combat);
         var needsSave = startChanged || captured || _store.HasPendingSnapshots;
         var participants = Combatants(combat);
+        _tabState = combat;
+        foreach (var m in combat.Heroes)
+        {
+            if (m.BattleHero == null && _heroes.Find(h => h.Id == m.HeroId && h.Sheet != null) is {} template)
+            {
+                m.BattleHero = template.CopyForEditing();
+                m.BattleHero.ImagePath = m.ImagePath;
+                m.BattleHero.Name = m.Name;
+                needsSave = true;
+            }
+            SyncToSheet(m);
+        }
+        if (startChanged) BeginCombatTurn(combat);
+        _battleTabs.RemoveAll(m => !participants.Contains(m));
         StackPanel page;
         var reusedPage = wasCombatPage && _combatPagePanel is not null;
         if (reusedPage)
@@ -56,9 +79,21 @@ public partial class MainWindow
             Foreground = ThemeBrush("RoundBrush"),
             Margin = new Thickness(0, 2, 0, 0)
         });
-        page.Children.Add(combatHeading);
+        if (!reusedPage)
+        {
+            var scroll = (Control)page.Tag!;
+            _fixedCombat = new StackPanel { Margin = new Thickness(18,6), Spacing = 5 };
+            DockPanel.SetDock(_fixedCombat,Dock.Top);
+            page.Tag = new DockPanel { Children = { _fixedCombat, scroll } };
+        }
+        _fixedCombat.Children.Clear();
+        _fixedCombat.Children.Add(combatHeading);
+        page.Children.Add(BattleTabs(encounter,null));
         if (participants.Count == 0)
         {
+            RebuildCombatSidePanels(encounter);
+            SidePanelOverlay.IsVisible = _combatPageShown = true;
+            _combatPageEncounter = encounter;
             page.Children.Add(Card("В бою нет участников."));
             page.Children.Add(ResetCombatButton(encounter));
             if (!reusedPage)
@@ -67,7 +102,7 @@ public partial class MainWindow
                 SaveCombat(encounter);
             return;
         }
-        page.Children.Add(BuildCombatToolbar(encounter));
+        _fixedCombat.Children.Add(BuildCombatToolbar(encounter));
 
         page.Children.Add(BuildCombatExperienceLabel(combat));
         
@@ -100,7 +135,7 @@ public partial class MainWindow
         }
 
         RebuildCombatSidePanels(encounter);
-        page.Children.Add(ActionButton("К списку энкаунтеров", ShowEncounterCollection));
+
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };
         page.Children.Add(_status);
 
@@ -127,10 +162,19 @@ public partial class MainWindow
 
     }
 
+    private void BeginCombatTurn(CombatState combat)
+    {
+        _hits.Clear();
+        if (Combatants(combat).ElementAtOrDefault(combat.CurrentTurn) is not {} active) return;
+        var checks = CombatConditions.StartTurn(active,_store.Automation);
+        if (checks.Count > 0) BattleNotice(active.Name + "\n" + string.Join("\n",checks));
+    }
+
     private Button NextTurnButton(Encounter encounter) =>
         ActionButton("Следующий ход", () =>
         {
             AdvanceTurn(encounter.ActiveCombat);
+            BeginCombatTurn(encounter.ActiveCombat);
             SaveCombat(encounter);
             ShowCombat(encounter, scrollToActive: true);
         }, primary: true);
@@ -224,15 +268,17 @@ public partial class MainWindow
         };
     }
 
-    private void SaveCombat(Encounter encounter)
+    private bool SaveCombat(Encounter encounter)
     {
         try
         {
             _store.Save("encounters.json", _encounters, encounter.Id);
+            return true;
         }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
         {
-            ShowStatus($"Не удалось сохранить состояние боя: {exception.Message}", isError: true);
+            ShowToast(new TextBlock { Text = $"Не удалось сохранить состояние боя: {exception.Message}" });
+            return false;
         }
     }
 }

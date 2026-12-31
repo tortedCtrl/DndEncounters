@@ -20,8 +20,28 @@ public partial class MainWindow
     /// <summary>Пересобирает содержимое боковых панелей боя («Герои» и «Монстры»).</summary>
     private void RebuildCombatSidePanels(Encounter encounter)
     {
+        var state = encounter.ActiveCombat;
+        _teams.Children.Clear();
+        _teams.Children.Add(ActionButton($"+ Команда {state.TeamCount+1}", () =>
+        {
+            state.TeamCount++;
+            SaveCombat(encounter);
+            ShowCombat(encounter);
+        }));
+        foreach (var m in Combatants(state).OrderBy(m => m.Team))
+            _teams.Children.Add(FieldRow("*,Auto",new TextBlock { Text = m.Name },TeamButton(encounter,m)));
+        ComboBox Picker(int team)
+        {
+            var box = Select(Enumerable.Range(1,state.TeamCount).Select(i => $"Команда {i}"),"Команда");
+            box.SelectedIndex = team - 1;
+            return box;
+        }
+        _heroTeam = Picker(_sideOpen == "heroes" && _heroTeam != null ? _heroTeam.SelectedIndex+1 : 1);
+        _monsterTeam = Picker(_sideOpen == "monsters" && _monsterTeam != null ? _monsterTeam.SelectedIndex+1 : 2);
         _sideHeroPanel.Children.Clear();
+        _sideHeroPanel.Children.Add(_heroTeam);
         _sideMonsterPanel.Children.Clear();
+        _sideMonsterPanel.Children.Add(_monsterTeam);
         _sideStatus = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };
         _sideStatus2 = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };
         _sideHeroPanel.Children.Add(_sideStatus);
@@ -33,6 +53,7 @@ public partial class MainWindow
 
     private void AddToCombat(Encounter encounter, EncounterMember member, Monster? monster = null, int? heroLevel = null)
     {
+        member.Team = (monster == null ? _heroTeam : _monsterTeam).SelectedIndex + 1;
         if (!AddCombatant(encounter.ActiveCombat, member, monster, heroLevel))
         {
             ShowStatus("Этот герой уже добавлен в бой.");

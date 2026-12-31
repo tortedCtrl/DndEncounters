@@ -35,6 +35,12 @@ public partial class MainWindow
             (parent ?? panel).Children.Add(check);
             (parent ?? panel).Children.Add(new TextBlock { Text = example, TextWrapping = TextWrapping.Wrap, Foreground = ThemeBrush("SummaryBrush") });
         }
+        Option("Спасброски от состояний · герои", "В начале хода, если задана характеристика и СЛ.",
+            a => a.HeroConditionSaves, (a,v) => a with { HeroConditionSaves = v });
+        Option("Спасброски от состояний · монстры", "В начале хода, если задана характеристика и СЛ.",
+            a => a.MonsterConditionSaves, (a,v) => a with { MonsterConditionSaves = v });
+        Option("Автоматический расчет урона в бою", "Броски урона и лечения изменяют хиты выбранных целей.",
+            a => a.CombatDamage, (a,v) => a with { CombatDamage = v });
         Option("Применять эффекты способностей и заклинаний", "Вкл. — лечение меняет хиты, заклинание отмечает концентрацию. Выкл. — результат для ручного учёта. Постоянные бонусы сохраняются.",
             a => a.Effects, (a, v) => a with { Effects = v });
         Option("Сравнивать бросок со сложностью", "Вкл. — 14 против СЛ 15 даёт провал, при провале проверки концентрации она снимается. Выкл. — показывается только бросок.",

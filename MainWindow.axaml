@@ -105,8 +105,19 @@
                 </StackPanel>
                 <StackPanel x:Name="NavigationPanel" Grid.Column="0" Orientation="Horizontal"
                             Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
-                <Button x:Name="ImportButton" Content="Импорт" Classes="quiet" Height="44" />
+                <StackPanel x:Name="HeaderActions" Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                <Button x:Name="ExportButton" Click="OnExportClick" Classes="quiet" Width="44" Height="44" Padding="0"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="Экспорт" AutomationProperties.Name="Экспорт">
+                    <Path Width="24" Height="24" Stroke="{DynamicResource TextBrush}" StrokeThickness="2"
+                          StrokeLineCap="Round" StrokeJoin="Round" Data="M12,15 V3 M6,9 L12,3 L18,9 M3,15 V20 H21 V15"/>
+                </Button>
+                <Button x:Name="ImportButton" Classes="quiet" Width="44" Height="44" Padding="0"
+                        HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="Импорт" AutomationProperties.Name="Импорт">
+                    <Path Width="24" Height="24" Stroke="{DynamicResource TextBrush}" StrokeThickness="2"
+                          StrokeLineCap="Round" StrokeJoin="Round" Data="M12,3 V15 M6,9 L12,15 L18,9 M3,15 V20 H21 V15"/>
+                </Button>
                 <Button x:Name="ThemeButton" Classes="quiet"
                         Width="54" Height="44" Padding="0" HorizontalContentAlignment="Center"
                         VerticalContentAlignment="Center" VerticalAlignment="Center" />
@@ -168,6 +179,7 @@
                             </Canvas>
                         </Viewbox>
                     </Button>
+                    <Button x:Name="SideTeamButton" Width="48" Height="56" Content="⚑" ToolTip.Tip="Команды"/>
                 </StackPanel>
             </Grid>
         </Grid>

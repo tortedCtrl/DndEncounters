@@ -14,6 +14,8 @@ internal sealed class HeroStats
     private readonly HashSet<string> expertise = [];
     private readonly int passiveBonus;
     internal int WalkingSpeed { get; }
+    internal int BaseSpeed { get; }
+    internal int BaseArmor { get; }
     internal bool Dancing { get; }
     internal int ConcentrationBonus => Saving("Телосложение") + (Dancing ? Math.Max(1,Mod("Интеллект")) : 0);
     private int UniversalSaveBonus => (sheet.Concentrating && ClassAbilities2014.Level(sheet,"Военная магия") >= 10 ? 2 : 0)
@@ -174,7 +176,8 @@ internal sealed class HeroStats
                 Level("Путь тотемного воина") >= 3 && s.Get("Умения/Варвар/Тотемный дух/0") == "Медведь" ?
                 Enum.GetValues<DamageType>().Where(t => t != DamageType.Psychic).ToArray() : [DamageType.Bludgeoning,DamageType.Piercing,DamageType.Slashing] });
         InitiativeBonus = Value(Initiative, s.Number("Инициатива", Check("Ловкость") + initiative + (race?.InitiativeMastery == true ? Mastery : 0)));
-        WalkingSpeed = Value(Speed, s.Number("Скорость", (race?.Speed ?? s.Race?.Speed ?? 30) + speed), "Ходьба");
+        BaseSpeed = race?.Speed ?? s.Race?.Speed ?? 30;
+        WalkingSpeed = Value(Speed, s.Number("Скорость", BaseSpeed + speed), "Ходьба");
         if (usableGear.Any(g => g.Worn && Loadout2014.Slowed(s,g,Abilities["Сила"]))) WalkingSpeed = Math.Max(0,WalkingSpeed-10);
         if (s.Classes.FirstOrDefault(c => c.Custom == null && c.Name == "Монах" && c.Level >= 2) is {} monk &&
             !usableGear.Any(g => (g.Worn || g.Held) && (Loadout2014.Armor(g) || Loadout2014.Shield(g))))
@@ -241,7 +244,8 @@ internal sealed class HeroStats
         if (!armored)
             foreach (var relic in relics.Where(r=>r.UnarmoredBase>0)) ac = Math.Max(ac,relic.UnarmoredBase+dex);
         if (race?.FixedArmor == true) ac = race.NaturalArmor;
-        Armor = Value(ArmorClass, s.Number("КД", ac) + bonus);
+        BaseArmor = s.Number("КД", ac);
+        Armor = Value(ArmorClass, BaseArmor + bonus);
         if (s.Active.Any(p => p.BookId == 74)) Armor = Math.Max(16, Armor);
         if (relics.Any(r=>r.Number==206)) WalkingSpeed = Math.Max(30,WalkingSpeed);
         if (s.Active.Any(p => p.BookId == 100)) WalkingSpeed *= 2;
@@ -401,10 +405,14 @@ internal sealed class HeroStats
                 case Healing: stats.ChangeHealth(amount, false); break;
                 case TemporaryHitPoints: sheet.Temporary = Math.Max(sheet.Temporary, amount); break;
                 case GainCondition:
-                    sheet.Conditions.UnionWith(e.Conditions.Except(stats.Effects.Where(x => x.Parameter == ConditionImmunity)
-                        .SelectMany(x => x.Conditions)));
+                    foreach (var nameOfCondition in e.Conditions.Except(stats.Effects.Where(x => x.Parameter == ConditionImmunity)
+                        .SelectMany(x => x.Conditions)))
+                        CombatConditions.Change(sheet.Conditions,sheet.ConditionEnds,nameOfCondition,false,e.ConditionEnds?.GetValueOrDefault(nameOfCondition));
                     break;
-                case RemoveCondition: sheet.Conditions.ExceptWith(e.Conditions); break;
+                case RemoveCondition:
+                    foreach (var condition in e.Conditions)
+                        CombatConditions.Change(sheet.Conditions,sheet.ConditionEnds,condition,true,null);
+                    break;
             }
         }
         return effects;

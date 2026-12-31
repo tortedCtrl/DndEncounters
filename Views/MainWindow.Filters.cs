@@ -56,7 +56,7 @@ public partial class MainWindow
         var root = new StackPanel { Spacing = 10 };
         var list = new StackPanel { Spacing = 6 };
         var imageOverrides = new Dictionary<Guid, string>();
-        var filters = new CollectionFilters<Monster>(this, MonsterFields(_monsters), sortState);
+        var filters = new CollectionFilters<Monster>(this, MonsterFields(_monsters.Concat(Bestiary2014.Cards).ToList()), sortState);
 
         string DefaultCover(Monster monster) =>
             monster.ImagePaths.ElementAtOrDefault(monster.SelectedImageIndex ?? 0) ?? monster.ImagePaths.FirstOrDefault() ?? "";
@@ -72,69 +72,79 @@ public partial class MainWindow
             {
                 list.Children.Add(new TextBlock
                 {
-                    Text = _monsters.Count == 0 ? "В коллекции пока нет монстров." : "Монстры не найдены. Измените фильтры.",
+                    Text = "Монстры не найдены. Измените фильтры.",
                     Foreground = MutedBrushValue
                 });
                 return;
             }
 
-            foreach (var option in options)
+            void Append(int start)
             {
-                var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto,Auto"), ColumnSpacing = 8 };
-                var coverBitmap = TryLoadBitmap(CurrentCover(option));
-                var thumb = new Border
+                foreach (var option in options.Skip(start).Take(20))
                 {
-                    Width = 64,
-                    Height = 64,
-                    Child = coverBitmap is null ? null : new Image { Source = coverBitmap, Stretch = Stretch.Uniform }
-                };
-                var text = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
-                text.Children.Add(new TextBlock { Text = option.Name, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
-                text.Children.Add(new TextBlock
-                {
-                    Text = $"опасность {option.ChallengeRating} · опыт {FormatXp(MonsterRules.ExperienceFor(option.ChallengeRating))}",
-                    FontSize = 12,
-                    Foreground = MutedBrushValue
-                });
-                var pick = ActionButton("🖼 Выбрать изображение", async () =>
-                {
-                    var chosen = await ChooseMonsterImageAsync(option, CurrentCover(option));
-                    if (chosen is null) return;
-                    if (chosen.Length == 0) imageOverrides.Remove(option.Id);
-                    else imageOverrides[option.Id] = chosen;
-                    Refresh();
-                });
-                var add = ActionButton("Добавить", () => onAdd(option, CurrentCover(option)), primary: true);
+                    var row = new FormGrid() { ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto,Auto"), ColumnSpacing = 8 };
+                    var coverBitmap = TryLoadBitmap(CurrentCover(option), 128);
+                    var thumb = new Border
+                    {
+                        Width = 64,
+                        Height = 64,
+                        Child = coverBitmap is null ? null : new Image { Source = coverBitmap, Stretch = Stretch.Uniform }
+                    };
+                    var text = new StackPanel { Spacing = 2, VerticalAlignment = VerticalAlignment.Center };
+                    text.Children.Add(new TextBlock { Text = option.Name, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
+                    text.Children.Add(new TextBlock
+                    {
+                        Text = $"опасность {option.ChallengeRating} · опыт {FormatXp(MonsterRules.ExperienceFor(option.ChallengeRating))}",
+                        FontSize = 12,
+                        Foreground = MutedBrushValue
+                    });
+                    var pick = ActionButton("🖼 Выбрать изображение", async () =>
+                    {
+                        var chosen = await ChooseMonsterImageAsync(option, CurrentCover(option));
+                        if (chosen is null) return;
+                        if (chosen.Length == 0) imageOverrides.Remove(option.Id);
+                        else imageOverrides[option.Id] = chosen;
+                        Refresh();
+                    });
+                    var add = ActionButton("Добавить", () => onAdd(option, CurrentCover(option)), primary: true);
 
-                if (compact)
-                {
-                    // Узкая панель: превью слева, название и под ним кнопки с переносом строки.
-                    row.ColumnDefinitions = new ColumnDefinitions("Auto,*");
-                    row.RowDefinitions = new RowDefinitions("Auto,Auto");
-                    var buttons = new WrapPanel();
-                    pick.Margin = new Thickness(0, 0, 8, 6);
-                    add.Margin = new Thickness(0, 0, 0, 6);
-                    buttons.Children.Add(pick);
-                    buttons.Children.Add(add);
-                    Grid.SetColumn(thumb, 0); Grid.SetRowSpan(thumb, 2);
+                    if (compact)
+                    {
+                        // Узкая панель: превью слева, название и под ним кнопки с переносом строки.
+                        row.ColumnDefinitions = new ColumnDefinitions("Auto,*");
+                        row.RowDefinitions = new RowDefinitions("Auto,Auto");
+                        var buttons = new WrapPanel();
+                        pick.Margin = new Thickness(0, 0, 8, 6);
+                        add.Margin = new Thickness(0, 0, 0, 6);
+                        buttons.Children.Add(pick);
+                        buttons.Children.Add(add);
+                        Grid.SetColumn(thumb, 0); Grid.SetRowSpan(thumb, 2);
+                        Grid.SetColumn(text, 1);
+                        Grid.SetColumn(buttons, 1); Grid.SetRow(buttons, 1);
+                        row.Children.Add(thumb);
+                        row.Children.Add(text);
+                        row.Children.Add(buttons);
+                        list.Children.Add(row);
+                        continue;
+                    }
+                    Grid.SetColumn(thumb, 0);
                     Grid.SetColumn(text, 1);
-                    Grid.SetColumn(buttons, 1); Grid.SetRow(buttons, 1);
+                    Grid.SetColumn(pick, 2);
+                    Grid.SetColumn(add, 3);
                     row.Children.Add(thumb);
                     row.Children.Add(text);
-                    row.Children.Add(buttons);
+                    row.Children.Add(pick);
+                    row.Children.Add(add);
                     list.Children.Add(row);
-                    continue;
                 }
-                Grid.SetColumn(thumb, 0);
-                Grid.SetColumn(text, 1);
-                Grid.SetColumn(pick, 2);
-                Grid.SetColumn(add, 3);
-                row.Children.Add(thumb);
-                row.Children.Add(text);
-                row.Children.Add(pick);
-                row.Children.Add(add);
-                list.Children.Add(row);
+                if (start + 20 < options.Count)
+                    list.Children.Add(ActionButton("Показать ещё", () =>
+                    {
+                        list.Children.RemoveAt(list.Children.Count - 1);
+                        Append(start + 20);
+                    }));
             }
+            Append(0);
         }
 
         root.Children.Add(filters.BuildPicker(Refresh, compact));

@@ -126,6 +126,7 @@ public sealed partial class AppDataStore
             case EncounterMember member:
                 member.ImagePath = prepare(member.ImagePath);
                 MapImages(member.Snapshot?.Monster, prepare);
+                MapImages(member.BattleHero, prepare);
                 break;
         }
     }

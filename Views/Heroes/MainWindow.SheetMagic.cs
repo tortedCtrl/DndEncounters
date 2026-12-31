@@ -158,10 +158,11 @@ public partial class MainWindow
                     IsChecked = support ? spell.BookId is 24 or 33 or 125 or 208 or 94 : spell.Target != SelfCast.TargetName };
                 var zero = new CheckBox { Content = "У цели 0 хитов" };
                 bool healing = spell.Roll?.Kind == SpellRollKind.Healing && spell.Target != SelfCast.TargetName;
-                var allies = (support || healing) && Auto.Effects ? w._heroes.Where(h => h.Id != hero.Id &&
+                var allies = (support || healing) && Auto.Effects ? w.SheetHeroes.Where(h => h.Id != hero.Id &&
                     h.Sheet?.Edition == 2014 && Life2014.Dead(h.Sheet) == (spell.BookId is 24 or 33 or 125 or 208)).ToArray() : [];
                 var target = w.Select(allies.Select((h,i) => $"{i+1}. {h.Name} · {h.Sheet!.Current}/{h.MaxHitPoints} хитов")
                     .Prepend("Только показать результат"),"Применить к листу союзника");
+                w.UseTargetPictures(target,allies,1);
                 target.SelectedIndex = 0;
                 Hero? Recipient() => other.IsChecked == true && target.SelectedIndex > 0 ? allies[target.SelectedIndex-1] : null;
                 bool AtZero() => Recipient() is {} ally ? ally.Sheet!.Current == 0 : zero.IsChecked == true;
@@ -187,6 +188,8 @@ public partial class MainWindow
                     {
                         var check = new CheckBox { Content = $"{h.Name}{(h.Id == hero.Id ? " (вы)" : "")} · {h.Sheet!.Current}/{h.MaxHitPoints} хитов",
                             IsChecked = selectedHeroes.Contains(h.Id) };
+                        if (w._sheetBattle?.ActiveCombat.Heroes.Find(m => m.HeroId == h.Id) is {} member)
+                            check.Content = w.TargetLabel(member);
                         check.IsCheckedChanged += (_,_) =>
                         {
                             if (check.IsChecked == true) selectedHeroes.Add(h.Id);
@@ -258,6 +261,7 @@ public partial class MainWindow
                         var ally = group ? null : recipients.FirstOrDefault();
                         Commit(() =>
                         {
+                            QueueSpellConditions(spell);
                             effect = SpellScaling.Cast(S,spell,o.Rank,o.Pact,Auto,other.IsChecked == true,AtZero(),Choice(),Element(),withoutSlot,discount.IsChecked == true, ally?.Sheet, condition?.SelectedItem as string,
                                 group && members.Count > 0 ? members : null);
                             if (ally?.Sheet is {} sheet && effect.RolledHealing is {} amount)
@@ -269,13 +273,18 @@ public partial class MainWindow
                             string.Concat(recipients.Select(h => $" · {h.Name} · {h.Sheet!.Current}/{h.MaxHitPoints} хитов")) +
                             (selectedHeroes.Contains(hero.Id) ? $" · Вы · {S.Current}/{hero.MaxHitPoints} хитов" : ""),recipients:recipients);
                     },true);
+#if MOBILE
+                    panel.Children.Add(action);
+                    panel.Children.Add(w.Collapsible("Подробности", preview, false));
+#else
                     panel.Children.Add(FieldRow("160,*", action, preview));
+#endif
                 }
             }
             if (spell.Ritual && owner != null && (SpellRules2014.Book(owner) || available && owner.Name is "Бард" or "Жрец" or "Друид" or "Изобретатель"))
                 panel.Children.Add(Button("Ритуал без ячейки", () =>
                 {
-                    if (Auto.Effects) Commit(() => SpellBook2014.Apply(S, spell, spell.ForCaster(S,spell.Level)));
+                    if (Auto.Effects) Commit(() => { QueueSpellConditions(spell); SpellBook2014.Apply(S, spell, spell.ForCaster(S,spell.Level)); });
                     else Notice(spell.Name + " · Ритуал без ячейки · примените эффект вручную");
                 }));
             return Box($"{SpellLevel(spell.Level)}   ·   {owner?.Name ?? spell.Classes}", panel);

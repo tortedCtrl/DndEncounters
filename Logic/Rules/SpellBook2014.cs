@@ -137,14 +137,14 @@ internal static class SpellBook2014
             sheet.Current = new HeroStats(sheet).Maximum;
         if (spell.BookId == 320)
             foreach (var state in new[] { "Очарование", "Испуг", "Паралич", "Ошеломление" })
-                sheet.Conditions.Remove(state);
+                CombatConditions.Change(sheet.Conditions,sheet.ConditionEnds,state,true,null);
         if (spell.BookId == 94) { sheet.Successes = 3; sheet.Failures = 0; }
         var stats = new HeroStats(sheet);
         int current = sheet.Current ?? stats.Maximum;
         bool timed = spell.BookId > 0 && !spell.Duration.StartsWith("Мгнов") && spell.BookId != 287;
         var effects = stats.Activate(spell.Id, spell.Name, spell.Concentration && !noConcentration, result.Effects,
             bookId: timed ? spell.BookId : 0);
-        if (spell.BookId == 108) sheet.Conditions.Remove("Отравление");
+        if (spell.BookId == 108) CombatConditions.Change(sheet.Conditions,sheet.ConditionEnds,"Отравление",true,null);
         if (spell.BookId == 236)
         {
             int difference = new HeroStats(sheet).Maximum - stats.Maximum;

@@ -21,6 +21,9 @@ public partial class MainWindow
         Func<T,int?>? groupLevel = null, Func<int,Control>? groupHeading = null, int? batchSize = null)
     {
         page.HorizontalAlignment = HorizontalAlignment.Stretch;
+#if MOBILE
+        batchSize = Math.Min(batchSize ?? 20, 20);
+#endif
         var panel = new CollectionFilters<T>(this, fields, sort, selection);
         var list = new StackPanel { Spacing = spacing };
 
@@ -80,10 +83,20 @@ public partial class MainWindow
                 refresh();
             };
             if (selection != null) search.Text = selection.Search;
+#if MOBILE
+            var delay = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(180) };
+            delay.Tick += (_, _) => { delay.Stop(); refresh(); };
+            search.DetachedFromVisualTree += (_, _) => delay.Stop();
+#endif
             search.TextChanging += (_, _) =>
             {
                 if (selection != null) selection.Search = search.Text ?? "";
+#if MOBILE
+                delay.Stop();
+                if (!resetting) delay.Start();
+#else
                 if (!resetting) refresh();
+#endif
             };
             return owner.SortToggle(sort, refresh);
         }
@@ -107,29 +120,38 @@ public partial class MainWindow
             var active = field.Selected;
             var panel = new WrapPanel { ItemSpacing = 16, LineSpacing = 4 };
             var scroll = new ScrollViewer { MaxHeight = 210, Content = panel };
-            var button = owner.ActionButton(title, () =>
+            Button button = null!;
+            button = owner.ActionButton(title, () =>
             {
                 var close = options.IsVisible && options.Children.Contains(scroll);
                 options.Children.Clear();
-                if (!close) options.Children.Add(scroll);
+                if (!close)
+                {
+                    if (panel.Children.Count == 0) CreateChecks();
+                    options.Children.Add(scroll);
+                }
                 options.IsVisible = !close;
             });
             button.Content = active.Count == 0 ? title + " ▾" : $"{title} ({active.Count}) ▾";
-            foreach (var value in field.Options)
+            void CreateChecks()
             {
-                var check = new CheckBox { Content = new TextBlock { Text = value, TextWrapping = TextWrapping.Wrap } };
-                check.IsChecked = active.Contains(value);
-                check.IsCheckedChanged += (_, _) =>
+                foreach (var value in field.Options)
                 {
-                    if (check.IsChecked == true) active.Add(value);
-                    else active.Remove(value);
-                    button.Content = active.Count == 0 ? title + " ▾" : $"{title} ({active.Count}) ▾";
-                    changed();
-                };
-                panel.Children.Add(check);
-                checks.Add(check);
+                    var check = new CheckBox { Content = new TextBlock { Text = value, TextWrapping = TextWrapping.Wrap } };
+                    check.IsChecked = active.Contains(value);
+                    check.IsCheckedChanged += (_, _) =>
+                    {
+                        if (check.IsChecked == true) active.Add(value);
+                        else active.Remove(value);
+                        button.Content = active.Count == 0 ? title + " ▾" : $"{title} ({active.Count}) ▾";
+                        changed();
+                    };
+                    panel.Children.Add(check);
+                    checks.Add(check);
+                }
             }
-            button.IsEnabled = panel.Children.Count > 0;
+            button.IsEnabled = field.Options.Any();
+            if (active.Count > 0) CreateChecks();
             return button;
         }
 
@@ -181,14 +203,17 @@ public partial class MainWindow
                 Changed();
             });
 
-            if (fields.Filters.Count == 0 && action == null)
-                return FieldRow("*,Auto,Auto,Auto", search, sorting, toggle, reset);
+
             filters.Children.Add(reset);
             if (filterHint != null) filters.Children.Add(filterHint);
-            var row = action == null
-                ? FieldRow("*,Auto,Auto", search, sorting, toggle)
-                : FieldRow("*,Auto,Auto,Auto", search, sorting, toggle, action);
-            return new StackPanel { Spacing = 8, Children = { row, filters, options, summary } };
+            var settings = new StackPanel { Spacing = 8, Children = { FieldRow("*,Auto", sorting, toggle), filters, options } };
+            var show = owner.ActionButton("Фильтры и сортировка", () => settings.IsVisible = !settings.IsVisible);
+#if MOBILE
+            settings.IsVisible = false;
+#endif
+            var buttons = new WrapPanel { ItemSpacing = 8, LineSpacing = 6, Children = { show } };
+            if (action != null) buttons.Children.Add(action);
+            return new StackPanel { Spacing = 8, Children = { FieldRow("2*,Auto", search, buttons), settings, summary } };
         }
 
         // Для добавления в сцену и бой показываем только поля с одиночным выбором.
@@ -205,35 +230,23 @@ public partial class MainWindow
                 choices.Add(combo);
             }
 
-            if (!compact)
+            var settings = new StackPanel { Spacing = 8 };
+            settings.Children.Add(FieldRow("*,Auto", sorting, toggle));
+            if (compact)
+                foreach (var choice in choices) settings.Children.Add(choice);
+            else
             {
-                search.Width = 200;
-                var row = new WrapPanel { ItemSpacing = 8, LineSpacing = 8, Children = { search } };
-                foreach (var combo in choices) row.Children.Add(combo);
-                row.Children.Add(new StackPanel
-                {
-                    Orientation = Orientation.Horizontal, Spacing = 8, Children = { sorting, toggle }
-                });
-                return row;
+                var filters = new WrapPanel { ItemSpacing = 8, LineSpacing = 8 };
+                foreach (var choice in choices) filters.Children.Add(choice);
+                settings.Children.Add(filters);
             }
-
-            var top = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8, Children = { search, toggle } };
-            Grid.SetColumn(toggle, 1);
-            var panel = new StackPanel { Spacing = 8, Children = { top } };
-            choices.Add(sorting);
-            for (var i = 0; i < choices.Count; i += 2)
+#if MOBILE
+            settings.IsVisible = false;
+#endif
+            var panel = new StackPanel { Spacing = 8, Children =
             {
-                if (i + 1 == choices.Count) panel.Children.Add(choices[i]);
-                else
-                {
-                    Grid.SetColumn(choices[i + 1], 1);
-                    panel.Children.Add(new Grid
-                    {
-                        ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 8,
-                        Children = { choices[i], choices[i + 1] }
-                    });
-                }
-            }
+                search, owner.ActionButton("Фильтры и сортировка", () => settings.IsVisible = !settings.IsVisible), settings
+            }};
             return panel;
         }
     }

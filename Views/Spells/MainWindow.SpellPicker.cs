@@ -24,7 +24,7 @@ public partial class MainWindow
             VerticalContentAlignment = VerticalAlignment.Center
         };
         AutomationProperties.SetName(link, $"Открыть заклинание «{spell.Name}»");
-        link.Click += (_, _) => ShowSpellDetails(spell);
+        link.Click += (_, _) => ShowSpellDetails(spell,Actor(link));
         return link;
     }
 
@@ -52,7 +52,7 @@ public partial class MainWindow
             picker.Children.Add(Option(saved, $"{saved.Name} · {SpellLevel(saved.Level)} · Нет в библиотеке"));
         if (spells.Count == 0)
         {
-            picker.Children.Add(Card("Библиотека пуста", canCreate ? "Нажмите «Создать заклинание», чтобы добавить первое заклинание." : "Сначала создайте заклинание в разделе «Создание»."));
+            picker.Children.Add(Card("Библиотека пуста", canCreate ? "Нажмите «Создать заклинание», чтобы добавить первое заклинание." : "Сначала создайте заклинание в коллекции заклинаний."));
             return;
         }
 

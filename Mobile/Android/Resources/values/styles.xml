@@ -1,5 +1,7 @@
 <resources>
     <style name="MyTheme.NoActionBar" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#10131B</item>
+        <item name="android:navigationBarColor">#10131B</item>
         <item name="android:windowNoTitle">true</item>
     </style>
 </resources>

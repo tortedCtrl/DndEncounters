@@ -89,10 +89,8 @@ public partial class MainWindow
                 Btn("Черта", () => w.ShowFeatEditor(null, Return(id => { if (Training2014.Taken(S) < Training2014.FeatSlots(S)) S.Feats.Add(Lib.Feats.Single(f => f.Id == id)); }))),
                 Btn("Класс", () => CreateClass(false)), Btn("Подкласс", Subclass),
                 Btn("Заклинание", Spell),
-                Btn("Снаряжение", () => w.ShowItemEditor<HomebrewEquipment>(null, Lib.SaveEquipment,
-                    Return(id => AddGear(Lib.Equipment.Single(g => g.Id == id))))),
-                Btn("Магический предмет", () => w.ShowItemEditor<HomebrewMagicItem>(null, Lib.SaveMagicItem,
-                    Return(id => AddGear(Lib.MagicItems.Single(g => g.Id == id))))));
+                Btn("Предмет", () => w.CreateItem(Return(id =>
+                    AddGear(Lib.Equipment.Cast<HomebrewItem>().Concat(Lib.MagicItems).Single(g => g.Id == id))))));
             page.Children.Add(w.Collapsible("＋ Создать компонент и вернуться", row, false));
         }
 
@@ -145,8 +143,30 @@ public partial class MainWindow
             S.Gear.RemoveAll(g => g.FromBackground != null && g.FromBackground == S.Background?.Id);
             foreach (var key in S.Fields.Keys.Where(k => k.StartsWith($"Снаряжение/{S.Background?.Id}/")).ToArray()) S.Fields.Remove(key);
             ChangeGrant(null);
+            foreach (var coin in Coins)
+            {
+                var key = "Стартовые монеты/" + coin;
+                if (S.Fields.Remove(key, out var granted) && int.TryParse(granted, out int amount))
+                    S.Fields[coin] = Math.Max(0, S.Number(coin) - amount).ToString();
+            }
             S.Background = background;
             if (background == null) return;
+            foreach (var line in Equipment2014.BackgroundItems(background))
+            {
+                var coin = Equipment2014.Purse(line);
+                if (coin.HasValue)
+                {
+                    var (currency, amount) = coin.Value;
+                    var key = "Стартовые монеты/" + currency;
+                    S.Fields[key] = (S.Number(key) + amount).ToString();
+                    S.Fields[currency] = (S.Number(currency) + amount).ToString();
+                    continue;
+                }
+                var options = Equipment2014.StartingOptions(line).Take(2).ToList();
+                if (options.Count != 1 || background.StartingEquipment.Any(x => x.Id == options[0].Id)) continue;
+                AddGear(options[0], 1, background.Id);
+                S.Gear.Last().OriginChoice = $"Снаряжение/{background.Id}/{line}";
+            }
             if (background.GrantedFeat.HasValue) ChangeGrant(background.GrantedFeat);
             foreach (var item in background.StartingEquipment)
                 if (Lib.Equipment.Concat(Equipment2014.Items).FirstOrDefault(x => x.Id == item.Id) is { } gear) AddGear(gear, item.Quantity, background.Id);
@@ -238,6 +258,7 @@ public partial class MainWindow
                 };
             }));
             if (S.Method == ScoreMethod.Buy) Note($"Осталось очков · {27 - HeroRules2014.Cost(S.Scores)} из 27");
+            if (S.Method == ScoreMethod.Roll) Note("4к6 без меньшей · " + string.Join(" · ", S.Scores));
             if (S.Method == ScoreMethod.Roll) Row(Btn("Бросить заново", () =>
             {
                 HeroRules2014.RollAbilities(S);
@@ -260,19 +281,13 @@ public partial class MainWindow
             foreach (var index in Enumerable.Range(0, 6))
             {
                 var name = MonsterRules.AbilityNames[index];
-                var score = S.Scores[index];
                 var select = Ability(index);
                 var bonus = Choice(Enumerable.Range(-10, 31).Select(n => n.ToString()), S.Increases[index].ToString(),
                     value => S.Increases[index] = int.Parse(value));
                 select.Height = bonus.Height = height;
                 page.Children.Add(FieldRow(widths,Cell(Training2014.Short(name)),select,bonus,
                     Cell($"{stats.Abilities[name]}  ({FormatModifier(stats.Mod(name))})")));
-                if (S.Method == ScoreMethod.Roll && S.ScoreDice is { Length:6 } rolls && rolls[index] is { Length:4 } dice)
-                {
-                    int drop = Array.IndexOf(dice,dice.Min());
-                    var values = dice.Select((d,i)=>i==drop ? $"[{d}]" : d.ToString());
-                    Note($"4к6 · {string.Join("  ",values)}   →   {score}   ·   отброшено {dice[drop]}");
-                }
+
             }
         }
 
@@ -286,8 +301,12 @@ public partial class MainWindow
                 var options=group.Where(b=>c.Name!="Жрец" || b.Title is not ("Кольчуга" or "Боевой молот") ||
                     Equipment2014.CanUse(S,StartingGear2014.Items(b.Slots[0]).Single())).ToList();
                 var current=options.Find(b=>b.Title==S.Get(key));
-                bool direct=options.Count==1 && options[0].Slots.Length==1 && StartingGear2014.Items(options[0].Slots[0]).Length>1;
-                if(direct) current=options[0];
+                if (options.Count == 1)
+                {
+                    current = options[0];
+                    if (!edit && !S.Fields.ContainsKey(key) && !S.Gear.Any(g => g.OriginChoice?.StartsWith(key + "/") == true))
+                        StartingGear2014.Select(S, key, current);
+                }
                 else
                 {
                     var select=Choice(options.Select(b=>b.Title).Prepend("—"),current?.Title ?? "—",
@@ -300,7 +319,16 @@ public partial class MainWindow
                     string id=key+"/"+i;
                     var items=StartingGear2014.Items(slot);
                     var gear=S.Gear.Find(g=>g.OriginChoice==id);
-                    if(items.Length==1 && gear!=null) continue;
+                    if (items.Length == 1)
+                    {
+                        if (gear == null) Row(Btn("Добавить · " + items[0].Name, () =>
+                        {
+                            AddGear(items[0], int.TryParse(slot.Split(':').Last(), out var count) ? count : 1);
+                            S.Gear.Last().OriginChoice = id;
+                            Refresh();
+                        }));
+                        continue;
+                    }
                     var select=Choice(items.Select(e=>e.Name).Prepend("—"),gear?.Item.Name ?? "—",v=>
                     {
                         if(gear!=null) S.Gear.Remove(gear);
@@ -336,8 +364,7 @@ public partial class MainWindow
             }
             page.Children.Add(w.Heading("Добавить по разрешению мастера", "Дополнительное снаряжение и магические предметы"));
             GearLists();
-            page.Children.Add(Entry("Прочее снаряжение", true));
-            page.Children.Add(Entry("Атаки, бонусы и урон", true));
+
         }
 
         private void GearLists()

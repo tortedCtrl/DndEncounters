@@ -13,8 +13,9 @@ public partial class MainWindow
             var dialog = Stack();
             var controls = Stack();
             var result = new TextBlock { TextWrapping = TextWrapping.Wrap, FontSize = 16, LineHeight = 24 };
-            var targets = w._heroes.Where(h => h.Sheet?.Edition == 2014).OrderByDescending(h => h.Id == hero.Id).ToArray();
+            var targets = w.SheetHeroes.Where(h => h.Sheet?.Edition == 2014).OrderByDescending(h => h.Id == hero.Id).ToArray();
             var target = w.Select(targets.Select((h, i) => $"{i+1}. {h.Name} · {h.Sheet!.Current ?? h.MaxHitPoints}/{h.MaxHitPoints} хитов"), "Цель");
+            w.UseTargetPictures(target,targets);
             target.SelectedIndex = 0;
             var select = w.Select(actions.Select(x => x.Title), "Действие");
             select.SelectedIndex = 0;
@@ -88,7 +89,7 @@ public partial class MainWindow
             dialog.Children.Add(w.OriginDescription(feat));
             w.ShowSpellWindow(feat.Name, dialog, closed: () =>
             {
-                var current = w._heroes.FirstOrDefault(x => x.Id == hero.Id);
+                var current = w.SheetHeroes.FirstOrDefault(x => x.Id == hero.Id);
                 if (current == null || current.Sheet?.Revision == S.Revision) return;
                 var offset = w._pageScroll?.Offset ?? default;
                 var view = new SheetView(w,current.CopyForEditing(),tab);

@@ -20,13 +20,13 @@ public partial class MainWindow
             ShowSpellWindow(spell.Name,new StackPanel { Spacing = 12, Children = { summary,details } });
         });
 
-    private Action<HomebrewMagicItem> AddArtifactEditor(StackPanel page, HomebrewMagicItem? original, Action<string,bool> description)
+    private Action<HomebrewMagicItem> AddArtifactEditor(StackPanel page, HomebrewMagicItem? original, Action<string,bool> description, bool spellTable = false)
     {
-        var section = Section("Действия артефакта", "Каждое действие имеет свою таблицу. Расход и заклинания используют общий запас зарядов.");
+        var section = spellTable ? Section("Таблицы результатов", "Выберите прямой результат или бросок. Эффекты таблицы применяются вручную.") : Section("Действия артефакта", "Каждое действие имеет свою таблицу. Расход и заклинания используют общий запас зарядов.");
         page.Children.Add(section);
         var body = (StackPanel)section.Child!;
         var lifetime = Input("Пусто для постоянных зарядов", text: original?.ChargeLifetimeSeconds > 0 ? original.ChargeLifetimeSeconds.ToString() : "");
-        body.Children.Add(Field("Срок каждого заряда в секундах · временные заряды начинают с нуля",lifetime));
+        if (!spellTable) body.Children.Add(Field("Срок каждого заряда в секундах · временные заряды начинают с нуля",lifetime));
         var list = new StackPanel { Spacing = 12 };
         body.Children.Add(list);
         var readers = new List<Func<ArtifactPower>>();
@@ -36,7 +36,7 @@ public partial class MainWindow
         void AddPower(ArtifactPower? saved)
         {
             var name = Input("Например, удар щитом или реакция",text:saved?.Name);
-            var mode = Select(ArtifactRules.Modes,"Как определить результат");
+            var mode = Select(spellTable ? ArtifactRules.Modes.Take(2) : ArtifactRules.Modes,"Как определить результат");
             mode.SelectedIndex = (int)(saved?.Mode ?? ArtifactMode.Dice);
             var cost = Input("Без расхода",text:saved?.Cost > 0 ? saved.Cost.ToString() : "");
             var ability = Select(["Все", .. MonsterRules.AbilityNames],"Характеристика");
@@ -73,6 +73,10 @@ public partial class MainWindow
                 var fields = new StackPanel { Spacing = 8 };
                 fields.Children.Add(FieldRow("*,*",Field("На кого действует",recipient),Field("Раунды",rounds)));
                 fields.Children.Add(target);
+                var parameters = new StackPanel { Spacing = 6, IsVisible = target.IsVisible };
+                fields.Children.Add(parameters);
+                var targeting = TargetFields(parameters,row?.Targeting);
+                recipient.SelectionChanged += (_,_) => parameters.IsVisible = recipient.SelectedIndex == 1;
                 fields.Children.Add(Field("Описание результата",note));
                 fields.Children.Add(FieldRow("2*,*",Field("Дополнительный бросок по списку",secondary),Field("Множитель значений",multiplier)));
                 var extra = new StackPanel { Spacing=8 };
@@ -85,7 +89,7 @@ public partial class MainWindow
                 var picker = new StackPanel { Spacing = 8 };
                 var listCard = ArtifactInset(picker);
                 listCard.IsVisible = false;
-                fields.Children.Add(selection);
+                if (!spellTable) fields.Children.Add(selection);
                 fields.Children.Add(listCard);
                 void Choose(HomebrewSpell? value)
                 {
@@ -112,7 +116,7 @@ public partial class MainWindow
                 ArtifactRow Read() => new(Number(through),OriginText(note),effects()?.Effects ?? [],Target(),
                     OriginText(secondary),OriginText(rounds),Number(multiplier,1),
                     save.SelectedIndex>0 ? (string)save.SelectedItem! : "",Number(dc),half.IsChecked==true,
-                    OriginText(turn),OriginText(attack),spell);
+                    OriginText(turn),OriginText(attack),spell) { Targeting = parameters.IsVisible ? targeting() : null };
                 outcomes.Add(Read);
                 var container = new StackPanel { Spacing = 5 };
                 var summary = new TextBlock { TextWrapping=Avalonia.Media.TextWrapping.Wrap, VerticalAlignment=Avalonia.Layout.VerticalAlignment.Center };
@@ -142,8 +146,9 @@ public partial class MainWindow
                 readers.Remove(ReadPower);
                 description("Действия",readers.Count>0);
             })));
-            group.Children.Add(FieldRow("2*,*",Field("Результат",mode),Field("Расход зарядов",cost)));
-            group.Children.Add(HeroRow(equipped,repeat));
+            if (spellTable) group.Children.Add(Field("Результат",mode));
+            else group.Children.Add(FieldRow("2*,*",Field("Результат",mode),Field("Расход зарядов",cost)));
+            if (!spellTable) group.Children.Add(HeroRow(equipped,repeat));
             group.Children.Add(ability);
             group.Children.Add(table);
             void Toggle()
@@ -169,7 +174,7 @@ public partial class MainWindow
             description("Действия",true);
         }
         foreach (var power in original?.Powers ?? []) AddPower(power);
-        body.Children.Add(ActionButton("+ Действие артефакта",()=>AddPower(null)));
+        body.Children.Add(ActionButton(spellTable ? "+ Таблица" : "+ Действие артефакта",()=>AddPower(null)));
         return item =>
         {
             item.ChargeLifetimeSeconds=Number(lifetime);

@@ -25,6 +25,7 @@ public partial class MainWindow
         var warning = EditorNote();
         warning.Text = "При сохранении эффекты на себя будут удалены. Верните галочку, чтобы оставить их.";
         parent.Children.Add(new WrapPanel { ItemSpacing = 18, Children = { self, warning } });
+        parent.Children.Add(new TextBlock { Text = "На себя — при использовании эффекты применятся к вашему персонажу.", TextWrapping = TextWrapping.Wrap, Foreground = MutedBrushValue });
         var read = AddEffectEditor(parent, original, EffectScope.Self, description, self);
         var otherTarget = original == null ? target?.Text : "";
         var filledRange = false;
@@ -56,8 +57,9 @@ public partial class MainWindow
     {
         var (heading, help) = scope switch
         {
-            EffectScope.Outcome => ("Эффекты результата", "Эффекты на цель применяются вручную. Для состояний можно выбрать получателя отдельно."),
-            EffectScope.Permanent => ("Постоянные эффекты", "Для листа персонажа. Текстовые поля выше не создают эффектов. Добавляйте каждый язык или владение отдельно."),
+            EffectScope.Conditions => ("Состояния целей", "В бою применяются к выбранным целям. Для каждого состояния задайте отдельное условие снятия."),
+            EffectScope.Outcome => ("Эффекты результата", "В бою состояния можно применить к выбранным целям. Для остальных эффектов на цель нужен ручной учёт."),
+            EffectScope.Permanent => ("Постоянные эффекты", "Для листа персонажа. Текстовые поля выше не создают эффектов. Отметьте несколько значений, чтобы добавить их вместе."),
             EffectScope.Item => ("Эффекты предмета", "Выберите условие для каждого эффекта. Если нужна настройка, она обязательна для всех эффектов."),
             _ => ("Эффекты на себя", "При использовании. Эффекты применяются в листе персонажа.")
         };
@@ -74,6 +76,7 @@ public partial class MainWindow
         var preview = new TextBlock { TextWrapping = TextWrapping.Wrap, LineHeight = 21 };
         body.Children.Add(rows);
         var parameters = SelfEffects.Parameters.Keys
+            .Where(p => scope != EffectScope.Conditions || p is SelfParameter.GainCondition or SelfParameter.RemoveCondition)
             .Where(p => scope != EffectScope.Permanent || !SelfEffects.RequiresActivation(p)).ToArray();
         string ParameterTitle(SelfParameter key) => (scope,key) switch
         {
@@ -83,13 +86,40 @@ public partial class MainWindow
         };
         var parameter = Select(parameters.Select(ParameterTitle), "Параметр");
         parameter.SelectedIndex = scope == EffectScope.Permanent ? Array.IndexOf(parameters, SelfParameter.Ability) : 0;
+        var batch = new WrapPanel { ItemSpacing = 10, LineSpacing = 4 };
+        void BatchOptions()
+        {
+            batch.Children.Clear();
+            if (parameter.SelectedIndex < 0) return;
+            var key = parameters[parameter.SelectedIndex];
+            IEnumerable<string> values = key switch
+            {
+                SelfParameter.Language => SheetLanguages,
+                SelfParameter.ToolProficiency => Equipment2014.Items.Concat(_library.Equipment)
+                    .Where(Equipment2014.Tool).Select(e => e.Name).Distinct().Order(),
+                _ => SelfEffects.Parameters[key].Choices ?? []
+            };
+            foreach (var value in values) batch.Children.Add(new CheckBox { Content = value });
+        }
+        parameter.SelectionChanged += (_, _) => BatchOptions();
+        BatchOptions();
         var add = ActionButton("+ Добавить эффект", () =>
         {
-            if (parameter.SelectedIndex >= 0) AddRow(parameters[parameter.SelectedIndex], null);
+            if (parameter.SelectedIndex < 0) return;
+            var key = parameters[parameter.SelectedIndex];
+            var selected = batch.Children.OfType<CheckBox>().Where(c => c.IsChecked == true).ToArray();
+            if (selected.Length == 0) AddRow(key, null);
+            foreach (var check in selected)
+            {
+                AddRow(key, null, check.Content as string);
+                check.IsChecked = false;
+            }
         });
-        body.Children.Add(FieldRow("*,Auto", parameter, add));
         if (scope != EffectScope.Outcome) body.Children.Add(include);
         body.Children.Add(preview);
+        body.Children.Add(parameter);
+        body.Children.Add(batch);
+        body.Children.Add(add);
 
         EffectSet? Read()
         {
@@ -112,7 +142,7 @@ public partial class MainWindow
             preview.Text = error ?? (include.IsChecked == true ? "" : "Только в конструкторе · ") + SelfEffects.Describe(effects, heading, scope == EffectScope.Outcome);
         }
 
-        void AddRow(SelfParameter key, SelfEffect? saved)
+        void AddRow(SelfParameter key, SelfEffect? saved, string? initialChoice = null)
         {
             var title = ParameterTitle(key);
             var row = new StackPanel { Spacing = 8 };
@@ -125,7 +155,7 @@ public partial class MainWindow
             });
             row.Children.Add(FieldRow("*,Auto", new TextBlock
             {
-                Text = title, FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center
+                Text = title, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center
             }, remove));
             var triggers = SelfEffects.Triggers.Keys
                 .Where(t => !SelfEffects.RequiresActivation(key) || t == ItemTrigger.Activated).ToArray();
@@ -137,6 +167,7 @@ public partial class MainWindow
                 when.SelectionChanged += (_, _) => Refresh();
                 row.Children.Add(Field("Когда действует", when));
             }
+            Func<Targeting?> targeting = () => saved?.Targeting;
             ComboBox? recipient = null;
             if (scope == EffectScope.Outcome && key is SelfParameter.GainCondition or SelfParameter.RemoveCondition)
             {
@@ -144,12 +175,17 @@ public partial class MainWindow
                 recipient.SelectedIndex = saved?.OnTarget switch { false => 1, true => 2, _ => 0 };
                 recipient.SelectionChanged += (_,_) => Refresh();
                 row.Children.Add(Field("На кого действует состояние",recipient));
+                var parameters = new StackPanel { Spacing = 5, IsVisible = recipient.SelectedIndex == 2 };
+                row.Children.Add(parameters);
+                targeting = TargetFields(parameters,saved?.Targeting);
+                recipient.SelectionChanged += (_,_) => parameters.IsVisible = recipient.SelectedIndex == 2;
             }
             var rowId = Guid.NewGuid();
-            var read = AddEffectInputs(row, key, saved, Refresh);
+            var read = AddEffectInputs(row, key, saved, Refresh, initialChoice);
             reader = () => read() with
             {
                 EditorRow = rowId,
+                Targeting = recipient?.SelectedIndex == 2 ? targeting() : null,
                 OnTarget = recipient?.SelectedIndex switch { 1 => false, 2 => true, _ => null },
                 When = when?.SelectedIndex >= 0 ? triggers[when.SelectedIndex] : null
             };
@@ -170,7 +206,7 @@ public partial class MainWindow
         return Read;
     }
 
-    private Func<SelfEffect> AddEffectInputs(StackPanel row, SelfParameter key, SelfEffect? saved, Action refresh)
+    private Func<SelfEffect> AddEffectInputs(StackPanel row, SelfParameter key, SelfEffect? saved, Action refresh, string? initialChoice)
     {
         var spec = SelfEffects.Parameters[key];
         Func<T[]> Multiple<T>(IEnumerable<(T Value, string Name)> choices, T[]? selected)
@@ -192,6 +228,33 @@ public partial class MainWindow
             var read = Multiple(DamageTypes.All, saved?.DamageTypes);
             return () => new SelfEffect { Parameter = key, DamageTypes = read() };
         }
+        if (key == SelfParameter.GainCondition)
+        {
+            var entries = new List<(string Name,CheckBox Box,Func<ConditionEnd?> End)>();
+            foreach (var name in CreatureChoices.Conditions)
+            {
+                var box = new CheckBox { Content = name, IsChecked = saved?.Conditions.Contains(name) == true };
+                var endPanel = new StackPanel { IsVisible = box.IsChecked == true, Spacing = 5 };
+                Func<ConditionEnd?>? read = null;
+                void Update()
+                {
+                    endPanel.IsVisible = box.IsChecked == true;
+                    if (endPanel.IsVisible) read ??= EndFields(endPanel,saved?.ConditionEnds?.GetValueOrDefault(name),refresh);
+                }
+                Update();
+                box.IsCheckedChanged += (_,_) => { Update(); refresh(); };
+                row.Children.Add(box);
+                row.Children.Add(endPanel);
+                entries.Add((name,box,()=>read?.Invoke()));
+            }
+            return () =>
+            {
+                var selected = entries.Where(x => x.Box.IsChecked == true).ToArray();
+                var ends = selected.Where(x => x.End() != null).ToDictionary(x => x.Name,x => x.End()!);
+                return new SelfEffect { Parameter = key, Conditions = selected.Select(x => x.Name).ToArray(),
+                    ConditionEnds = ends.Count == 0 ? null : ends };
+            };
+        }
         if (spec.Input == EffectInput.Conditions)
         {
             var read = Multiple(CreatureChoices.Conditions.Select(name => (name, name)), saved?.Conditions);
@@ -209,7 +272,7 @@ public partial class MainWindow
         Func<string?> readChoice = () => null;
         if (spec.Choices is { } choices)
         {
-            var choice = Choice(choices, spec.Title, Array.IndexOf(choices, saved?.Choice));
+            var choice = Choice(choices, spec.Title, Array.IndexOf(choices, saved?.Choice ?? initialChoice));
             row.Children.Add(choice);
             readChoice = () => choice.SelectedItem as string;
             if (spec.Input == EffectInput.Choice)
@@ -217,7 +280,7 @@ public partial class MainWindow
         }
         else if (key == SelfParameter.Custom || spec.Input == EffectInput.Named)
         {
-            var name = Input(key == SelfParameter.Custom ? "Название параметра" : "Введите название", text: saved?.Choice);
+            var name = Input(key == SelfParameter.Custom ? "Название параметра" : "Введите название", text: saved?.Choice ?? initialChoice);
             row.Children.Add(name);
             name.TextChanging += (_, _) => refresh();
             readChoice = () => name.Text?.Trim();

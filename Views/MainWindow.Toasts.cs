@@ -43,7 +43,7 @@ public partial class MainWindow
 
         var toast = new Border
         {
-            Width = 340,
+            MaxWidth = 340,
             Padding = new Thickness(14, 12, 14, 10),
             CornerRadius = new CornerRadius(10),
             BorderThickness = new Thickness(1),
@@ -64,8 +64,17 @@ public partial class MainWindow
 
         var last = DateTime.UtcNow;
         var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(30) };
+        toast.Tapped += (_, e) =>
+        {
+            if (e.Source is Visual v && v.GetSelfAndVisualAncestors().OfType<Button>().Any()) return;
+            if (fading) return;
+            timer.Stop();
+            ToastPanel.Children.Remove(toast);
+            expired?.Invoke();
+        };
         timer.Tick += (_, _) =>
         {
+            if (!ToastPanel.Children.Contains(toast)) { timer.Stop(); return; }
             var now = DateTime.UtcNow;
             var elapsed = (now - last).TotalMilliseconds;
             last = now;

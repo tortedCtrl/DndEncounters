@@ -10,29 +10,18 @@ public partial class MainWindow
 {
     private readonly SortedDictionary<ScreenLevel, Action> _screens = new();
     private ScreenLevel _level;
-#if MOBILE
-    private readonly Button _back = NavigationArrow("←", "Назад");
-    private readonly Button _forward = NavigationArrow("→", "Вперёд");
-
-    private static Button NavigationArrow(string text, string name)
-    {
-        var button = new Button { Content = text, Classes = { "quiet" }, Width = 44, Height = 44, HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center,
-            VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Center, Padding = new Thickness(0) };
-        Avalonia.Automation.AutomationProperties.SetName(button, name);
-        return button;
-    }
-
-#endif
     private void RememberScreen(ScreenLevel level)
     {
         foreach (var key in _screens.Keys.Where(k => k > level).ToArray()) _screens.Remove(key);
         _level = level;
         CaptureScreen();
-        UpdateArrows();
     }
 
     private void CaptureScreen()
     {
+        var sheetBattle = _sheetBattle;
+        var shown = _shownHero;
+        var sheetTab = _battleSheetTab;
         var content = ContentHost.Content;
         var scroll = _pageScroll;
         var status = _status;
@@ -41,6 +30,9 @@ public partial class MainWindow
         var hints = _challengeHints;
         _screens[_level] = () =>
         {
+            _sheetBattle = sheetBattle;
+            _shownHero = shown;
+            _battleSheetTab = sheetTab;
             ContentHost.Content = content;
             _pageScroll = scroll;
             _pageScrollOffset = scroll?.Offset ?? default;
@@ -49,14 +41,6 @@ public partial class MainWindow
             _editingSheet = editing;
             _challengeHints = hints;
         };
-    }
-
-    private void UpdateArrows()
-    {
-#if MOBILE
-        _back.IsEnabled = _screens.Keys.Any(k => k < _level) || _drawer != null;
-        _forward.IsEnabled = _screens.Keys.Any(k => k > _level);
-#endif
     }
 
     private bool NavigateHistory(bool forward)
@@ -80,6 +64,11 @@ public partial class MainWindow
             tabs.SelectedIndex = 0;
             return true;
         }
+        if (!forward && _sheetBattle is {} battle)
+        {
+            ShowCombat(battle);
+            return true;
+        }
         var keys = _screens.Keys.ToList();
         var next = keys.IndexOf(_level) + (forward ? 1 : -1);
         if (next < 0 || next >= keys.Count) return false;
@@ -94,17 +83,12 @@ public partial class MainWindow
         }
         _level = keys[next];
         _screens[_level]();
-        UpdateArrows();
         return true;
     }
 
 #if MOBILE
     private void SetupMobileNavigation()
     {
-        NavigationPanel.Children.Add(_back);
-        NavigationPanel.Children.Add(_forward);
-        _back.Click += (_, _) => NavigateHistory(false);
-        _forward.Click += (_, _) => NavigateHistory(true);
         TopLevel? host = null;
         void Back(object? sender, RoutedEventArgs e) => e.Handled = NavigateHistory(false);
         AttachedToVisualTree += (_, _) =>
@@ -117,6 +101,33 @@ public partial class MainWindow
             if (host != null) host.BackRequested -= Back;
             host = null;
         };
+
+        // До завершения касания разрешаем ScrollViewer распознать прокрутку.
+        TextBox? pendingInput = null;
+        Point inputStart = default;
+        void ReleaseInput(bool tap)
+        {
+            if (pendingInput is not { } box) return;
+            pendingInput = null;
+            box.SetCurrentValue(FocusableProperty, true);
+            if (tap && box.IsEffectivelyVisible) box.Focus();
+        }
+        AddHandler(PointerPressedEvent, (_, e) =>
+        {
+            ReleaseInput(false);
+            if (e.Pointer.Type != PointerType.Touch || e.Source is not Visual source ||
+                source.GetSelfAndVisualAncestors().OfType<TextBox>().FirstOrDefault() is not { Focusable: true, IsFocused: false } box) return;
+            pendingInput = box;
+            inputStart = e.GetPosition(this);
+            box.SetCurrentValue(FocusableProperty, false);
+        }, RoutingStrategies.Tunnel, true);
+        AddHandler(PointerMovedEvent, (_, e) =>
+        {
+            if (pendingInput != null && ((Vector)(e.GetPosition(this) - inputStart)).Length > 8) ReleaseInput(false);
+        }, RoutingStrategies.Tunnel, true);
+        AddHandler(PointerReleasedEvent, (_, e) =>
+            ReleaseInput(((Vector)(e.GetPosition(this) - inputStart)).Length <= 8), RoutingStrategies.Tunnel, true);
+        AddHandler(PointerCaptureLostEvent, (_, _) => ReleaseInput(false), RoutingStrategies.Bubble, true);
 
         IPointer? touch = null;
         Point start = default;

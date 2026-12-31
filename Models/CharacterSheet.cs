@@ -84,6 +84,7 @@ public sealed class CharacterSheet : SaveRecord
     public HashSet<string> Expertise { get; set; } = [];
     public List<ActivePower> Active { get; set; } = [];
     public Dictionary<string, int> Rolls { get; set; } = [];
+    public Dictionary<string,ConditionEnd> ConditionEnds { get; set; } = [];
     public HashSet<string> Conditions { get; set; } = [];
     public int? Current { get; set; }
     public int Temporary { get; set; }
@@ -114,6 +115,6 @@ public sealed class CharacterSheet : SaveRecord
         Gear != null && Gear.All(g => g?.Item != null && g.Item.ValidationError() == null && g.Quantity > 0 &&
             g.SpentItemSpells != null && ArtifactRules.ValidState(g) && g.Spells != null && g.Spells.All(s => s != null && s.ValidationError() == null)) &&
         Skills != null && Expertise != null && Saves != null && Prepared != null && Checks != null &&
-        Rolls != null && Conditions != null && Used != null && ExtraPools != null && ExtraPools.All(p => p?.Max > 0 && !string.IsNullOrWhiteSpace(p.Name)) &&
+        Rolls != null && Conditions != null && ConditionEnds != null && ConditionEnds.Values.All(e => e is { Valid:true }) && Used != null && ExtraPools != null && ExtraPools.All(p => p?.Max > 0 && !string.IsNullOrWhiteSpace(p.Name)) &&
         Active != null && Active.All(a => a?.Effects != null && SelfEffects.ValidationError(a.Effects) == null);
 }

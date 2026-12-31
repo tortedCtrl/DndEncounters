@@ -37,10 +37,14 @@ public sealed record SelfEffect
     public ItemTrigger? When { get; init; }
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public bool? OnTarget { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Targeting? Targeting { get; init; }
     public SelfOperation Operation { get; init; }
     public string? Choice { get; init; }
     public EffectAmount? Amount { get; init; }
     public DamageType[] DamageTypes { get; init; } = [];
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string,ConditionEnd>? ConditionEnds { get; init; }
     public string[] Conditions { get; init; } = [];
 }
 

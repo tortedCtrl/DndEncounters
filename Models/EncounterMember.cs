@@ -39,6 +39,13 @@ public sealed class EncounterMember
         };
     }
 
+    private int _team;
+    public int Team { get => _team > 0 ? _team : MonsterId == null ? 1 : 2; set => _team = value; }
+    public Dictionary<string,int> SaveBonuses { get; set; } = [];
+    public HashSet<string> Conditions { get; set; } = [];
+    public Dictionary<string,ConditionEnd> ConditionEnds { get; set; } = [];
+    public Hero? BattleHero { get; set; }
+    public Dictionary<int,int> UsedSlots { get; set; } = [];
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid? MonsterId { get; set; }
     public Guid? HeroId { get; set; }

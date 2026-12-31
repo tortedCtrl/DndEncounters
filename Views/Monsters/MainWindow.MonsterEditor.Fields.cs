@@ -73,7 +73,7 @@ public partial class MainWindow
             };
             var modifier = monster?.ModifierFor(type) ?? DamageModifier.Normal;
             combo.SelectedIndex = Array.FindIndex(DamageModes, mode => mode.Value == modifier);
-            var line = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
+            var line = new FormGrid() { ColumnDefinitions = new ColumnDefinitions("*,Auto") };
             var name = new TextBlock { Text = label, VerticalAlignment = VerticalAlignment.Center };
             Grid.SetColumn(combo, 1);
             line.Children.Add(name);
@@ -104,7 +104,7 @@ public partial class MainWindow
         // Несколько столбцов: пункты идут по столбцам сверху вниз, число пунктов в столбцах отличается не больше чем на один.
         var columnCount = Math.Clamp(columns, 1, Math.Max(1, options.Length));
         var multiColumn = columnCount > 1;
-        var columnGrid = new Grid { ColumnSpacing = 12 };
+        var columnGrid = new FormGrid() { ColumnSpacing = 12 };
         var rowsPerColumn = (int)Math.Ceiling(options.Length / (double)columnCount);
         if (multiColumn)
         {
@@ -186,8 +186,8 @@ public partial class MainWindow
     {
         var rating = challenge.SelectedItem?.ToString() ?? "0";
         var recommendation = MonsterRules.RecommendationFor(rating);
-        SetWatermark("ArmorClass", $"Рекомендуется {recommendation.ArmorClass}");
-        SetWatermark("AverageHitPoints", $"Рекомендуется от {recommendation.MinimumHitPoints} до {recommendation.MaximumHitPoints}");
+        SetWatermark("ArmorClass", $"{recommendation.ArmorClass}");
+        SetWatermark("AverageHitPoints", $"от {recommendation.MinimumHitPoints} до {recommendation.MaximumHitPoints}");
         if (_challengeHints is not null)
             _challengeHints.Text = $"Бонус мастерства {FormatModifier(recommendation.ProficiencyBonus)} · " +
                 $"Бонус атаки {FormatModifier(recommendation.AttackBonus)} · " +
@@ -210,17 +210,17 @@ public partial class MainWindow
             var wisdom = ParseInt(GetText("Ability:Мудрость")) ?? 10;
             var proficient = GetSelectedOptions("Skills").Contains("Восприятие");
             var passive = MonsterRules.RecommendedPassivePerception(wisdom, proficient, recommendation.ProficiencyBonus);
-            SetWatermark("PassivePerception", $"Рекомендуется {passive}");
+            SetWatermark("PassivePerception", $"{passive}");
         }
         var recommendedDice = MonsterRules.SuggestedHitDice(
             ParseInt(GetText("AverageHitPoints")) ?? recommendation.AverageHitPoints,
             GetSelection("HitDie") ?? "d8",
             ParseInt(GetText("Ability:Телосложение")) ?? 10,
             ParseInt(GetText("HitPointModifier")) ?? 0);
-        SetWatermark("HitDiceCount", $"Рекомендуется {recommendedDice}");
+        SetWatermark("HitDiceCount", $"{recommendedDice}");
         if (_monsterFields.TryGetValue("Ability:Ловкость", out var dexterityControl) &&
             dexterityControl is TextBox dexterityInput)
-            SetWatermark("InitiativeBonus", $"Рекомендуется {FormatModifier(MonsterRules.InitiativeBonus(ParseInt(dexterityInput.Text) ?? 10))}");
+            SetWatermark("InitiativeBonus", $"{FormatModifier(MonsterRules.InitiativeBonus(ParseInt(dexterityInput.Text) ?? 10))}");
     }
 
     private static void UpdateAbilityModifier(int index, TextBox input)
@@ -234,7 +234,7 @@ public partial class MainWindow
     {
         if (string.IsNullOrWhiteSpace(input.Text))
         {
-            hint.Text = "Рекомендуется 10 · модификатор +0";
+            hint.Text = "10 · модификатор +0";
             return;
         }
         var score = ParseInt(input.Text);

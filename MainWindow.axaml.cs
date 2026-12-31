@@ -40,6 +40,19 @@ public partial class MainWindow : UserControl
         Brand.IsVisible = false;
         Header.Padding = new Thickness(6, 4);
         NavigationPanel.Spacing = 2;
+        var collapse = new Button { Content = "⌃", Width = 42, Height = 40, Padding = new Thickness(0),
+            HorizontalContentAlignment = HorizontalAlignment.Center };
+        var headerGrid = (Grid)Header.Child!;
+        Grid.SetColumn(collapse, 1);
+        headerGrid.Children.Add(collapse);
+        collapse.Click += (_, _) =>
+        {
+            bool visible = !NavigationPanel.IsVisible;
+            HeaderActions.IsVisible = NavigationPanel.IsVisible = visible;
+            collapse.Content = visible ? "⌃" : "⌄";
+            collapse.Height = visible ? 40 : 20;
+            collapse.MinHeight = collapse.Height;
+        };
 #endif
 
         // Запоминаем момент последнего ввода с клавиатуры: только в этот момент
@@ -51,6 +64,7 @@ public partial class MainWindow : UserControl
 
         // Боковая панель боя: кнопка открывает, затемнение / крестик / Esc закрывают.
         SideHeroButton.Click += (_, _) => SetSidePanel(_sideOpen == "heroes" ? null : "heroes");
+        SideTeamButton.Click += (_, _) => SetSidePanel(_sideOpen == "teams" ? null : "teams");
         SideMonsterButton.Click += (_, _) => SetSidePanel(_sideOpen == "monsters" ? null : "monsters");
         SidePanelCloseButton.Click += (_, _) => SetSidePanel(null);
         SidePanelDim.PointerPressed += (_, _) => SetSidePanel(null);
@@ -64,6 +78,7 @@ public partial class MainWindow : UserControl
         }));
         DisableAutoScrollToFocus(SidePanelScroll, _sideHeroPanel);
         DisableAutoScrollToFocus(SidePanelScroll, _sideMonsterPanel);
+        DisableAutoScrollToFocus(SidePanelScroll, _teams);
 
         BuildNavigation();
 #if MOBILE

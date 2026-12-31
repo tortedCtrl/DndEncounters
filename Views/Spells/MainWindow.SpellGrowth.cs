@@ -55,11 +55,11 @@ public partial class MainWindow
                 Target(), ParseInt(dice.Text) ?? -1, ParseInt(extra.Text) ?? -1,
                 g.Metric == null ? null : metric.Text?.Trim() ?? "", ParseInt(basis.Text) ?? -1);
             readers.Add(Get);
-            var remove = ActionButton("Убрать", () => { });
-            var row = new StackPanel { Spacing = 6, Children = {
+            StackPanel row = null!;
+            var remove = Trash("Удалить усиление", () => { rows.Children.Remove(row); readers.Remove(Get); });
+            row = new StackPanel { Spacing = 6, Children = {
                 FieldRow("*,2*", Field("Усиление", axis), g.Metric == null ? Field("Что меняется", target) : Field("Свой параметр", metric)),
                 FieldRow("*,*,*,*,Auto", Field("От", start), Field("Шаг", every), g.Metric == null ? Field("+ костей", dice) : Field("База", basis), Field("+ число", extra), remove) } };
-            remove.Click += (_, _) => { rows.Children.Remove(row); readers.Remove(Get); };
             rows.Children.Add(row);
         }
         foreach (var g in spell?.Growth ?? []) Add(g);

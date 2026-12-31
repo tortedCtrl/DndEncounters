@@ -37,9 +37,10 @@ public partial class MainWindow
     private List<EncounterMember> _draftHeroes = [];
     private List<EncounterMember> _draftMonsters = [];
 
-    private void ShowEncounterEditor(Encounter? encounter)
+    private void ShowEncounterEditor(Encounter? encounter, bool fromDraft = false)
     {
         _editingEncounter = encounter;
+        int teams = Math.Max(2, encounter?.TeamCount ?? 2);
         _draftHeroes = encounter?.Heroes.Select(CloneMember).ToList() ?? [];
         _draftMonsters = encounter?.Monsters.Select(CloneMember).ToList() ?? [];
         var page = NewPage();
@@ -80,7 +81,7 @@ public partial class MainWindow
             FillParticipantFields(hero, heroName, heroHp, heroLevel, heroInitiative, inCombat: false);
             SetHeroImage(hero?.ImagePath ?? "");
         };
-        var heroFields = new Grid { ColumnDefinitions = new ColumnDefinitions("2*,*,*,*"), ColumnSpacing = 10 };
+        var heroFields = new FormGrid() { ColumnDefinitions = new ColumnDefinitions("2*,*,*,*"), ColumnSpacing = 10 };
         Grid.SetColumn(heroSelector, 0);
         heroFields.Children.Add(heroSelector);
         foreach (var (input, index) in new[] { (heroHp, 1), (heroLevel, 2), (heroInitiative, 3) })
@@ -90,7 +91,7 @@ public partial class MainWindow
         }
         heroesBody.Children.Add(heroFields);
         heroesBody.Children.Add(heroName);
-        var heroImageRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+        var heroImageRow = new WrapPanel { ItemSpacing = 10, LineSpacing = 8 };
         heroImageRow.Children.Add(heroImagePreview);
         heroImageRow.Children.Add(heroImageStatus);
         heroImageRow.Children.Add(ActionButton("Выбрать изображение…", async () =>
@@ -103,6 +104,14 @@ public partial class MainWindow
 
         var heroList = new StackPanel { Spacing = 4 };
 
+        Button addTeam = null!;
+        addTeam = ActionButton($"+ Команда {teams+1}", () =>
+        {
+            teams++;
+            addTeam.Content = $"+ Команда {teams+1}";
+            ShowStatus($"Добавлена команда {teams}");
+        });
+        page.Children.Add(addTeam);
         Grid BuildDraftRow(Control description, EncounterMember member, List<EncounterMember> group, Action refresh)
         {
             void RefreshAfterChange()
@@ -118,6 +127,9 @@ public partial class MainWindow
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };
+            Button team = null!;
+            team = ActionButton($"Команда {member.Team}", () => team.Content = $"Команда {member.Team = member.Team % teams + 1}");
+            quantity.Children.Add(team);
             quantity.Children.Add(new TextBlock { Text = "Количество", VerticalAlignment = VerticalAlignment.Center });
             quantity.Children.Add(ActionButton("−", () =>
             {
@@ -145,7 +157,7 @@ public partial class MainWindow
                 RefreshAfterChange();
             });
 
-            var row = new Grid
+            var row = new FormGrid()
             {
                 ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"),
                 ColumnSpacing = 12,
@@ -193,7 +205,7 @@ public partial class MainWindow
                 var draftThumb = TryLoadBitmap(member.ImagePath);
                 if (draftThumb is not null)
                 {
-                    var leftRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+                    var leftRow = new WrapPanel { ItemSpacing = 10, LineSpacing = 8 };
                     leftRow.Children.Add(new Image { Source = draftThumb, Width = 64, Height = 64, Stretch = Stretch.UniformToFill });
                     leftRow.Children.Add(description);
                     leftCell = leftRow;
@@ -273,16 +285,15 @@ public partial class MainWindow
                     SaveEditorHeroIds(heroId);
                 });
 
-                var row = new StackPanel
+                var row = new WrapPanel
                 {
-                    Orientation = Orientation.Horizontal,
-                    Spacing = 8
+                    ItemSpacing = 8, LineSpacing = 8
                 };
 
                 var savedThumb = TryLoadBitmap(savedHero.ImagePath);
                 if (savedThumb is not null)
                     row.Children.Add(new Image { Source = savedThumb, Width = 48, Height = 48, Stretch = Stretch.UniformToFill });
-                heroNameText.Width = 260;
+                heroNameText.MaxWidth = 240;
                 row.Children.Add(heroNameText);
                 row.Children.Add(ActionButton("Добавить", () => AddDraftHero(savedHero), primary: true));
                 row.Children.Add(deleteButton);
@@ -363,7 +374,7 @@ public partial class MainWindow
         var monstersSection = Section("Монстры", "Можно добавить группу одного монстра; экземпляры будут пронумерованы в бою.");
         var monstersBody = (StackPanel)monstersSection.Child!;
         var monsterPickerHost = new StackPanel();
-        monstersBody.Children.Add(Collapsible("Коллекция монстров", monsterPickerHost));
+        monstersBody.Children.Add(Collapsible("Коллекция и бестиарий", monsterPickerHost));
 
         var monsterList = new StackPanel { Spacing = 4 };
 
@@ -449,6 +460,11 @@ public partial class MainWindow
         void UpdateDifficulty() => updateDifficultyMeter(_draftHeroes, _draftMonsters);
         UpdateDifficulty();
 
+        page.Children.Add(ActionButton("Продолжить позже", () => KeepDraft(new Encounter
+        {
+            Name = nameInput.Text?.Trim() ?? "", TeamCount = teams,
+            Heroes = _draftHeroes.Select(CloneMember).ToList(), Monsters = _draftMonsters.Select(CloneMember).ToList()
+        })));
         page.Children.Add(ActionButton("Отмена", ShowEncounterCollection));
         page.Children.Add(ActionButton("Сохранить энкаунтер", () =>
         {
@@ -463,21 +479,22 @@ public partial class MainWindow
                 return;
             }
             var saved = encounter ?? new Encounter();
-            var before = (saved.Name, saved.Heroes, saved.Monsters);
+            var before = (saved.Name, saved.Heroes, saved.Monsters, saved.TeamCount);
             saved.Name = nameInput.Text.Trim();
+            saved.TeamCount = teams;
             saved.Heroes = _draftHeroes.Select(CloneMember).ToList();
             saved.Monsters = _draftMonsters.Select(CloneMember).ToList();
             try
             {
-                _store.Save<Encounter>("encounters.json", encounter is null ? [.. _encounters, saved] : _encounters, saved.Id);
+                _store.Save<Encounter>("encounters.json", encounter is null || fromDraft ? [.. _encounters, saved] : _encounters, saved.Id);
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
             {
-                (saved.Name, saved.Heroes, saved.Monsters) = before;
+                (saved.Name, saved.Heroes, saved.Monsters, saved.TeamCount) = before;
                 ShowStatus($"Не удалось сохранить энкаунтер: {exception.Message}", isError: true);
                 return;
             }
-            if (encounter is null) _encounters.Add(saved);
+            if (encounter is null || fromDraft) _encounters.Add(saved);
             ShowEncounterCollection();
         }, primary: true));
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };

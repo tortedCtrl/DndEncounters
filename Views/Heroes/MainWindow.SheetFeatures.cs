@@ -88,7 +88,7 @@ public partial class MainWindow
                     }
                 }
             }
-            var before = w._heroes.Single(x => x.Id == hero.Id);
+            var before = w.SheetHeroes.Single(x => x.Id == hero.Id);
             if (full && ClassAbilities2014.Level(S,"Лунное чародейство") > 0)
             {
                 var phase = w.Select(Metamagic2014.Phases,Metamagic2014.Moon);
@@ -114,7 +114,7 @@ public partial class MainWindow
                     stats.ChangeHealth(Math.Max(0, roll + stats.Mod("Телосложение")), false);
                 }
                 stats.Sync(hero);
-                if (!w.SaveSheet(hero)) { w.ShowSheet(w._heroes.Single(h => h.Id == hero.Id)); Notice("Отдых не сохранён."); return; }
+                if (!w.SaveSheet(hero)) { w.ShowSheet(w.SheetHeroes.Single(h => h.Id == hero.Id)); Notice("Отдых не сохранён."); return; }
                 CloseDialog(panel);
                 w.ShowSheet(hero,tab);
                 var report = HeroRules2014.RestChanges(before.Sheet!, S).Concat(rolls).ToList();

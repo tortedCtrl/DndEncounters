@@ -23,7 +23,7 @@ public partial class MainWindow
         block.Children.Add(new TextBlock
         {
             Text = title,
-            FontSize = 30,
+            FontSize = 30, TextWrapping = TextWrapping.Wrap,
             FontWeight = FontWeight.Bold
         });
         block.Children.Add(new TextBlock
@@ -39,7 +39,7 @@ public partial class MainWindow
     private Border Card(string title, string? subtitle = null)
     {
         var stack = new StackPanel { Spacing = 7 };
-        stack.Children.Add(new TextBlock { Text = title, FontSize = 16, FontWeight = FontWeight.SemiBold });
+        stack.Children.Add(new TextBlock { Text = title, TextWrapping = TextWrapping.Wrap, FontSize = 16, FontWeight = FontWeight.SemiBold });
         if (!string.IsNullOrWhiteSpace(subtitle))
             stack.Children.Add(new TextBlock
             {
@@ -75,12 +75,12 @@ public partial class MainWindow
         return button;
     }
 
-    private StackPanel Label(string text, bool required = false)
+    private Grid Label(string text, bool required = false)
     {
-        var label = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 3 };
+        var label = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 3, HorizontalAlignment = HorizontalAlignment.Left };
         label.Children.Add(new TextBlock
         {
-            Text = text,
+            Text = text, TextWrapping = TextWrapping.Wrap,
             FontSize = 12,
             FontWeight = FontWeight.SemiBold,
             Foreground = ThemeBrush("LabelBrush")
@@ -93,12 +93,56 @@ public partial class MainWindow
                 FontWeight = FontWeight.Bold,
                 Foreground = Brush.Parse("#E58C7A")
             });
+        if (required) Grid.SetColumn(label.Children[1], 1);
         return label;
+    }
+
+    // Перекомпоновка при повороте экрана без пересоздания полей и потери ввода.
+    private sealed class FormGrid(int columns = 1) : Grid
+    {
+        private bool Narrow(double width) => width < 500 && Children.Count > columns;
+        protected override Size MeasureOverride(Size availableSize)
+        {
+            if (!Narrow(availableSize.Width)) return base.MeasureOverride(availableSize);
+            return new Size(availableSize.Width, LayoutFields(availableSize.Width, false));
+        }
+
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            if (!Narrow(finalSize.Width)) return base.ArrangeOverride(finalSize);
+            LayoutFields(finalSize.Width, true);
+            return finalSize;
+        }
+
+        private double LayoutFields(double width, bool arrange)
+        {
+            const double gap = 8;
+            double cell = Math.Max(0, (width - gap * (columns - 1)) / columns);
+            double y = 0, height = 0;
+            int column = 0;
+            foreach (var child in Children)
+            {
+                if (!child.IsVisible) continue;
+                if (column == columns) { y += height + gap; column = 0; height = 0; }
+                if (!arrange) child.Measure(new Size(cell, double.PositiveInfinity));
+                else child.Arrange(new Rect(column * (cell + gap), y, cell, child.DesiredSize.Height));
+                height = Math.Max(height, child.DesiredSize.Height);
+                column++;
+            }
+            return y + height;
+        }
     }
 
     private static Grid FieldRow(string widths, params Control[] fields)
     {
-        var row = new Grid { ColumnDefinitions = new ColumnDefinitions(widths), ColumnSpacing = 14 };
+        Grid row = widths switch
+        {
+            "*,*,*,*,*,*" => new FormGrid(3),
+            "72,*,*,*" or "*,Auto" or "Auto,*,Auto" or "45,*" => new Grid(),
+            _ => new FormGrid()
+        };
+        row.ColumnDefinitions = new ColumnDefinitions(widths);
+        row.ColumnSpacing = 14;
         for (var i = 0; i < fields.Length; i++)
         {
             Grid.SetColumn(fields[i], i);
@@ -131,7 +175,7 @@ public partial class MainWindow
     {
         var input = new TextBox
         {
-            Watermark = watermark,
+            Watermark = watermark.Replace("Поиск", "🔍"),
             Text = text ?? "",
             AcceptsReturn = multiline,
             TextWrapping = multiline ? TextWrapping.Wrap : TextWrapping.NoWrap,
@@ -160,7 +204,7 @@ public partial class MainWindow
     private Border Section(string title, string subtitle)
     {
         var content = new StackPanel { Spacing = 14 };
-        content.Children.Add(new TextBlock { Text = title, FontSize = 18, FontWeight = FontWeight.SemiBold });
+        content.Children.Add(new TextBlock { Text = title, TextWrapping = TextWrapping.Wrap, FontSize = 18, FontWeight = FontWeight.SemiBold });
         content.Children.Add(new TextBlock
         {
             Text = subtitle,
@@ -183,8 +227,9 @@ public partial class MainWindow
     private Control Collapsible(string title, Control content, bool expanded = true, double fontSize = 14)
     {
         var arrow = new TextBlock { FontSize = fontSize, VerticalAlignment = VerticalAlignment.Center, MinWidth = 16 };
-        var label = new TextBlock { Text = title, FontSize = fontSize, FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
-        var headerContent = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        var label = new TextBlock { Text = title, TextWrapping = TextWrapping.Wrap, FontSize = fontSize, FontWeight = FontWeight.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        var headerContent = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), ColumnSpacing = 8 };
+        Grid.SetColumn(label, 1);
         headerContent.Children.Add(arrow);
         headerContent.Children.Add(label);
         var header = new Button

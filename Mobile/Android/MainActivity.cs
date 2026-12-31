@@ -5,7 +5,7 @@ using Avalonia.Android;
 
 namespace DndEncounters;
 
-[Activity(Label = "DndEncounters", MainLauncher = true, Exported = true,
+[Activity(Label = "DndEncounters", Icon = "@drawable/launcher", MainLauncher = true, Exported = true,
     Theme = "@style/MyTheme.NoActionBar",
     WindowSoftInputMode = global::Android.Views.SoftInput.AdjustResize,
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]

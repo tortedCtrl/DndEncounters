@@ -5,6 +5,7 @@ namespace DndEncounters;
 
 public sealed class Encounter : SaveRecord, IJsonOnDeserialized
 {
+    public int TeamCount { get; set; } = 2;
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Name { get; set; } = "";
     public List<EncounterMember> Heroes { get; set; } = [];
@@ -58,6 +59,7 @@ public sealed class CombatState
     [JsonExtensionData] public Dictionary<string, JsonElement>? AdditionalData { get; set; }
     [JsonRequired] public List<EncounterMember> Heroes { get; set; } = [];
     [JsonRequired] public List<EncounterMember> Monsters { get; set; } = [];
+    public int TeamCount { get; set; } = 2;
     public int Round { get; set; } = 1;
     public int CurrentTurn { get; set; }
 }

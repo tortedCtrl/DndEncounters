@@ -19,12 +19,10 @@ public partial class MainWindow
 {
     private int _openMenu = -1;
     private bool _isLightTheme = true;
-    private static readonly string[] MenuNames = ["Создание", "Коллекция", "Библиотека"];
+    private static readonly string[] MenuNames = ["Коллекция", "Библиотека"];
 
     private static readonly string[][] MenuItems =
     [
-        ["Монстр", "Персонаж", "Энкаунтер", "Заклинание", "Снаряжение", "Магический предмет", "Предыстория",
-            "Черта", "Раса", "Класс", "Подкласс", "Кампания"],
         ["Монстр", "Персонаж", "Энкаунтер", "Заклинание", "Снаряжение", "Магический предмет", "Предыстория",
             "Черта", "Раса", "Класс", "Подкласс", "Кампания"],
         ["Бестиарий", "Снаряжение", "Список заклинаний", "Магические предметы", "Черты", "Расы", "Предыстории", "Классы"]
@@ -103,7 +101,6 @@ public partial class MainWindow
         var blur = new BlurEffect();
         ContentHost.Effect = blur;
         toggle.Focus();
-        UpdateArrows();
         var slide = new TranslateTransform();
 #if !MOBILE
         panel.RenderTransform = slide;
@@ -157,7 +154,6 @@ public partial class MainWindow
         ContentHost.Effect = null;
         ContentHost.IsEnabled = Header.IsEnabled = true;
         NavigationPanel.Children[0].Focus();
-        UpdateArrows();
     }
 
     private void ExpandSection(int index)
@@ -194,9 +190,9 @@ public partial class MainWindow
         {
             var available = group switch
             {
-                0 or 1 => item is "Монстр" or "Персонаж" or "Энкаунтер" or "Заклинание" or "Снаряжение" or "Магический предмет"
+                0 => item is "Монстр" or "Персонаж" or "Энкаунтер" or "Заклинание" or "Снаряжение" or "Магический предмет"
                     or "Предыстория" or "Черта" or "Раса" or "Класс" or "Подкласс",
-                2 => item is "Магические предметы" or "Бестиарий" or "Список заклинаний" or "Снаряжение" or "Классы" or "Черты" or "Расы" or "Предыстории",
+                1 => item is "Магические предметы" or "Бестиарий" or "Список заклинаний" or "Снаряжение" or "Классы" or "Черты" or "Расы" or "Предыстории",
                 _ => false
             };
             var button = MenuEntry(item, true);
@@ -207,13 +203,7 @@ public partial class MainWindow
                 {
                     if (BlockSheetExit()) return;
                     CloseNavigation();
-                    // Создание из главного меню не наследует открытый ранее лист.
-                    if (group == 0)
-                    {
-                        _screens.Remove(ScreenLevel.Sheet);
-                        _screens.Remove(ScreenLevel.Catalog);
-                    }
-                    if (group == 2)
+                    if (group == 1)
                     {
                         if (item == "Бестиарий") ShowBestiary();
                         else if (item == "Магические предметы") ShowMagicItemLibrary();
@@ -223,20 +213,6 @@ public partial class MainWindow
                         else if (item == "Расы") ShowRaceLibrary();
                         else if (item == "Черты") ShowOriginLibrary(item, FeatFields(OriginCatalog.Books.Feats));
                         else ShowOriginLibrary(item, BackgroundFields(OriginCatalog.Books.Backgrounds));
-                    }
-                    else if (group == 0)
-                    {
-                        if (item == "Монстр") ShowMonsterCreationChoice();
-                        else if (item == "Персонаж") ShowHeroEditor(null);
-                        else if (item == "Заклинание") ShowSpellEditor(null);
-                        else if (item == "Магический предмет") ShowMagicItemEditor(null);
-                        else if (item == "Снаряжение") ShowEquipmentEditor(null);
-                        else if (item == "Предыстория") ShowBackgroundEditor(null);
-                        else if (item == "Черта") ShowFeatEditor(null);
-                        else if (item == "Раса") ShowRaceEditor(null);
-                        else if (item == "Класс") ShowClassEditor(null);
-                        else if (item == "Подкласс") ShowSubclassCollection(true);
-                        else ShowEncounterEditor(null);
                     }
                     else if (item == "Монстр") ShowMonsterCollection();
                     else if (item == "Персонаж") ShowHeroCollection();
@@ -348,6 +324,7 @@ public partial class MainWindow
     {
         var page = NewPage();
         page.Children.Add(Heading("Ваши приключения", "Создавайте монстров и собирайте боевые сцены."));
+        DraftList(page);
         AddHomeCards(page);
         if (_store.LoadWarnings.Count > 0)
             page.Children.Add(new TextBlock { Text = string.Join(Environment.NewLine, _store.LoadWarnings), Foreground = Brush.Parse("#E58C7A"), TextWrapping = TextWrapping.Wrap });

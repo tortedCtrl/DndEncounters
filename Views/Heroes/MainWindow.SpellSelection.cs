@@ -12,7 +12,9 @@ public partial class MainWindow
         var link = ActionButton(spell.Name, () =>
         {
             var (summary, text) = SpellContent(spell);
-            ShowSpellWindow(spell.Name, new StackPanel { Spacing = 10, Children = { summary, text } });
+            var body = new StackPanel { Spacing = 10, Children = { summary,text } };
+            AddBattleSpell(body,spell,_sheetBattle?.ActiveCombat.Heroes.Find(m => m.HeroId == _shownHero));
+            ShowSpellWindow(spell.Name,body,modal:_sheetBattle != null);
         });
         link.Content = new TextBlock { Text = spell.Name, TextWrapping = TextWrapping.Wrap, TextDecorations = TextDecorations.Underline };
         link.HorizontalAlignment = HorizontalAlignment.Stretch;

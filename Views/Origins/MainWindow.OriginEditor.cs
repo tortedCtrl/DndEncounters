@@ -86,55 +86,41 @@ public partial class MainWindow
         basic.Children.Add(descriptionField);
         page.Children.Add(CardWithContent(basic));
 
-        var proficiencies = Section("Владения и снаряжение", "Отметьте навыки. Несколько инструментов или языков разделяйте запятыми.");
-        var body = (StackPanel)proficiencies.Child!;
-        body.Children.Add(OriginChoices("Навыки", MonsterRules.SkillAbilities.Keys.Order(), existing?.Skills, out var skills));
-        var tools = Input("Например, инструменты картографа", text: existing?.Tools);
-        var languages = Input("Названия языков через запятую", text: existing?.Languages);
-        body.Children.Add(FieldRow("*,*", Field("Инструменты", tools), Field("Языки", languages)));
+        var gearSection = Section("Снаряжение", "Добавьте предметы из библиотеки или коллекции.");
+        var gearBody = (StackPanel)gearSection.Child!;
         var equipment = Input("Начальные предметы, деньги и варианты выбора", multiline: true, text: existing?.Equipment);
-        body.Children.Add(Field("Снаряжение", equipment));
-        var startingEquipment = AddStartingEquipment(body, existing?.StartingEquipment ?? []);
-        page.Children.Add(proficiencies);
+        if (!string.IsNullOrEmpty(existing?.Equipment)) gearBody.Children.Add(Field("Снаряжение", equipment));
+        var startingEquipment = AddStartingEquipment(gearBody, existing?.StartingEquipment ?? []);
+        page.Children.Add(gearSection);
 
         var feature = Input("Название и действие умения предыстории", multiline: true, text: existing?.Feature);
         var personality = Input("Черты характера, идеалы, привязанности и слабости", multiline: true, text: existing?.Personality);
         var classic = new StackPanel { Spacing = 12 };
         classic.Children.Add(Field("Умение предыстории", feature));
         classic.Children.Add(Field("Особенности личности", personality));
-        page.Children.Add(CardWithContent(Collapsible("Умение и личность · 2014", classic,
-            expanded: !string.IsNullOrEmpty(existing?.Feature) || !string.IsNullOrEmpty(existing?.Personality))));
+        page.Children.Add(CardWithContent(classic));
 
-        var modern = new StackPanel { Spacing = 12 };
-        modern.Children.Add(OriginChoices("Характеристики на выбор", MonsterRules.AbilityNames, existing?.Abilities, out var abilities));
-        var feat = Input("Название черты", text: existing?.FeatName);
-        modern.Children.Add(Field("Черта происхождения", feat));
-        if (_library.Feats.Count > 0)
-        {
-            var picker = Select(_library.Feats.Select(f => f.Name).Distinct().Order(), "Вставить название из коллекции черт");
-            picker.SelectionChanged += (_, _) =>
-            {
-                if (picker.SelectedItem is string value) feat.Text = value;
-                picker.SelectedIndex = -1;
-            };
-            modern.Children.Add(picker);
-        }
-        page.Children.Add(CardWithContent(Collapsible("Характеристики и черта · 2024", modern,
-            expanded: !string.IsNullOrEmpty(existing?.Abilities) || !string.IsNullOrEmpty(existing?.FeatName))));
+        var proficiencies = Section("Владения", "Выберите навыки, инструменты и языки.");
+        var body = (StackPanel)proficiencies.Child!;
+        body.Children.Add(OriginChoices("Навыки", MonsterRules.SkillAbilities.Keys.Order(), existing?.Skills, out var skills));
+        body.Children.Add(OriginChoices("Инструменты", Equipment2014.Items.Concat(_library.Equipment)
+            .Where(Equipment2014.Tool).Select(e => e.Name).Order(), existing?.Tools, out var tools));
+        body.Children.Add(OriginChoices("Языки", SheetLanguages, existing?.Languages, out var languages));
+        page.Children.Add(proficiencies);
 
         var permanent = AddEffectEditor(page, existing?.PermanentEffects, EffectScope.Permanent, DescriptionSources(descriptionField));
-        FinishOriginEditor(page, () =>
+        FinishOriginEditor(page, asDraft =>
         {
             var draft = new HomebrewBackground
             {
                 Id = existing?.Id ?? Guid.NewGuid(), AdditionalData = existing?.AdditionalData,
                 Name = OriginText(name), Description = OriginText(description), Skills = skills(),
-                Tools = OriginText(tools), Languages = OriginText(languages), Equipment = OriginText(equipment),
+                Tools = tools(), Languages = languages(), Equipment = OriginText(equipment),
                 StartingEquipment = startingEquipment(),
                 Feature = OriginText(feature), Personality = OriginText(personality),
-                Abilities = abilities(), FeatName = OriginText(feat), PermanentEffects = permanent()
+                Abilities = existing?.Abilities ?? "", FeatName = existing?.FeatName ?? "", PermanentEffects = permanent()
             };
-            _library.SaveBackground(draft);
+            if (asDraft) KeepDraft(draft); else _library.SaveBackground(draft);
             return draft.Id;
         }, finish ?? ShowBackgroundCollection, existing?.Id);
     }
@@ -167,7 +153,7 @@ public partial class MainWindow
         var sources = DescriptionSources(descriptionField);
         var permanent = AddEffectEditor(page, existing?.PermanentEffects, EffectScope.Permanent, sources);
         var self = AddSelfEffects(page, existing?.SelfCast, sources);
-        FinishOriginEditor(page, () =>
+        FinishOriginEditor(page, asDraft =>
         {
             var minimum = ParseInt(level.Text);
             if (minimum == null && OriginText(level).Length > 0)
@@ -180,21 +166,21 @@ public partial class MainWindow
                 Abilities = abilities(), AbilityIncrease = OriginText(increase), Description = OriginText(description),
                 PermanentEffects = permanent(), SelfCast = self()
             };
-            _library.SaveFeat(draft);
+            if (asDraft) KeepDraft(draft); else _library.SaveFeat(draft);
             return draft.Id;
         }, finish ?? ShowFeatCollection, existing?.Id);
     }
 
-    private void FinishOriginEditor(StackPanel page, Func<Guid> save, Action<Guid?> collection, Guid? original)
+    private void FinishOriginEditor(StackPanel page, Func<bool,Guid> save, Action<Guid?> collection, Guid? original)
     {
         page.HorizontalAlignment = HorizontalAlignment.Stretch;
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap };
         page.Children.Add(_status);
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        var actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8 };
         actions.Children.Add(ActionButton("Сохранить", () =>
         {
             Guid id;
-            try { id = save(); }
+            try { id = save(false); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or ArgumentException)
             {
                 ShowStatus($"Не удалось сохранить карточку. {ex.Message}", isError: true);
@@ -202,6 +188,11 @@ public partial class MainWindow
             }
             collection(id);
         }, primary: true));
+        actions.Children.Add(ActionButton("Продолжить позже", () =>
+        {
+            try { save(true); }
+            catch (Exception ex) { ShowStatus(ex.Message, true); }
+        }));
         actions.Children.Add(ActionButton("Отмена", () => collection(original)));
         page.Children.Add(actions);
         SetPage(page);

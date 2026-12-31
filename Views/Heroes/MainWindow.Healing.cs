@@ -7,7 +7,7 @@ public partial class MainWindow
     // Листы хранятся отдельно. При ошибке записи возвращаем уже записанные версии.
     private string? SaveHealing(IReadOnlyCollection<Hero> changes)
     {
-        var originals = _heroes.Where(h => changes.Any(x => x.Id == h.Id)).ToDictionary(h => h.Id);
+        var originals = SheetHeroes.Where(h => changes.Any(x => x.Id == h.Id)).ToDictionary(h => h.Id);
         if (changes.Any(h => !originals.TryGetValue(h.Id,out var old) || old.Sheet?.Revision != h.Sheet!.Revision))
             return "Один из листов изменился. Откройте действие заново.";
         foreach (var h in changes) new HeroStats(h.Sheet!).Sync(h);
@@ -38,7 +38,7 @@ public partial class MainWindow
             var prompt = Text("",16,true);
             var error = Text("");
             var selected = new Dictionary<Guid,int>();
-            var targets = w._heroes.Where(h => h.Sheet?.Edition == 2014 && ClassActions2014.LifeLimit(h.Sheet)>0).ToList();
+            var targets = w.SheetHeroes.Where(h => h.Sheet?.Edition == 2014 && ClassActions2014.LifeLimit(h.Sheet)>0).ToList();
             panel.Children.Add(Text($"Божественный канал · {left}/{pool.Max} · восстановление после короткого или длительного отдыха"));
             panel.Children.Add(Text("Выберите листы героев в пределах 30 футов. Дистанцию проверяет игрок."));
             panel.Children.Add(prompt);
@@ -57,7 +57,7 @@ public partial class MainWindow
                     else if (!selected.ContainsKey(hero.Id)) copies.Remove(hero.Id);
                     var failure = w.SaveHealing(copies.Values);
                     CloseDialog(panel);
-                    Redraw(w._heroes.Single(h => h.Id == hero.Id));
+                    Redraw(w.SheetHeroes.Single(h => h.Id == hero.Id));
                     Notice(failure ?? message);
                 }
                 catch (ArgumentException ex) { error.Text = ex.Message; }

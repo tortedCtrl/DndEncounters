@@ -12,4 +12,7 @@ public sealed record SheetAutomation(
     bool RisingWildMagic = false,
     bool ResetWildMagic = true,
     Guid WildMagicEpoch = default,
-    bool RollConcentration = false);
+    bool RollConcentration = false,
+    bool CombatDamage = false,
+    bool HeroConditionSaves = true,
+    bool MonsterConditionSaves = true);

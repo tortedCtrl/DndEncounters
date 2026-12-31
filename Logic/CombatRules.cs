@@ -57,7 +57,7 @@ public static class CombatRules
             return false;
         }
 
-        var combat = new CombatState { Heroes = encounter.Heroes.Select(ModelCloner.CloneMember).ToList() };
+        var combat = new CombatState { TeamCount = encounter.TeamCount, Heroes = encounter.Heroes.Select(ModelCloner.CloneMember).ToList() };
         var counters = new Dictionary<string, int>(StringComparer.CurrentCultureIgnoreCase);
         foreach (var member in encounter.Monsters)
         {

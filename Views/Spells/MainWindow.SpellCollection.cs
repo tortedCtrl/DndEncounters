@@ -42,7 +42,7 @@ public partial class MainWindow
     private void ShowSpellDetails(LibrarySpell spell) => ShowSpellWindow(spell.Name,
         new SelectableTextBlock { Text = spell.Name, FontSize = 19, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
 
-    private void ShowSpellDetails(MonsterSpell selection)
+    private void ShowSpellDetails(MonsterSpell selection, EncounterMember? actor = null)
     {
         var spell = _library.AllSpells.FirstOrDefault(s => s.Id == selection.Id);
         var body = new StackPanel { Spacing = 16 };
@@ -56,6 +56,7 @@ public partial class MainWindow
                     Text = $"При выборе сохранено «{selection.Name}» ({SpellLevel(selection.Level)}). " +
                         "Показана текущая версия из библиотеки.", TextWrapping = TextWrapping.Wrap
                 });
+            AddBattleSpell(body,spell,actor);
             body.Children.Add(details);
         }
         else
@@ -67,7 +68,7 @@ public partial class MainWindow
                     "При выборе сохранены только название и уровень заклинания.", TextWrapping = TextWrapping.Wrap
             });
         }
-        ShowSpellWindow(spell?.Name ?? selection.Name, body);
+        ShowSpellWindow(spell?.Name ?? selection.Name, body, modal: actor != null);
     }
 
     private async void ShowSpellWindow(string name, Control body, Window? owner = null, Action? closed = null, bool modal = false)
@@ -151,10 +152,24 @@ public partial class MainWindow
             components.Add($"М ({materials}{(spell.ConsumesMaterials ? ", расходуются" : "")})");
         Add("Компоненты", components.Count == 0 ? "Нет" : string.Join(", ", components));
         Add("Цель", spell.Target);
+        if (spell.Targeting is {} rules) Add("Выбор целей",TargetSummary(rules));
         foreach (var entry in spell.Measures) Add(entry.Key, entry.Value.ToString());
         Add("Область действия", spell.Area);
         Add("Атака или спасбросок", spell.AttackOrSave);
         if (spell.Roll is { } roll) details.Children.Add(SpellRollButton(roll));
+        foreach (var table in spell.Tables ?? [])
+        {
+            if (table.Rows.Count == 0) continue;
+            details.Children.Add(Card(ArtifactRules.Caption(table), ArtifactRules.Table(table)));
+            if (table.Mode == ArtifactMode.Dice && table.Rows[^1].Through is > 0 and < int.MaxValue)
+                details.Children.Add(ActionButton("Бросить · " + table.Name, () =>
+                {
+                    int result = Random.Shared.Next(1, table.Rows[^1].Through + 1);
+                    var row = table.Rows.First(r => r.Through >= result);
+                    ShowToast(new TextBlock { Text = $"Выпало {result} · " + ArtifactRules.Table(table with
+                        { Rows = [row with { Through = 1 }] }), TextWrapping = TextWrapping.Wrap });
+                }));
+        }
         Add(spell.Roll == null ? "Урон или лечение" : "Пояснение", spell.DamageOrHealing);
         details.Children.Add(CreateFormattedTextBlock(spell.DisplayDescription()));
         foreach (var g in spell.Growth) Add("Усиление", g.Describe());

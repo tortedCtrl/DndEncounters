@@ -49,7 +49,7 @@ public partial class MainWindow
             () => _library.Equipment.Count == 0
                 ? Card("Коллекция пока пуста", "Создайте первый предмет снаряжения.")
                 : Card("Предметы не найдены", "Измените запрос или сбросьте фильтры."),
-            ActionButton("Создать снаряжение", () => ShowEquipmentEditor(null), primary: true), spacing: 10);
+            ActionButton("Создать предмет", () => CreateItem(), primary: true), spacing: 10);
         SetPage(page, ScreenLevel.Catalog);
     }
 
@@ -63,7 +63,7 @@ public partial class MainWindow
             () => _library.MagicItems.Count == 0
                 ? Card("Коллекция пока пуста", "Создайте первый магический предмет.")
                 : Card("Предметы не найдены", "Измените запрос или сбросьте фильтры."),
-            ActionButton("Создать предмет", () => ShowMagicItemEditor(null), primary: true), spacing: 10);
+            ActionButton("Создать предмет", () => CreateItem(), primary: true), spacing: 10);
         SetPage(page, ScreenLevel.Catalog);
     }
 

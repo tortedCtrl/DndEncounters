@@ -114,14 +114,14 @@ public partial class MainWindow
                 page.Children.Add(w.Field(t.Label, Choice(t.Names.Except(other).Prepend("—"), S.Get(t.Key),
                     value => S.Fields[t.Key] = value == "—" ? "" : value)));
             }
-            Fields("Знание языков", "Особые чувства", "Другие владения");
+            Fields("Особые чувства", "Другие владения");
             Note("Дополнительные владения по разрешению мастера");
             var items = Equipment2014.Items.Concat(Lib.Equipment).Where(e => Equipment2014.Requirement(e).Length > 0).ToArray();
-            foreach (var key in new[] { "Оружие", "Доспехи", "Инструменты" })
+            foreach (var key in new[] { "Знание языков", "Оружие", "Доспехи", "Инструменты" })
             {
                 var values = S.Get(key).Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
                 var panel = new WrapPanel { ItemSpacing = 16, LineSpacing = 5 };
-                var names = items.Where(e => Equipment2014.Tool(e) ? key == "Инструменты" :
+                var names = key == "Знание языков" ? SheetLanguages.Concat(values).Distinct().Order() : items.Where(e => Equipment2014.Tool(e) ? key == "Инструменты" :
                     e.Category.Contains("оружие") ? key == "Оружие" : key == "Доспехи")
                     .Select(e => e.Category.StartsWith("Особое ") && key == "Оружие"
                         ? "Особое оружие" : Equipment2014.Requirement(e))
@@ -149,7 +149,9 @@ public partial class MainWindow
             page.Children.Add(w.Card("От предыстории · " + background.Name, background.Equipment));
             foreach (var line in Equipment2014.BackgroundItems(background))
             {
+                if (Equipment2014.Purse(line) != null) continue;
                 var candidates = Equipment2014.StartingOptions(line).ToList();
+                if (candidates.Count == 1) continue;
                 if (candidates.Count == 0) { Note(line); continue; }
                 var key = $"Снаряжение/{background.Id}/{line}";
                 var selected = S.Get(key);
@@ -165,7 +167,7 @@ public partial class MainWindow
                 });
                 page.Children.Add(FieldRow("*,*", new TextBlock { Text = line, TextWrapping = TextWrapping.Wrap }, select));
             }
-            Note("Вещи без карточек перечислены текстом. Их можно записать в «Прочее снаряжение».");
+            Note("Вещи без карточек перечислены текстом.");
         }
     }
 }

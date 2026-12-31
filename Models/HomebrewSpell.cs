@@ -27,15 +27,21 @@ public sealed class HomebrewSpell : SaveRecord
     // null означает, что материальный компонент не требуется.
     public string? Materials { get; init; }
     public bool ConsumesMaterials { get; init; }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public Targeting? Targeting { get; init; }
     public string Target { get; init; } = "";
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public SelfCast? SelfCast { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EffectSet? TargetConditions { get; init; }
     public string Area { get; init; } = "";
     public string AttackOrSave { get; init; } = "";
     public string DamageOrHealing { get; init; } = "";
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public SpellRoll? Roll { get; init; }
     public string Description { get; init; } = "";
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public List<ArtifactPower>? Tables { get; init; }
     public List<SpellGrowth> Growth { get; init; } = [];
     public string AtHigherLevels { get; init; } = "";
 
@@ -43,7 +49,11 @@ public sealed class HomebrewSpell : SaveRecord
     public IReadOnlyList<SelfEffect> EffectsForCast(bool targetIsCaster) =>
         targetIsCaster && (Target == SelfCast.TargetName || BookId > 0) && SelfCast != null ? SelfCast.Effects : [];
 
-    public string DisplayDescription() => SelfCast?.AppendTo(Description, "Эффекты на себя") ?? Description;
+    public string DisplayDescription()
+    {
+        var text = SelfCast?.AppendTo(Description, "Эффекты на себя") ?? Description;
+        return TargetConditions?.AppendTo(text,"Состояния целей") ?? text;
+    }
 
     internal string? ValidationError()
     {
@@ -56,12 +66,21 @@ public sealed class HomebrewSpell : SaveRecord
         if (string.IsNullOrWhiteSpace(Duration)) return "Укажите длительность.";
         if ((Materials is not null || ConsumesMaterials) && string.IsNullOrWhiteSpace(Materials))
             return "Опишите материалы или снимите отметку «Материальный».";
+        if (Tables is { Count: > 0 })
+        {
+            if (Tables.Any(p => p == null || p.Mode is not (ArtifactMode.Direct or ArtifactMode.Dice) ||
+                p.Rows == null || p.Rows.Any(r => r == null || r.Spell != null)))
+                return "Проверьте таблицы результатов заклинания.";
+            if (ArtifactRules.Validate(new HomebrewMagicItem { Powers = Tables }) is {} error) return error;
+        }
         if (Roll?.ValidationError() is { } rollError) return rollError;
         if (SelfCast != null)
         {
             if (BookId == 0 && Target != SelfCast.TargetName) return "Эффекты заклинателя доступны только для цели «На себя».";
             if (SelfEffects.ValidationError(SelfCast.Effects) is { } error) return error;
         }
+        if (TargetConditions != null && SelfEffects.ValidationError(TargetConditions.Effects,EffectScope.Conditions) is {} problem)
+            return problem;
         if (SpellScaling.Error(this) is { } scalingError) return scalingError;
         if (string.IsNullOrWhiteSpace(DisplayDescription())) return "Добавьте описание эффекта.";
         return null;

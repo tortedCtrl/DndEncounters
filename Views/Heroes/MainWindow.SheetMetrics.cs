@@ -38,27 +38,31 @@ public partial class MainWindow
                 button.Background = Brushes.Transparent;
                 return button;
             }
-            Control Ribbon(string label,string value,bool round)
+            var star = Button(S.Inspired ? "★" : "☆", () => Commit(() => S.Inspired = !S.Inspired));
+            var help = Button("Вдохновение", () => Notice("Звезда выдаёт или снимает вдохновение. Потратьте его до атаки, проверки или спасброска, чтобы бросить с преимуществом."));
+            var mastery = editor == null ? (Control)Text($"БМ {FormatModifier(stats.Mastery)}",16,true)
+                : w.Field("БМ", editor.Value("Мастерство",FormatModifier(stats.Mastery)));
+            body.Children.Add(HeroRow(star, help, mastery));
+            var metrics = new FormGrid(2) { ColumnDefinitions = new ColumnDefinitions("*,*,*,*"), ColumnSpacing = 10 };
+            void Add(string label, string value, string formula)
             {
-                var seal = new Border { CornerRadius = new CornerRadius(round ? 22 : 6), Width = 41, Height = 41,
-                    BorderBrush = Red, BorderThickness = new Thickness(1.5), Background = Paper,
-                    Child = Text(value,18,true) };
-                seal.Child.HorizontalAlignment = HorizontalAlignment.Center;
-                seal.Child.VerticalAlignment = VerticalAlignment.Center;
-                var title = Text(label.ToUpperInvariant(),12,true);
-                title.VerticalAlignment = VerticalAlignment.Center;
-                return new Border { BorderBrush = Gold, BorderThickness = new Thickness(1),CornerRadius = new CornerRadius(8,16,16,8),
-                    Background = Paper,Child = FieldRow("45,*",seal,title) };
+                var frame = Frame(label, value, label == "КД", Button("", () => Notice(formula)));
+                Grid.SetColumn(frame, metrics.Children.Count);
+                metrics.Children.Add(frame);
             }
-            var inspire = Button("",() => Commit(() => S.Inspired = !S.Inspired));
-            inspire.HorizontalAlignment = inspire.HorizontalContentAlignment = HorizontalAlignment.Stretch;
-            inspire.BorderThickness = inspire.Padding = new Thickness(0);
-            inspire.Content = Ribbon("Вдохновение",S.Inspired ? "★" : "☆",false);
-            ToolTip.SetTip(inspire,"Вдохновение");
-            body.Children.Add(FieldRow("1.6*,*,1.18*,*,*",Stack(inspire,editor == null ? Ribbon("Мастерство",FormatModifier(stats.Mastery),true) : w.Field("Мастерство",editor.Value("Мастерство",FormatModifier(stats.Mastery)))),
-                Frame("КД",stats.Armor.ToString(),true),Frame("Инициатива",FormatModifier(stats.InitiativeBonus),
-                    button:Roll("Инициатива",stats.InitiativeBonus,initiative:true)),Frame("Скорость",$"{stats.WalkingSpeed}"),
-                Frame("СЛ магии",dc.Length > 0 ? string.Join("/",dc) : S.Get("СЛ заклинаний") is {Length:>0} n ? n : "—")));
+            Add("КД", stats.Armor.ToString(), $"КД = основа {stats.BaseArmor} и поправки {FormatModifier(stats.Armor - stats.BaseArmor)} = {stats.Armor}.");
+            Add("Инициатива", FormatModifier(stats.InitiativeBonus), $"Ловкость {FormatModifier(stats.Mod("Ловкость"))} и поправки {FormatModifier(stats.InitiativeBonus - stats.Mod("Ловкость"))}. Бросок к20 {FormatModifier(stats.InitiativeBonus)}.");
+            Add("Скорость", stats.WalkingSpeed.ToString(), $"Скорость = {stats.BaseSpeed} {FormatModifier(stats.WalkingSpeed - stats.BaseSpeed)} = {stats.WalkingSpeed} футов. Клетка 5 футов · {stats.WalkingSpeed / 5.0:0.##} кл.");
+            Add("СЛ магии", dc.Length > 0 ? string.Join("/",dc) : S.Get("СЛ заклинаний") is {Length:>0} n ? n : "—",
+                dc.Length == 0 ? "СЛ = 8 + БМ + модификатор характеристики заклинателя + поправки." :
+                string.Join("\n", S.Classes.Where(c => SpellRules2014.CanCast(c) && c.Casting.Length > 0).Select(c =>
+                {
+                    int basis = 8 + stats.Mastery + stats.Mod(c.Casting);
+                    int total = stats.Value(SelfParameter.SpellSaveDc, basis);
+                    return $"{c.Name} · 8 + БМ {stats.Mastery} {FormatModifier(stats.Mod(c.Casting))} ({c.Casting}) {FormatModifier(total-basis)} = {total}";
+                })));
+            body.Children.Add(metrics);
+            if (editor == null) body.Children.Add(Roll("Бросок инициативы",stats.InitiativeBonus,initiative:true));
         }
 
         private Control Senses()

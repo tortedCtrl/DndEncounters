@@ -57,8 +57,10 @@ public partial class MainWindow
         var table = Tool("Таблица", () => EditTable(input));
         ToolTip.SetTip(table, "Вставить таблицу или изменить таблицу под курсором");
         toolbar.Children.Add(table);
+        toolbar.Children.Add(Tool("Состояние", () => InsertCondition(input)));
+        toolbar.Children.Add(Tool("Заклинание", () => InsertSpellReference(input)));
         toolbar.Children.Add(Tool("Попадание", () => InsertDescriptionRoll(input, true)));
-        toolbar.Children.Add(Tool("Урон", () => InsertDescriptionRoll(input, false)));
+        toolbar.Children.Add(Tool("Урон / лечение", () => InsertDescriptionRoll(input, false)));
 
         toolbar.Children.Add(Tool("Перезарядка", () => InsertDescriptionRoll(input, false, true)));
 
@@ -89,6 +91,28 @@ public partial class MainWindow
         return editor;
     }
 
+    private async void InsertSpellReference(TextBox input)
+    {
+        int start = Math.Min(input.SelectionStart,input.SelectionEnd);
+        int end = Math.Max(input.SelectionStart,input.SelectionEnd);
+        var picker = new StackPanel { Margin = new Thickness(16), Spacing = 8 };
+        var dialog = new AppDialog { Title = "Вставить заклинание", Width = 620, Content = picker,
+            Background = ThemeBrush("CardBrush"), Foreground = ThemeBrush("TextBrush") };
+        AddCollection(picker,SpellFields(_library.AllSpells),new(),(spell,_) =>
+            ActionButton($"{spell.Name} · {SpellLevel(spell.Level)}",() =>
+            {
+                var markup = $"{{spell:{spell.Id}}}{spell.Name}{{/spell}}";
+                input.SelectionStart = start;
+                input.SelectionEnd = end;
+                input.SelectedText = markup;
+                input.CaretIndex = start + markup.Length;
+                dialog.Close();
+            }),() => Card("Заклинания не найдены."),maxListHeight:320);
+        picker.Children.Add(ActionButton("Отмена",() => dialog.Close()));
+        await dialog.ShowDialog(this);
+        input.Focus();
+    }
+
     private async void InsertDescriptionRoll(TextBox input, bool attack, bool recharge = false)
     {
         var start = Math.Min(input.SelectionStart, input.SelectionEnd);
@@ -101,6 +125,9 @@ public partial class MainWindow
         var example = attack ? "+4" : "1к4+2";
         var field = Input(example, text: start == end ? example : input.SelectedText);
         var preview = EditorNote();
+        var kind = Select(DamageTypes.All.Select(x => x.Name).Prepend("Лечение").Prepend("Урон без типа"),"Тип урона или лечение");
+        kind.SelectedIndex = 0;
+        kind.IsVisible = !attack && !recharge;
         DescriptionRoll? current = null;
         var insert = ActionButton("Вставить", () =>
         {
@@ -115,6 +142,9 @@ public partial class MainWindow
         void Refresh()
         {
             current = DescriptionRoll.FromInput(attack, field.Text ?? "");
+            if (current != null && kind.SelectedIndex > 0)
+                current = current with { Roll = kind.SelectedIndex == 1 ? current.Roll with { Kind = SpellRollKind.Healing } :
+                    current.Roll with { DamageType = DamageTypes.All[kind.SelectedIndex-2].Type } };
             insert.IsEnabled = current != null;
             preview.Text = current?.Markup().Replace("**", "") ?? (attack
                 ? "Введите целое число, например +4 или -2."
@@ -146,6 +176,7 @@ public partial class MainWindow
         }
         else
         {
+            kind.SelectionChanged += (_,_) => Refresh();
             field.TextChanged += (_, _) => Refresh();
             Refresh();
             settings = Field(attack ? "Модификатор попадания (+4 или -2)" : "Урон (1к4+2, 2к6-1 или 3к8)", field);
@@ -156,7 +187,7 @@ public partial class MainWindow
             Margin = new Thickness(18), Spacing = 12,
             Children =
             {
-                settings,
+                settings,kind,
                 preview, new WrapPanel { ItemSpacing = 8, Children = { insert, ActionButton("Отмена", () => dialog.Close()) } }
             }
         };
@@ -248,7 +279,9 @@ public partial class MainWindow
         
         var lines = (text ?? "").Replace("\r\n", "\n").Split('\n');
 
-        Dictionary<Run, DescriptionRoll>? rolls = null;
+        var links = new Dictionary<Run,MonsterSpell>();
+        var conditions = new Dictionary<Run,ConditionAction>();
+        var rolls = new Dictionary<Run,DescriptionRoll>();
         void AddRun(
             string value,
             FontWeight weight,
@@ -264,9 +297,14 @@ public partial class MainWindow
             run.FontWeight = weight;
             run.FontStyle = style;
 
-            if (weight == FontWeight.Bold && DescriptionRoll.Parse(value) is { } roll)
+            if (weight == FontWeight.Bold && ConditionAction.Parse(value) is {} condition)
             {
-                (rolls ??= new())[run] = roll;
+                conditions[run] = condition;
+                underline = true;
+            }
+            else if (weight == FontWeight.Bold && DescriptionRoll.Parse(value) is { } roll)
+            {
+                rolls[run] = roll;
                 underline = true;
             }
             if (underline)
@@ -297,6 +335,21 @@ public partial class MainWindow
                 var nextUnderline = underline;
                 var nextSize = fontSize;
 
+                if (value.AsSpan(i).StartsWith("{spell:") && i+44 <= value.Length && value[i+43] == '}' &&
+                    Guid.TryParse(value.AsSpan(i+7,36),out var id))
+                {
+                    int close = value.IndexOf("{/spell}",i+44,StringComparison.Ordinal);
+                    if (close > i+44)
+                    {
+                        AddRun(value[plainStart..i],weight,style,underline,fontSize);
+                        var name = value[(i+44)..close];
+                        var link = new Run { Text = name, TextDecorations = TextDecorations.Underline, FontStyle = FontStyle.Italic };
+                        links[link] = new MonsterSpell(id,name,_library.AllSpells.FirstOrDefault(x => x.Id == id)?.Level ?? 0);
+                        block.Inlines.Add(link);
+                        i = plainStart = close+8;
+                        continue;
+                    }
+                }
                 // Размер шрифта: {size:24}текст{/size}
                 if (value.AsSpan(i).StartsWith("{size:"))
                 {
@@ -461,11 +514,11 @@ public partial class MainWindow
                 null);
         }
 
-        if (rolls != null) EnableDescriptionRolls(block, rolls);
+        if (rolls.Count + links.Count + conditions.Count > 0) EnableDescriptionRolls(block, rolls, links, conditions);
         return block;
     }
 
-    private void EnableDescriptionRolls(TextBlock block, Dictionary<Run, DescriptionRoll> rolls)
+    private void EnableDescriptionRolls(TextBlock block, Dictionary<Run, DescriptionRoll> rolls, Dictionary<Run,MonsterSpell> links, Dictionary<Run,ConditionAction> conditions)
     {
         block.Background ??= Brushes.Transparent;
         Run? hovered = null;
@@ -479,7 +532,7 @@ public partial class MainWindow
                 if (inline is Run run)
                 {
                     var length = run.Text?.Length ?? 0;
-                    if (rolls.ContainsKey(run) && block.TextLayout.HitTestTextRange(start, length).Any(r => r.Contains(point)))
+                    if ((rolls.ContainsKey(run) || links.ContainsKey(run) || conditions.ContainsKey(run)) && block.TextLayout.HitTestTextRange(start, length).Any(r => r.Contains(point)))
                         return run;
                     start += length;
                 }
@@ -504,8 +557,12 @@ public partial class MainWindow
         {
             if (block is SelectableTextBlock selected && selected.SelectionStart != selected.SelectionEnd) return;
             if (At(e.GetPosition(block)) is not { } run) return;
+            e.Handled = true;
+            if (links.TryGetValue(run,out var spell)) { ShowSpellDetails(spell,Actor(block)); return; }
+            if (conditions.TryGetValue(run,out var action)) { ApplyConditionLink(Actor(block),action); return; }
             var roll = rolls[run];
-            var title = roll.Threshold != null ? run.Text : roll.Attack ? "Бросок атаки" : "Урон";
+            if (roll.Threshold == null && ApplyBattleRoll(Actor(block),roll.Roll,roll.Attack)) return;
+            var title = roll.Roll.Kind == SpellRollKind.Healing ? "Лечение" : roll.Threshold != null ? run.Text : roll.Attack ? "Бросок атаки" : "Урон";
             ShowRoll(roll.Roll, $"{title} · {SelfEffects.AmountText(roll.Roll.Amount)}", null, roll);
             e.Handled = true;
         }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);

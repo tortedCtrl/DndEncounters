@@ -88,6 +88,18 @@ public partial class MainWindow
         return () => selected.Values.Select(s => new ChargedSpell(s, ParseInt(costs[s.Id]) ?? 0)).ToList();
     }
 
+    private void CreateItem(Action<Guid?>? finish = null)
+    {
+        var page = NewPage();
+        page.Children.Add(Heading("Создать предмет", "Выберите тип предмета, чтобы открыть нужные поля."));
+        page.Children.Add(ActionButton("Снаряжение", () =>
+            ShowItemEditor<HomebrewEquipment>(null, _library.SaveEquipment, finish ?? ShowEquipmentCollection)));
+        page.Children.Add(ActionButton("Магический предмет", () =>
+            ShowItemEditor<HomebrewMagicItem>(null, _library.SaveMagicItem, finish ?? ShowMagicItemCollection)));
+        if (finish != null) page.Children.Add(ActionButton("Отмена", () => finish(null)));
+        SetPage(page);
+    }
+
     private void ShowMagicItemEditor(HomebrewMagicItem? existing) =>
         ShowItemEditor(existing, _library.SaveMagicItem, ShowMagicItemCollection);
 
@@ -100,7 +112,7 @@ public partial class MainWindow
         var gear = existing as HomebrewEquipment;
         var page = NewPage();
         page.HorizontalAlignment = HorizontalAlignment.Stretch;
-        var title = equipment ? "снаряжение" : "магический предмет";
+        var title = "предмет";
         page.Children.Add(Heading((existing is null || template ? "Создать " : "Редактировать ") + title,
             "Homebrew · Поля со звёздочкой обязательны."));
         if (!equipment && (existing == null || template))
@@ -199,8 +211,9 @@ public partial class MainWindow
         var readPowers = equipment ? null : AddArtifactEditor(page, existing as HomebrewMagicItem, sources);
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap };
         page.Children.Add(_status);
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        actions.Children.Add(ActionButton("Сохранить", Save, primary: true));
+        var actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8 };
+        actions.Children.Add(ActionButton("Сохранить", () => Save(false), primary: true));
+        actions.Children.Add(ActionButton("Продолжить позже", () => Save(true)));
         actions.Children.Add(ActionButton("Отмена", () => collection(template ? null : existing?.Id)));
         page.Children.Add(actions);
         SetPage(page);
@@ -219,7 +232,7 @@ public partial class MainWindow
             clearImage.IsVisible = path.Length > 0;
         }
 
-        void Save()
+        void Save(bool asDraft)
         {
             static string Value(TextBox input) => input.Text?.Trim() ?? "";
             var maximum = ParseInt(charges.Text);
@@ -248,6 +261,7 @@ public partial class MainWindow
                 draft.ArmorClass = Value(armor);
             }
             if (item is HomebrewMagicItem magic) readPowers!(magic);
+            if (asDraft) { KeepDraft(item); return; }
             if (item.ValidationError() is { } error) { ShowStatus(error, isError: true); return; }
             if (imagePath != existing?.ImagePath && Path.IsPathFullyQualified(imagePath))
             {

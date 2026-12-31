@@ -17,6 +17,7 @@ namespace DndEncounters;
 
 public partial class MainWindow
 {
+    private static readonly string[] SheetLanguages = ["Общий", "Дварфийский", "Эльфийский", "Великаний", "Гномий", "Гоблинский", "Полуросликов", "Орочий", "Бездны", "Небесный", "Драконий", "Глубинная речь", "Инфернальный", "Первичный", "Сильван", "Подземный"];
     internal static CollectionFields<Monster> MonsterFields(IEnumerable<Monster> monsters)
     {
         var fields = new CollectionFields<Monster>(monsters, m => m.Name);
@@ -43,7 +44,7 @@ public partial class MainWindow
             $"Пустые значения рекомендаций будут рассчитаны по таблице {GameRules.MonsterSource}."));
         var overview = Section("Основное", "Поля со звёздочкой обязательны.");
         var main = (StackPanel)overview.Child!;
-        var mainGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("2*,*,*"), RowDefinitions = new RowDefinitions("Auto,Auto"), ColumnSpacing = 12, RowSpacing = 14 };
+        var mainGrid = new FormGrid() { ColumnDefinitions = new ColumnDefinitions("2*,*,*"), RowDefinitions = new RowDefinitions("Auto,Auto"), ColumnSpacing = 12, RowSpacing = 14 };
         var name = AddTextField(mainGrid, "Имя", "Например, древний красный дракон", "Name", true, 0, 0, monster?.Name);
         var size = AddComboField(mainGrid, "Размер", CreatureChoices.Sizes, "Выберите размер", "Size", true, 1, 0, monster?.Size);
         var type = AddComboField(mainGrid, "Тип", CreatureChoices.Types, "Выберите тип", "Type", true, 2, 0, monster?.Type);
@@ -63,12 +64,12 @@ public partial class MainWindow
             Foreground = MutedBrushValue
         };
         challengeBody.Children.Add(_challengeHints);
-        var challengeGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*,*"), ColumnSpacing = 12 };
+        var challengeGrid = new FormGrid() { ColumnDefinitions = new ColumnDefinitions("*,*,*"), ColumnSpacing = 12 };
         var cr = AddComboField(challengeGrid, "Опасность", MonsterRules.ChallengeRatings, "Выберите опасность", "ChallengeRating", true, 0, 0, monster?.ChallengeRating ?? "0");
         AddTextField(challengeGrid, "Класс доспеха", "", "ArmorClass", true, 1, 0, monster?.ArmorClass?.ToString());
         AddTextField(challengeGrid, "Тип защиты", "Например, природный доспех", "ArmorType", false, 2, 0, monster?.ArmorType);
         challengeBody.Children.Add(challengeGrid);
-        var hpGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("3*,*,*,*"), ColumnSpacing = 12, Margin = new Thickness(0, 12, 0, 0) };
+        var hpGrid = new FormGrid() { ColumnDefinitions = new ColumnDefinitions("3*,*,*,*"), ColumnSpacing = 12, Margin = new Thickness(0, 12, 0, 0) };
         AddTextField(hpGrid, "Среднее количество хитов", "", "AverageHitPoints", true, 0, 0, monster?.AverageHitPoints?.ToString());
         AddTextField(hpGrid, "Количество костей", "Например, 1", "HitDiceCount", true, 1, 0, monster?.HitDiceCount?.ToString());
         AddComboField(hpGrid, "Вид кости", ["d4", "d6", "d8", "d10", "d12", "d20"], "Выберите кость", "HitDie", true, 2, 0, monster?.HitDie ?? "d8");
@@ -149,7 +150,7 @@ public partial class MainWindow
         var combatSection = Section("Боевые параметры", "Спасброски и навыки можно выбрать множественным выбором.");
         var combatFields = (StackPanel)combatSection.Child!;
         // Слева спасброски, под ними скорость; справа навыки тремя столбцами по 6.
-        var combatGrid = new Grid
+        var combatGrid = new FormGrid()
         {
             ColumnDefinitions = new ColumnDefinitions("*,3*"),
             RowDefinitions = new RowDefinitions("Auto,Auto"),
@@ -164,8 +165,8 @@ public partial class MainWindow
             "Выступление", "Запугивание", "Обман", "Убеждение"],
             "Skills", 1, 0, monster?.Skills, columns: 3, rowSpan: 2);
         combatFields.Children.Add(combatGrid);
-        var combatOptions = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 12, Margin = new Thickness(0, 12, 0, 0) };
-        AddTextField(combatOptions, "Пассивное восприятие", "Рекомендуется 10 + модификатор Мудрости + владение навыком Восприятие", "PassivePerception", false, 0, 0, monster?.PassivePerception?.ToString());
+        var combatOptions = new FormGrid() { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 12, Margin = new Thickness(0, 12, 0, 0) };
+        AddTextField(combatOptions, "Пассивное восприятие", "10 + Восприятие", "PassivePerception", false, 0, 0, monster?.PassivePerception?.ToString());
         AddTextField(combatOptions, "Бонус к инициативе", "По умолчанию равен модификатору Ловкости", "InitiativeBonus", false, 1, 0, monster?.InitiativeBonus?.ToString());
         combatFields.Children.Add(combatOptions);
         UpdateDerivedHints();
@@ -173,8 +174,8 @@ public partial class MainWindow
 
         var specialSection = Section("Особые свойства", "Сопротивления, иммунитеты, чувства, языки и среда обитания.");
         var special = (StackPanel)specialSection.Child!;
-        var specialGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto"), ColumnSpacing = 12, RowSpacing = 12 };
-        string[] languages = ["Общий", "Дварфийский", "Эльфийский", "Великаний", "Гномий", "Гоблинский", "Полуросликов", "Орочий", "Бездны", "Небесный", "Драконий", "Глубинная речь", "Инфернальный", "Первичный", "Сильван", "Подземный", "Телепатия"];
+        var specialGrid = new FormGrid() { ColumnDefinitions = new ColumnDefinitions("*,*"), RowDefinitions = new RowDefinitions("Auto,Auto,Auto,Auto"), ColumnSpacing = 12, RowSpacing = 12 };
+        string[] languages = [..SheetLanguages, "Телепатия"];
         AddDamageModifierBlock(specialGrid, 0, 0, 2, monster);
         AddMultiSelect(specialGrid, "Иммунитеты к состояниям", CreatureChoices.Conditions, "ConditionImmunities", 1, 0, SplitChoices(monster?.ConditionImmunities));
         AddTextField(specialGrid, "Чувства", "Например, тёмное зрение 36 м", "Senses", false, 1, 1, monster?.Senses);
@@ -186,13 +187,13 @@ public partial class MainWindow
 
         var descriptionSection = Section("Описание и действия", "Пустые разделы не появятся в статблоке.");
         var descriptions = (StackPanel)descriptionSection.Child!;
-        var features = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 12 };
+        var features = new FormGrid() { ColumnDefinitions = new ColumnDefinitions("*,*"), ColumnSpacing = 12 };
         AddTextField(features, "Особенности", "Описание особенностей существа", "Traits", false, 0, 0, monster?.Traits, multiline: true);
         AddTextField(features, "Действия", "Описание действий", "Actions", false, 1, 0, monster?.Actions, multiline: true);
         descriptions.Children.Add(features);
         var spellEditor = new StackPanel { Spacing = 20, IsVisible = false };
         var readSpellcasting = AddSpellcastingEditor(descriptions, monster?.Spellcasting, name, cr, spellEditor);
-        var descriptionGrid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*"), RowDefinitions = new RowDefinitions("Auto,Auto"), ColumnSpacing = 12, RowSpacing = 12 };
+        var descriptionGrid = new FormGrid() { ColumnDefinitions = new ColumnDefinitions("*,*"), RowDefinitions = new RowDefinitions("Auto,Auto"), ColumnSpacing = 12, RowSpacing = 12 };
         AddTextField(descriptionGrid, "Бонусные действия", "Описание бонусных действий.", "BonusActions", false, 0, 0, monster?.BonusActions, multiline: true);
         AddTextField(descriptionGrid, "Реакции", "Описание реакций.", "Reactions", false, 1, 0, monster?.Reactions, multiline: true);
         AddTextField(descriptionGrid, "Легендарные действия", "Описание легендарных действий.", "LegendaryActions", false, 0, 1, monster?.LegendaryActions, multiline: true);
@@ -330,7 +331,7 @@ public partial class MainWindow
         }));
         page.Children.Add(imagesSection);
 
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10 };
+        var actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8 };
         actions.Children.Add(ActionButton("Отмена", () =>
         {
             if (monster is null)
@@ -351,6 +352,11 @@ public partial class MainWindow
             }
             SaveMonster(monster, readSpellcasting());
         }, primary: true));
+        actions.Children.Add(ActionButton("Продолжить позже", () =>
+        {
+            if (spellEditor.IsVisible) { ShowToast(Card("Сначала завершите ввод заклинания")); return; }
+            SaveMonster(monster, readSpellcasting(), true);
+        }));
         page.Children.Add(actions);
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };
         page.Children.Add(_status);

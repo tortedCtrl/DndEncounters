@@ -69,7 +69,7 @@ public partial class MainWindow
             var target = e.TargetObject as Avalonia.Visual;
             while (target is not null)
             {
-                if (target is TextBox)
+                if (target is TextBox or ComboBox)
                 {
                     e.Handled = true;
                     return;
@@ -82,8 +82,9 @@ public partial class MainWindow
     private bool IsPureScroll(ScrollChangedEventArgs e) =>
         !_wasMinimized && e.ViewportDelta.X == 0 && e.ViewportDelta.Y == 0;
 
-    private StackPanel NewPage()
+    private StackPanel NewPage(bool sheet = false)
     {
+        if (!sheet) _sheetBattle = null;
         _refreshSheet = null;
         _status = null;
         _sideStatus = null;

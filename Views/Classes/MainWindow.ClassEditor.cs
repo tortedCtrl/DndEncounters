@@ -176,7 +176,7 @@ public partial class MainWindow
         die.SelectionChanged += (_, _) => Update();
         Update();
 
-        FinishOriginEditor(page, () =>
+        FinishOriginEditor(page, asDraft =>
         {
             var item = new HomebrewClass
             {
@@ -188,7 +188,7 @@ public partial class MainWindow
                 SubclassTitle = OriginText(title), Levels = readLevels(),
                 Subclasses = readers.Select(read => read()).OfType<HomebrewSubclass>().ToList()
             };
-            _library.SaveClass(item);
+            if (asDraft) KeepDraft(item); else _library.SaveClass(item);
             return item.Id;
         }, finish ?? ShowClassCollection, existing?.Id);
     }

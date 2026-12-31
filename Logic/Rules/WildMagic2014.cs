@@ -77,7 +77,7 @@ internal static class WildMagic2014
         int key = effect.Key;
         if (effect.Action == null) throw new ArgumentException("Эффект разыгрывается вручную.");
         if (effect.Condition is {} condition && !stats.Effects.Any(e=>e.Parameter==SelfParameter.ConditionImmunity && e.Conditions.Contains(condition)))
-            s.Conditions.Add(condition);
+            CombatConditions.Change(s.Conditions,s.ConditionEnds,condition,false,null);
         void Activate(string title, params SelfEffect[] effects)
         {
             s.Active.RemoveAll(p=>p.Name==title);

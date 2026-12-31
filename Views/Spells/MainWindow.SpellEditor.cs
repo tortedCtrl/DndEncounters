@@ -15,7 +15,7 @@ public partial class MainWindow
     {
         var fields = new CollectionFields<HomebrewSpell>(spells, s => s.Name, "Поиск по названию, школе или классу");
         fields.Text("Английское название", s => s.EnglishName, search: true);
-        fields.Number("Уровень", s => s.Level, "По уровню", SpellLevel, SpellLevels);
+        fields.Number("Уровень", s => s.Level, "По уровню", SpellLevel, spells.Select(s => s.Level).Distinct().Order().ToArray());
         fields.Text("Школа", s => s.School, SpellChoices.Schools, sort: "По школе", search: true);
         fields.Text("Класс и подкласс", s => s.Classes, search: true, separator: ClassSeparator);
         fields.Text("Время накладывания", s => s.CastingTime, separator: CastingSeparator);
@@ -168,6 +168,7 @@ public partial class MainWindow
 
         var effect = Section("Эффект", "Укажите только те параметры, которые нужны вашему заклинанию.");
         var effectFields = (StackPanel)effect.Child!;
+        var targeting = TargetFields(effectFields,existing?.Targeting);
         var target = Input("Одно видимое существо", text: existing?.Target);
         var area = Input("Сфера радиусом 10 футов", text: existing?.Area);
         var attack = Input("Дальнобойная атака или спасбросок Ловкости", text: existing?.AttackOrSave);
@@ -178,20 +179,25 @@ public partial class MainWindow
         var description = Input("Что происходит при накладывании заклинания?", multiline: true, text: existing?.Description);
         var scaling = Input("Как меняется эффект с уровнем персонажа или ячейки?", multiline: true, text: existing?.AtHigherLevels);
         var descriptionField = Field("Описание", description, true);
-        var readSelfCast = AddSelfEffects(effectFields, existing?.SelfCast, DescriptionSources(descriptionField), existing is { BookId: > 0 } ? null : target, range);
+        var sources = DescriptionSources(descriptionField);
+        var readConditions = AddEffectEditor(effectFields,existing?.TargetConditions,EffectScope.Conditions,sources);
+        var readSelfCast = AddSelfEffects(effectFields, existing?.SelfCast, sources, existing is { BookId: > 0 } ? null : target, range);
         effectFields.Children.Add(descriptionField);
         effectFields.Children.Add(Field("На более высоких уровнях", scaling));
         var readGrowth = GrowthEditor(effectFields, existing, level, readRoll, readSelfCast);
         page.Children.Add(effect);
+        var tables = new HomebrewMagicItem { Powers = existing?.Tables ?? [] };
+        var readTables = AddArtifactEditor(page, tables, sources, spellTable: true);
 
         var status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, Foreground = Brush.Parse("#E58C7A") };
         page.Children.Add(status);
-        var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
-        actions.Children.Add(ActionButton("Сохранить", Save, primary: true));
+        var actions = new WrapPanel { ItemSpacing = 8, LineSpacing = 8 };
+        actions.Children.Add(ActionButton("Сохранить", () => Save(false), primary: true));
+        actions.Children.Add(ActionButton("Продолжить позже", () => Save(true)));
         actions.Children.Add(ActionButton("Отмена", () => finish(null)));
         page.Children.Add(actions);
 
-        void Save()
+        void Save(bool asDraft)
         {
             static string Value(TextBox box) => box.Text?.Trim() ?? "";
             var (roll, error) = readRoll();
@@ -201,8 +207,10 @@ public partial class MainWindow
                 status.IsVisible = true;
                 return;
             }
+            readTables(tables);
             var spell = new HomebrewSpell
             {
+                Tables = tables.Powers.Count == 0 ? null : tables.Powers,
                 Id = copy ? Guid.NewGuid() : existing?.Id ?? Guid.NewGuid(),
                 BookId = existing?.BookId ?? 0, Measures = existing == null ? [] : new(existing.Measures),
                 Source = existing?.Source ?? "", SourceUrl = existing?.SourceUrl ?? "",
@@ -215,9 +223,12 @@ public partial class MainWindow
                 Verbal = verbal.IsChecked == true, Somatic = somatic.IsChecked == true,
                 Materials = material.IsChecked == true ? Value(materials) : null,
                 ConsumesMaterials = material.IsChecked == true && consumes.IsChecked == true,
+                TargetConditions = readConditions(),
+                Targeting = Value(target) == SelfCast.TargetName ? null : targeting(),
                 Target = Value(target), SelfCast = readSelfCast(), Area = Value(area), AttackOrSave = Value(attack),
                 DamageOrHealing = Value(damage), Roll = roll, Description = Value(description), AtHigherLevels = Value(scaling), Growth = readGrowth()
             };
+            if (asDraft) { KeepDraft(spell); return; }
             try { _library.SaveSpell(spell); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or ArgumentException)
             {

@@ -17,7 +17,7 @@ namespace DndEncounters;
 
 public partial class MainWindow
 {
-    private void SaveMonster(Monster? original, MonsterSpellcasting? spellcasting)
+    private void SaveMonster(Monster? original, MonsterSpellcasting? spellcasting, bool asDraft = false)
     {
         var name = GetText("Name");
         var size = GetSelection("Size");
@@ -27,12 +27,16 @@ public partial class MainWindow
         var averageHp = ParseInt(GetText("AverageHitPoints"));
         var hitDice = ParseInt(GetText("HitDiceCount"));
         var hitDie = GetSelection("HitDie");
-        if (string.IsNullOrWhiteSpace(name) || size is null || type is null || rating is null || hitDie is null)
+        if (!asDraft && (string.IsNullOrWhiteSpace(name) || size is null || type is null || rating is null || hitDie is null))
         {
             ShowStatus("Заполните имя, размер, тип и опасность существа.", isError: true);
             return;
         }
 
+        size ??= "";
+        type ??= "";
+        rating ??= "0";
+        hitDie ??= "";
         var abilities = new Dictionary<string, int>();
         foreach (var ability in MonsterRules.AbilityNames)
         {
@@ -142,6 +146,7 @@ public partial class MainWindow
             if (combo.SelectedIndex >= 0)
                 monster.SetDamageModifier(damageType, DamageModes[combo.SelectedIndex].Value);
 
+        if (asDraft) { KeepDraft(monster); return; }
         try
         {
             var updated = _monsters.ToList();

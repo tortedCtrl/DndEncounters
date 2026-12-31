@@ -17,11 +17,16 @@ namespace DndEncounters;
 
 public partial class MainWindow
 {
-    private Bitmap? TryLoadBitmap(string? path)
+    private Bitmap? TryLoadBitmap(string? path, int thumbnailWidth = 0)
     {
         var fullPath = _store.ResolveImagePath(path);
         if (!File.Exists(fullPath)) return null;
-        try { return new Bitmap(fullPath); }
+        try
+        {
+            if (thumbnailWidth <= 0) return new Bitmap(fullPath);
+            using var stream = File.OpenRead(fullPath);
+            return Bitmap.DecodeToWidth(stream,thumbnailWidth);
+        }
         catch (Exception) { return null; }
     }
 

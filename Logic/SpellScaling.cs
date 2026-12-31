@@ -178,7 +178,7 @@ internal static class SpellScaling
                 foreach (var member in group) SpellBook2014.Apply(member,spell,result);
             var applied = target == null ? [] : SpellBook2014.Apply(target, spell, result);
             if (spell.BookId == 155 && condition is "Ослепление" or "Глухота" or "Паралич" or "Отравление")
-                target?.Conditions.Remove(condition);
+                if (target != null) CombatConditions.Change(target.Conditions,target.ConditionEnds,condition,true,null);
             // Если бросок карточки дублирует эффект, показываем уже выпавшее значение.
             if (result.Roll is { Kind:SpellRollKind.Healing } heal && !heal.Maximum)
             {

@@ -63,7 +63,7 @@ public partial class MainWindow
         page.Children.Add(CardWithContent(Collapsible("Языки, мировоззрение и характеристики · 2014", classic, expanded: hasClassic)));
 
         var permanent = AddEffectEditor(page, existing?.PermanentEffects, EffectScope.Permanent, DescriptionSources(descriptionField));
-        FinishOriginEditor(page, () =>
+        FinishOriginEditor(page, asDraft =>
         {
             var vision = ParseInt(darkvision.Text);
             if (vision == null && OriginText(darkvision).Length > 0)
@@ -77,7 +77,7 @@ public partial class MainWindow
                 Variants = OriginText(variants), Languages = OriginText(languages), Alignment = OriginText(alignment),
                 Abilities = abilities(), AbilityIncrease = OriginText(increase), PermanentEffects = permanent()
             };
-            _library.SaveRace(draft);
+            if (asDraft) KeepDraft(draft); else _library.SaveRace(draft);
             return draft.Id;
         }, finish ?? ShowRaceCollection, existing?.Id);
     }

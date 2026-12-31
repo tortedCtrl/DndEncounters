@@ -21,7 +21,7 @@ public partial class MainWindow
         };
 
         // Краткая памятка по Appendix A, Basic Rules 2014.
-        private static string Condition(string name) => name switch
+        internal static string Condition(string name) => name switch
         {
             "Ослепление" => "Проверки, требующие зрения, проваливаются. Атаки существа идут с помехой, атаки по нему — с преимуществом.",
             "Очарование" => "Нельзя атаковать очаровавшего и направлять на него вредные эффекты. Он получает преимущество на социальные проверки против вас.",
@@ -77,6 +77,15 @@ public partial class MainWindow
 
         private WrapPanel Status()
         {
+            if (editor == null && w._sheetBattle is {} battle && battle.ActiveCombat.Heroes.Find(m => m.HeroId == hero.Id) is {} member)
+            {
+                var controls = w.ConditionButtons(battle,member);
+                controls.Children.Add(Button(S.Concentrating ? "Завершить концентрацию" : "Концентрация", () => Commit(() =>
+                {
+                    if (S.Concentrating) stats.EndConcentration(); else S.Concentrating = true;
+                }), S.Concentrating));
+                return controls;
+            }
             var row = HeroRow(Button("Выдать состояние", () =>
             {
                 var panel = Stack();
@@ -95,7 +104,11 @@ public partial class MainWindow
                 panel.Children.Add(w.ActionButton("Применить", () =>
                 {
                     CloseDialog(panel);
-                    Commit(() => S.Conditions = selected);
+                    Commit(() =>
+                    {
+                        foreach (var removed in S.Conditions.Except(selected)) S.ConditionEnds.Remove(removed);
+                        S.Conditions = selected;
+                    });
                 }, true));
                 w.ShowSpellWindow("Состояния", panel, modal: true);
             }), Button(S.Concentrating ? "Завершить концентрацию" : "Концентрация", () => Commit(() =>

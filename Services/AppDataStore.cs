@@ -4,12 +4,15 @@ using System.Security.Cryptography;
 
 namespace DndEncounters;
 
+internal sealed record EditorDraft(Guid Id, string Name, string Kind, JsonElement Data);
+
 internal sealed record Library(AppDataStore Store, List<Monster> Monsters, List<Hero> Heroes,
     List<Encounter> Encounters, HashSet<Guid> EditorHeroIds, List<HomebrewSpell> Spells,
     List<HomebrewMagicItem> MagicItems, List<HomebrewBackground> Backgrounds, List<HomebrewFeat> Feats,
     List<HomebrewRace> Races, List<HomebrewClass> Classes, List<HomebrewEquipment> Equipment)
 {
     internal IEnumerable<HomebrewSpell> AllSpells => Spells.Concat(SpellBook2014.Cards).DistinctBy(s => s.Id);
+    internal List<EditorDraft> EditorDrafts { get; init; } = [];
     internal List<Hero> Drafts { get; init; } = [];
 
     public void SaveClass(HomebrewClass item) => SaveOrigin("homebrew_classes.json", Classes, item);
@@ -103,6 +106,25 @@ public sealed partial class AppDataStore
 {
     private readonly string _settingsDirectory;
     private string SettingsPath => Path.Combine(_settingsDirectory, "settings.json");
+    internal EditorDraft CreateDraft(object card)
+    {
+        var (_, name) = Identity(card);
+        var data = JsonSerializer.SerializeToElement(card, card.GetType(), _jsonOptions);
+        return new EditorDraft(Guid.NewGuid(), string.IsNullOrWhiteSpace(name) ? "Без имени" : name,
+            card.GetType().Name, data);
+    }
+
+    internal T ReadDraft<T>(EditorDraft draft) where T : class
+    {
+        if (typeof(T).Name != draft.Kind || draft.Data.ValueKind != JsonValueKind.Object)
+            throw new JsonException("Неизвестный формат черновика.");
+        var copy = System.Text.Json.Nodes.JsonNode.Parse(draft.Data.GetRawText())!.AsObject();
+        copy["Id"] = Guid.NewGuid();
+        return copy.Deserialize<T>(_jsonOptions) ?? throw new JsonException("Пустой черновик.");
+    }
+
+    internal System.Threading.Tasks.Task ExportCard<T>(Stream stream, T card) => JsonSerializer.SerializeAsync(stream, card, _jsonOptions);
+
     private readonly JsonSerializerOptions _jsonOptions = new()
     {
         WriteIndented = true,
@@ -133,6 +155,8 @@ public sealed partial class AppDataStore
 #if MOBILE
         DataDirectory = settingsDirectory;
 #else
+        if (OperatingSystem.IsWindows() && !Directory.Exists(DataDirectory))
+            DataDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DndEncounters");
         if (OperatingSystem.IsMacOS() && !Directory.Exists(DataDirectory))
             DataDirectory = settingsDirectory;
 #endif
@@ -182,7 +206,7 @@ public sealed partial class AppDataStore
             LoadCollection<HomebrewRace>("homebrew_races.json"),
             LoadCollection<HomebrewClass>("homebrew_classes.json"),
             LoadCollection<HomebrewEquipment>("homebrew_equipment.json"))
-        { Drafts = LoadCollection<Hero>("hero_drafts.json") };
+        { Drafts = LoadCollection<Hero>("hero_drafts.json"), EditorDrafts = LoadCollection<EditorDraft>("editor_drafts.json") };
         // Не записываем ничего при открытии или проверке папки. Для старых боёв
         // запоминаем доступные сейчас карточки до первого изменения библиотеки.
         _pendingSnapshots = null;
@@ -319,7 +343,10 @@ public sealed partial class AppDataStore
 
     private static bool InvalidMembers(List<EncounterMember> heroes, List<EncounterMember> monsters) =>
         heroes is null || monsters is null || heroes.Concat(monsters)
-            .Any(member => member is null || member.Snapshot?.Monster is { } monster && InvalidRecord(monster));
+            .Any(member => member is null || member.UsedSlots is null || member.SaveBonuses == null || member.Conditions == null ||
+                member.ConditionEnds == null || member.ConditionEnds.Values.Any(e => e is not { Valid:true }) ||
+                member.BattleHero is {} hero && (member.HeroId != hero.Id || hero.Sheet == null || InvalidRecord(hero)) ||
+                member.Snapshot?.Monster is { } monster && InvalidRecord(monster));
 
     // File.Exists и Directory.Exists скрывают ошибки доступа, выдавая их за отсутствие данных.
     private static bool EntryExists(string path)
@@ -433,6 +460,7 @@ public sealed partial class AppDataStore
 
     private static (Guid Id, string Name) Identity<T>(T item) => item switch
     {
+        EditorDraft draft => (draft.Id, draft.Name),
         Hero hero => (hero.Id, hero.Name ?? "Без имени"),
         HomebrewSpell spell => (spell.Id, spell.Name),
         HomebrewItem itemCard => (itemCard.Id, itemCard.Name),

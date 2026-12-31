@@ -9,7 +9,7 @@ public partial class MainWindow
     private sealed partial class SheetView
     {
         private void D20(string label,int bonus,int? target = null,bool advantage = false,bool concentration = false,
-            bool initiative = false,Loadout2014.Strike? attack = null,bool death = false,int? automaticCheck = null,string? ability = null)
+            bool initiative = false,Loadout2014.Strike? attack = null,bool death = false,int? automaticCheck = null,string? ability = null, bool asked = false)
         {
             bool compare = automaticCheck.HasValue || Auto.CheckResults;
             bool saving = death || concentration || label.StartsWith("Спасбросок");
@@ -28,6 +28,35 @@ public partial class MainWindow
             if (saving && (death || ability == "Мудрость") && S.Active.Any(p => p.BookId == 158)) advantage = true;
             if (saving && (ability is "Интеллект" or "Мудрость" or "Харизма") && S.Active.Any(p => p.BookId == 3049)) advantage = true;
             if (S.Active.Any(p => p.BookId == 264 || saving && p.BookId == 6)) advantage = true;
+            if (!asked && S.Inspired && !advantage && automaticCheck == null && editor == null)
+            {
+                _ = AskInspiration();
+                return;
+            }
+            async System.Threading.Tasks.Task AskInspiration()
+            {
+                var revisionBefore = S.Revision;
+                var dialog = new AppDialog { Title = "Вдохновение", Width = 380, Height = 250,
+                    Background = w.ThemeBrush("WindowBrush"), Foreground = w.ThemeBrush("TextBrush") };
+                var choices = Stack(Text(label), Button("Бросить обычно", () => dialog.Close(1)),
+                    Button("Потратить вдохновение", () => dialog.Close(2), true),
+                    Button("Отмена", dialog.Close));
+                choices.Margin = new Avalonia.Thickness(16);
+                dialog.Content = new ScrollViewer { Content = choices };
+                var answer = await dialog.ShowDialog<int>(w);
+                if (answer is not (1 or 2)) return;
+                if (w.SheetHeroes.FirstOrDefault(x => x.Id == hero.Id)?.Sheet?.Revision != revisionBefore)
+                {
+                    Notice("Лист изменился. Повторите бросок.");
+                    return;
+                }
+                if (answer == 2)
+                {
+                    Commit(() => S.Inspired = false);
+                    if (w.SheetHeroes.FirstOrDefault(x => x.Id == hero.Id)?.Sheet?.Inspired != false) return;
+                }
+                D20(label,bonus,target,answer == 2,concentration,initiative,attack,death,automaticCheck,ability,true);
+            }
             int die = RollDie();
             string dice = die.ToString();
             if (advantage)
@@ -100,7 +129,7 @@ public partial class MainWindow
                         string report = "";
                         Commit(() =>
                         {
-                            report = ArtifactRules.Use(S,g,power,Auto);
+                            report = ArtifactRules.Use(S,g,power,Auto,targetCondition:w._sheetBattle == null ? null : QueueCondition);
                             if (concentration) S.Checks.RemoveAt(automaticCheck ?? 0);
                         });
                         panel.Children.Clear();

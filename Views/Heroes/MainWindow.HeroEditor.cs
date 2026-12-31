@@ -41,7 +41,7 @@ public partial class MainWindow
         hp.IsReadOnly = hero is not null && (!inCombat || hero.MaxHitPoints.HasValue);
     }
 
-    private void ShowQuickHeroEditor(Hero? existing)
+    private void ShowQuickHeroEditor(Hero? existing, bool fromDraft = false)
     {
         var hero = existing?.CopyForEditing() ?? new Hero();
         var page = NewPage();
@@ -61,7 +61,7 @@ public partial class MainWindow
         SetPortrait(hero.ImagePath);
         page.Children.Add(Field("Имя", name)); page.Children.Add(Field("Максимум хитов", hp)); page.Children.Add(Field("Уровень", level)); page.Children.Add(Field("Бонус инициативы", initiative));
         page.Children.Add(preview); page.Children.Add(status);
-        var heroImageButtons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        var heroImageButtons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8 };
         heroImageButtons.Children.Add(ActionButton("Выбрать изображение…", async () =>
         {
             var picked = await PickImageFileAsync("Выберите изображение героя");
@@ -71,12 +71,12 @@ public partial class MainWindow
         heroImageButtons.Children.Add(ActionButton("Удалить изображение", () => SetPortrait("")));
         page.Children.Add(heroImageButtons);
 
-        var heroSaveButtons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        var heroSaveButtons = new WrapPanel { ItemSpacing = 8, LineSpacing = 8 };
         heroSaveButtons.Children.Add(ActionButton("Сохранить", () =>
         {
             if (string.IsNullOrWhiteSpace(name.Text)) { ShowStatus("Введите имя героя.", isError: true); return; }
             var updated = _heroes.ToList();
-            if (existing is null) updated.Add(hero);
+            if (existing is null || fromDraft) updated.Add(hero);
             else
             {
                 var index = updated.IndexOf(existing);
@@ -99,6 +99,14 @@ public partial class MainWindow
             ShowHeroCollection();
         }, primary: true));
         // Кнопка отмены стоит справа от кнопки сохранения.
+        heroSaveButtons.Children.Add(ActionButton("Продолжить позже", () =>
+        {
+            hero.Name = name.Text?.Trim() ?? "";
+            hero.MaxHitPoints = ParseInt(hp.Text);
+            hero.Level = ParseInt(level.Text);
+            hero.InitiativeBonus = ParseInt(initiative.Text) ?? 0;
+            KeepDraft(hero);
+        }));
         heroSaveButtons.Children.Add(ActionButton("Отмена", ShowHeroCollection));
         page.Children.Add(heroSaveButtons);
         _status = new TextBlock { IsVisible = false, TextWrapping = TextWrapping.Wrap, FontSize = 13 };

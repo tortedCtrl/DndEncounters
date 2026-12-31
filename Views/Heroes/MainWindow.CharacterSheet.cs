@@ -16,6 +16,7 @@ public partial class MainWindow
     {
         if (_shownHero != hero.Id) ToastPanel.Children.Clear();
         _shownHero = hero.Id;
+        _battleSheetTab = tab;
         new SheetView(this, hero.CopyForEditing(), tab).Render(celebrate);
     }
 
@@ -61,6 +62,30 @@ public partial class MainWindow
         }
         private void Notice(string message) => w.ShowToast(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, FontSize = 16 });
 
+        private readonly List<(EncounterMember Member,SelfEffect Effect)> pendingConditions = [];
+
+        private void QueueCondition(SelfEffect effect,Targeting? rules)
+        {
+            if (w._sheetBattle?.Combat is not {} state || !Auto.Effects || editor != null) return;
+            var actor = state.Heroes.Single(m => m.HeroId == hero.Id);
+            var targets = Combatants(state).Where(m => rules?.Group == TargetGroup.Self ? m == actor :
+                w._targets.GetValueOrDefault(actor.Id)?.Contains(m.Id) == true).ToArray();
+            if (targets.Length == 0 || rules != null && (!rules.AcceptsCount(targets.Length) || targets.Any(t => !rules.Allows(actor,t))))
+                throw new ArgumentException("Выберите подходящие цели в шапке боевого листа.");
+            foreach (var target in targets) pendingConditions.Add((target,effect));
+        }
+
+        private void QueueSpellConditions(HomebrewSpell spell)
+        {
+            if (spell.TargetConditions == null || !Auto.Effects) return;
+            foreach (var effect in spell.TargetConditions.Effects)
+            {
+                if (spell.Target == SelfCast.TargetName || spell.Targeting?.Group == TargetGroup.Self)
+                    stats.Activate(Guid.NewGuid(),spell.Name,false,[effect]);
+                else QueueCondition(effect,spell.Targeting);
+            }
+        }
+
         private void Commit(Action change, string? message = null, Func<string>? report = null, Hero[]? recipients = null)
         {
             if (editor != null)
@@ -69,7 +94,8 @@ public partial class MainWindow
                 catch (ArgumentException ex) { Notice(ex.Message); }
                 return;
             }
-            var old = w._heroes.Single(x => x.Id == hero.Id);
+            pendingConditions.Clear();
+            var old = w.SheetHeroes.Single(x => x.Id == hero.Id);
 
             int pending = S.Checks.Count;
             int spent = S.UsedSlots.Sum() + S.UsedPact.Sum();
@@ -85,11 +111,21 @@ public partial class MainWindow
                     w.SaveSheet(saved) ? null : w._status?.Text ?? "Ошибка сохранения";
                 if (error != null)
                 {
-                    w.ShowSheet(w._heroes.Single(x => x.Id == hero.Id), tab);
+                    w.ShowSheet(w.SheetHeroes.Single(x => x.Id == hero.Id), tab);
                     Notice(error);
                     return;
                 }
                 S.Revision = saved.Sheet!.Revision;
+                if (pendingConditions.Count > 0 && w._sheetBattle is {} battle)
+                {
+                    var updates = pendingConditions.SelectMany(pair => CombatConditions.ApplyEffects(pair.Member,[pair.Effect])).ToList();
+                    w.SaveCombat(battle);
+                    var current = w.SheetHeroes.Single(h => h.Id == hero.Id).Sheet!;
+                    S.Revision = current.Revision;
+                    S.Conditions = new(current.Conditions);
+                    S.ConditionEnds = new(current.ConditionEnds);
+                    Notice(string.Join("\n",updates));
+                }
             }
             catch (ArgumentException ex) { w.ShowSheet(old, tab); Notice(ex.Message); return; }
             Redraw(hero);
@@ -165,7 +201,7 @@ public partial class MainWindow
             foreach (var gear in S.Gear) MagicItems2014.Refresh(gear);
             SpellRules2014.Sync(S, w._library.AllSpells);
             stats = new(S);
-            page = reuse ?? w.NewPage();
+            page = reuse ?? w.NewPage(sheet:true);
             page.Children.Clear();
             w._refreshSheet = editor == null && tab < 5 ? () => Redraw(hero) : null;
             page.HorizontalAlignment = HorizontalAlignment.Stretch;
@@ -186,7 +222,13 @@ public partial class MainWindow
             var level = Box("Уровень", Text(S.Level.ToString(), 30, true), Text($"{S.Number("Опыт")} XP", 12));
             foreach (var line in ((StackPanel)level.Child!).Children.OfType<TextBlock>())
                 line.TextAlignment = TextAlignment.Center;
-            if (editor == null) body.Children.Add(FieldRow("82,*,155", crest, identity, level));
+            if (editor == null && w._sheetBattle is {} battle && battle.ActiveCombat.Heroes.Find(m => m.HeroId == hero.Id) is {} actor)
+            {
+                w._sheetTabs[actor.Id] = tab;
+                page.Children.Add(w.BattleTabs(battle,actor));
+                body.Children.Add(FieldRow("82,*,*,155",crest,identity,Stack(w.TeamButton(battle,actor),w.TargetPicker(battle,actor)),level));
+            }
+            else if (editor == null) body.Children.Add(FieldRow("82,*,155", crest, identity, level));
             else
             {
                 body.Children.Add(editor.SaveRow());
@@ -292,7 +334,7 @@ public partial class MainWindow
             var skills = Box("Навыки", MonsterRules.SkillAbilities.Keys.Order().Select(k => Roll(Mark(k) + SkillLabel(k), stats.SkillBonus(k),
                 advantage: stats.Dancing && k == "Акробатика", check: true, caption: "Проверка · " + SkillLabel(k), ability:MonsterRules.SkillAbilities[k])).ToArray());
             var right = Stack(Health());
-            body.Children.Add(FieldRow("1*,1.38*,1.25*", left, skills, right));
+            body.Children.Add(FieldRow("1*,1.25*,1.38*", left, right, skills));
             Resources(right);
 
         }

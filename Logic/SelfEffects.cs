@@ -4,7 +4,7 @@ using static DndEncounters.SelfParameter;
 namespace DndEncounters;
 
 internal enum EffectInput { Adjustment, Quantity, Protection, Conditions, Choice, Named }
-internal enum EffectScope { Self, Permanent, Item, Outcome }
+internal enum EffectScope { Self, Permanent, Item, Outcome, Conditions }
 
 internal sealed record EffectSpec(string Title, EffectInput Input = EffectInput.Adjustment, string[]? Choices = null);
 
@@ -99,6 +99,11 @@ internal static class SelfEffects
                 return $"Проверьте условие действия эффекта № {i + 1}.";
             if (scope is EffectScope.Permanent or EffectScope.Item && effect.When != ItemTrigger.Activated && RequiresActivation(effect.Parameter))
                 return $"Эффект № {i + 1} · {spec.Title} нельзя применять постоянно.";
+            if (scope == EffectScope.Conditions && effect.Parameter is not (GainCondition or RemoveCondition))
+                return "Выберите наложение или снятие состояния.";
+            if (effect.ConditionEnds != null && (effect.Parameter != GainCondition || effect.ConditionEnds.Any(p =>
+                p.Value is not { Valid:true } || effect.Conditions?.Contains(p.Key) != true)))
+                return $"Проверьте условия снятия в эффекте № {i+1}.";
             if (Check(effect, spec) is { } error) return $"Эффект № {i + 1} · {spec.Title}. {error}";
         }
         return null;
@@ -158,7 +163,8 @@ internal static class SelfEffects
         var damage = string.Join(", ", effect.DamageTypes.Select(t => DamageTypes.All.First(d => d.Type == t).Name));
         if (spec.Input == EffectInput.Protection) return $"{label} — {damage}";
         if (effect.OnTarget is bool target) label += target ? " · цель" : " · на себя";
-        if (spec.Input == EffectInput.Conditions) return $"{label} — {string.Join(", ", effect.Conditions)}";
+        if (spec.Input == EffectInput.Conditions) return $"{label} — " + string.Join(", ",effect.Conditions.Select(name =>
+            effect.ConditionEnds?.GetValueOrDefault(name) is {} end ? $"{name} ({end.Label})" : name));
         if (spec.Input is EffectInput.Choice or EffectInput.Named) return $"{label} — {effect.Choice}";
         if (spec.Choices != null) label += $" ({effect.Choice})";
         if (damage.Length > 0) label += $" ({damage})";

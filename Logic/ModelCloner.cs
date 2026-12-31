@@ -59,7 +59,8 @@ public static class ModelCloner
     public static EncounterMember CloneMember(EncounterMember member) => new()
     {
         AdditionalData = member.AdditionalData is null ? null : new(member.AdditionalData),
-        Id = member.Id,
+        SaveBonuses = new(member.SaveBonuses), Conditions = new(member.Conditions), ConditionEnds = new(member.ConditionEnds),
+        Id = member.Id, Team = member.Team, UsedSlots = new(member.UsedSlots), BattleHero = member.BattleHero?.CopyForEditing(),
         MonsterId = member.MonsterId,
         HeroId = member.HeroId,
         Snapshot = member.Snapshot is { } snapshot ? snapshot with

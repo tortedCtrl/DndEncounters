@@ -232,6 +232,14 @@ internal static class Equipment2014
         }
     }
 
+    internal static (string Currency, int Amount)? Purse(string line)
+    {
+        var match = System.Text.RegularExpressions.Regex.Match(line.Trim(),
+            @"(?i)^(?:(?:поясной|кожаный) )?кошел[ьёе]к?(?: с (?:остатком вашего жалования \()?|, содержащий )(\d+) (мм|см|эм|зм|пм)\b");
+        return match.Success && int.TryParse(match.Groups[1].Value, out var amount)
+            ? (match.Groups[2].Value.ToUpperInvariant(), amount) : null;
+    }
+
     internal static IEnumerable<string> BackgroundItems(HomebrewBackground background)
     {
         if (background.Edition != 2014 || background.Source == null) return [];

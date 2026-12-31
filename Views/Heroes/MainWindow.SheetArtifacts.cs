@@ -56,7 +56,7 @@ public partial class MainWindow
             Button(ArtifactRules.Caption(power),() =>
             {
                 string report = "";
-                Commit(() => report = ArtifactRules.Use(S,g,power,Auto),report:()=>report);
+                Commit(() => report = ArtifactRules.Use(S,g,power,Auto,targetCondition:w._sheetBattle == null ? null : QueueCondition),report:()=>report);
             },true,ArtifactRules.Available(S,g,power,Auto));
 
         private void AddArtifactActions(StackPanel panel, Gear g, HomebrewMagicItem item)
